@@ -71,8 +71,8 @@ export default function ComputerRepairPage() {
           <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
             <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
               <Image
-                src="/images/computerrepair.png"
-                alt="Computer repair in Emporia Kansas for laptops, desktops, Macs, and gaming PCs"
+                src="/images/repair-photos/laptop-motherboard-repair.webp"
+                alt="A technician using a screwdriver inside an opened laptop"
                 fill
                 className="object-contain object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"

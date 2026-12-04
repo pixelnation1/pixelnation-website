@@ -170,54 +170,54 @@ export const POPULAR_SERVICES = [
     description:
       "Screens, batteries, charging ports, cameras, and board-level phone faults.",
     href: "/phone-repair",
-    image: "/images/phonerepairlogo.png",
+    image: "/images/repair-photos/phone-disassembly.webp",
     imageAlt:
-      "Phone repair service at PixelNation in Emporia, Kansas — screens, batteries, and charging ports",
+      "Hands using a precision screwdriver on an opened smartphone",
   },
   {
     title: "Computer & Laptop Repair",
     description:
       "Hardware, software, storage upgrades, and performance tuning for PCs and Macs.",
     href: "/computer-repair",
-    image: "/images/computerrepair.png",
+    image: "/images/repair-photos/laptop-motherboard-repair.webp",
     imageAlt:
-      "Computer and laptop repair in Emporia, KS — hardware, software, and performance service",
+      "A technician using a screwdriver inside an opened laptop",
   },
   {
     title: "Appliance Diagnostics & Repair",
     description:
       "Structured troubleshooting and repair for household and specialty appliances.",
     href: "/appliance-repair",
-    image: "/images/appliancerepair.png",
+    image: "/images/repair-photos/appliance-technician.webp",
     imageAlt:
-      "Appliance diagnostics and repair at PixelNation in Emporia, Kansas",
+      "Technician reaching inside an opened appliance at a workbench",
   },
   {
     title: "Console Repair",
     description:
       "HDMI, power, overheating, and internal faults for major gaming consoles.",
     href: "/console-repair",
-    image: "/images/consolerepair.png",
+    image: "/images/repair-photos/ps5-console.webp",
     imageAlt:
-      "Game console repair in Emporia, KS — HDMI, power, and overheating issues",
+      "PlayStation 5 console with a DualSense controller on top",
   },
   {
     title: "Data Recovery",
     description:
       "Recovery paths for phones, drives, tablets, consoles, and failed boards.",
     href: "/data-recovery",
-    image: "/images/datarecovery2.png",
+    image: "/images/repair-photos/hard-drive-components.webp",
     imageAlt:
-      "Data recovery for phones, computers, and drives at PixelNation in Emporia, Kansas",
+      "Disassembled hard drive with the platters and actuator exposed",
   },
   {
     title: "Microsoldering & Board-Level Repair",
     description:
       "Connector, trace, pad, and power-rail work when parts alone are not enough.",
     href: "/board-repair",
-    image: "/images/motherboardrepair2.png",
+    image: "/images/repair-photos/circuit-board-microsoldering.webp",
     imageAlt:
-      "Board repair and microsoldering in Emporia Kansas for phones, computers, consoles, and motherboards",
+      "Technician working on exposed electronics with a soldering iron",
   },
 ] as const;
 
@@ -228,63 +228,63 @@ export const REPAIR_SERVICE_CARDS = [
     description:
       "Screens, batteries, charging ports, cameras, and board-level phone faults.",
     href: "/phone-repair",
-    image: "/images/phonerepairlogo.png",
+    image: "/images/repair-photos/phone-disassembly.webp",
     imageAlt:
-      "Phone repair in Emporia Kansas — iPhone and Android screen, battery, and charging port repair",
+      "Hands using a precision screwdriver on an opened smartphone",
   },
   {
     title: "Computer & Laptop Repair",
     description:
       "Hardware, software, storage upgrades, and performance tuning for PCs and Macs.",
     href: "/computer-repair",
-    image: "/images/computerrepair.png",
+    image: "/images/repair-photos/laptop-motherboard-repair.webp",
     imageAlt:
-      "Computer and laptop repair in Emporia Kansas — diagnostics, hardware, and software service",
+      "A technician using a screwdriver inside an opened laptop",
   },
   {
     title: "Appliance Diagnostics & Repair",
     description:
       "Structured troubleshooting and repair for household and specialty appliances.",
     href: "/appliance-repair",
-    image: "/images/appliancerepair.png",
+    image: "/images/repair-photos/appliance-technician.webp",
     imageAlt:
-      "Appliance repair in Emporia Kansas — refrigerator, washer, dryer, and oven diagnostics",
+      "Technician reaching inside an opened appliance at a workbench",
   },
   {
     title: "Console Repair",
     description:
       "HDMI, power, overheating, and internal faults for major gaming consoles.",
     href: "/console-repair",
-    image: "/images/gameconsolerepair2.png",
+    image: "/images/repair-photos/ps5-console.webp",
     imageAlt:
-      "Game console repair in Emporia Kansas — PlayStation, Xbox, Nintendo Switch, and Steam Deck",
+      "PlayStation 5 console with a DualSense controller on top",
   },
   {
     title: "Data Recovery",
     description:
       "Recovery paths for phones, drives, tablets, consoles, and failed boards.",
     href: "/data-recovery",
-    image: "/images/datarecovery2.png",
+    image: "/images/repair-photos/hard-drive-components.webp",
     imageAlt:
-      "Data recovery in Emporia Kansas — phones, hard drives, SSDs, and USB storage",
+      "Disassembled hard drive with the platters and actuator exposed",
   },
   {
     title: "Microsoldering & Board-Level Repair",
     description:
       "Connector, trace, pad, and power-rail work when parts alone are not enough.",
     href: "/board-repair",
-    image: "/images/motherboardrepair2.png",
+    image: "/images/repair-photos/circuit-board-microsoldering.webp",
     imageAlt:
-      "Board repair and microsoldering in Emporia Kansas for phones, computers, consoles, and motherboards",
+      "Technician working on exposed electronics with a soldering iron",
   },
   {
     title: "Training",
     description:
       "Hands-on courses for technicians who want practical microsoldering and diagnostics skills.",
     href: "/training",
-    image: "/images/boardrepair.png",
+    image: "/images/repair-photos/circuit-board-soldering.webp",
     imageAlt:
-      "PixelNation repair training courses in Emporia Kansas — microsoldering and diagnostics",
+      "Hands soldering components on an exposed circuit board",
   },
 ] as const;
 
@@ -363,8 +363,8 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "Board-level charging and power faults",
       "Data preservation when storage is at risk",
     ],
-    image: "/images/phonerepairlogo.png",
-    imageAlt: "Phone repair workstation at PixelNation",
+    image: "/images/repair-photos/phone-disassembly.webp",
+    imageAlt: "Hands using a precision screwdriver on an opened smartphone",
   },
   "computer-repair-emporia-ks": {
     slug: "computer-repair-emporia-ks",
@@ -384,8 +384,8 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "Performance optimization and cleanup",
       "Thermal, power, and component diagnostics",
     ],
-    image: "/images/computerrepair.png",
-    imageAlt: "Computer and laptop repair at PixelNation in Emporia, Kansas",
+    image: "/images/repair-photos/laptop-motherboard-repair.webp",
+    imageAlt: "A technician using a screwdriver inside an opened laptop",
   },
   "appliance-repair-emporia-ks": {
     slug: "appliance-repair-emporia-ks",
@@ -405,8 +405,8 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "Clear explanation of findings and options",
       "Coordination with specialty parts when required",
     ],
-    image: "/images/appliancerepair.png",
-    imageAlt: "Appliance repair in Emporia, Kansas — refrigerators, washers, dryers, and ovens",
+    image: "/images/repair-photos/appliance-technician.webp",
+    imageAlt: "Technician reaching inside an opened appliance at a workbench",
   },
   "console-repair-emporia-ks": {
     slug: "console-repair-emporia-ks",
@@ -426,9 +426,9 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "USB and port replacement",
       "Internal board and connector repair",
     ],
-    image: "/images/gameconsolerepair2.png",
+    image: "/images/repair-photos/ps5-console.webp",
     imageAlt:
-      "Game console repair in Emporia Kansas — PS5, Xbox, Nintendo Switch, and Steam Deck",
+      "PlayStation 5 console with a DualSense controller on top",
   },
   "data-recovery-emporia-ks": {
     slug: "data-recovery-emporia-ks",
@@ -448,9 +448,9 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "Board-level recovery when the device will not power on",
       "Clear status updates throughout the process",
     ],
-    image: "/images/datarecovery2.png",
+    image: "/images/repair-photos/hard-drive-components.webp",
     imageAlt:
-      "Data recovery in Emporia Kansas for phones, hard drives, SSDs, and USB drives",
+      "Disassembled hard drive with the platters and actuator exposed",
   },
   "microsoldering-emporia-ks": {
     slug: "microsoldering-emporia-ks",
@@ -470,8 +470,8 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "Reflow and rework on dense assemblies",
       "Post-repair verification and stress testing",
     ],
-    image: "/images/boardrepair.png",
-    imageAlt: "Microsoldering and board repair bench",
+    image: "/images/repair-photos/circuit-board-soldering.webp",
+    imageAlt: "Hands soldering components on an exposed circuit board",
   },
   "board-repair-emporia-ks": {
     slug: "board-repair-emporia-ks",
@@ -491,8 +491,8 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageData> = {
       "Water and corrosion treatment",
       "Power management and rail faults",
     ],
-    image: "/images/motherboardrepair2.png",
+    image: "/images/repair-photos/circuit-board-microsoldering.webp",
     imageAlt:
-      "Board repair and microsoldering in Emporia Kansas for phones, computers, consoles, and motherboards",
+      "Technician working on exposed electronics with a soldering iron",
   },
 };

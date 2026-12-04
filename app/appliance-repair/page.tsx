@@ -78,8 +78,8 @@ export default function ApplianceRepairPage() {
           <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
             <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
               <Image
-              src="/images/appliancerepair.png"
-              alt="Appliance repair in Emporia Kansas for refrigerators, washers, dryers, ovens, and dishwashers"
+              src="/images/repair-photos/appliance-technician.webp"
+              alt="Technician reaching inside an opened appliance at a workbench"
               fill
               className="object-contain object-center"
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -98,6 +98,15 @@ export default function ApplianceRepairPage() {
         title="Appliances we repair"
         subtitle="Household appliance repair and appliance diagnostics in Emporia, Kansas."
       >
+        <div className="relative mb-6 aspect-[3/2] max-w-2xl overflow-hidden rounded-xl border border-card-border sm:aspect-[16/7]">
+          <Image
+            src="/images/repair-photos/washing-machine.webp"
+            alt="Washing machine and water heater in a home laundry room"
+            fill
+            sizes="(max-width: 672px) 100vw, 672px"
+            className="object-cover object-center"
+          />
+        </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {APPLIANCES_WE_REPAIR.map((appliance) => (
             <article

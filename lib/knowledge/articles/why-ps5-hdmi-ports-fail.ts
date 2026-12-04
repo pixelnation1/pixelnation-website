@@ -10,8 +10,8 @@ export const articleWhyPs5HdmiPortsFail: KnowledgeArticle = {
     "The PS5 HDMI port is a common failure point—often from repeated cable insertion, angled strain, or shipping damage—not always from the console itself overheating.",
   category: "hdmi-repair",
   datePublished: PUBLISHED_2025_02,
-  image: "/images/ps5hdmiport.png",
-  imageAlt: "Damaged PS5 HDMI port requiring microsoldering repair",
+  image: "/images/ps5-hdmi-port-replacement-before-after.webp",
+  imageAlt: "Two close-up photos of a PS5 HDMI connector before and after replacement",
   keywords: [
     "PS5 HDMI port",
     "PS5 no signal",
@@ -85,10 +85,10 @@ export const articleWhyPs5HdmiPortsFail: KnowledgeArticle = {
     },
     {
       type: "image",
-      src: "/images/ps5hdmiport.png",
-      alt: "Damaged PS5 HDMI port requiring microsoldering repair",
+      src: "/images/ps5-hdmi-port-replacement-before-after.webp",
+      alt: "Two close-up photos of a PS5 HDMI connector before and after replacement",
       caption:
-        "A damaged PS5 HDMI port often shows bent pins, a loose housing, or lifted solder joints—visible under bench inspection before microsoldering repair.",
+        "The original PS5 HDMI connector and its replacement, shown from the motherboard side.",
     },
     {
       type: "heading",

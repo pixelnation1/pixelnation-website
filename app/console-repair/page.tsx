@@ -80,8 +80,8 @@ export default function ConsoleRepairPage() {
           <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
             <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
             <Image
-              src="/images/gameconsolerepair2.png"
-              alt="Game console repair in Emporia Kansas including PS5 HDMI repair, Xbox repair, Nintendo Switch repair, and Steam Deck repair"
+              src="/images/repair-photos/ps5-console.webp"
+              alt="PlayStation 5 console with a DualSense controller on top"
               fill
               className="h-full w-full object-contain object-center"
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -205,8 +205,8 @@ export default function ConsoleRepairPage() {
           </div>
           <div className="relative flex aspect-[4/3] min-h-[220px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:min-h-[260px]">
             <Image
-              src="/images/microsoldering.png"
-              alt="Microsoldering and board-level game console repair at PixelNation Emporia KS"
+              src="/images/repair-photos/microscope-repair-bench.webp"
+              alt="Electronics technician inspecting a device through a bench microscope"
               fill
               className="object-contain object-center"
               sizes="(max-width: 1024px) 100vw, 50vw"

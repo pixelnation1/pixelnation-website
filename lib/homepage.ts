@@ -37,17 +37,17 @@ export const HOME_SERVICES = [
   {
     title: "Xbox Series X/S Repair",
     href: XBOX_REPAIR_PATH,
-    image: "/images/consolerepair.png",
-    imageAlt: "Game console repair at PixelNation",
+    image: "/images/repair-photos/xbox-series-s-console.webp",
+    imageAlt: "Xbox Series S console beside an Xbox wireless controller",
     description: "Get help with a loose HDMI port, no picture, overheating, or power problems on your Xbox Series X or Series S.",
   },
   {
     title: "Phone Repair",
     seoLabel: "Phone Repair Emporia KS",
     href: "/phone-repair",
-    image: "/images/phonerepairlogo.png",
+    image: "/images/repair-photos/phone-disassembly.webp",
     imageAlt:
-      "iPhone and Android phone repair in Emporia, Kansas — screens, batteries, and charging ports",
+      "Hands using a precision screwdriver on an opened smartphone",
     description:
       "Cracked screens, weak batteries, charging failures, and camera issues on iPhone and Android devices. Local iPhone repair in Emporia with board-level options when needed.",
   },
@@ -55,9 +55,9 @@ export const HOME_SERVICES = [
     title: "Computer Repair",
     seoLabel: "Computer Repair Emporia KS",
     href: "/computer-repair-emporia-ks",
-    image: "/images/computerrepair.png",
+    image: "/images/repair-photos/laptop-motherboard-repair.webp",
     imageAlt:
-      "Computer and laptop repair in Emporia, KS — slow systems, virus removal, and hardware faults",
+      "A technician using a screwdriver inside an opened laptop",
     description:
       "Laptops and desktops that run slow, overheat, or fail to boot. Virus removal, SSD upgrades, and hardware diagnostics for work and school machines.",
   },
@@ -65,9 +65,9 @@ export const HOME_SERVICES = [
     title: "Appliance Repair",
     seoLabel: "Appliance Repair Emporia KS",
     href: "/appliance-repair-emporia-ks",
-    image: "/images/appliancerepair.png",
+    image: "/images/repair-photos/appliance-technician.webp",
     imageAlt:
-      "Appliance diagnostics and repair in Emporia, Kansas — refrigerators, dryers, and control faults",
+      "Technician reaching inside an opened appliance at a workbench",
     description:
       "Structured troubleshooting for refrigerators, dryers, and other appliances with power, heat, or control board problems.",
   },
@@ -75,9 +75,9 @@ export const HOME_SERVICES = [
     title: "Data Recovery",
     seoLabel: "Data Recovery Emporia KS",
     href: "/data-recovery",
-    image: "/images/datarecovery.png",
+    image: "/images/repair-photos/hard-drive-components.webp",
     imageAlt:
-      "Data recovery in Emporia, Kansas — phones, SSDs, hard drives, and USB media",
+      "Disassembled hard drive with the platters and actuator exposed",
     description:
       "Recover photos, documents, and files from phones, SSDs, hard drives, and USB drives when devices stop booting or storage fails.",
   },
@@ -85,9 +85,9 @@ export const HOME_SERVICES = [
     title: "Microsoldering & Board-Level Repair",
     seoLabel: "Board Repair Emporia KS",
     href: "/board-repair",
-    image: "/images/motherboardrepair2.png",
+    image: "/images/repair-photos/circuit-board-microsoldering.webp",
     imageAlt:
-      "Microsoldering and board-level repair in Emporia, KS — charging ICs, HDMI ports, and trace repair",
+      "Technician working on exposed electronics with a soldering iron",
     description:
       "Microsoldering Emporia KS for charging circuits, HDMI ports, trace damage, and power faults other shops may not attempt.",
   },

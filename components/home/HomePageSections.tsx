@@ -63,10 +63,10 @@ export function HeroSection() {
         </div>
         <div className="relative order-2 mx-auto aspect-[16/9] w-full max-w-md min-w-0 lg:max-w-none">
           <Image
-            src="/images/microsoldering.png"
-            alt="Microsoldering and electronics repair at PixelNation"
+            src="/images/repair-photos/microscope-repair-bench.webp"
+            alt="Electronics technician inspecting a device through a bench microscope"
             fill
-            className="object-contain"
+            className="rounded-2xl object-cover"
             priority
             sizes="(max-width: 1024px) 80vw, 40vw"
           />
@@ -145,7 +145,7 @@ export function WhatWeRepairSection() {
                   src={service.image}
                   alt={service.imageAlt}
                   fill
-                  className="object-contain object-center"
+                  className="object-cover object-center"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   loading="lazy"
                 />

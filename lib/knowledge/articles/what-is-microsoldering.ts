@@ -10,7 +10,7 @@ export const articleWhatIsMicrosoldering: KnowledgeArticle = {
     "Microsoldering is precision board-level repair that fixes power, charging, and display faults when parts replacement alone cannot restore a device.",
   category: "microsoldering",
   datePublished: PUBLISHED_2025_01,
-  image: "/images/microsoldering.png",
+  image: "/images/repair-photos/microscope-repair-bench.webp",
   keywords: [
     "microsoldering",
     "board level repair",

@@ -14,15 +14,15 @@ export const PLACEHOLDER_CONTENT_IMAGE_PATHS = new Set([
 ]);
 
 const CATEGORY_HERO_IMAGES: Partial<Record<KnowledgeCategorySlug, string>> = {
-  "phone-repair": "/images/phonerepairlogo.png",
-  "console-repair": "/images/gameconsolerepair2.png",
-  "computer-repair": "/images/computerrepair.png",
-  "data-recovery": "/images/datarecovery2.png",
-  microsoldering: "/images/microsoldering.png",
-  "board-repair": "/images/motherboardrepair2.png",
-  "hdmi-repair": "/images/gameconsolerepair2.png",
-  "liquid-damage": "/images/microsoldering.png",
-  "training-education": "/images/boardrepair.png",
+  "phone-repair": "/images/repair-photos/phone-disassembly.webp",
+  "console-repair": "/images/repair-photos/ps5-console.webp",
+  "computer-repair": "/images/repair-photos/laptop-motherboard-repair.webp",
+  "data-recovery": "/images/repair-photos/hard-drive-components.webp",
+  microsoldering: "/images/repair-photos/microscope-repair-bench.webp",
+  "board-repair": "/images/repair-photos/circuit-board-microsoldering.webp",
+  "hdmi-repair": "/images/ps5-hdmi-port-repair-microscope.webp",
+  "liquid-damage": "/images/repair-photos/microscope-repair-bench.webp",
+  "training-education": "/images/repair-photos/hands-on-soldering.webp",
 };
 
 const YOUTUBE_ID_PATTERN = /^[a-zA-Z0-9_-]{11}$/;

@@ -17,7 +17,7 @@ export const metadata = createPageMetadata({
   description:
     "Professional phone repair in Emporia, KS for iPhone, Samsung, and other smartphones. Screen replacement, battery replacement, charging port repair, water damage, and board-level diagnostics.",
   path: "/phone-repair",
-  ogImage: "/images/phonerepairlogo.png",
+  ogImage: "/images/repair-photos/phone-disassembly.webp",
   titleAbsolute: true,
 });
 
@@ -191,8 +191,8 @@ export default function PhoneRepairPage() {
             <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
               <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-lg border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
               <Image
-                src="/images/phonerepairlogo.png"
-                alt="PixelNation phone repair in Emporia KS for screens batteries charging ports and board-level diagnostics"
+                src="/images/repair-photos/phone-disassembly.webp"
+                alt="Hands using a precision screwdriver on an opened smartphone"
                 fill
                 className="object-contain object-center"
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -239,8 +239,8 @@ export default function PhoneRepairPage() {
           <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-card-border bg-card">
               <Image
-                src="/images/microsoldering.png"
-                alt="Microsoldering phone repair and board-level diagnostics for damaged smartphone circuits"
+                src="/images/repair-photos/microscope-repair-bench.webp"
+                alt="Electronics technician inspecting a device through a bench microscope"
                 fill
                 className="object-contain object-center"
                 sizes="(max-width: 1024px) 100vw, 46vw"
