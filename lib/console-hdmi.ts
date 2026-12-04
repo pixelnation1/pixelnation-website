@@ -1,8 +1,7 @@
 import { SITE } from "@/lib/site";
 import type { FaqItem } from "@/lib/seo/types";
 
-export const PS5_HDMI_PATH = "/locations/emporia/ps5-hdmi-repair";
-export const XBOX_REPAIR_PATH = "/locations/emporia/xbox-repair";
+export { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/site";
 
 export const PS5_HDMI_PHOTOS = [
   {

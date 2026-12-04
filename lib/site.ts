@@ -51,8 +51,13 @@ export const TRAINING_DROPDOWN_LINKS = [
   { label: "Training Courses", href: "/training-courses" },
 ] as const;
 
+export const PS5_HDMI_PATH = "/locations/emporia/ps5-hdmi-repair";
+export const XBOX_REPAIR_PATH = "/locations/emporia/xbox-repair";
+
 export const REPAIRS_DROPDOWN_LINKS = [
   { label: "Repairs Overview", href: "/repairs" },
+  { label: "PS5 HDMI Port Repair", href: PS5_HDMI_PATH },
+  { label: "Xbox Series X/S Repair", href: XBOX_REPAIR_PATH },
   { label: "Kansas Locations", href: "/locations" },
   { label: "Repair Services", href: "/services" },
   { label: "Phone Repair", href: "/phone-repair" },

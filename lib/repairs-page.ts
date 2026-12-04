@@ -1,3 +1,5 @@
+import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/site";
+
 export const REPAIRS_METADATA = {
   title:
     "Repair Services in Emporia, KS | Phone, Computer, Console, Appliance & Board Repair | PixelNation",
@@ -97,9 +99,14 @@ export const POPULAR_REPAIRS = [
     text: "Diagnostics, SSD upgrades, virus removal, and hardware faults.",
   },
   {
-    title: "PS5 & Xbox HDMI repair",
-    href: "/console-repair",
-    text: "No display, damaged HDMI ports, and video output restoration.",
+    title: "PS5 HDMI Port Repair",
+    href: PS5_HDMI_PATH,
+    text: "HDMI port replacement and no-picture diagnostics for PlayStation 5.",
+  },
+  {
+    title: "Xbox Series X/S Repair",
+    href: XBOX_REPAIR_PATH,
+    text: "HDMI port replacement, no-signal diagnostics, and power or overheating repair.",
   },
   {
     title: "Refrigerator & dryer repair",

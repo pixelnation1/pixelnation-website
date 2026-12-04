@@ -1,3 +1,6 @@
+import { PS5_HDMI_PHOTOS } from "@/lib/console-hdmi";
+import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/site";
+
 export const HOME_METADATA = {
   title: "PixelNation | Electronics Repair in Emporia, KS",
   description: "Phone, computer, console and appliance repair in downtown Emporia. Get in-house PS5 and Xbox HDMI port repair, motherboard diagnostics and data recovery.",
@@ -24,6 +27,20 @@ export const HOME_TRUST_ITEMS = [
 ] as const;
 
 export const HOME_SERVICES = [
+  {
+    title: "PS5 HDMI Port Repair",
+    href: PS5_HDMI_PATH,
+    image: PS5_HDMI_PHOTOS[1].src,
+    imageAlt: PS5_HDMI_PHOTOS[1].alt,
+    description: "PS5 turns on but your TV says No Signal? See our HDMI port replacements and get your console checked in downtown Emporia.",
+  },
+  {
+    title: "Xbox Series X/S Repair",
+    href: XBOX_REPAIR_PATH,
+    image: "/images/consolerepair.png",
+    imageAlt: "Game console repair at PixelNation",
+    description: "Get help with a loose HDMI port, no picture, overheating, or power problems on your Xbox Series X or Series S.",
+  },
   {
     title: "Phone Repair",
     seoLabel: "Phone Repair Emporia KS",
@@ -53,16 +70,6 @@ export const HOME_SERVICES = [
       "Appliance diagnostics and repair in Emporia, Kansas — refrigerators, dryers, and control faults",
     description:
       "Structured troubleshooting for refrigerators, dryers, and other appliances with power, heat, or control board problems.",
-  },
-  {
-    title: "Console Repair",
-    seoLabel: "Console Repair Emporia KS",
-    href: "/console-repair-emporia-ks",
-    image: "/images/consolerepair.png",
-    imageAlt:
-      "PS5 and Xbox HDMI repair in Emporia, KS — no display, overheating, and power issues",
-    description:
-      "PS5 HDMI repair, Xbox port damage, overheating, and no-display faults. Console repair backed by internal diagnostics and port rework.",
   },
   {
     title: "Data Recovery",
