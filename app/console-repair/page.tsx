@@ -17,6 +17,7 @@ import {
   HERO_BULLETS,
   SERVICE_PROCESS,
 } from "@/lib/console-repair";
+import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/console-hdmi";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(CONSOLE_REPAIR_METADATA);
@@ -151,9 +152,10 @@ export default function ConsoleRepairPage() {
               precision microsoldering to replace damaged HDMI ports and restore
               reliable video output on PS5, Xbox, and other HDMI-equipped systems.
             </p>
-            <p className="mt-4 text-sm font-medium text-accent">
-              PS5 HDMI Repair Emporia KS · Xbox HDMI Repair Emporia KS
-            </p>
+            <div className="cta-group mt-4">
+              <Button href={PS5_HDMI_PATH} variant="secondary">PS5 HDMI Port Repair</Button>
+              <Button href={XBOX_REPAIR_PATH} variant="secondary">Xbox Series X/S Repair</Button>
+            </div>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {HDMI_REPAIR_ITEMS.map((item) => (

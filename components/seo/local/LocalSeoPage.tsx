@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -40,6 +41,7 @@ type LocalSeoPageProps = {
   knowledgeLinks?: readonly HubLink[];
   showMailIn?: boolean;
   showNearby?: boolean;
+  children?: ReactNode;
 };
 
 export function LocalSeoPage({
@@ -55,6 +57,7 @@ export function LocalSeoPage({
   knowledgeLinks,
   showMailIn = true,
   showNearby = true,
+  children,
 }: LocalSeoPageProps) {
   const areaServed = city
     ? { cityName: city.name, stateName: city.state }
@@ -74,7 +77,7 @@ export function LocalSeoPage({
       }
     : undefined;
 
-  const schemaFaqs = service
+  const schemaFaqs = service && content.faqs.length > 0
     ? toSchemaFaqs(getServiceFaqs(service.slug))
     : content.faqs;
 
@@ -145,6 +148,7 @@ export function LocalSeoPage({
       </section>
 
       <QuickAnswers items={content.quickAnswers} />
+      {children}
 
       <Section
         id="why-pixelnation"
@@ -214,14 +218,16 @@ export function LocalSeoPage({
         <NearbyAreas city={city} serviceSlug={service?.slug} />
       ) : null}
 
-      <Section id="faq" title="Frequently asked questions" alt>
-        <FaqSection
-          items={content.faqs}
-          id="local-faq"
-          showPeopleAlsoAsk={Boolean(service)}
-          initialVisible={6}
-        />
-      </Section>
+      {content.faqs.length > 0 && (
+        <Section id="faq" title="Frequently asked questions" alt>
+          <FaqSection
+            items={content.faqs}
+            id="local-faq"
+            showPeopleAlsoAsk={Boolean(service)}
+            initialVisible={6}
+          />
+        </Section>
+      )}
 
       <SeoFinalCta
         headline={

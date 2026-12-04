@@ -13,6 +13,7 @@ import {
   HOME_TRUST_ITEMS,
   MAIL_IN_STEPS,
 } from "@/lib/homepage";
+import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/console-hdmi";
 import { SITE } from "@/lib/site";
 
 export function HeroSection() {
@@ -48,6 +49,17 @@ export function HeroSection() {
             <Button href="/contact">Start a Repair</Button>
             <Button href={SITE.phoneHref} variant="secondary" external>Call {SITE.phone}</Button>
           </div>
+          <nav aria-label="Console repair services" className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
+            <Link href={PS5_HDMI_PATH} className="font-medium text-accent underline underline-offset-4">
+              PS5 HDMI Port Repair
+            </Link>
+            <Link href={XBOX_REPAIR_PATH} className="font-medium text-accent underline underline-offset-4">
+              Xbox Series X/S Repair
+            </Link>
+            <Link href="/console-repair" className="font-medium text-accent underline underline-offset-4">
+              All Console Repairs
+            </Link>
+          </nav>
         </div>
         <div className="relative order-2 mx-auto aspect-[16/9] w-full max-w-md min-w-0 lg:max-w-none">
           <Image

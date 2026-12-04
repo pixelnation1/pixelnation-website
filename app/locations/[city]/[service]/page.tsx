@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { Ps5HdmiRepairGallery } from "@/components/services/Ps5HdmiRepairGallery";
+import { PS5_HDMI_PATH, PS5_HDMI_PHOTOS } from "@/lib/console-hdmi";
 import { LocalSeoPage } from "@/components/seo/local/LocalSeoPage";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { cityServiceBreadcrumbs } from "@/lib/locations/breadcrumbs";
@@ -32,6 +34,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: content.description,
     path: content.path,
     titleAbsolute: true,
+    ...(content.path === PS5_HDMI_PATH && {
+      ogImage: PS5_HDMI_PHOTOS[1].src,
+      ogImageAlt: PS5_HDMI_PHOTOS[1].alt,
+    }),
     keywords: [...content.city.geoKeywords, ...content.service.keywords],
   });
 }
@@ -57,6 +63,8 @@ export default async function CityServicePage({ params }: PageProps) {
       knowledgeLinks={getKnowledgeHubLinks()}
       showMailIn
       showNearby
-    />
+    >
+      {content.path === PS5_HDMI_PATH && <Ps5HdmiRepairGallery />}
+    </LocalSeoPage>
   );
 }

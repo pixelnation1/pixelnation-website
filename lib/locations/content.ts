@@ -8,6 +8,12 @@ import {
   buildCityServiceFaqs,
   buildServiceFaqs,
 } from "@/lib/locations/faqs";
+import {
+  PS5_HDMI_ANSWERS,
+  PS5_HDMI_PATH,
+  XBOX_HDMI_ANSWERS,
+  XBOX_REPAIR_PATH,
+} from "@/lib/console-hdmi";
 import { SITE } from "@/lib/site";
 
 /** Deterministic index from strings for copy variation */
@@ -210,22 +216,46 @@ export function buildCityServicePageContent(
     `${city.name} ${service.name} — PixelNation Kansas`,
   ];
 
+  const consoleContent = path === PS5_HDMI_PATH
+    ? {
+        h1: "PS5 HDMI Port Repair in Emporia, KS",
+        intro: "PS5 turns on but your TV says No Signal? PixelNation diagnoses video faults and replaces damaged PlayStation 5 HDMI ports in-house at 22 E. 5th Ave in downtown Emporia. We inspect the board and explain the quote before you approve the repair.",
+        answers: PS5_HDMI_ANSWERS,
+        name: "PS5 HDMI port repair",
+      }
+    : path === XBOX_REPAIR_PATH
+      ? {
+          h1: "Xbox Series X/S HDMI Port and Console Repair in Emporia, KS",
+          intro: "Xbox powers on with no picture, flickers, or has a loose HDMI port? PixelNation diagnoses Xbox Series X and Series S video problems and replaces damaged ports at our downtown Emporia shop. We also diagnose overheating, no power, and other Xbox faults.",
+          answers: XBOX_HDMI_ANSWERS,
+          name: "Xbox repair",
+        }
+      : undefined;
+
   return {
     city,
     service,
     path,
-    title: `${service.name} in ${city.name}, ${city.stateAbbr} | PixelNation`,
-    description: `${service.name} serving ${city.regionLabel}. ${service.capabilities[0]}. Mail-in and expert repair from PixelNation in Kansas. ${SITE.phone}.`,
-    h1: pick(seed, h1Variants),
+    title: consoleContent ? `${consoleContent.h1} | PixelNation` : `${service.name} in ${city.name}, ${city.stateAbbr} | PixelNation`,
+    description: consoleContent
+      ? `${consoleContent.name} in downtown Emporia at PixelNation. Get no-signal diagnostics, HDMI port replacement, and board-level repair. Call ${SITE.phone}.`
+      : `${service.name} serving ${city.regionLabel}. ${service.capabilities[0]}. Mail-in and expert repair from PixelNation in Kansas. ${SITE.phone}.`,
+    h1: consoleContent?.h1 ?? pick(seed, h1Variants),
     eyebrow: `${service.serviceType} · ${city.geoKeywords[0]}`,
-    intro: pick(seed, introVariants),
+    intro: consoleContent?.intro ?? pick(seed, introVariants),
     heroBullets: service.capabilities.slice(0, 5).concat(
       city.isPrimaryLocation
         ? ["Emporia shop — walk-in welcome"]
         : [`Mail-in repair from ${city.name}`],
     ),
-    faqs: buildCityServiceFaqs(city, service),
-    quickAnswers: [
+    faqs: consoleContent ? [] : buildCityServiceFaqs(city, service),
+    quickAnswers: consoleContent ? [
+      ...consoleContent.answers,
+      {
+        question: `How long does ${consoleContent.name} take?`,
+        answer: service.turnaround,
+      },
+    ] : [
       {
         question: `How long does ${service.name} take in ${city.name}?`,
         answer: service.turnaround,

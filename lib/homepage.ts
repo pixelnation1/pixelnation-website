@@ -1,6 +1,6 @@
 export const HOME_METADATA = {
   title: "PixelNation | Electronics Repair in Emporia, KS",
-  description: "Phone, computer, console and appliance repair in downtown Emporia. Get help with damaged HDMI ports, motherboard faults and data recovery.",
+  description: "Phone, computer, console and appliance repair in downtown Emporia. Get in-house PS5 and Xbox HDMI port repair, motherboard diagnostics and data recovery.",
   path: "/",
 } as const;
 
@@ -8,7 +8,7 @@ export const HERO_HEADLINE = "Electronics repair in Emporia, Kansas";
 export const HERO_SUPPORT = "Cracked phone screen? PS5 turns on with no picture? Tell us what happened. We’ll diagnose the fault and walk you through your repair options.";
 export const HERO_BULLETS = [
   "Phone screens, batteries and charging ports",
-  "Console HDMI ports and computer diagnostics",
+  "PS5 and Xbox HDMI port repair",
   "Microsoldering and data recovery",
 ] as const;
 
