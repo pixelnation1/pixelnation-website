@@ -125,18 +125,20 @@ function CheckList({ items }: { items: readonly string[] }) {
 }
 
 function Section({
+  id,
   title,
   subtitle,
   children,
   alt = false,
 }: {
+  id?: string;
   title: string;
   subtitle?: string;
   children: React.ReactNode;
   alt?: boolean;
 }) {
   return (
-    <section className={`py-14 md:py-20 ${alt ? "bg-card/45" : ""}`}>
+    <section id={id} className={`scroll-mt-24 py-14 md:py-20 ${alt ? "bg-card/45" : ""}`}>
       <div className="mx-auto max-w-6xl px-4">
         <div className="mb-8 max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -208,7 +210,6 @@ export default function PhoneRepairPage() {
 
         <Section
           id="common-phone-repairs"
-          className="scroll-mt-24"
           title="Common Phone Problems We Fix"
           subtitle="If your phone is cracked, unreliable, not charging, or showing signs of liquid damage, PixelNation can trace the issue and explain the best repair path."
         >
