@@ -13,7 +13,7 @@ import {
   HOME_TRUST_ITEMS,
   MAIL_IN_STEPS,
 } from "@/lib/homepage";
-import { repairRequestHref } from "@/lib/repair-request";
+import { BOOK_REPAIR_HREF, repairRequestHref } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 
 export function HeroSection() {
@@ -22,15 +22,15 @@ export function HeroSection() {
       className="relative overflow-hidden border-b border-card-border"
       aria-labelledby="hero-heading"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-accent-muted via-accent-secondary-muted to-background" />
-      <div className="relative mx-auto grid max-w-6xl min-w-0 items-center gap-8 px-4 py-10 sm:gap-10 sm:py-14 md:py-16 lg:grid-cols-2 lg:items-center">
+      <div className="absolute inset-0 bg-gradient-to-br from-accent-muted via-background to-accent-secondary-muted" />
+      <div className="relative mx-auto grid max-w-6xl min-w-0 items-center gap-7 px-4 py-8 sm:gap-10 sm:py-12 lg:grid-cols-[1fr_1fr] lg:py-16">
         <div className="min-w-0 order-1">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">
             {SITE.address.region}
           </p>
           <h1
             id="hero-heading"
-            className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
+            className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl"
           >
             {HERO_HEADLINE}
           </h1>
@@ -46,11 +46,11 @@ export function HeroSection() {
             ))}
           </ul>
           <div className="cta-group mt-8">
-            <Button href="#find-a-repair">Find My Repair</Button>
-            <Button href={SITE.phoneHref} variant="secondary" external>Call {SITE.phone}</Button>
+            <Button href={BOOK_REPAIR_HREF}>Book a Repair</Button>
+            <Button href="#find-a-repair" variant="secondary">Browse Repair Services</Button>
           </div>
         </div>
-        <div className="relative order-2 mx-auto aspect-[16/9] w-full max-w-md min-w-0 lg:max-w-none">
+        <div className="relative order-2 mx-auto hidden aspect-[4/3] w-full max-w-md min-w-0 overflow-hidden rounded-2xl border border-card-border sm:block lg:max-w-none">
           <Image
             src="/images/repair-photos/microscope-repair-bench.webp"
             alt="Electronics technician inspecting a device through a bench microscope"
@@ -92,8 +92,8 @@ export function VisitPixelNationSection() {
         <Button href={SITE.maps.directionsUrl} external>
           Get Directions
         </Button>
-        <Button href={repairRequestHref()} variant="outline">
-          Start a Repair
+        <Button href={BOOK_REPAIR_HREF} variant="outline">
+          Book a Repair
         </Button>
       </div>
     </Section>

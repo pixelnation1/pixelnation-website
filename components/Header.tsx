@@ -15,6 +15,7 @@ import {
   TRAINING_DROPDOWN_LINKS,
   SITE,
 } from "@/lib/site";
+import { BOOK_REPAIR_HREF } from "@/lib/repair-request";
 import { AccountNavLink } from "@/components/auth/AccountNavLink";
 
 function ChevronIcon({ open }: { open?: boolean }) {
@@ -296,7 +297,7 @@ export function Header() {
             alt={`${SITE.name} logo`}
             width={182}
             height={52}
-            className="h-12 w-auto"
+            className="h-9 w-auto sm:h-12"
             priority
           />
         </Link>
@@ -313,7 +314,7 @@ export function Header() {
           </Link>
 
           <DesktopDropdown
-            label="Repairs"
+            label="Repair Services"
             href="/repairs"
             active={repairsActive}
             open={desktopRepairsOpen}
@@ -372,11 +373,19 @@ export function Header() {
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <a
             href={SITE.phoneHref}
-            className="inline-flex min-h-11 items-center rounded-lg bg-accent px-3 py-2.5 text-xs font-semibold text-background transition-colors duration-200 hover:bg-accent-hover sm:px-4 sm:text-sm"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-3 py-2.5 text-xs font-semibold text-foreground hover:text-accent xl:inline-flex"
             aria-label={`Call PixelNation at ${SITE.phone}`}
           >
             Call Now
           </a>
+
+          <Link
+            href={BOOK_REPAIR_HREF}
+            onClick={closeMobile}
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-xs font-semibold text-background transition-colors hover:bg-accent-hover sm:px-4 sm:text-sm"
+          >
+            Book a Repair
+          </Link>
 
           <button
             type="button"
@@ -419,7 +428,7 @@ export function Header() {
             </li>
 
             <MobileAccordion
-              label="Repairs"
+              label="Repair Services"
               active={repairsActive}
               open={mobileRepairsOpen}
               setOpen={(open) => openMobileCategory("repairs", open)}

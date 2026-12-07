@@ -14,12 +14,19 @@ export const metadata = createPageMetadataFromLegacy(CONTACT_METADATA);
 const { items: contactFaqs } = getRepairPageFaqBundle("contact");
 
 export default async function ContactPage({ searchParams }: {
-  searchParams: Promise<{ repair?: string | string[]; intake?: string | string[] }>;
+  searchParams: Promise<{ repair?: string | string[]; intake?: string | string[]; book?: string | string[] }>;
 }) {
-  const { repair, intake } = await searchParams;
+  const { repair, intake, book } = await searchParams;
   const request = getRepairRequest(repair);
   const mailIn = intake === "mail-in";
-  const requestTitle = request ? `Request ${request.label}` : mailIn ? "Request a mail-in repair" : undefined;
+  const booking = book === "repair";
+  const requestTitle = request
+    ? `Request ${request.label}`
+    : mailIn
+      ? "Request a mail-in repair"
+      : booking
+        ? "Book a repair"
+        : undefined;
 
   return (
     <article>
@@ -35,11 +42,12 @@ export default async function ContactPage({ searchParams }: {
             <span className="text-foreground">Contact</span>
           </nav>
           <h1 id="contact-heading" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Contact PixelNation
+            {booking ? "Book a repair in Emporia" : "Contact PixelNation"}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-            Need a repair estimate or an update on your device?
-            Call, send us a message, or visit our downtown Emporia shop.
+            {booking
+              ? "Request a drop-off, mail-in repair, or help deciding what your device needs."
+              : "Need a repair estimate or an update on your device? Call, send us a message, or visit our downtown Emporia shop."}
           </p>
           <div className="cta-group mt-6">
             <Button href={SITE.phoneHref} external>Call {SITE.phone}</Button>
@@ -52,9 +60,11 @@ export default async function ContactPage({ searchParams }: {
       <section className="py-8 sm:py-12" aria-label="Contact form and store information">
         <div className="mx-auto grid max-w-6xl min-w-0 items-start gap-6 px-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-8">
           <div id="contact-form" className="min-w-0 scroll-mt-24 rounded-2xl border border-card-border bg-card p-5 sm:p-8">
-            <h2 className="text-2xl font-semibold tracking-tight">{requestTitle ?? "Send us a message"}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{booking && !request && !mailIn ? "Request a repair" : requestTitle ?? "Send us a message"}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {mailIn
+              {booking
+                ? "Tell us what needs fixing. We’ll follow up to confirm drop-off details or send packing instructions. "
+                : mailIn
                 ? "Tell us what needs fixing and wait for packing instructions before shipping. "
                 : request
                   ? "Tell us your device model and what happened so we can help with the next step. "
@@ -62,7 +72,7 @@ export default async function ContactPage({ searchParams }: {
               For urgent questions,
               call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
             </p>
-            <div className="mt-6"><ContactForm key={`${request?.label ?? ""}:${mailIn}`} repairRequest={request} mailIn={mailIn} /></div>
+            <div className="mt-6"><ContactForm key={`${request?.label ?? ""}:${mailIn}:${booking}`} repairRequest={request} mailIn={mailIn} booking={booking} /></div>
             <details className="mt-6 border-t border-card-border pt-4">
               <summary className="cursor-pointer text-sm font-medium text-accent-secondary">About optional text-message updates</summary>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
@@ -143,6 +153,7 @@ export default async function ContactPage({ searchParams }: {
                 </dd>
               </div>
             </dl>
+            {booking && <p className="mt-5 text-sm text-muted">Walk-ins are welcome for phone, computer, and console repairs during shop hours. Call ahead for appliances or larger equipment.</p>}
             <div className="cta-group mt-6">
               <Button href={GOOGLE_MAPS_LINK} variant="secondary" external>Get Directions</Button>
             </div>

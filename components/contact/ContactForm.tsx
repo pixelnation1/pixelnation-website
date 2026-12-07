@@ -6,6 +6,7 @@ import {
   FORM_SERVICE_OPTIONS,
   isRepairInquiry,
   PREFERRED_CONTACT_OPTIONS,
+  REPAIR_SERVICE_OPTIONS,
 } from "@/lib/contact-page";
 import {
   isValidUsPhone,
@@ -26,6 +27,7 @@ type FormState = {
   service: string;
   deviceType: string;
   intake: string;
+  preferredDropOff: string;
   description: string;
   preferredContact: string;
   smsConsent: boolean;
@@ -38,20 +40,23 @@ const initialState: FormState = {
   service: "",
   deviceType: "",
   intake: "",
+  preferredDropOff: "",
   description: "",
   preferredContact: "",
   smsConsent: false,
 };
 
-export function ContactForm({ repairRequest, mailIn = false }: {
+export function ContactForm({ repairRequest, mailIn = false, booking = false }: {
   repairRequest?: ReturnType<typeof getRepairRequest>;
   mailIn?: boolean;
+  booking?: boolean;
 }) {
   const startingForm = {
     ...initialState,
     service: repairRequest?.inquiry ?? "",
     deviceType: repairRequest?.device ?? "",
-    intake: mailIn ? "Mail-in" : "",
+    intake: mailIn ? "Mail-in" : booking ? "Walk-in" : "",
+    preferredContact: booking ? "Either" : "",
   };
   const [form, setForm] = useState<FormState>(startingForm);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
@@ -63,7 +68,8 @@ export function ContactForm({ repairRequest, mailIn = false }: {
     smsConsent?: string;
   }>({});
 
-  const isRepair = isRepairInquiry(form.service);
+  const isRepair = booking || isRepairInquiry(form.service);
+  const prefersDropOff = booking && form.intake === "Walk-in";
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -108,6 +114,7 @@ export function ContactForm({ repairRequest, mailIn = false }: {
     const smsConsent = form.smsConsent === true;
     const requestDetails = [
       isRepair && repairRequest?.inquiry === form.service ? `Requested repair: ${repairRequest.label}` : "",
+      prefersDropOff && form.preferredDropOff.trim() ? `Preferred drop-off: ${form.preferredDropOff.trim()}` : "",
       isRepair && form.intake ? `Intake preference: ${form.intake}` : "",
     ].filter(Boolean);
     const payload = {
@@ -156,10 +163,12 @@ export function ContactForm({ repairRequest, mailIn = false }: {
         role="status"
         aria-live="polite"
       >
-        <p className="text-lg font-semibold text-foreground">Message sent</p>
+        <p className="text-lg font-semibold text-foreground">{booking ? "Repair request received" : "Message sent"}</p>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Thank you for contacting PixelNation. We received your message and will respond
-          during business hours ({SITE.hours}). For urgent help, call{" "}
+          {booking
+            ? "We’ll follow up during shop hours to confirm your next step."
+            : `Thank you for contacting PixelNation. We’ll respond during business hours (${SITE.hours}).`}
+          {" "}For urgent help, call{" "}
           <a href={SITE.phoneHref} className="font-medium text-accent-secondary">
             {SITE.phone}
           </a>
@@ -170,7 +179,7 @@ export function ContactForm({ repairRequest, mailIn = false }: {
           onClick={() => setStatus("idle")}
           className="mt-6 inline-flex min-h-11 items-center px-3 text-sm font-semibold text-accent hover:underline"
         >
-          Send another message
+          {booking ? "Request another repair" : "Send another message"}
         </button>
       </div>
     );
@@ -178,106 +187,34 @@ export function ContactForm({ repairRequest, mailIn = false }: {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Full name <span className="text-accent">*</span>
-          </label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            maxLength={120}
-            autoComplete="name"
-            value={form.name}
-            onChange={(e) => updateField("name", e.target.value)}
-            className={fieldClass}
-          />
-        </div>
-        <div>
-          <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Email address <span className="text-accent">*</span>
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={form.email}
-            onChange={(e) => updateField("email", e.target.value)}
-            className={fieldClass}
-          />
-        </div>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Mobile phone number <span className="text-accent">*</span>
-          </label>
-          <input
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            required
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="(620) 779-7158"
-            value={form.phone}
-            onChange={(e) => {
-              updateField("phone", e.target.value);
-              if (fieldErrors.phone || fieldErrors.smsConsent) {
-                setFieldErrors((prev) => ({
-                  ...prev,
-                  phone: undefined,
-                  smsConsent: undefined,
-                }));
-              }
-            }}
-            aria-invalid={Boolean(fieldErrors.phone)}
-            aria-describedby={fieldErrors.phone ? "contact-phone-error" : "contact-phone-hint"}
-            className={fieldClass}
-          />
-          <p id="contact-phone-hint" className="mt-1.5 text-xs text-muted">
-            U.S. formats accepted (for example, 620-779-7158 or (620) 779-7158).
-          </p>
-          {fieldErrors.phone ? (
-            <p id="contact-phone-error" className="mt-1.5 text-sm text-accent" role="alert">
-              {fieldErrors.phone}
-            </p>
-          ) : null}
-        </div>
-        <div>
-          <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Inquiry type <span className="text-accent">*</span>
-          </label>
-          <select
-            id="contact-service"
-            name="service"
-            required
-            value={form.service}
-            onChange={(e) => {
-              const service = e.target.value;
-              setForm((prev) => ({
-                ...prev,
-                service,
-                deviceType: repairRequest && prev.deviceType === repairRequest.device && service !== repairRequest.inquiry
-                  ? ""
-                  : prev.deviceType,
-              }));
-            }}
-            className={fieldClass}
-          >
-            <option value="">Select an inquiry type</option>
-            {FORM_SERVICE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+          {booking ? "What needs repair?" : "Inquiry type"} <span className="text-accent">*</span>
+        </label>
+        <select
+          id="contact-service"
+          name="service"
+          required
+          value={form.service}
+          onChange={(e) => {
+            const service = e.target.value;
+            setForm((prev) => ({
+              ...prev,
+              service,
+              deviceType: repairRequest && prev.deviceType === repairRequest.device && service !== repairRequest.inquiry
+                ? ""
+                : prev.deviceType,
+            }));
+          }}
+          className={fieldClass}
+        >
+          <option value="">{booking ? "Choose a repair type" : "Select an inquiry type"}</option>
+          {(booking ? REPAIR_SERVICE_OPTIONS : FORM_SERVICE_OPTIONS).map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
       </div>
 
       {isRepair && (
@@ -317,6 +254,95 @@ export function ContactForm({ repairRequest, mailIn = false }: {
           </div>
         </div>
       )}
+
+      {prefersDropOff && (
+        <div>
+          <label htmlFor="contact-drop-off" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+            Preferred drop-off day or time (optional)
+          </label>
+          <input
+            id="contact-drop-off"
+            name="preferredDropOff"
+            type="text"
+            maxLength={80}
+            placeholder="e.g. Thursday after 4 PM"
+            value={form.preferredDropOff}
+            onChange={(e) => updateField("preferredDropOff", e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+      )}
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+            Full name <span className="text-accent">*</span>
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            maxLength={120}
+            autoComplete="name"
+            value={form.name}
+            onChange={(e) => updateField("name", e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+            Email address <span className="text-accent">*</span>
+          </label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            value={form.email}
+            onChange={(e) => updateField("email", e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+          Mobile phone number <span className="text-accent">*</span>
+        </label>
+        <input
+          id="contact-phone"
+          name="phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          inputMode="tel"
+          placeholder="(620) 779-7158"
+          value={form.phone}
+          onChange={(e) => {
+            updateField("phone", e.target.value);
+            if (fieldErrors.phone || fieldErrors.smsConsent) {
+              setFieldErrors((prev) => ({
+                ...prev,
+                phone: undefined,
+                smsConsent: undefined,
+              }));
+            }
+          }}
+          aria-invalid={Boolean(fieldErrors.phone)}
+          aria-describedby={fieldErrors.phone ? "contact-phone-error" : "contact-phone-hint"}
+          className={fieldClass}
+        />
+        <p id="contact-phone-hint" className="mt-1.5 text-xs text-muted">
+          U.S. formats accepted (for example, 620-779-7158 or (620) 779-7158).
+        </p>
+        {fieldErrors.phone ? (
+          <p id="contact-phone-error" className="mt-1.5 text-sm text-accent" role="alert">
+            {fieldErrors.phone}
+          </p>
+        ) : null}
+      </div>
 
       <div>
         <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
