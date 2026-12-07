@@ -1,3 +1,4 @@
+import { repairRequestHref } from "@/lib/repair-request";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
 import Image from "next/image";
 import Link from "next/link";
@@ -74,7 +75,7 @@ export default function BoardRepairPage() {
               ))}
             </ul>
             <div className="cta-group mt-8">
-              <Button href="/contact">Start a Repair</Button>
+              <Button href={repairRequestHref("board-repair")}>Request a Repair Estimate</Button>
               <Button href={SITE.phoneHref} variant="secondary" external>
                 Call {SITE.phone}
               </Button>
@@ -398,7 +399,7 @@ export default function BoardRepairPage() {
             solutions.
           </p>
           <div className="cta-group mt-8 justify-center">
-            <Button href="/contact">Start a Repair</Button>
+            <Button href={repairRequestHref("board-repair")}>Request a Repair Estimate</Button>
             <Button href={SITE.phoneHref} variant="secondary" external>
               Call {SITE.phone}
             </Button>

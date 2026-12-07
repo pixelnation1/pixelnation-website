@@ -1,3 +1,4 @@
+import { RepairFinder } from "@/components/services/RepairFinder";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
 import Link from "next/link";
 
@@ -52,7 +53,7 @@ export default function RepairsPage() {
             skills, and local support.
           </p>
           <div className="cta-group mt-8">
-            <Button href="/contact">Start a Repair</Button>
+            <Button href="#find-a-repair">Find My Repair</Button>
             <Button href={SITE.phoneHref} variant="secondary" external>
               Call {SITE.phone}
             </Button>
@@ -60,6 +61,7 @@ export default function RepairsPage() {
         </div>
       </section>
 
+      <RepairFinder />
       <RepairExpectations />
 
       {/* Overview */}

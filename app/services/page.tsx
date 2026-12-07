@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { RepairFinder } from "@/components/services/RepairFinder";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
 import { SeoBreadcrumbs } from "@/components/seo/local/SeoBreadcrumbs";
@@ -44,13 +45,15 @@ export default function ServicesHubPage() {
             find your Kansas city page for localized information.
           </p>
           <div className="cta-group mt-8">
-            <Button href="/contact">Start a Repair</Button>
+            <Button href="#find-a-repair">Find My Repair</Button>
             <Button href="/locations" variant="secondary">
               View locations
             </Button>
           </div>
         </div>
       </section>
+
+      <RepairFinder />
 
       <Section title="All services" subtitle="Board-level capability on every service line.">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,3 +1,4 @@
+import { repairRequestHref } from "@/lib/repair-request";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
 import Image from "next/image";
 import Link from "next/link";
@@ -70,7 +71,7 @@ export default function DataRecoveryPage() {
               ))}
             </ul>
             <div className="cta-group mt-8">
-              <Button href="/contact">Start a Recovery Request</Button>
+              <Button href={repairRequestHref("data-recovery")}>Start a Recovery Request</Button>
               <Button href={SITE.phoneHref} variant="secondary" external>
                 Call {SITE.phone}
               </Button>
@@ -336,7 +337,7 @@ export default function DataRecoveryPage() {
             Get professional data recovery services from PixelNation in Emporia, Kansas.
           </p>
           <div className="cta-group mt-8 justify-center">
-            <Button href="/contact">Start a Recovery Request</Button>
+            <Button href={repairRequestHref("data-recovery")}>Start a Recovery Request</Button>
             <Button href={SITE.phoneHref} variant="secondary" external>
               Call {SITE.phone}
             </Button>

@@ -6,9 +6,10 @@ import { SITE } from "@/lib/site";
 type MailInSectionProps = {
   city: CityData;
   serviceName?: string;
+  requestHref: string;
 };
 
-export function MailInSection({ city, serviceName }: MailInSectionProps) {
+export function MailInSection({ city, serviceName, requestHref }: MailInSectionProps) {
   const title = serviceName
     ? `Mail-in ${serviceName} from ${city.name}`
     : `Mail-in repair from ${city.name}`;
@@ -29,19 +30,19 @@ export function MailInSection({ city, serviceName }: MailInSectionProps) {
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li>Use rigid box and padding — no loose devices in envelopes.</li>
             <li>Include your name, phone, email, and symptom notes inside.</li>
-            <li>Remove cases and note passcode if you want full testing.</li>
+            <li>Remove cases and ask us about any testing requirements.</li>
             <li>Use tracked shipping both ways.</li>
           </ul>
         </div>
         <div className="rounded-xl border border-card-border bg-card p-6">
           <h3 className="font-semibold text-foreground">What happens next</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            {city.driveTimeNote} We diagnose at {SITE.address.singleLine}, send a
+            {city.driveTimeNote} Request packing instructions before shipping. We diagnose at {SITE.address.singleLine}, send a
             quote before work begins, and keep you updated through repair and return
             shipping.
           </p>
           <div className="cta-group mt-6">
-            <Button href="/contact">Start a Repair</Button>
+            <Button href={requestHref}>Start a Mail-in Request</Button>
             <Button href={SITE.phoneHref} variant="outline" external>
               Call {SITE.phone}
             </Button>
