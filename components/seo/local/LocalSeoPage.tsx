@@ -26,6 +26,7 @@ import type { CityData } from "@/lib/locations/cities";
 import type { ServiceData } from "@/lib/locations/services";
 import type { LocalizedPageContent } from "@/lib/locations/content";
 import type { BreadcrumbItem } from "@/lib/seo/types";
+import { repairRequestHref } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 
 type LocalSeoPageProps = {
@@ -117,7 +118,7 @@ export function LocalSeoPage({
               ))}
             </ul>
             <div className="cta-group mt-8">
-              <Button href="/contact">Start a Repair</Button>
+              <Button href={repairRequestHref(service?.slug)}>Request a Repair Estimate</Button>
               <Button href={SITE.phoneHref} variant="secondary" external>
                 Call {SITE.phone}
               </Button>
@@ -191,7 +192,7 @@ export function LocalSeoPage({
         </ol>
       </Section>
 
-      {showMailIn && city ? <MailInSection city={city} serviceName={service?.name} /> : null}
+      {showMailIn && city ? <MailInSection city={city} serviceName={service?.name} requestHref={repairRequestHref(service?.slug, true)} /> : null}
 
       <TrustSignals cityName={city?.name} />
 
@@ -230,6 +231,7 @@ export function LocalSeoPage({
       )}
 
       <SeoFinalCta
+        requestHref={repairRequestHref(service?.slug)}
         headline={
           service && city
             ? `Ready for ${service.name.toLowerCase()} in ${city.name}?`

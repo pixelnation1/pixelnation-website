@@ -1,3 +1,4 @@
+import { RepairFinder } from "@/components/services/RepairFinder";
 import {
   VisitPixelNationSection,
   FAQSection,
@@ -22,6 +23,7 @@ export default function HomePage() {
     <>
       <HomeStructuredData />
       <HeroSection />
+      <RepairFinder />
       <TrustBar />
       <WhatWeRepairSection />
       <MailInRepairSection />

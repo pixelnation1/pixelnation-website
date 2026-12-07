@@ -13,7 +13,7 @@ import {
   HOME_TRUST_ITEMS,
   MAIL_IN_STEPS,
 } from "@/lib/homepage";
-import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/console-hdmi";
+import { repairRequestHref } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 
 export function HeroSection() {
@@ -46,20 +46,9 @@ export function HeroSection() {
             ))}
           </ul>
           <div className="cta-group mt-8">
-            <Button href="/contact">Start a Repair</Button>
+            <Button href="#find-a-repair">Find My Repair</Button>
             <Button href={SITE.phoneHref} variant="secondary" external>Call {SITE.phone}</Button>
           </div>
-          <nav aria-label="Console repair services" className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
-            <Link href={PS5_HDMI_PATH} className="font-medium text-accent underline underline-offset-4">
-              PS5 HDMI Port Repair
-            </Link>
-            <Link href={XBOX_REPAIR_PATH} className="font-medium text-accent underline underline-offset-4">
-              Xbox Series X/S Repair
-            </Link>
-            <Link href="/console-repair" className="font-medium text-accent underline underline-offset-4">
-              All Console Repairs
-            </Link>
-          </nav>
         </div>
         <div className="relative order-2 mx-auto aspect-[16/9] w-full max-w-md min-w-0 lg:max-w-none">
           <Image
@@ -103,7 +92,7 @@ export function VisitPixelNationSection() {
         <Button href={SITE.maps.directionsUrl} external>
           Get Directions
         </Button>
-        <Button href="/contact" variant="outline">
+        <Button href={repairRequestHref()} variant="outline">
           Start a Repair
         </Button>
       </div>
@@ -195,7 +184,7 @@ export function MailInRepairSection() {
         ))}
       </ol>
       <div className="mt-8">
-        <Button href="/contact">Start mail-in repair</Button>
+        <Button href={repairRequestHref(undefined, true)}>Start mail-in repair</Button>
       </div>
     </Section>
   );

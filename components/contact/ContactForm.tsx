@@ -13,6 +13,7 @@ import {
   SMS_CONSENT_PHONE_ERROR,
   SMS_CONSENT_SOURCE_CONTACT,
 } from "@/lib/legal/sms";
+import type { getRepairRequest } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 
 const fieldClass =
@@ -24,6 +25,7 @@ type FormState = {
   phone: string;
   service: string;
   deviceType: string;
+  intake: string;
   description: string;
   preferredContact: string;
   smsConsent: boolean;
@@ -35,13 +37,23 @@ const initialState: FormState = {
   phone: "",
   service: "",
   deviceType: "",
+  intake: "",
   description: "",
   preferredContact: "",
   smsConsent: false,
 };
 
-export function ContactForm() {
-  const [form, setForm] = useState<FormState>(initialState);
+export function ContactForm({ repairRequest, mailIn = false }: {
+  repairRequest?: ReturnType<typeof getRepairRequest>;
+  mailIn?: boolean;
+}) {
+  const startingForm = {
+    ...initialState,
+    service: repairRequest?.inquiry ?? "",
+    deviceType: repairRequest?.device ?? "",
+    intake: mailIn ? "Mail-in" : "",
+  };
+  const [form, setForm] = useState<FormState>(startingForm);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
   );
@@ -79,6 +91,12 @@ export function ContactForm() {
     e.preventDefault();
     setErrorMessage("");
 
+    if (form.description.trim().length < 10) {
+      setStatus("error");
+      setErrorMessage("Please enter at least 10 characters about what happened.");
+      return;
+    }
+
     if (!validate()) {
       setStatus("error");
       setErrorMessage("Please correct the highlighted fields and try again.");
@@ -88,13 +106,17 @@ export function ContactForm() {
     setStatus("submitting");
 
     const smsConsent = form.smsConsent === true;
+    const requestDetails = [
+      isRepair && repairRequest?.inquiry === form.service ? `Requested repair: ${repairRequest.label}` : "",
+      isRepair && form.intake ? `Intake preference: ${form.intake}` : "",
+    ].filter(Boolean);
     const payload = {
       name: form.name,
       email: form.email,
       phone: form.phone,
       service: form.service,
       deviceType: isRepair ? form.deviceType : "",
-      description: form.description,
+      description: [form.description.trim(), ...requestDetails].join("\n"),
       preferredContact: form.preferredContact,
       smsConsent,
       smsConsentText: smsConsent ? SMS_CONSENT_DISCLOSURE : "",
@@ -117,7 +139,7 @@ export function ContactForm() {
       }
 
       setStatus("success");
-      setForm(initialState);
+      setForm(startingForm);
       setFieldErrors({});
     } catch {
       setStatus("error");
@@ -236,7 +258,16 @@ export function ContactForm() {
             name="service"
             required
             value={form.service}
-            onChange={(e) => updateField("service", e.target.value)}
+            onChange={(e) => {
+              const service = e.target.value;
+              setForm((prev) => ({
+                ...prev,
+                service,
+                deviceType: repairRequest && prev.deviceType === repairRequest.device && service !== repairRequest.inquiry
+                  ? ""
+                  : prev.deviceType,
+              }));
+            }}
             className={fieldClass}
           >
             <option value="">Select an inquiry type</option>
@@ -247,6 +278,63 @@ export function ContactForm() {
             ))}
           </select>
         </div>
+      </div>
+
+      {isRepair && (
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="contact-device" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+              Device model <span className="text-accent">*</span>
+            </label>
+            <input
+              id="contact-device"
+              name="deviceType"
+              type="text"
+              required
+              maxLength={120}
+              placeholder="e.g. iPhone 14, PS5, Dell laptop, Samsung dryer"
+              value={form.deviceType}
+              onChange={(e) => updateField("deviceType", e.target.value)}
+              className={fieldClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-intake" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+              How will you get it to us?
+            </label>
+            <select
+              id="contact-intake"
+              name="intake"
+              value={form.intake}
+              onChange={(e) => updateField("intake", e.target.value)}
+              className={fieldClass}
+            >
+              <option value="">Choose an option</option>
+              <option value="Walk-in">Drop off in Emporia</option>
+              <option value="Mail-in">Mail it in</option>
+              <option value="Not sure">I’m not sure yet</option>
+            </select>
+          </div>
+        </div>
+      )}
+
+      <div>
+        <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+          {isRepair ? "Description of the problem" : "Your message"} <span className="text-accent">*</span>
+        </label>
+        <textarea
+          id="contact-description"
+          name="description"
+          required
+          minLength={10}
+          rows={5}
+          placeholder={isRepair
+            ? "Describe symptoms, damage, and what you need recovered or repaired."
+            : "Tell us what you need help with."}
+          value={form.description}
+          onChange={(e) => updateField("description", e.target.value)}
+          className={`${fieldClass} resize-y min-h-[120px]`}
+        />
       </div>
 
       <div className="rounded-xl border border-card-border bg-background/80 p-4 sm:p-5">
@@ -290,44 +378,6 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      {isRepair && (
-        <div>
-          <label htmlFor="contact-device" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Device type <span className="text-accent">*</span>
-          </label>
-          <input
-            id="contact-device"
-            name="deviceType"
-            type="text"
-            required
-            maxLength={120}
-            placeholder="e.g. iPhone 14, PS5, Dell laptop, Samsung dryer"
-            value={form.deviceType}
-            onChange={(e) => updateField("deviceType", e.target.value)}
-            className={fieldClass}
-          />
-        </div>
-      )}
-
-      <div>
-        <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-          {isRepair ? "Description of the problem" : "Your message"} <span className="text-accent">*</span>
-        </label>
-        <textarea
-          id="contact-description"
-          name="description"
-          required
-          minLength={10}
-          rows={5}
-          placeholder={isRepair
-            ? "Describe symptoms, damage, and what you need recovered or repaired."
-            : "Tell us what you need help with."}
-          value={form.description}
-          onChange={(e) => updateField("description", e.target.value)}
-          className={`${fieldClass} resize-y min-h-[120px]`}
-        />
-      </div>
-
       <fieldset>
         <legend className="mb-2 text-xs font-semibold uppercase text-foreground">
           Preferred contact method <span className="text-accent">*</span>
@@ -364,7 +414,7 @@ export function ContactForm() {
         disabled={status === "submitting"}
         className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent-hover disabled:opacity-60 sm:w-auto"
       >
-        {status === "submitting" ? "Sending…" : "Send Message"}
+        {status === "submitting" ? "Sending…" : isRepair ? "Send Repair Request" : "Send Message"}
       </button>
       <p className="text-xs text-muted">
         For the fastest response during business hours, call{" "}

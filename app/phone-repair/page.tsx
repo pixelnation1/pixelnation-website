@@ -1,3 +1,4 @@
+import { repairRequestHref } from "@/lib/repair-request";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
 import Image from "next/image";
 import Link from "next/link";
@@ -179,7 +180,7 @@ export default function PhoneRepairPage() {
                 <CheckList items={heroBullets} />
               </div>
               <div className="cta-group mt-8">
-                <Button href="/contact">Start a Repair</Button>
+                <Button href={repairRequestHref("phone-repair")}>Request a Repair Estimate</Button>
                 <a
                   href={SITE.phoneHref}
                   className="inline-flex items-center justify-center rounded-lg border border-card-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent-secondary hover:text-accent-secondary"
@@ -206,6 +207,8 @@ export default function PhoneRepairPage() {
         <RepairExpectations />
 
         <Section
+          id="common-phone-repairs"
+          className="scroll-mt-24"
           title="Common Phone Problems We Fix"
           subtitle="If your phone is cracked, unreliable, not charging, or showing signs of liquid damage, PixelNation can trace the issue and explain the best repair path."
         >
@@ -381,7 +384,7 @@ export default function PhoneRepairPage() {
               Kansas.
             </p>
             <div className="cta-group mt-8 justify-center">
-              <Button href="/contact">Start a Repair</Button>
+              <Button href={repairRequestHref("phone-repair")}>Request a Repair Estimate</Button>
               <a
                 href={SITE.phoneHref}
                 className="inline-flex items-center justify-center rounded-lg border border-card-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent-secondary hover:text-accent-secondary"

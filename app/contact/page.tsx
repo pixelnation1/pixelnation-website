@@ -7,12 +7,20 @@ import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_METADATA, GOOGLE_MAPS_LINK, MAP_EMBED_URL } from "@/lib/contact-page";
 import { getRepairPageFaqBundle } from "@/lib/faq/page-helpers";
+import { getRepairRequest } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(CONTACT_METADATA);
 const { items: contactFaqs } = getRepairPageFaqBundle("contact");
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: {
+  searchParams: Promise<{ repair?: string | string[]; intake?: string | string[] }>;
+}) {
+  const { repair, intake } = await searchParams;
+  const request = getRepairRequest(repair);
+  const mailIn = intake === "mail-in";
+  const requestTitle = request ? `Request ${request.label}` : mailIn ? "Request a mail-in repair" : undefined;
+
   return (
     <article>
       <ContactStructuredData />
@@ -35,7 +43,7 @@ export default function ContactPage() {
           </p>
           <div className="cta-group mt-6">
             <Button href={SITE.phoneHref} external>Call {SITE.phone}</Button>
-            <Button href="#contact-form" variant="secondary">Send a Message</Button>
+            <Button href="#contact-form" variant="secondary">{requestTitle ? "Go to your request" : "Send a Message"}</Button>
             <Button href={GOOGLE_MAPS_LINK} variant="secondary" external>Get Directions</Button>
           </div>
         </div>
@@ -44,12 +52,17 @@ export default function ContactPage() {
       <section className="py-8 sm:py-12" aria-label="Contact form and store information">
         <div className="mx-auto grid max-w-6xl min-w-0 items-start gap-6 px-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-8">
           <div id="contact-form" className="min-w-0 scroll-mt-24 rounded-2xl border border-card-border bg-card p-5 sm:p-8">
-            <h2 className="text-2xl font-semibold tracking-tight">Send us a message</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{requestTitle ?? "Send us a message"}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Choose your inquiry type and tell us how we can help. For urgent questions,
+              {mailIn
+                ? "Tell us what needs fixing and wait for packing instructions before shipping. "
+                : request
+                  ? "Tell us your device model and what happened so we can help with the next step. "
+                  : "Choose your inquiry type and tell us how we can help. "}
+              For urgent questions,
               call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
             </p>
-            <div className="mt-6"><ContactForm /></div>
+            <div className="mt-6"><ContactForm key={`${request?.label ?? ""}:${mailIn}`} repairRequest={request} mailIn={mailIn} /></div>
             <details className="mt-6 border-t border-card-border pt-4">
               <summary className="cursor-pointer text-sm font-medium text-accent-secondary">About optional text-message updates</summary>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">

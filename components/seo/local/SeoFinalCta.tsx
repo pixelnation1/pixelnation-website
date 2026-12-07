@@ -5,9 +5,10 @@ import { SITE } from "@/lib/site";
 type SeoFinalCtaProps = {
   headline: string;
   subtext?: string;
+  requestHref?: string;
 };
 
-export function SeoFinalCta({ headline, subtext }: SeoFinalCtaProps) {
+export function SeoFinalCta({ headline, subtext, requestHref = "/contact#contact-form" }: SeoFinalCtaProps) {
   return (
     <section className={finalCtaSection} aria-labelledby="seo-final-cta">
       <div className="mx-auto max-w-3xl min-w-0 px-4 text-center">
@@ -18,7 +19,7 @@ export function SeoFinalCta({ headline, subtext }: SeoFinalCtaProps) {
           <p className="mt-4 text-base leading-relaxed text-muted">{subtext}</p>
         ) : null}
         <div className="cta-group mt-8 justify-center">
-          <Button href="/contact">Start a Repair</Button>
+          <Button href={requestHref}>Request a Repair Estimate</Button>
           <Button href={SITE.phoneHref} variant="secondary" external>
             Call {SITE.phone}
           </Button>

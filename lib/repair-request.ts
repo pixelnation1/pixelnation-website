@@ -1,0 +1,34 @@
+import type { REPAIR_SERVICE_OPTIONS } from "@/lib/contact-page";
+
+type RepairInquiry = (typeof REPAIR_SERVICE_OPTIONS)[number];
+
+const repairRequests = {
+  "ps5-hdmi-repair": { label: "PS5 HDMI port repair", inquiry: "Console Repair", device: "PlayStation 5" },
+  "xbox-repair": { label: "Xbox Series X/S repair", inquiry: "Console Repair", device: "" },
+  "hdmi-repair": { label: "HDMI port repair", inquiry: "Console Repair", device: "" },
+  "console-repair": { label: "Game console repair", inquiry: "Console Repair", device: "" },
+  "iphone-repair": { label: "iPhone repair", inquiry: "Phone Repair", device: "" },
+  "phone-repair": { label: "Phone repair", inquiry: "Phone Repair", device: "" },
+  "charging-port-repair": { label: "Charging port repair", inquiry: "Phone Repair", device: "" },
+  "liquid-damage-repair": { label: "Liquid damage repair", inquiry: "Phone Repair", device: "" },
+  "computer-repair": { label: "Computer repair", inquiry: "Computer Repair", device: "" },
+  "appliance-repair": { label: "Appliance repair", inquiry: "Appliance Repair", device: "" },
+  "data-recovery": { label: "Data recovery", inquiry: "Data Recovery", device: "" },
+  "board-repair": { label: "Board repair", inquiry: "Board Repair", device: "" },
+  microsoldering: { label: "Microsoldering", inquiry: "Board Repair", device: "" },
+} satisfies Record<string, { label: string; inquiry: RepairInquiry; device: string }>;
+
+export function getRepairRequest(repair: string | string[] | undefined) {
+  if (typeof repair !== "string" || !Object.hasOwn(repairRequests, repair)) {
+    return undefined;
+  }
+  return repairRequests[repair as keyof typeof repairRequests];
+}
+
+export function repairRequestHref(repair?: string, mailIn = false) {
+  const query = new URLSearchParams();
+  if (getRepairRequest(repair) && repair) query.set("repair", repair);
+  if (mailIn) query.set("intake", "mail-in");
+  const params = query.toString();
+  return `/contact${params ? `?${params}` : ""}#contact-form`;
+}

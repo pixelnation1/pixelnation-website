@@ -99,8 +99,8 @@ export const MAIL_IN_STEPS = [
     text: "Tell us about your device and issue through our contact form or by phone.",
   },
   {
-    title: "Ship your device",
-    text: "Pack it securely and send it to PixelNation with your reference information.",
+    title: "Wait for packing instructions",
+    text: "We confirm your device fits our mail-in service and share packing instructions before you ship.",
   },
   {
     title: "Diagnostics and updates",
