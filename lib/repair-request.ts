@@ -1,5 +1,7 @@
 import type { REPAIR_SERVICE_OPTIONS } from "@/lib/contact-page";
 
+export const BOOK_REPAIR_HREF = "/contact?book=repair#contact-form";
+
 type RepairInquiry = (typeof REPAIR_SERVICE_OPTIONS)[number];
 
 const repairRequests = {

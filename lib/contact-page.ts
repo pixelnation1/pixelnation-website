@@ -45,6 +45,7 @@ export const REPAIR_SERVICE_OPTIONS = [
   "Console Repair",
   "Data Recovery",
   "Board Repair",
+  "Not sure which repair",
 ] as const;
 
 export function isRepairInquiry(service: string): boolean {
