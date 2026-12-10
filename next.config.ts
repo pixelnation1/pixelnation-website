@@ -25,7 +25,7 @@ const retiredStorefrontPaths = [
   "/sell-pokemon-cards/:path*",
   "/sell-to-pixelnation/:path*",
   "/sell-video-games/:path*",
-  "/tcg/:path*",
+  "/tcg/:path+",
   "/trade-values/:path*",
   "/trading-card-philosophy/:path*",
   "/trading-card-store-emporia-ks/:path*",
