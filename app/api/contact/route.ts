@@ -206,7 +206,7 @@ export async function POST(request: Request) {
   try {
     const stored = await fetch("https://hqx-command.pxelnation.chatgpt.site/api/pixelnation-inquiries", {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
-      headers:{ Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
+      headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
         service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:await draftReply(payload) })
     });
