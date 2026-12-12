@@ -162,6 +162,7 @@ export async function POST(request: Request) {
   };
 
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
+  const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
   const client = process.env.MICROSOFT_CLIENT_ID?.trim();
   const secret = process.env.MICROSOFT_CLIENT_SECRET;
@@ -172,7 +173,7 @@ export async function POST(request: Request) {
 
   // Use one delivery route. A webhook is authoritative when configured, so a
   // second provider cannot duplicate an accepted inquiry or mask its failure.
-  if (!webhook && (!tenant || !client || !secret)) {
+  if (!webhook && !relayKey && (!tenant || !client || !secret)) {
     console.error("[contact form] Delivery is not configured.");
     return deliveryError();
   }
@@ -188,6 +189,13 @@ export async function POST(request: Request) {
           to: SITE.email, from: payload.email,
           subject: `Contact: ${payload.service} — ${payload.name}`, ...payload,
         }),
+      });
+    } else if (relayKey) {
+      response = await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact", {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(18000),
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${relayKey}` },
+        body: JSON.stringify({ subject: `Website contact: ${payload.service} — ${payload.name}`.replace(/[\r\n]/g," "),
+          replyTo: payload.email, text: formatEmailBody(payload) }),
       });
     } else {
       const token = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant!)}/oauth2/v2.0/token`, {
