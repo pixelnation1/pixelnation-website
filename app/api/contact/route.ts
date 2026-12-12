@@ -162,8 +162,9 @@ export async function POST(request: Request) {
   };
 
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
-  const resendKey = process.env.RESEND_API_KEY?.trim();
-  const resendFrom = process.env.RESEND_FROM_EMAIL?.trim();
+  const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
+  const client = process.env.MICROSOFT_CLIENT_ID?.trim();
+  const secret = process.env.MICROSOFT_CLIENT_SECRET;
   const deliveryError = () => Response.json(
     { error: `Unable to send your message right now. Please call ${SITE.phone} or email ${SITE.email}.` },
     { status: 503 },
@@ -171,46 +172,47 @@ export async function POST(request: Request) {
 
   // Use one delivery route. A webhook is authoritative when configured, so a
   // second provider cannot duplicate an accepted inquiry or mask its failure.
-  if (!webhook && (!resendKey || !resendFrom)) {
+  if (!webhook && (!tenant || !client || !secret)) {
     console.error("[contact form] Delivery is not configured.");
     return deliveryError();
   }
 
   try {
-    const response = await fetch(webhook || "https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(10_000),
-      headers: {
-        "Content-Type": "application/json",
-        ...(!webhook ? { Authorization: `Bearer ${resendKey}` } : {}),
-      },
-      body: JSON.stringify(webhook ? {
-        to: SITE.email,
-        from: payload.email,
-        subject: `Contact: ${payload.service} — ${payload.name}`,
-        ...payload,
-      } : {
-        from: resendFrom,
-        to: [SITE.email],
-        reply_to: payload.email,
-        subject: `Website contact: ${payload.service} — ${payload.name}`,
-        text: formatEmailBody(payload),
-      }),
-    });
-    if (!response.ok) {
-      console.error("[contact form] Delivery rejected", {
-        provider: webhook ? "webhook" : "resend",
-        status: response.status,
+    let response: Response;
+    if (webhook) {
+      response = await fetch(webhook, {
+        method: "POST",
+        signal: AbortSignal.timeout(10_000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: SITE.email, from: payload.email,
+          subject: `Contact: ${payload.service} — ${payload.name}`, ...payload,
+        }),
       });
-      return deliveryError();
+    } else {
+      const token = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant!)}/oauth2/v2.0/token`, {
+        method: "POST", cache: "no-store", signal: AbortSignal.timeout(10_000),
+        body: new URLSearchParams({ client_id: client!, client_secret: secret!,
+          grant_type: "client_credentials", scope: "https://graph.microsoft.com/.default" }),
+      });
+      if (!token.ok) return deliveryError();
+      const { access_token } = await token.json();
+      if (typeof access_token !== "string" || !access_token) return deliveryError();
+      const mailbox = "support@pixelnation.co";
+      response = await fetch(`https://graph.microsoft.com/v1.0/users/${mailbox}/sendMail`, {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(10_000),
+        headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: {
+          subject: `Website contact: ${payload.service} — ${payload.name}`,
+          body: { contentType: "Text", content: formatEmailBody(payload) },
+          toRecipients: [{ emailAddress: { address: mailbox } }],
+          replyTo: [{ emailAddress: { address: payload.email } }],
+        } }),
+      });
     }
-    if (!webhook) {
-      const result = await response.json() as { id?: unknown } | null;
-      if (!result || typeof result.id !== "string" || !result.id.trim()) {
-        console.error("[contact form] Missing email acceptance receipt.");
-        return deliveryError();
-      }
-      console.info("[contact form] Email accepted", { id: result.id });
+    if (webhook ? !response.ok : response.status !== 202) {
+      console.error("[contact form] Delivery rejected", { status: response.status });
+      return deliveryError();
     }
   } catch {
     // Never log the customer's message, credentials, or provider response body.
