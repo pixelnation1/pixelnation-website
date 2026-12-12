@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   FORM_SERVICE_OPTIONS,
   isRepairInquiry,
@@ -58,6 +58,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
     intake: mailIn ? "Mail-in" : booking ? "Walk-in" : "",
     preferredContact: booking ? "Either" : "",
   };
+  const attempt = useRef({ fields: "", id: "" });
   const [form, setForm] = useState<FormState>(startingForm);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
@@ -131,11 +132,13 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
       smsConsentSource: SMS_CONSENT_SOURCE_CONTACT,
     };
 
+    const fields = JSON.stringify({ ...payload, smsConsentTimestamp: null });
+    if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }),
       });
       const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
 
@@ -145,6 +148,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
         return;
       }
 
+      attempt.current = { fields: "", id: "" };
       setStatus("success");
       setForm(startingForm);
       setFieldErrors({});
@@ -452,3 +456,4 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
     </form>
   );
 }
+
