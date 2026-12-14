@@ -46,7 +46,8 @@ const initialState: FormState = {
   smsConsent: false,
 };
 
-export function ContactForm({ repairRequest, mailIn = false, booking = false }: {
+export function ContactForm({ repairRequest, mailIn = false, booking = false, selection }: {
+  selection?: { label: string; needsDetails: boolean };
   repairRequest?: ReturnType<typeof getRepairRequest>;
   mailIn?: boolean;
   booking?: boolean;
@@ -55,7 +56,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
     ...initialState,
     service: repairRequest?.inquiry ?? "",
     deviceType: repairRequest?.device ?? "",
-    intake: mailIn ? "Mail-in" : "",
+    intake: mailIn ? "Mail-in" : selection ? "Walk-in" : "",
     preferredContact: booking ? "Email" : "",
   };
   const attempt = useRef({ fields: "", id: "" });
@@ -70,6 +71,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
   }>({});
 
   const isRepair = booking || isRepairInquiry(form.service);
+  const optionalNotes = selection && !selection.needsDetails;
   const prefersDropOff = booking && form.intake === "Walk-in";
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -98,7 +100,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
     e.preventDefault();
     setErrorMessage("");
 
-    if (form.description.trim().length < 10) {
+    if ((!selection || selection.needsDetails) && form.description.trim().length < 10) {
       setStatus("error");
       setErrorMessage("Please enter at least 10 characters about what happened.");
       return;
@@ -114,7 +116,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
 
     const smsConsent = form.smsConsent === true;
     const requestDetails = [
-      isRepair && repairRequest?.inquiry === form.service ? `Requested repair: ${repairRequest.label}` : "",
+      selection ? `Requested repair: ${selection.label}` : isRepair && repairRequest?.inquiry === form.service ? `Requested repair: ${repairRequest.label}` : "",
       prefersDropOff && form.preferredDropOff.trim() ? `Preferred drop-off: ${form.preferredDropOff.trim()}` : "",
       isRepair && form.intake ? `Intake preference: ${form.intake}` : "",
     ].filter(Boolean);
@@ -124,7 +126,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
       phone: form.phone,
       service: form.service,
       deviceType: isRepair ? form.deviceType : "",
-      description: [form.description.trim(), ...requestDetails].join("\n"),
+      description: [form.description.trim(), ...requestDetails].filter(Boolean).join("\n"),
       preferredContact: isRepair ? (form.phone.trim() ? "Either" : "Email") : form.preferredContact,
       smsConsent,
       smsConsentText: smsConsent ? SMS_CONSENT_DISCLOSURE : "",
@@ -180,7 +182,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
         </p>
         <button
           type="button"
-          onClick={() => setStatus("idle")}
+          onClick={() => selection ? window.location.assign("/start-repair") : setStatus("idle")}
           className="mt-6 inline-flex min-h-11 items-center px-3 text-sm font-semibold text-accent hover:underline"
         >
           {booking ? "Request another repair" : "Send another message"}
@@ -191,7 +193,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
+      {!selection && <div>
         <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
           {booking ? "What needs repair?" : "Inquiry type"} <span className="text-accent">*</span>
         </label>
@@ -219,24 +221,24 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
             </option>
           ))}
         </select>
-      </div>
+      </div>}
 
       <div>
         <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-          {isRepair ? "Description of the problem" : "Your message"} <span className="text-accent">*</span>
+          {optionalNotes ? "Additional notes (optional)" : isRepair ? "Description of the problem" : "Your message"} {!optionalNotes && <span className="text-accent">*</span>}
         </label>
         <textarea
           id="contact-description"
           name="description"
-          required
-          minLength={10}
-          rows={5}
+          required={!optionalNotes}
+          minLength={optionalNotes ? undefined : 10}
+          rows={selection ? 2 : 5}
           placeholder={isRepair
             ? "Describe symptoms, damage, and what you need recovered or repaired."
             : "Tell us what you need help with."}
           value={form.description}
           onChange={(e) => updateField("description", e.target.value)}
-          className={`${fieldClass} resize-y min-h-[120px]`}
+          className={`${fieldClass} resize-y ${selection ? "min-h-16" : "min-h-[120px]"}`}
         />
       </div>
 
@@ -274,16 +276,17 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
         </div>
       </div>
 
-      <details key={isRepair ? "repair" : "general"} open={!isRepair || !!fieldErrors.phone || !!fieldErrors.smsConsent || undefined} className="space-y-4">
-        <summary className="cursor-pointer font-medium">{isRepair ? "Add model, drop-off, or phone details (optional)" : "Phone and text updates"}</summary>
+      <details key={isRepair ? "repair" : "general"} open={!!selection || !isRepair || !!fieldErrors.phone || !!fieldErrors.smsConsent || undefined} className="space-y-4">
+        <summary className="cursor-pointer font-medium">{selection ? "Drop-off, mail-in and phone details" : isRepair ? "Add model, drop-off, or phone details (optional)" : "Phone and text updates"}</summary>
         {isRepair && (
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="contact-device" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-                Device model (optional)
+                {selection && repairRequest?.device ? "Selected device" : "Device model (optional)"}
               </label>
               <input
                 id="contact-device"
+                readOnly={!!selection && !!repairRequest?.device}
                 name="deviceType"
                 type="text"
                 maxLength={120}

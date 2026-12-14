@@ -18,13 +18,13 @@ export function HeroSection() {
             What needs fixing?
           </h1>
           <p className="mt-3 text-muted sm:text-lg">
-            Choose a service or <a href={SITE.phoneHref} className="whitespace-nowrap font-semibold text-accent underline underline-offset-4">call {SITE.phone}</a>.
+            Choose a service to check pricing or <a href={SITE.phoneHref} className="whitespace-nowrap font-semibold text-accent underline underline-offset-4">call {SITE.phone}</a>.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-5 lg:grid-cols-4">
             {repairGroups.map(({ title, service, image, symptom }) => (
               <div key={service} className="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-card shadow-md hover:border-accent-secondary">
                 <a
-                  href={repairRequestHref(service)}
+                  href={`/start-repair?category=${service}`}
                   aria-label={`${title} — Start repair`}
                   className="group flex-1 focus-visible:outline-offset-[-3px]"
                 >
