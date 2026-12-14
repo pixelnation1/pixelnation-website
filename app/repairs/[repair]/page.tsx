@@ -174,7 +174,7 @@ export default async function RepairGuide(props: Props) {
             <a href={SITE.phoneHref} className="font-semibold text-accent">
               Call {SITE.phone}
             </a>
-            <ReviewLinks />
+            <div className="mt-4"><ReviewLinks /></div>
           </section>
           <section>
             <h2 className="text-xl font-bold">Before you visit</h2>

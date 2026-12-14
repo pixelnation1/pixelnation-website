@@ -1,40 +1,59 @@
-import Link from "next/link";
-
 const placeId = "ChIJv-pg9NL30kwRMtoUjwgJiQM";
-const listing = "https://www.google.com/maps/search/?api=1&query=PixelNation+Emporia+KS&query_place_id=" + placeId;
 
 export function ReviewLinks() {
   return (
-    <div className="flex flex-wrap gap-x-5 text-sm font-semibold">
-      <a className="inline-flex min-h-11 items-center text-accent-secondary underline underline-offset-4"
-        href={listing} target="_blank" rel="noopener noreferrer">Read reviews on Google</a>
-      <a className="inline-flex min-h-11 items-center text-muted underline underline-offset-4"
-        href={"https://search.google.com/local/writereview?placeid=" + placeId}
-        target="_blank" rel="noopener noreferrer">Leave a review</a>
-    </div>
+    <a
+      className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-background hover:bg-accent-hover"
+      href={"https://search.google.com/local/writereview?placeid=" + placeId}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Leave a review
+    </a>
   );
 }
 
-// Shop-wide feedback. Never assign a reviewer to a particular city or service page.
+const highlights = [
+  {
+    topic: "Controller stick drift repair",
+    excerpt: "The service and time done was well worth the wait",
+  },
+  {
+    topic: "Trading cards",
+    excerpt: "a great selection of singles",
+  },
+];
+
 export function TestimonialsSection() {
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-24 border-y border-white/10 bg-card">
-      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:py-12 lg:grid-cols-[3fr_2fr] lg:gap-12">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent-secondary">Customer feedback</p>
-          <h2 id="reviews-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Controller stick drift</h2>
-          <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            A customer brought in controllers with stick drift. They said the controllers worked well again after the repair and the result was worth the wait.
-          </p>
-          <p className="mt-3 text-xs text-muted">Summary of one Google review for PixelNation in Emporia</p>
+    <section
+      id="reviews"
+      aria-labelledby="reviews-title"
+      className="scroll-mt-24 border-y border-white/10 bg-card"
+    >
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-secondary">
+              Selected Google reviews
+            </p>
+            <h2 id="reviews-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              What our customers say
+            </h2>
+          </div>
           <ReviewLinks />
         </div>
-        <div className="border-t border-white/15 pt-5 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0">
-          <h3 className="text-xl font-semibold">Have a repair in mind?</h3>
-          <p className="my-3 text-sm leading-relaxed text-muted">Check prices by model before entering your contact details. If your repair isn’t listed, tell us what happened and ask for a quote.</p>
-          <Link className="inline-flex min-h-12 items-center rounded-lg bg-accent px-5 font-bold text-background hover:bg-accent-hover" href="/start-repair">
-            Start a repair →
-          </Link>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {highlights.map(({ topic, excerpt }) => (
+            <figure key={topic} className="rounded-xl border border-white/15 bg-background p-5 sm:p-6">
+              <figcaption className="mb-3 text-sm font-semibold text-accent-secondary">
+                {topic}
+              </figcaption>
+              <blockquote className="text-lg leading-relaxed sm:text-xl">
+                “{excerpt}”
+              </blockquote>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
