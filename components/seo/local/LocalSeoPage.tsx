@@ -206,7 +206,7 @@ export function LocalSeoPage({
 
       <TrustSignals cityName={city?.name} />
 
-      <TestimonialsSection cityName={city?.name} serviceName={service?.name} />
+      <TestimonialsSection />
 
       <InternalLinksHub
         title={service ? `Other services in ${city?.name ?? "Kansas"}` : "Repair services in this area"}

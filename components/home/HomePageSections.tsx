@@ -1,14 +1,15 @@
 import { ShopHoursToday } from "@/components/ShopHoursToday";
-import { RepairStatusLink } from "@/components/RepairStatusLink";
+import { RepairStatusActions } from "@/components/RepairStatusLink";
 import Image from "next/image";
 import Link from "next/link";
 import { repairGroups } from "@/components/services/RepairFinder";
-import { PS5_HDMI_PHOTOS } from "@/lib/console-hdmi";
+import { RepairPhotos } from "@/components/home/RepairPhotos";
+import { RepairPromises } from "@/components/services/RepairPromises";
+import { TestimonialsSection } from "@/components/seo/local/TestimonialsSection";
 import { BOOK_REPAIR_HREF, repairRequestHref } from "@/lib/repair-request";
-import { PS5_HDMI_PATH, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export function HeroSection() {
-  const photo = PS5_HDMI_PHOTOS[1];
   return (
     <>
       <section id="find-a-repair" aria-labelledby="hero-heading" className="scroll-mt-24 bg-gradient-to-b from-accent-secondary-muted to-background">
@@ -54,10 +55,14 @@ export function HeroSection() {
             <Link className="py-3" href={BOOK_REPAIR_HREF}>Other device or issue</Link>
             <Link className="py-3" href="/repairs">All repair services</Link>
             <Link className="py-3" href="#visit">Hours &amp; directions</Link>
+            <Link className="py-3" href="#reviews">Customer reviews</Link>
           </nav>
         </div>
       </section>
-      <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-24 border-y border-white/15 bg-card">
+      <RepairPromises />
+      <RepairPhotos />
+      <TestimonialsSection />
+      <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-24 border-b border-white/15">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-2">
           <div>
             <h2 id="visit-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Visit our Emporia shop</h2>
@@ -74,15 +79,13 @@ export function HeroSection() {
               </details>
               <Link className="inline-flex min-h-11 items-center text-accent underline" href={repairRequestHref(undefined, true)}>Mail in a device</Link>
             </div>
-            <RepairStatusLink />
-            <p className="mt-3 text-sm text-muted">
-              Please call before bringing in an <Link href="/appliance-repair" className="text-accent underline">appliance</Link>.
-            </p>
+            <p className="text-sm text-muted">Call before bringing in an <Link href="/appliance-repair" className="text-accent underline">appliance</Link>.</p>
           </div>
-          <figure className="mx-auto w-full max-w-md">
-            <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="(max-width: 480px) 95vw, 448px" className="w-full rounded-xl border border-card-border" />
-            <figcaption className="mt-2 text-sm text-muted">From our bench · <Link className="text-accent underline" href={PS5_HDMI_PATH}>PS5 HDMI port replacement</Link></figcaption>
-          </figure>
+          <div className="rounded-2xl border border-white/15 bg-card p-5 sm:p-7">
+            <h2 className="text-xl font-bold">Need an update?</h2>
+            <p className="mt-2 text-sm text-muted">Have your device model and the name on your repair handy. Include your ticket number if you have it.</p>
+            <RepairStatusActions />
+          </div>
         </div>
       </section>
     </>

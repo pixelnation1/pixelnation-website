@@ -249,6 +249,11 @@ export default async function StartRepair({
                 </div>
               </>
             )}
+            {choice && request && (
+              <p className="mb-4 rounded-lg border-l-2 border-accent-secondary bg-card px-4 py-3 text-sm leading-relaxed">
+                Sending this request doesn’t authorize work. We’ll confirm timing, costs and any warranty coverage before you decide.
+              </p>
+            )}
             {choice && request && (process.env.VERCEL_ENV === "preview" ? (
               <PreviewNotice path={issueUrl + "&issue=" + choice.id} />
             ) : (

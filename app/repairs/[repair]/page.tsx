@@ -1,3 +1,4 @@
+import { ReviewLinks } from "@/components/seo/local/TestimonialsSection";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -173,6 +174,7 @@ export default async function RepairGuide(props: Props) {
             <a href={SITE.phoneHref} className="font-semibold text-accent">
               Call {SITE.phone}
             </a>
+            <ReviewLinks />
           </section>
           <section>
             <h2 className="text-xl font-bold">Before you visit</h2>

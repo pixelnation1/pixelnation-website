@@ -5,7 +5,7 @@ const EXTRA_SIGNALS = [
   "Board-level and microsoldering capability",
   "Mail-in repair across Kansas",
   "Clear quotes before work begins",
-  "AEO-friendly repair guidance on every page",
+  "Warranty terms explained before you approve the work",
 ] as const;
 
 type TrustSignalsProps = {
