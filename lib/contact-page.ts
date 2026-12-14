@@ -1,3 +1,4 @@
+import { PRINT_INQUIRY } from "@/lib/printing";
 import { SITE } from "@/lib/site";
 
 export const CONTACT_METADATA = {
@@ -54,6 +55,7 @@ export function isRepairInquiry(service: string): boolean {
 
 export const FORM_SERVICE_OPTIONS = [
   ...REPAIR_SERVICE_OPTIONS,
+  PRINT_INQUIRY,
   "Training",
   "General Question",
 ] as const;

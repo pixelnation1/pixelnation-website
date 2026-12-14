@@ -5,6 +5,7 @@ import {
   SMS_CONSENT_PHONE_ERROR,
   SMS_CONSENT_SOURCE_CONTACT,
 } from "@/lib/legal/sms";
+import { PRINT_INQUIRY } from "@/lib/printing";
 import { SITE } from "@/lib/site";
 
 type ContactPayload = {
@@ -127,7 +128,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const isRepair = isRepairInquiry(service);
-  if (typeof phone !== "string" || (!isRepair && !phone.trim()) || phone.length > 30 || (phone.trim() && !isValidUsPhone(phone))) {
+  if (typeof phone !== "string" || (!isRepair && service !== PRINT_INQUIRY && !phone.trim()) || phone.length > 30 || (phone.trim() && !isValidUsPhone(phone))) {
     return Response.json(
       {
         error:

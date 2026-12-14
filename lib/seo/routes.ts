@@ -1,3 +1,4 @@
+import { PRINT_CATEGORIES } from "@/lib/printing";
 import { BLOG_POSTS } from "@/lib/seo/blog";
 import { KNOWLEDGE_CATEGORIES } from "@/lib/knowledge/categories";
 import { KNOWLEDGE_ARTICLES } from "@/lib/knowledge/articles";
@@ -25,6 +26,8 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/data-recovery", changeFrequency: "monthly", priority: 0.9 },
   { path: "/board-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/training", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },
+  ...Object.keys(PRINT_CATEGORIES).map(slug => ({ path: "/3d-printing/" + slug, changeFrequency: "monthly" as const, priority: 0.7 })),
   { path: "/training-courses", changeFrequency: "monthly", priority: 0.85 },
   { path: "/software-development", changeFrequency: "monthly", priority: 0.88 },
   { path: "/software-development/website-development", changeFrequency: "monthly", priority: 0.86 },

@@ -43,6 +43,7 @@ export { SOFTWARE_DEV_DROPDOWN_LINKS };
 
 export const PRIMARY_NAV_LINKS = [
   { label: "Home", href: "/" },
+  { label: "3D Printing", href: "/3d-printing" },
   { label: "Shop Cards", href: "https://pixelnationtcg-store.myshopify.com/" },
   { label: "Contact", href: "/contact" },
 ] as const;

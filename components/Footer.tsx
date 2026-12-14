@@ -10,6 +10,7 @@ const footerGroups = [
       { label: "Repair services", href: "/repairs" },
       { label: "Board repair", href: "/board-repair" },
       { label: "Data recovery", href: "/data-recovery" },
+      { label: "3D printing & custom orders", href: "/3d-printing" },
       { label: "Local card preorders", href: "/tcg" },
     ],
   },
