@@ -1,3 +1,4 @@
+import { guides } from "@/lib/repair-guides";
 import { PRINT_CATEGORIES } from "@/lib/printing";
 import { BLOG_POSTS } from "@/lib/seo/blog";
 import { KNOWLEDGE_CATEGORIES } from "@/lib/knowledge/categories";
@@ -42,6 +43,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/knowledge", changeFrequency: "weekly", priority: 0.88 },
   { path: "/locations", changeFrequency: "weekly", priority: 0.85 },
   { path: "/services", changeFrequency: "weekly", priority: 0.85 },
+  ...guides.map(g => ({ path: "/repairs/" + g.slug, changeFrequency: "weekly" as const, priority: 0.85 })),
   ...LOCAL_LANDING_SLUGS.map((slug) => ({
     path: `/${slug}`,
     changeFrequency: "monthly" as const,
