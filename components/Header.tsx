@@ -11,7 +11,7 @@ import {
   REPAIRS_DROPDOWN_LINKS,
   SITE,
 } from "@/lib/site";
-import { BOOK_REPAIR_HREF } from "@/lib/repair-request";
+
 import { AccountNavLink } from "@/components/auth/AccountNavLink";
 
 function ChevronIcon({ open }: { open?: boolean }) {
@@ -331,7 +331,7 @@ export function Header() {
           </a>
 
           <Link
-            href={BOOK_REPAIR_HREF}
+            href="/start-repair"
             onClick={closeMobile}
             className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-xs font-semibold text-background transition-colors hover:bg-accent-hover sm:px-4 sm:text-sm"
           >
