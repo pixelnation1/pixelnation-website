@@ -1,3 +1,4 @@
+import { guideLinks } from "@/lib/repair-guides";
 import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/site";
 
 export const REPAIRS_METADATA = {
@@ -16,7 +17,7 @@ export const REPAIR_CATEGORIES = {
     image: "/images/repair-photos/phone-disassembly.webp",
     imageAlt: "An opened smartphone on the repair bench",
     links: [
-      { label: "Cracked screen or weak battery", href: "/phone-repair#phone-services" },
+      ...guideLinks(true),
       { label: "Phone won’t charge", href: "/services/charging-port-repair" },
     ],
   },
@@ -27,7 +28,8 @@ export const REPAIR_CATEGORIES = {
     imageAlt: "PlayStation 5 and controller",
     links: [
       { label: "PS5 has no picture", href: PS5_HDMI_PATH },
-      { label: "Xbox has no picture or power", href: XBOX_REPAIR_PATH },
+      ...guideLinks(false),
+      { label: "Other Xbox repairs", href: XBOX_REPAIR_PATH },
     ],
   },
   "computer-repair": {
