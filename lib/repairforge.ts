@@ -17,7 +17,9 @@ async function send(payload: object) {
       method: "POST",
       redirect: "error",
       cache: "no-store",
-      signal: AbortSignal.timeout(4500),
+      signal: AbortSignal.timeout(
+        "op" in payload && payload.op === "offer" ? 14000 : 4500,
+      ),
       headers: {
         "Content-Type": "application/json",
         "x-pn-time": at,
@@ -105,4 +107,20 @@ export async function repairStatus(code: string, contact: string) {
     model: typeof data.model === "string" ? data.model : null,
     http: 200,
   };
+}
+
+export async function requestRepairOffer(
+  email: string,
+  marketing: boolean,
+  visitor: string,
+) {
+  const key = process.env.PN_RF_BRIDGE_SECRET;
+  if (!key) return false;
+  const bucket = createHmac("sha256", key)
+    .update("offer-ip:" + visitor)
+    .digest("hex");
+  const response = await send({ op: "offer", email, marketing, bucket });
+  return (
+    response?.ok && (await response.json().catch(() => null))?.accepted === true
+  );
 }
