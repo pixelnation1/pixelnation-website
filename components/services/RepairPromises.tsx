@@ -5,7 +5,7 @@ const steps = [
     path: "M7 3h10v4H7z M7 5H4v16h16V5h-3 M8 14l3 3 5-6",
   },
   {
-    title: "Know when to expect it",
+    title: "Turnaround estimates",
     body: "After inspection, we estimate timing based on the repair and parts.",
     path: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 7v5l4 2",
   },
