@@ -26,8 +26,8 @@ export function RepairStatusActions() {
   return (
     <>
       <RepairTracker preview={process.env.VERCEL_ENV !== "production"} />
-      <p className="mt-3 text-sm text-muted">
-        No tracking code? Contact us with your name and device model.
+      <p className="mt-5 border-t border-white/15 pt-4 text-sm text-muted">
+        Need help? Have your name and device model handy.
       </p>
       <div className="flex flex-wrap gap-x-5 text-sm">
         <a
@@ -40,7 +40,7 @@ export function RepairStatusActions() {
           className="inline-flex min-h-11 items-center text-accent underline"
           href={statusEmail}
         >
-          Email about my repair
+          Email the shop
         </a>
       </div>
     </>

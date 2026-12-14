@@ -92,14 +92,17 @@ export async function repairStatus(code: string, contact: string) {
         "Check your code and contact details, or call us if tracking hasn’t been enabled.",
       http: 404,
     };
-  const status = result?.ok
-    ? (await result.json().catch(() => null))?.status
-    : null;
+  const data = result?.ok ? await result.json().catch(() => null) : null;
+  const status = data?.status;
   if (typeof status !== "string" || !status)
     return {
       error:
         "Tracking is temporarily unavailable. Call or email the shop for an update.",
       http: 503,
     };
-  return { status, http: 200 };
+  return {
+    status,
+    model: typeof data.model === "string" ? data.model : null,
+    http: 200,
+  };
 }

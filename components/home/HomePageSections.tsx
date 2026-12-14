@@ -84,7 +84,6 @@ export function HeroSection() {
           </div>
           <div id="track-repair" className="scroll-mt-24 rounded-2xl border border-white/15 bg-card p-5 sm:p-7">
             <h2 className="text-xl font-bold">Track your repair</h2>
-            <p className="mt-2 text-sm text-muted">Use the code issued after check-in. A repair request alone doesn’t create a tracking code.</p>
             <RepairStatusActions />
           </div>
         </div>
