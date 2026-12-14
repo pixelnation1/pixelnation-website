@@ -55,6 +55,7 @@ export function HeroSection() {
             <Link className="py-3" href={BOOK_REPAIR_HREF}>Other device or issue</Link>
             <Link className="py-3" href="/repairs">All repair services</Link>
             <Link className="py-3" href="#visit">Hours &amp; directions</Link>
+            <a className="py-3" href="#track-repair">Track a repair</a>
             <Link className="py-3" href="#reviews">Customer reviews</Link>
           </nav>
         </div>
@@ -81,9 +82,9 @@ export function HeroSection() {
             </div>
             <p className="text-sm text-muted">Call before bringing in an <Link href="/appliance-repair" className="text-accent underline">appliance</Link>.</p>
           </div>
-          <div className="rounded-2xl border border-white/15 bg-card p-5 sm:p-7">
-            <h2 className="text-xl font-bold">Need an update?</h2>
-            <p className="mt-2 text-sm text-muted">Have your device model and the name on your repair handy. Include your ticket number if you have it.</p>
+          <div id="track-repair" className="scroll-mt-24 rounded-2xl border border-white/15 bg-card p-5 sm:p-7">
+            <h2 className="text-xl font-bold">Track your repair</h2>
+            <p className="mt-2 text-sm text-muted">Use the code issued after check-in. A repair request alone doesn’t create a tracking code.</p>
             <RepairStatusActions />
           </div>
         </div>

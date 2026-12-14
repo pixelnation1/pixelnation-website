@@ -1,3 +1,4 @@
+import { syncRepair } from "@/lib/repairforge";
 import { FORM_SERVICE_OPTIONS, PREFERRED_CONTACT_OPTIONS, isRepairInquiry } from "@/lib/contact-page";
 import {
   isValidUsPhone,
@@ -174,6 +175,9 @@ export async function POST(request: Request) {
   if (!FORM_SERVICE_OPTIONS.some((option) => option === service)) {
     return Response.json({ error: "Please select an inquiry type." }, { status: 400 });
   }
+  if (isRepair && (email.length > 254 || (typeof description === "string" && description.trim().length > 4000))) {
+    return Response.json({ error: "Please shorten the email address or repair description." }, { status: 400 });
+  }
   if (isRepair && deviceType != null && (typeof deviceType !== "string" || deviceType.length > 120)) {
     return Response.json({ error: "Please enter a device type." }, { status: 400 });
   }
@@ -225,7 +229,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid inquiry reference. Reload the form and retry." }, { status: 400 });
   }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
-  const { subject, text } = formatNotification(payload, ref);
+  const { subject, text: notification } = formatNotification(payload, ref);
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
@@ -254,6 +258,11 @@ export async function POST(request: Request) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });
       return deliveryError();
     }
+    // HQX has accepted the request. Keep email delivery independent of the quote center.
+    const synced = isRepair && await syncRepair(inquiryId, payload).catch(() => false);
+    const text = !isRepair ? notification : notification + (synced
+      ? "\n\nRepairForge · Quote Center · Website"
+      : "\n\nRepairForge sync unconfirmed. Check the Quote Center before adding this request manually.");
     let response: Response;
     if (webhook) {
       response = await fetch(webhook, {
