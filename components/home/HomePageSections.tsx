@@ -23,7 +23,7 @@ export function HeroSection() {
           <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-5 lg:grid-cols-4">
             {repairGroups.map(({ title, service, image, symptom }) => (
               <div key={service} className="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-card shadow-md hover:border-accent-secondary">
-                <Link
+                <a
                   href={repairRequestHref(service)}
                   aria-label={`${title} — Start repair`}
                   className="group flex-1 focus-visible:outline-offset-[-3px]"
@@ -43,7 +43,7 @@ export function HeroSection() {
                       Start repair <span aria-hidden="true">→</span>
                     </span>
                   </div>
-                </Link>
+                </a>
                 <Link href={`/${service}`} className="mx-3 flex min-h-11 items-center border-t border-white/15 text-sm text-muted hover:underline sm:mx-5" aria-label={`${title} service details`}>
                   Service details
                 </Link>
