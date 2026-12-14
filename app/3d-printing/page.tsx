@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PRINT_CATEGORIES } from "@/lib/printing";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -13,6 +14,7 @@ export default function PrintingPage() {
       <div className="my-7 grid gap-4 sm:grid-cols-2">
         {Object.entries(PRINT_CATEGORIES).map(([slug, item]) => (
           <Link key={slug} href={`/3d-printing/${slug}`} className="group rounded-2xl border border-card-border bg-card p-6 hover:border-accent-secondary">
+            <Image src={item.photos[0].image} alt={item.photos[0].alt} width={800} height={800} sizes="(min-width: 640px) 440px, 90vw" className="mb-4 aspect-square w-full rounded-lg object-contain" />
             <h2 className="text-2xl font-semibold group-hover:text-accent">{item.title} <span aria-hidden="true" className="text-accent">→</span></h2>
             <p className="mt-3 text-muted">{item.description}</p>
           </Link>
