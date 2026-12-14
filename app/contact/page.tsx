@@ -1,3 +1,4 @@
+import { PreviewNotice } from "@/components/contact/PreviewNotice";
 import { ShopHoursToday } from "@/components/ShopHoursToday";
 import { RepairStatusLink } from "@/components/RepairStatusLink";
 import Link from "next/link";
@@ -22,6 +23,10 @@ export default async function ContactPage({ searchParams }: {
   const request = getRepairRequest(repair);
   const mailIn = intake === "mail-in";
   const booking = book === "repair" || Boolean(request) || mailIn;
+  const liveQuery = new URLSearchParams();
+  if (request && typeof repair === "string") liveQuery.set("repair", repair);
+  if (mailIn) liveQuery.set("intake", "mail-in");
+  if (book === "repair") liveQuery.set("book", "repair");
   const requestTitle = request
     ? `Request ${request.label}`
     : mailIn
@@ -76,7 +81,13 @@ export default async function ContactPage({ searchParams }: {
               For urgent questions,
               call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
             </p>
-            <div className="mt-6"><ContactForm key={`${request?.label ?? ""}:${mailIn}:${booking}`} repairRequest={request} mailIn={mailIn} booking={booking} /></div>
+            <div className="mt-6">
+              {process.env.VERCEL_ENV === "preview" ? (
+                <PreviewNotice path={`/contact?${liveQuery}#contact-form`} />
+              ) : (
+                <ContactForm key={`${request?.label ?? ""}:${mailIn}:${booking}`} repairRequest={request} mailIn={mailIn} booking={booking} />
+              )}
+            </div>
             <details className="mt-6 border-t border-card-border pt-4">
               <summary className="cursor-pointer text-sm font-medium text-accent-secondary">About optional text-message updates</summary>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
