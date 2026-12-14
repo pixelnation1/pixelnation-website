@@ -13,7 +13,6 @@ import {
   AEO_ANSWERS,
   ALL_COURSES,
   INVESTIGATOR_TRACK_COURSES,
-  INTRO_SOLDERING_WORKSHOP,
   PAYMENT_POLICY,
   REPAIR_TRACK_COURSES,
   TRAINING_COURSES_METADATA,
@@ -82,7 +81,7 @@ export default function TrainingCoursesPage() {
               ))}
             </ul>
             <div className="cta-group mt-8">
-              <Button href={`#${INTRO_SOLDERING_WORKSHOP.id}`}>$149 beginner workshop</Button>
+              <Button href="#repair-track">View the board repair intensive</Button>
               <Button href="/contact" variant="secondary">
                 Request Custom Training
               </Button>
@@ -109,8 +108,8 @@ export default function TrainingCoursesPage() {
       {/* Repair track courses */}
       <Section
         id="repair-track"
-        title="Repair track courses"
-        subtitle="Hands-on classes for first-time solderers and working repair technicians."
+        title="Repair track course"
+        subtitle="Hands-on board repair training for beginners and working technicians."
       >
         <div className="grid max-w-2xl gap-8">
           {REPAIR_TRACK_COURSES.map((course) => (
@@ -372,7 +371,7 @@ export default function TrainingCoursesPage() {
             repair skills.
           </p>
           <div className="cta-group mt-8 justify-center">
-            <Button href={`#${INTRO_SOLDERING_WORKSHOP.id}`}>$149 beginner workshop</Button>
+            <Button href="#repair-track">View the board repair intensive</Button>
             <Button href="/contact" variant="secondary">
               Request Custom Training
             </Button>
