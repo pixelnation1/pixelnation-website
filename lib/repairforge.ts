@@ -1,0 +1,108 @@
+import "server-only";
+import { createHmac } from "node:crypto";
+
+const url = "https://www.getrepairforge.com/api/integrations/pixelnation";
+
+async function send(payload: object) {
+  const key = process.env.PN_RF_BRIDGE_SECRET;
+  if (process.env.VERCEL_ENV !== "production" || !key || key.length < 40)
+    return null;
+  const body = JSON.stringify(payload);
+  const at = String(Date.now());
+  const signature = createHmac("sha256", key)
+    .update(at + "." + body)
+    .digest("hex");
+  try {
+    return await fetch(url, {
+      method: "POST",
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(4500),
+      headers: {
+        "Content-Type": "application/json",
+        "x-pn-time": at,
+        "x-pn-signature": signature,
+      },
+      body,
+    });
+  } catch {
+    return null;
+  }
+}
+
+type Repair = {
+  name: string;
+  email: string;
+  phone: string;
+  deviceType: string;
+  service: string;
+  description: string;
+  preferredContact: string;
+  sms_consent: boolean;
+};
+
+export async function syncRepair(id: string, data: Repair) {
+  const [first_name, ...last] = data.name.split(/\s+/);
+  const model = data.deviceType;
+  const brand = /^(iPhone|iPad)/i.test(model)
+    ? "Apple"
+    : /^Galaxy/i.test(model)
+      ? "Samsung"
+      : /^PlayStation/i.test(model)
+        ? "Sony"
+        : /^Xbox/i.test(model)
+          ? "Microsoft"
+          : /^Nintendo/i.test(model)
+            ? "Nintendo"
+            : "";
+  const quote = {
+    first_name,
+    last_name: last.join(" "),
+    email: data.email,
+    phone: data.phone.replace(/\D/g, ""),
+    device_type: data.service.replace(/ Repair$/, ""),
+    brand,
+    model,
+    issue: data.description,
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const response = await send({
+      op: "quote",
+      id,
+      quote,
+      preference: data.preferredContact,
+      sms: data.sms_consent,
+    });
+    if (
+      response?.ok &&
+      (await response.json().catch(() => null))?.received === id.toLowerCase()
+    )
+      return true;
+    if (response && response.status < 500) break;
+  }
+  console.error("[repairforge] Quote sync unconfirmed", id);
+  return false;
+}
+
+export async function repairStatus(code: string, contact: string) {
+  const result = await send({ op: "track", code, contact });
+  if (result?.status === 404)
+    return {
+      error:
+        "Check your code and contact details, or call us if tracking hasn’t been enabled.",
+      http: 404,
+    };
+  const data = result?.ok ? await result.json().catch(() => null) : null;
+  const status = data?.status;
+  if (typeof status !== "string" || !status)
+    return {
+      error:
+        "Tracking is temporarily unavailable. Call or email the shop for an update.",
+      http: 503,
+    };
+  return {
+    status,
+    model: typeof data.model === "string" ? data.model : null,
+    http: 200,
+  };
+}
