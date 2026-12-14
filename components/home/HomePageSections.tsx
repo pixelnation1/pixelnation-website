@@ -1,200 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaqSection as FaqSectionBlock } from "@/components/faq/FaqSection";
-import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
-import {
-  HERO_BULLETS,
-  HERO_HEADLINE,
-  HERO_SUPPORT,
-  HOME_VISIT,
-  HOME_FAQS,
-  HOME_SERVICES,
-  HOME_TRUST_ITEMS,
-  MAIL_IN_STEPS,
-} from "@/lib/homepage";
+import { PS5_HDMI_PHOTOS } from "@/lib/console-hdmi";
 import { BOOK_REPAIR_HREF, repairRequestHref } from "@/lib/repair-request";
-import { SITE } from "@/lib/site";
+import { PS5_HDMI_PATH, SITE } from "@/lib/site";
 
 export function HeroSection() {
+  const photo = PS5_HDMI_PHOTOS[1];
   return (
-    <section
-      className="relative overflow-hidden border-b border-card-border"
-      aria-labelledby="hero-heading"
-    >
-      <div className="absolute inset-0 bg-gradient-to-br from-accent-muted via-background to-accent-secondary-muted" />
-      <div className="relative mx-auto grid max-w-6xl min-w-0 items-center gap-7 px-4 py-8 sm:gap-10 sm:py-12 lg:grid-cols-[1fr_1fr] lg:py-16">
-        <div className="min-w-0 order-1">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">
-            {SITE.address.region}
-          </p>
-          <h1
-            id="hero-heading"
-            className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl"
-          >
-            {HERO_HEADLINE}
+    <section aria-labelledby="hero-heading" className="border-b border-card-border bg-gradient-to-br from-accent-muted via-background to-accent-secondary-muted">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+            Phone, computer &amp; game console repair in Emporia
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted">
-            {HERO_SUPPORT}
-          </p>
-          <ul className="mt-6 space-y-2 text-sm text-muted">
-            {HERO_BULLETS.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <div className="cta-group mt-8">
-            <Button href={BOOK_REPAIR_HREF}>Book a Repair</Button>
-            <Button href="#find-a-repair" variant="secondary">Browse Repair Services</Button>
+          <p className="mt-3 text-lg text-muted">From cracked screens to lost photos and PS5 HDMI ports, we do the repair work right here in our shop.</p>
+          <div className="cta-group mt-5">
+            <Button href={SITE.phoneHref}>Call {SITE.phone}</Button>
+            <Button href={BOOK_REPAIR_HREF} variant="secondary">Request a Repair</Button>
+          </div>
+          <div id="visit" className="mt-6 scroll-mt-24">
+            <p className="font-semibold">Walk-ins welcome during shop hours</p>
+            <address className="mt-1 not-italic">{SITE.address.singleLine}</address>
+            <div className="flex flex-wrap items-start gap-x-5 text-sm">
+              <a className="inline-flex min-h-11 items-center text-accent underline" href={SITE.maps.directionsUrl}>Get directions</a>
+              <details>
+                <summary className="cursor-pointer py-3 font-medium text-accent">Shop hours</summary>
+                <dl>{SITE.businessHours.map(({ days, display }) => (
+                  <div key={days} className="flex justify-between gap-4 py-1"><dt>{days}</dt><dd>{display}</dd></div>
+                ))}</dl>
+              </details>
+              <Link className="inline-flex min-h-11 items-center text-accent underline" href={repairRequestHref(undefined, true)}>Mail in a device</Link>
+            </div>
           </div>
         </div>
-        <div className="relative order-2 mx-auto hidden aspect-[4/3] w-full max-w-md min-w-0 overflow-hidden rounded-2xl border border-card-border sm:block lg:max-w-none">
-          <Image
-            src="/images/repair-photos/microscope-repair-bench.webp"
-            alt="Electronics technician inspecting a device through a bench microscope"
-            fill
-            className="rounded-2xl object-cover"
-            priority
-            sizes="(max-width: 1024px) 80vw, 40vw"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function VisitPixelNationSection() {
-  return (
-    <Section
-      id="visit"
-      title={HOME_VISIT.title}
-      subtitle={HOME_VISIT.body}
-    >
-      <address className="mb-8 not-italic text-sm leading-relaxed text-muted sm:text-base">
-        <span className="block font-semibold text-foreground">{SITE.name}</span>
-        <span className="block">{SITE.address.streetLine1}</span>
-        <span className="block">{SITE.address.cityStateZip}</span>
-      </address>
-      <div className="max-w-xl rounded-xl border border-card-border bg-card p-5 sm:p-6">
-        <h3 className="mb-4 font-semibold text-foreground">Store hours</h3>
-        <dl className="space-y-3 text-sm sm:text-base">
-          {SITE.businessHours.map(({ days, display }) => (
-            <div key={days} className="flex flex-wrap justify-between gap-x-6 gap-y-1">
-              <dt className="text-muted">{days}</dt>
-              <dd className="font-medium text-foreground">{display}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div className="cta-group mt-8">
-        <Button href={SITE.maps.directionsUrl} external>
-          Get Directions
-        </Button>
-        <Button href={BOOK_REPAIR_HREF} variant="outline">
-          Book a Repair
-        </Button>
-      </div>
-    </Section>
-  );
-}
-
-export function TrustBar() {
-  return (
-    <section className="border-b border-card-border bg-card py-6" aria-label="Trust highlights">
-      <ul className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-3 px-4 text-center text-xs font-medium text-muted sm:text-sm">
-        {HOME_TRUST_ITEMS.map((item) => (
-          <li key={item} className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-secondary" aria-hidden />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-export function WhatWeRepairSection() {
-  return (
-    <Section
-      id="services"
-      title="What we repair"
-      subtitle="Professional repair services in Emporia, Kansas—with dedicated pages for each specialty."
-    >
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {HOME_SERVICES.map((service) => (
-          <article
-            key={service.href}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-card-border bg-card transition hover:border-accent-secondary/50"
-          >
-            <Link href={service.href} className="flex flex-1 flex-col">
-              <div className="relative h-48 w-full overflow-hidden rounded-t-2xl bg-background">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  loading="lazy"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-semibold text-foreground group-hover:text-accent">
-                  {service.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-                  {service.description}
-                </p>
-                <span className="mt-4 text-sm font-semibold text-accent">
-                  Learn more →
-                </span>
-              </div>
-            </Link>
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-export function MailInRepairSection() {
-  return (
-    <Section
-      id="mail-in-repair"
-      title="Mail-in repair"
-      subtitle="Nationwide mail-in service with the same diagnostic standards as our Emporia shop."
-      alt
-    >
-      <p className="-mt-6 mb-8 max-w-3xl text-muted leading-relaxed">
-        Cannot visit in person? PixelNation accepts mail-in repair for phones,
-        computers, consoles, and many board-level cases. Ship securely, receive clear
-        updates, and get your device returned after repair.
-      </p>
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {MAIL_IN_STEPS.map((step, index) => (
-          <li
-            key={step.title}
-            className="rounded-xl border border-card-border bg-card p-5"
-          >
-            <span className="text-sm font-bold text-accent">Step {index + 1}</span>
-            <h3 className="mt-2 font-semibold text-foreground">{step.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-8">
-        <Button href={repairRequestHref(undefined, true)}>Start mail-in repair</Button>
-      </div>
-    </Section>
-  );
-}
-
-export function FAQSection() {
-  return (
-    <section className="bg-card py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl min-w-0 px-4">
-        <FaqSectionBlock items={HOME_FAQS} initialVisible={6} />
+        <figure className="mx-auto w-full max-w-md">
+          <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="(max-width: 480px) 95vw, 448px" className="w-full rounded-xl border border-card-border" />
+          <figcaption className="mt-2 text-sm text-muted">From our bench · <Link className="text-accent underline" href={PS5_HDMI_PATH}>PS5 HDMI port replacement</Link></figcaption>
+        </figure>
       </div>
     </section>
   );

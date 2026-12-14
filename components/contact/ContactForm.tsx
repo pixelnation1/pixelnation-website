@@ -55,8 +55,8 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
     ...initialState,
     service: repairRequest?.inquiry ?? "",
     deviceType: repairRequest?.device ?? "",
-    intake: mailIn ? "Mail-in" : booking ? "Walk-in" : "",
-    preferredContact: booking ? "Either" : "",
+    intake: mailIn ? "Mail-in" : "",
+    preferredContact: booking ? "Email" : "",
   };
   const attempt = useRef({ fields: "", id: "" });
   const [form, setForm] = useState<FormState>(startingForm);
@@ -79,9 +79,9 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
   function validate(): boolean {
     const next: { phone?: string; smsConsent?: string } = {};
 
-    if (!form.phone.trim()) {
+    if (!isRepair && !form.phone.trim()) {
       next.phone = "Please enter a mobile phone number.";
-    } else if (!isValidUsPhone(form.phone)) {
+    } else if (form.phone.trim() && !isValidUsPhone(form.phone)) {
       next.phone =
         "Please enter a valid U.S. phone number (for example, 620-779-7158 or (620) 779-7158).";
     }
@@ -125,7 +125,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
       service: form.service,
       deviceType: isRepair ? form.deviceType : "",
       description: [form.description.trim(), ...requestDetails].join("\n"),
-      preferredContact: form.preferredContact,
+      preferredContact: isRepair ? (form.phone.trim() ? "Either" : "Email") : form.preferredContact,
       smsConsent,
       smsConsentText: smsConsent ? SMS_CONSENT_DISCLOSURE : "",
       smsConsentTimestamp: smsConsent ? new Date().toISOString() : null,
@@ -221,66 +221,29 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
         </select>
       </div>
 
-      {isRepair && (
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="contact-device" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-              Device model <span className="text-accent">*</span>
-            </label>
-            <input
-              id="contact-device"
-              name="deviceType"
-              type="text"
-              required
-              maxLength={120}
-              placeholder="e.g. iPhone 14, PS5, Dell laptop, Samsung dryer"
-              value={form.deviceType}
-              onChange={(e) => updateField("deviceType", e.target.value)}
-              className={fieldClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="contact-intake" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-              How will you get it to us?
-            </label>
-            <select
-              id="contact-intake"
-              name="intake"
-              value={form.intake}
-              onChange={(e) => updateField("intake", e.target.value)}
-              className={fieldClass}
-            >
-              <option value="">Choose an option</option>
-              <option value="Walk-in">Drop off in Emporia</option>
-              <option value="Mail-in">Mail it in</option>
-              <option value="Not sure">I’m not sure yet</option>
-            </select>
-          </div>
-        </div>
-      )}
-
-      {prefersDropOff && (
-        <div>
-          <label htmlFor="contact-drop-off" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Preferred drop-off day or time (optional)
-          </label>
-          <input
-            id="contact-drop-off"
-            name="preferredDropOff"
-            type="text"
-            maxLength={80}
-            placeholder="e.g. Thursday after 4 PM"
-            value={form.preferredDropOff}
-            onChange={(e) => updateField("preferredDropOff", e.target.value)}
-            className={fieldClass}
-          />
-        </div>
-      )}
+      <div>
+        <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+          {isRepair ? "Description of the problem" : "Your message"} <span className="text-accent">*</span>
+        </label>
+        <textarea
+          id="contact-description"
+          name="description"
+          required
+          minLength={10}
+          rows={5}
+          placeholder={isRepair
+            ? "Describe symptoms, damage, and what you need recovered or repaired."
+            : "Tell us what you need help with."}
+          value={form.description}
+          onChange={(e) => updateField("description", e.target.value)}
+          className={`${fieldClass} resize-y min-h-[120px]`}
+        />
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-            Full name <span className="text-accent">*</span>
+            Your name <span className="text-accent">*</span>
           </label>
           <input
             id="contact-name"
@@ -311,104 +274,142 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
         </div>
       </div>
 
-      <div>
-        <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-          Mobile phone number <span className="text-accent">*</span>
-        </label>
-        <input
-          id="contact-phone"
-          name="phone"
-          type="tel"
-          required
-          autoComplete="tel"
-          inputMode="tel"
-          placeholder="(620) 779-7158"
-          value={form.phone}
-          onChange={(e) => {
-            updateField("phone", e.target.value);
-            if (fieldErrors.phone || fieldErrors.smsConsent) {
-              setFieldErrors((prev) => ({
-                ...prev,
-                phone: undefined,
-                smsConsent: undefined,
-              }));
-            }
-          }}
-          aria-invalid={Boolean(fieldErrors.phone)}
-          aria-describedby={fieldErrors.phone ? "contact-phone-error" : "contact-phone-hint"}
-          className={fieldClass}
-        />
-        <p id="contact-phone-hint" className="mt-1.5 text-xs text-muted">
-          U.S. formats accepted (for example, 620-779-7158 or (620) 779-7158).
-        </p>
-        {fieldErrors.phone ? (
-          <p id="contact-phone-error" className="mt-1.5 text-sm text-accent" role="alert">
-            {fieldErrors.phone}
-          </p>
-        ) : null}
-      </div>
+      <details key={isRepair ? "repair" : "general"} open={!isRepair || !!fieldErrors.phone || !!fieldErrors.smsConsent || undefined} className="space-y-4">
+        <summary className="cursor-pointer font-medium">{isRepair ? "Add model, drop-off, or phone details (optional)" : "Phone and text updates"}</summary>
+        {isRepair && (
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-device" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+                Device model (optional)
+              </label>
+              <input
+                id="contact-device"
+                name="deviceType"
+                type="text"
+                maxLength={120}
+                placeholder="e.g. iPhone 14 or PlayStation 5"
+                value={form.deviceType}
+                onChange={(e) => updateField("deviceType", e.target.value)}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="contact-intake" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+                How will you get it to us?
+              </label>
+              <select
+                id="contact-intake"
+                name="intake"
+                value={form.intake}
+                onChange={(e) => updateField("intake", e.target.value)}
+                className={fieldClass}
+              >
+                <option value="">Choose an option</option>
+                <option value="Walk-in">Drop off in Emporia</option>
+                <option value="Mail-in">Mail it in</option>
+                <option value="Not sure">I’m not sure yet</option>
+              </select>
+            </div>
+          </div>
+        )}
 
-      <div>
-        <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-          {isRepair ? "Description of the problem" : "Your message"} <span className="text-accent">*</span>
-        </label>
-        <textarea
-          id="contact-description"
-          name="description"
-          required
-          minLength={10}
-          rows={5}
-          placeholder={isRepair
-            ? "Describe symptoms, damage, and what you need recovered or repaired."
-            : "Tell us what you need help with."}
-          value={form.description}
-          onChange={(e) => updateField("description", e.target.value)}
-          className={`${fieldClass} resize-y min-h-[120px]`}
-        />
-      </div>
-
-      <div className="rounded-xl border border-card-border bg-background/80 p-4 sm:p-5">
-        <div className="flex gap-3">
+        {prefersDropOff && (
+          <div>
+            <label htmlFor="contact-drop-off" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+              Preferred drop-off day or time (optional)
+            </label>
+            <input
+              id="contact-drop-off"
+              name="preferredDropOff"
+              type="text"
+              maxLength={80}
+              placeholder="e.g. Thursday after 4 PM"
+              value={form.preferredDropOff}
+              onChange={(e) => updateField("preferredDropOff", e.target.value)}
+              className={fieldClass}
+            />
+          </div>
+        )}
+        <div>
+          <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
+            Mobile phone number {isRepair ? "(optional)" : <span className="text-accent">*</span>}
+          </label>
           <input
-            id="contact-sms-consent"
-            name="smsConsent"
-            type="checkbox"
-            checked={form.smsConsent}
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            required={!isRepair}
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="(620) 779-7158"
+            value={form.phone}
             onChange={(e) => {
-              updateField("smsConsent", e.target.checked);
-              if (fieldErrors.smsConsent) {
-                setFieldErrors((prev) => ({ ...prev, smsConsent: undefined }));
+              updateField("phone", e.target.value);
+              if (fieldErrors.phone || fieldErrors.smsConsent) {
+                setFieldErrors((prev) => ({
+                  ...prev,
+                  phone: undefined,
+                  smsConsent: undefined,
+                }));
               }
             }}
-            className="mt-1 h-4 w-4 shrink-0 accent-accent-secondary"
-            aria-describedby="contact-sms-consent-help contact-sms-legal-links"
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "contact-phone-error" : "contact-phone-hint"}
+            className={fieldClass}
           />
-          <label htmlFor="contact-sms-consent" className="cursor-pointer text-sm leading-relaxed text-muted">
-            {SMS_CONSENT_DISCLOSURE}
-          </label>
-        </div>
-        <p id="contact-sms-legal-links" className="mt-3 pl-7 text-sm text-muted">
-          View our{" "}
-          <Link href="/privacy-policy" className="font-medium text-accent-secondary hover:underline">
-            Privacy Policy
-          </Link>{" "}
-          and{" "}
-          <Link href="/terms-of-service" className="font-medium text-accent-secondary hover:underline">
-            Terms of Service
-          </Link>
-          .
-        </p>
-        <p id="contact-sms-consent-help" className="mt-2 pl-7 text-xs text-muted">
-          Optional. You can submit this form without agreeing to SMS messages.
-        </p>
-        {fieldErrors.smsConsent ? (
-          <p className="mt-2 pl-7 text-sm text-accent" role="alert">
-            {fieldErrors.smsConsent}
+          <p id="contact-phone-hint" className="mt-1.5 text-xs text-muted">
+            U.S. formats accepted (for example, 620-779-7158 or (620) 779-7158).
           </p>
-        ) : null}
-      </div>
+          {fieldErrors.phone ? (
+            <p id="contact-phone-error" className="mt-1.5 text-sm text-accent" role="alert">
+              {fieldErrors.phone}
+            </p>
+          ) : null}
+        </div>
 
-      <fieldset>
+        <div className="rounded-xl border border-card-border bg-background/80 p-4 sm:p-5">
+          <div className="flex gap-3">
+            <input
+              id="contact-sms-consent"
+              name="smsConsent"
+              type="checkbox"
+              checked={form.smsConsent}
+              onChange={(e) => {
+                updateField("smsConsent", e.target.checked);
+                if (fieldErrors.smsConsent) {
+                  setFieldErrors((prev) => ({ ...prev, smsConsent: undefined }));
+                }
+              }}
+              className="mt-1 h-4 w-4 shrink-0 accent-accent-secondary"
+              aria-describedby="contact-sms-consent-help contact-sms-legal-links"
+            />
+            <label htmlFor="contact-sms-consent" className="cursor-pointer text-sm leading-relaxed text-muted">
+              {SMS_CONSENT_DISCLOSURE}
+            </label>
+          </div>
+          <p id="contact-sms-legal-links" className="mt-3 pl-7 text-sm text-muted">
+            View our{" "}
+            <Link href="/privacy-policy" className="font-medium text-accent-secondary hover:underline">
+              Privacy Policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/terms-of-service" className="font-medium text-accent-secondary hover:underline">
+              Terms of Service
+            </Link>
+            .
+          </p>
+          <p id="contact-sms-consent-help" className="mt-2 pl-7 text-xs text-muted">
+            Optional. You can submit this form without agreeing to SMS messages.
+          </p>
+          {fieldErrors.smsConsent ? (
+            <p className="mt-2 pl-7 text-sm text-accent" role="alert">
+              {fieldErrors.smsConsent}
+            </p>
+          ) : null}
+        </div>
+      </details>
+
+      {!isRepair && <fieldset>
         <legend className="mb-2 text-xs font-semibold uppercase text-foreground">
           Preferred contact method <span className="text-accent">*</span>
         </legend>
@@ -431,7 +432,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
             </label>
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
 
       {status === "error" && errorMessage ? (
         <p className="text-sm text-accent" role="alert">
@@ -447,7 +448,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false }: 
         {status === "submitting" ? "Sending…" : isRepair ? "Send Repair Request" : "Send Message"}
       </button>
       <p className="text-xs text-muted">
-        For the fastest response during business hours, call{" "}
+        Prefer to talk? Call{" "}
         <a href={SITE.phoneHref} className="text-accent-secondary hover:underline">
           {SITE.phone}
         </a>

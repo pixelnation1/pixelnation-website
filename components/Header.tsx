@@ -7,12 +7,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   isNavLinkActive,
   isRepairsNavActive,
-  isSoftwareNavActive,
-  isTrainingNavActive,
   PRIMARY_NAV_LINKS,
   REPAIRS_DROPDOWN_LINKS,
-  SOFTWARE_DEV_DROPDOWN_LINKS,
-  TRAINING_DROPDOWN_LINKS,
   SITE,
 } from "@/lib/site";
 import { BOOK_REPAIR_HREF } from "@/lib/repair-request";
@@ -215,34 +211,22 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const repairsMenuId = useId();
-  const trainingMenuId = useId();
-  const softwareMenuId = useId();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileRepairsOpen, setMobileRepairsOpen] = useState(false);
-  const [mobileTrainingOpen, setMobileTrainingOpen] = useState(false);
-  const [mobileSoftwareOpen, setMobileSoftwareOpen] = useState(false);
   const [desktopRepairsOpen, setDesktopRepairsOpen] = useState(false);
-  const [desktopTrainingOpen, setDesktopTrainingOpen] = useState(false);
-  const [desktopSoftwareOpen, setDesktopSoftwareOpen] = useState(false);
 
   const repairsActive = isRepairsNavActive(pathname);
-  const trainingActive = isTrainingNavActive(pathname);
-  const softwareActive = isSoftwareNavActive(pathname);
 
   const closeMobile = useCallback(() => {
     setMobileOpen(false);
     setMobileRepairsOpen(false);
-    setMobileTrainingOpen(false);
-    setMobileSoftwareOpen(false);
   }, []);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
       closeMobile();
       setDesktopRepairsOpen(false);
-      setDesktopTrainingOpen(false);
-      setDesktopSoftwareOpen(false);
     }, 0);
 
     return () => window.clearTimeout(timeout);
@@ -276,11 +260,6 @@ export function Header() {
     };
   }, [mobileOpen, closeMobile]);
 
-  function openMobileCategory(category: string, open: boolean) {
-    setMobileRepairsOpen(category === "repairs" && open);
-    setMobileTrainingOpen(category === "training" && open);
-    setMobileSoftwareOpen(category === "software" && open);
-  }
 
   const contactLinks = PRIMARY_NAV_LINKS.filter((l) => l.href !== "/");
 
@@ -325,34 +304,6 @@ export function Header() {
             pathname={pathname}
           />
 
-
-
-          <DesktopDropdown
-            label="Training"
-            href="/training"
-            active={trainingActive}
-            open={desktopTrainingOpen}
-            setOpen={setDesktopTrainingOpen}
-            menuId={trainingMenuId}
-            ariaLabel="Show training menu"
-            links={TRAINING_DROPDOWN_LINKS}
-            pathname={pathname}
-            currentPageOnly
-          />
-
-          <DesktopDropdown
-            label="Software"
-            href="/software-development"
-            active={softwareActive}
-            open={desktopSoftwareOpen}
-            setOpen={setDesktopSoftwareOpen}
-            menuId={softwareMenuId}
-            ariaLabel="Show software menu"
-            links={SOFTWARE_DEV_DROPDOWN_LINKS}
-            pathname={pathname}
-            currentPageOnly
-          />
-
           {contactLinks.map((link) => (
             <Link
               key={link.href}
@@ -384,7 +335,7 @@ export function Header() {
             onClick={closeMobile}
             className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-xs font-semibold text-background transition-colors hover:bg-accent-hover sm:px-4 sm:text-sm"
           >
-            Book a Repair
+            Request a Repair
           </Link>
 
           <button
@@ -431,33 +382,9 @@ export function Header() {
               label="Repair Services"
               active={repairsActive}
               open={mobileRepairsOpen}
-              setOpen={(open) => openMobileCategory("repairs", open)}
+              setOpen={setMobileRepairsOpen}
               menuId={`${repairsMenuId}-mobile`}
               links={REPAIRS_DROPDOWN_LINKS}
-              pathname={pathname}
-              onNavigate={closeMobile}
-            />
-
-
-
-            <MobileAccordion
-              label="Training"
-              active={trainingActive}
-              open={mobileTrainingOpen}
-              setOpen={(open) => openMobileCategory("training", open)}
-              menuId={`${trainingMenuId}-mobile`}
-              links={TRAINING_DROPDOWN_LINKS}
-              pathname={pathname}
-              onNavigate={closeMobile}
-            />
-
-            <MobileAccordion
-              label="Software"
-              active={softwareActive}
-              open={mobileSoftwareOpen}
-              setOpen={(open) => openMobileCategory("software", open)}
-              menuId={`${softwareMenuId}-mobile`}
-              links={SOFTWARE_DEV_DROPDOWN_LINKS}
               pathname={pathname}
               onNavigate={closeMobile}
             />

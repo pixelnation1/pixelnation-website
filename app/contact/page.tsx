@@ -19,13 +19,13 @@ export default async function ContactPage({ searchParams }: {
   const { repair, intake, book } = await searchParams;
   const request = getRepairRequest(repair);
   const mailIn = intake === "mail-in";
-  const booking = book === "repair";
+  const booking = book === "repair" || Boolean(request) || mailIn;
   const requestTitle = request
     ? `Request ${request.label}`
     : mailIn
       ? "Request a mail-in repair"
       : booking
-        ? "Book a repair"
+        ? "Request a repair"
         : undefined;
 
   return (
@@ -42,7 +42,7 @@ export default async function ContactPage({ searchParams }: {
             <span className="text-foreground">Contact</span>
           </nav>
           <h1 id="contact-heading" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            {booking ? "Book a repair in Emporia" : "Contact PixelNation"}
+            {booking ? "Request a repair in Emporia" : "Contact PixelNation"}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             {booking
@@ -76,10 +76,10 @@ export default async function ContactPage({ searchParams }: {
             <details className="mt-6 border-t border-card-border pt-4">
               <summary className="cursor-pointer text-sm font-medium text-accent-secondary">About optional text-message updates</summary>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              Complete the form below to contact PixelNation about a repair, appointment,
+              Complete the form above to contact PixelNation about a repair, appointment,
               order, product, or customer-support request. To receive text-message updates,
               enter your mobile phone number and manually check the optional SMS consent box
-              in the form below. By checking the box, you agree to receive transactional and
+              in the form above. By checking the box, you agree to receive transactional and
               customer-care text messages from PixelNation regarding repair updates,
               diagnostic results, appointments, order status, delivery notifications, pickup
               notices, and customer support. Message frequency varies. Message and data rates

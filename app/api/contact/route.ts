@@ -126,7 +126,8 @@ export async function POST(request: Request) {
   if (typeof email !== "string" || !email.trim() || !isValidEmail(email)) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
-  if (typeof phone !== "string" || !phone.trim() || phone.length > 30 || !isValidUsPhone(phone)) {
+  const isRepair = isRepairInquiry(service);
+  if (typeof phone !== "string" || (!isRepair && !phone.trim()) || phone.length > 30 || (phone.trim() && !isValidUsPhone(phone))) {
     return Response.json(
       {
         error:
@@ -138,8 +139,7 @@ export async function POST(request: Request) {
   if (!FORM_SERVICE_OPTIONS.some((option) => option === service)) {
     return Response.json({ error: "Please select an inquiry type." }, { status: 400 });
   }
-  const isRepair = isRepairInquiry(service);
-  if (isRepair && (typeof deviceType !== "string" || !deviceType.trim() || deviceType.length > 120)) {
+  if (isRepair && deviceType != null && (typeof deviceType !== "string" || deviceType.length > 120)) {
     return Response.json({ error: "Please enter a device type." }, { status: 400 });
   }
   if (typeof description !== "string" || description.trim().length < 10) {
@@ -155,6 +155,10 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!phone.trim() && preferredContact !== "Email") {
+    return Response.json({ error: "Please enter a number for phone contact." }, { status: 400 });
+  }
+
   const consented = smsConsent === true;
   if (consented && (!phone.trim() || !isValidUsPhone(phone))) {
     return Response.json({ error: SMS_CONSENT_PHONE_ERROR }, { status: 400 });
@@ -166,7 +170,7 @@ export async function POST(request: Request) {
     phone: phone.trim(),
     mobile_phone: phone.trim(),
     service: service.trim(),
-    deviceType: isRepair ? deviceType!.trim() : "",
+    deviceType: isRepair ? deviceType?.trim() || "" : "",
     description: description.trim(),
     preferredContact: preferredContact.trim(),
     sms_consent: consented,

@@ -54,7 +54,7 @@ export default function RepairsPage() {
             skills, and local support.
           </p>
           <div className="cta-group mt-8">
-            <Button href={BOOK_REPAIR_HREF}>Book a Repair</Button>
+            <Button href={BOOK_REPAIR_HREF}>Request a Repair</Button>
             <Button href="#find-a-repair" variant="secondary">Browse Repairs</Button>
             <Button href={SITE.phoneHref} variant="secondary" external>
               Call {SITE.phone}

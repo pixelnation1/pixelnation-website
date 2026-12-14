@@ -1,13 +1,5 @@
 import { RepairFinder } from "@/components/services/RepairFinder";
-import {
-  VisitPixelNationSection,
-  FAQSection,
-  HeroSection,
-  MailInRepairSection,
-  TrustBar,
-  WhatWeRepairSection,
-} from "@/components/home/HomePageSections";
-import { HomeStructuredData } from "@/components/seo/HomeStructuredData";
+import { HeroSection } from "@/components/home/HomePageSections";
 import { HOME_METADATA } from "@/lib/homepage";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -21,14 +13,8 @@ export const metadata = createPageMetadata({
 export default function HomePage() {
   return (
     <>
-      <HomeStructuredData />
       <HeroSection />
       <RepairFinder />
-      <TrustBar />
-      <WhatWeRepairSection />
-      <MailInRepairSection />
-      <FAQSection />
-      <VisitPixelNationSection />
     </>
   );
 }
