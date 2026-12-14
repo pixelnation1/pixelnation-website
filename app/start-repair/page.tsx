@@ -275,7 +275,7 @@ export default async function StartRepair({
                     {choice.price ? amount(choice) + " + tax" : "Custom quote"}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    {choice.note} {note}
+                    {choice.note && <span className="mb-2 block font-medium text-foreground">{choice.note}</span>}{note}
                   </p>
                 </>
               )}
