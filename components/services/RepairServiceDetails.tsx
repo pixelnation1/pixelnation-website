@@ -1,3 +1,5 @@
+import { ShopHoursToday } from "@/components/ShopHoursToday";
+import { PS5_DROP_OFF } from "@/lib/console-hdmi";
 import Link from "next/link";
 import { FaqSection } from "@/components/faq/FaqSection";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
@@ -40,6 +42,15 @@ type Props = {
   children?: React.ReactNode;
 };
 
+const dropOffNotes = {
+  "phone-repair": "Bring the phone and tell us which feature stopped working.",
+  "computer-repair": "For a laptop charging issue, bring the power adapter you normally use.",
+  "console-repair": "For a PS5 HDMI repair: " + PS5_DROP_OFF + " For other console repairs, call if you’re unsure what to bring.",
+  "data-recovery": "Bring the device or drive that holds the files and tell us which files matter most.",
+  "board-repair": "Call before bringing a loose board so we can confirm what we need for testing.",
+  "appliance-repair": "Call with the model number before moving your appliance.",
+};
+
 export function RepairServiceDetails({ category, questions, children }: Props) {
   return (
     <>
@@ -60,6 +71,8 @@ export function RepairServiceDetails({ category, questions, children }: Props) {
           <summary className="cursor-pointer py-4 font-semibold">More questions about {REPAIR_CATEGORIES[category].title.toLowerCase()}</summary>
           <FaqSection id={category + "-faq"} title="Repair questions" items={questions} initialVisible={3} className="pb-4" />
         </details>
+        <p className="mt-4 text-sm"><strong>What to bring</strong> · {dropOffNotes[category]}</p>
+        <ShopHoursToday />
         <div className="cta-group mt-5">
           <Button href={repairRequestHref(category)}>Request a Repair</Button>
           <Button href={SITE.maps.directionsUrl} variant="secondary">Get directions</Button>

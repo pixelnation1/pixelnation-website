@@ -1,3 +1,5 @@
+import { ShopHoursToday } from "@/components/ShopHoursToday";
+import { RepairStatusLink } from "@/components/RepairStatusLink";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -19,9 +21,11 @@ export function HeroSection() {
             <Button href={SITE.phoneHref}>Call {SITE.phone}</Button>
             <Button href={BOOK_REPAIR_HREF} variant="secondary">Request a Repair</Button>
           </div>
+          <RepairStatusLink />
           <div id="visit" className="mt-6 scroll-mt-24">
             <p className="font-semibold">Walk-ins welcome during shop hours</p>
             <address className="mt-1 not-italic">{SITE.address.singleLine}</address>
+            <ShopHoursToday />
             <div className="flex flex-wrap items-start gap-x-5 text-sm">
               <a className="inline-flex min-h-11 items-center text-accent underline" href={SITE.maps.directionsUrl}>Get directions</a>
               <details>

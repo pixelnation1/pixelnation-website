@@ -82,9 +82,9 @@ export const CONTACT_FAQ = [
       `During business hours (${SITE.hours}), we aim to respond the same day. Messages received after closing are answered during our next opening hours.`,
   },
   {
-    question: "Can I track my repair online?",
+    question: "How do I get a repair status update?",
     answer:
-      "Yes. Call or email us with your ticket information for a status update on active repairs.",
+      "Call or email us with your ticket information for a status update on active repairs.",
   },
   {
     question: "Do you offer training courses?",

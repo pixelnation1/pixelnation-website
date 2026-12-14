@@ -141,8 +141,6 @@ export function CoursePricingCard({
             </p>
             <a
               href={booking.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition hover:bg-accent-hover"
             >
               {booking.ctaLabel}

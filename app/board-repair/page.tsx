@@ -1,3 +1,4 @@
+import { PS5_HDMI_QUOTE } from "@/lib/console-hdmi";
 import { RepairServiceDetails } from "@/components/services/RepairServiceDetails";
 import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
 import { BoardRepairStructuredData } from "@/components/services/BoardRepairStructuredData";
@@ -22,6 +23,7 @@ export default function BoardRepairPage() {
               <div key={title} className="flex justify-between gap-4 py-2"><dt>{title}</dt><dd>From {price}</dd></div>
             ))}
           </dl>
+          <p className="mt-3 text-sm text-muted">{PS5_HDMI_QUOTE}</p>
         </details>
       </RepairServiceDetails>
     </article>

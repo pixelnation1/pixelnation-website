@@ -1,3 +1,5 @@
+import { ShopHoursToday } from "@/components/ShopHoursToday";
+import { RepairStatusLink } from "@/components/RepairStatusLink";
 import Link from "next/link";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -54,6 +56,8 @@ export default async function ContactPage({ searchParams }: {
             <Button href="#contact-form" variant="secondary">{requestTitle ? "Go to your request" : "Send a Message"}</Button>
             <Button href={GOOGLE_MAPS_LINK} variant="secondary" external>Get Directions</Button>
           </div>
+          <ShopHoursToday />
+          <RepairStatusLink />
         </div>
       </section>
 

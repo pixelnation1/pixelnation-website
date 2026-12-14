@@ -1,3 +1,5 @@
+import { ShopHoursToday } from "@/components/ShopHoursToday";
+import { PS5_HDMI_QUOTE, PS5_DROP_OFF } from "@/lib/console-hdmi";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -106,6 +108,14 @@ export function LocalSeoPage({
               {content.h1}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{content.intro}</p>
+            {service?.slug === "ps5-hdmi-repair" && (
+              <div className="mt-4 rounded-xl border border-card-border bg-card p-4">
+                <p className="font-semibold">{PS5_HDMI_QUOTE}</p>
+                <p className="mt-1 text-sm">{PS5_DROP_OFF}</p>
+                <ShopHoursToday />
+                <a href={SITE.maps.directionsUrl} className="inline-flex min-h-11 items-center text-sm text-accent underline">Directions to {SITE.address.streetLine1}, Emporia</a>
+              </div>
+            )}
             <ul className="mt-6 space-y-2 text-sm text-muted">
               {content.heroBullets.map((item) => (
                 <li key={item} className="flex gap-2">

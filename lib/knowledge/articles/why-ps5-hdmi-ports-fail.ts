@@ -1,3 +1,4 @@
+import { PS5_HDMI_QUOTE } from "@/lib/console-hdmi";
 import type { KnowledgeArticle } from "@/lib/knowledge/types";
 import { KNOWLEDGE_AUTHOR, PUBLISHED_2025_02 } from "./shared";
 
@@ -43,8 +44,7 @@ export const articleWhyPs5HdmiPortsFail: KnowledgeArticle = {
     },
     {
       question: "How much does PS5 HDMI port repair cost?",
-      answer:
-        "Cost depends on port condition, whether pads are lifted, and if encoder work is needed. PixelNation provides a quote after inspection—port-only repairs are typically less than encoder-level work.",
+      answer: PS5_HDMI_QUOTE,
     },
     {
       question: "Can I prevent PS5 HDMI port failure?",

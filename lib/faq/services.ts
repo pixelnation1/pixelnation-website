@@ -1,3 +1,4 @@
+import { PS5_HDMI_QUOTE } from "@/lib/console-hdmi";
 import type { ServiceSlug } from "@/lib/locations/services";
 import type { EnrichedFaqItem } from "@/lib/faq/types";
 import {
@@ -29,8 +30,7 @@ const IPHONE_FAQS: readonly EnrichedFaqItem[] = [
 const PS5_HDMI_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "How much does PS5 HDMI repair cost?",
-    answer:
-      "Price depends on port condition, lifted pads, and whether the HDMI encoder needs work. We quote after inspection—port-only repairs are usually less than encoder-level jobs.",
+    answer: PS5_HDMI_QUOTE,
     links: [
       {
         label: "Why PS5 HDMI ports fail",

@@ -1,3 +1,4 @@
+import { RepairStatusLink } from "@/components/RepairStatusLink";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -20,6 +21,7 @@ export function RepairServiceIntro({ category }: { category: keyof typeof REPAIR
             <Button href={repairRequestHref(category)}>Request a Repair</Button>
             <Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button>
           </div>
+          <RepairStatusLink />
           <nav aria-label="Common repair questions" className="mt-3 flex flex-wrap gap-x-5">
             {service.links.map((link) => (
               <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{link.label}</Link>

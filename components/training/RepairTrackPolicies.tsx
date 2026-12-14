@@ -18,8 +18,7 @@ export function RepairTrackPolicies() {
           {REPAIR_TRACK_REGISTRATION_POLICIES.paymentNotice}
         </p>
         <p className="mt-1 text-sm text-muted">
-          Please read the cancellation and rescheduling terms below before you continue
-          to Square to register and pay.
+          Please read the cancellation and rescheduling terms below before registering for a confirmed class date.
         </p>
       </div>
 
@@ -53,7 +52,7 @@ export function RepairTrackPolicies() {
         <p className="mt-2 text-sm font-medium text-foreground">{booking.includesNote}</p>
         <p className="mt-2 text-sm font-medium text-foreground">{booking.paymentMessage}</p>
         <div className="cta-group mt-5">
-          <Button href={booking.url} external>
+          <Button href={booking.url}>
             {booking.ctaLabel}
           </Button>
         </div>

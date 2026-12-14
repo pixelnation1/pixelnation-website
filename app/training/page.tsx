@@ -149,7 +149,7 @@ export default function TrainingPage() {
       <Section
         id="workshop"
         title="Hands-on microsoldering & diagnostics workshop"
-        subtitle={`Practical Board Repair Intensive — November 13–15, 2026. 3 days / 15 hours, Friday–Sunday, 10:00 AM–3:00 PM. Limited to ${GROUP_CLASS_CAPACITY} students.`}
+        subtitle={`Practical Board Repair Intensive — ${PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING.nextClassDates}. 3 days / 15 hours, Friday–Sunday, 10:00 AM–3:00 PM. Limited to ${GROUP_CLASS_CAPACITY} students.`}
       >
         <p className="-mt-6 max-w-3xl text-muted leading-relaxed">
           This flagship workshop provides practical, hands-on training in board-level
@@ -208,9 +208,8 @@ export default function TrainingPage() {
           <Button
             href={PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING.url}
             variant="secondary"
-            external
           >
-            Reserve Your Seat — $1,500
+            {PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING.ctaLabel}
           </Button>
         </div>
       </Section>
@@ -407,12 +406,11 @@ export default function TrainingPage() {
             Ready to learn advanced repair skills?
           </h2>
           <p className="mt-3 text-muted">
-            Seats are limited to ensure individual instruction. Reserve your spot through
-            our training courses page or contact us for private and custom training in Emporia, Kansas.
+            Ask about the next group class or contact us for private and custom training in Emporia, Kansas.
           </p>
           <div className="cta-group mt-8 justify-center">
             <Button href="/training-courses">View Courses & Pricing</Button>
-            <Button href="/training-courses#repair-track">Book Training</Button>
+            <Button href={PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING.url}>{PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING.ctaLabel}</Button>
             <Button href="/contact" variant="secondary">
               Contact for Custom Training
             </Button>

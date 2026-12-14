@@ -81,12 +81,12 @@ export const REPAIR_TRACK_COURSES: readonly TrainingCourse[] = [
 
 /** Repair Track / Practical Board Repair Intensive only. Not used by Investigator Track. */
 export const PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING = {
-  url: "https://book.squareup.com/classes/ylpswjtvdqub0f/location/LRCKYM56QVYGP/classes",
-  ctaLabel: "Reserve Your Seat — $1,500",
+  url: SITE.emailHref + "?subject=" + encodeURIComponent("Next Practical Board Repair Intensive date"),
+  ctaLabel: "Ask about the next class",
   paymentMessage:
     "Full tuition is required at registration to reserve your seat.",
   nextClassLabel: "Next Class",
-  nextClassDates: "November 13–15, 2026",
+  nextClassDates: "Date to be announced",
   details: [
     "Friday–Sunday",
     "10:00 AM–3:00 PM",
