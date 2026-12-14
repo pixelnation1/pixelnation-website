@@ -26,6 +26,10 @@ const consoles = [
   "Xbox Series S",
   "Xbox One",
   "Xbox One X",
+  "Xbox One S",
+  "Xbox 360",
+  "Xbox (original)",
+  "Xbox (other model)",
   "Nintendo Switch",
   "Steam Deck",
 ];
@@ -112,11 +116,17 @@ function options(category: string, model: string, phone?: Phone): Option[] {
         label: "HDMI port",
         price: ["PlayStation 5", "Xbox Series X"].includes(model)
           ? 149.99
-          : consoles.includes(model)
+          : ["PlayStation 4", "Xbox One", "Xbox One X", "Xbox Series S"].includes(model)
             ? 99.99
             : null,
       },
-      { id: "power", label: "No power" },
+      {
+        id: "power",
+        label: "No power",
+        price: model.startsWith("Xbox") || ["PlayStation 4", "PlayStation 5"].includes(model)
+          ? 149.99
+          : null,
+      },
       { id: "heat", label: "Overheating" },
     ];
   }
@@ -377,7 +387,7 @@ export default async function StartRepair({
                 </p>
                 <ContactForm
                   booking
-                  repairRequest={{ ...request, device: model || "" }}
+                  repairRequest={{ ...request, device: model === "Xbox (other model)" ? "" : model || "" }}
                   selection={{
                     label: [
                       device || brand || group?.title,
