@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 const field = "mt-1 block w-full rounded-lg border border-card-border bg-background px-3 py-2.5 text-base text-foreground";
 
-export function PrintRequestForm({ category }: { category: PrintCategory }) {
+export function PrintRequestForm({ category, design }: { category: PrintCategory; design?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const attempt = useRef({ fields: "", id: "" });
@@ -22,7 +22,7 @@ export function PrintRequestForm({ category }: { category: PrintCategory }) {
       return;
     }
     const description = [
-      PRINT_CATEGORIES[category].title, idea,
+      PRINT_CATEGORIES[category].title, design && "Design: " + design, idea,
       value("date") && "Requested pickup date: " + value("date"),
     ].filter(Boolean).join("\n");
     const payload = { service: PRINT_INQUIRY, name: value("name"), email: value("email"), phone: "", preferredContact: "Email", description };
