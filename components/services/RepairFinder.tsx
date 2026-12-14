@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 
-const repairGroups = [
-  { title: "Phones & tablets", href: "/phone-repair", image: "phone-disassembly", symptom: "Cracked screen, weak battery, or charging trouble" },
-  { title: "Game consoles", href: "/console-repair", image: "ps5-console", symptom: "No picture, overheating, or power issues" },
-  { title: "Computers", href: "/computer-repair", image: "laptop-motherboard-repair", symptom: "Slow laptop, broken display, or computer won’t start" },
-  { title: "Data recovery", href: "/data-recovery", image: "hard-drive-components", symptom: "Missing photos or files on a dead device" },
+export const repairGroups = [
+  { title: "Phones & tablets", service: "phone-repair", image: "phone-disassembly", symptom: "Cracked screen, weak battery, or charging trouble" },
+  { title: "Game consoles", service: "console-repair", image: "ps5-console", symptom: "No picture, overheating, or power issues" },
+  { title: "Computers", service: "computer-repair", image: "laptop-motherboard-repair", symptom: "Slow laptop, broken display, or computer won’t start" },
+  { title: "Data recovery", service: "data-recovery", image: "hard-drive-components", symptom: "Missing photos or files on a dead device" },
 ];
 
 export function RepairFinder() {
@@ -20,8 +20,8 @@ export function RepairFinder() {
         <Link className="inline-flex min-h-11 items-center text-sm text-accent underline" href="/repairs">See all repair services</Link>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {repairGroups.map(({ title, href, image, symptom }) => (
-            <Link key={href} href={href} className="flex items-center gap-4 rounded-xl border border-card-border bg-background p-4 hover:border-accent-secondary">
+          {repairGroups.map(({ title, service, image, symptom }) => (
+            <Link key={service} href={`/${service}`} className="flex items-center gap-4 rounded-xl border border-card-border bg-background p-4 hover:border-accent-secondary">
               <Image src={`/images/repair-photos/${image}.webp`} alt="" width={80} height={60} className="h-14 w-16 rounded-md object-cover" />
               <div><h3 className="font-semibold">{title}</h3><p className="text-sm text-muted">{symptom}</p></div>
             </Link>
