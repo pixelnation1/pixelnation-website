@@ -1,3 +1,4 @@
+import { PreviewNotice } from "@/components/contact/PreviewNotice";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { repairGroups } from "@/components/services/RepairFinder";
@@ -379,7 +380,9 @@ export default async function StartRepair({
                 </div>
               </>
             )}
-            {choice && request && (
+            {choice && request && (process.env.VERCEL_ENV === "preview" ? (
+              <PreviewNotice path={issueUrl + "&issue=" + choice.id} />
+            ) : (
               <>
                 <p className="mb-5 text-muted">
                   Choose a preferred drop-off time or mail your device. We’ll
@@ -403,7 +406,7 @@ export default async function StartRepair({
                   }}
                 />
               </>
-            )}
+            ))}
             {!choice && (
               <p className="mt-6 text-sm text-muted">
                 Need something else?{" "}
