@@ -169,3 +169,15 @@ button:focus:not(:focus-visible) {
     break-inside: avoid;
   }
 }
+
+html:has(.pn-offer[open]) {overflow:hidden}
+.pn-offer {margin:auto;width:min(448px,94vw);max-width:94vw;max-height:94dvh;background:#0a2342;color:white;border:1px solid #336486;border-radius:23px;text-align:center;box-shadow:0 28px 100px #0009;overscroll-behavior:contain}
+.pn-offer::backdrop{background:#010a19bf;backdrop-filter:blur(5px)}
+.pn-banner{padding:20px 0 23px;background:radial-gradient(ellipse at 50% 100%,#115073,transparent 75%),repeating-linear-gradient(125deg,#37ddf811 0 1px,transparent 1px 23px),#05172d;border-bottom:1px solid #38ddf85c}
+.pn-head{display:flex;justify-content:center;align-items:center;font-size:clamp(82px,24vw,116px);font-weight:900;line-height:1.05;letter-spacing:-.08em;color:#f4c542;margin:3px 0 6px}
+.pn-head span{font-size:.55em;align-self:flex-start;margin:.18em .1em 0 0}
+.pn-head strong{font-size:.43em;letter-spacing:-.04em;margin:.45em 0 0 .23em;color:#fff}
+.pn-submit{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;border-radius:10px;background:#f4c542;color:#041427;font-weight:800;margin-top:18px;cursor:pointer}
+.pn-submit:hover{background:#ffda71}
+.pn-offer :focus-visible{outline:3px solid #38ddf8;outline-offset:2px}
+@media(max-height:710px){.pn-banner{padding:9px 0 12px}.pn-head{font-size:72px}.pn-offer .pn-submit{margin-top:12px}}

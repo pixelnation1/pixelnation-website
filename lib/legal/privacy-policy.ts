@@ -24,6 +24,7 @@ export const PRIVACY_POLICY_INTRO = [
 ] as const;
 
 export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
+  { id: "repair-offer", title: "Repair discount codes", paragraphs: ["We use your email to send your code and match it to your repair at checkout. RepairForge stores the offer and redemption record. We use a masked network identifier to limit repeated requests and browser storage to remember your dismissal. Promotional email is optional. Contact support@pixelnation.co to withdraw your preference."] },
   {
     id: "business-contact",
     title: "Business name and contact information",
