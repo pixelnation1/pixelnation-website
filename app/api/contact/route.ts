@@ -53,26 +53,60 @@ function getClientIp(request: Request): string | null {
   return request.headers.get("x-real-ip");
 }
 
-function formatEmailBody(data: StoredContactSubmission): string {
-  return [
-    `Name: ${data.name}`,
-    `Email: ${data.email}`,
-    `Mobile phone: ${data.mobile_phone}`,
-    `Service: ${data.service}`,
-    ...(isRepairInquiry(data.service) ? [`Device: ${data.deviceType}`] : []),
-    `Preferred contact: ${data.preferredContact}`,
+function formatNotification(data: StoredContactSubmission, ref: string) {
+  const repair = isRepairInquiry(data.service);
+  const lines = data.description.split(/\r?\n/);
+  // The booking form appends these fields after the customer's own notes.
+  // Read from the end only so multiline messages stay intact.
+  function take(prefix: string) {
+    if (!repair || !lines.at(-1)?.startsWith(prefix)) return "";
+    return lines.pop()!.slice(prefix.length).trim();
+  }
+  const intake = take("Intake preference: ");
+  const time = take("Preferred drop-off: ");
+  const requested = take("Requested repair: ");
+  const notes = lines.join("\n").trim();
+  const [category, issue, price, ...details] = requested.split(" · ");
+  const device = data.deviceType || (issue ? category : "");
+  const service = issue || requested || data.service;
+  const summary = device && device !== service ? device + " — " + service : service;
+  const clean = (value: string, max: number) =>
+    value.replace(/\s+/g, " ").trim().slice(0, max);
+  const subject = clean(summary, 100) + " | " + clean(data.name, 60);
+  const digits = data.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  const phone = digits.length === 10
+    ? digits.replace(/^(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3")
+    : data.phone;
+  const visit = intake === "Walk-in" ? "Drop-off in Emporia" : intake;
+  const preview = [price, visit].filter(Boolean).join(" · ");
+  const text = [
+    ...(preview ? [preview] : []),
+    ...(time ? ["Preferred drop-off: " + time] : []),
+    ...details,
+    ...(notes ? [...(preview || time ? [""] : []), "“" + notes + "”"] : []),
     "",
-    "SMS consent record:",
-    `SMS consent: ${data.sms_consent ? "Yes" : "No"}`,
-    `SMS consent source: ${data.sms_consent_source}`,
-    `SMS consent timestamp: ${data.sms_consent_timestamp ?? "n/a"}`,
-    `SMS consent disclosure: ${data.sms_consent_text || "n/a"}`,
-    `IP address: ${data.ip_address ?? "n/a"}`,
-    `User agent: ${data.user_agent ?? "n/a"}`,
+    "CUSTOMER",
+    data.name,
+    ...(phone ? [phone] : []),
+    data.email,
+    "Preferred contact: " + (data.preferredContact === "Either" ? "Phone or email" : data.preferredContact),
+    "SMS consent: " + (data.sms_consent ? "Yes" : "No"),
     "",
-    "Description:",
-    data.description,
+    repair ? "REPAIR REQUEST" : "INQUIRY",
+    summary,
+    ...(data.service !== service ? [data.service] : []),
+    "",
+    "──────────────────",
+    "PixelNation " + ref,
+    ...(data.sms_consent ? [
+      "SMS consent recorded " + data.sms_consent_timestamp,
+      data.sms_consent_source,
+      data.sms_consent_text,
+    ] : ["Source: " + data.sms_consent_source]),
+    ...(data.ip_address ? ["IP: " + data.ip_address] : []),
+    ...(data.user_agent ? ["Browser: " + data.user_agent] : []),
   ].join("\n");
+  return { subject, text };
 }
 
 async function draftReply(payload: StoredContactSubmission): Promise<string | undefined> {
@@ -191,6 +225,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid inquiry reference. Reload the form and retry." }, { status: 400 });
   }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
+  const { subject, text } = formatNotification(payload, ref);
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
@@ -227,15 +262,15 @@ export async function POST(request: Request) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           to: SITE.email, from: payload.email,
-          subject: `${ref} Contact: ${payload.service} — ${payload.name}`, ...payload,
+          subject, text, reference: ref, ...payload,
         }),
       });
     } else if (relayKey) {
       response = await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact", {
         method: "POST", redirect: "error", signal: AbortSignal.timeout(18000),
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${relayKey}` },
-        body: JSON.stringify({ subject: `${ref} Website contact: ${payload.service} — ${payload.name}`.replace(/[\r\n]/g," "),
-          replyTo: payload.email, text: formatEmailBody(payload) }),
+        body: JSON.stringify({ subject,
+          replyTo: payload.email, text }),
       });
     } else {
       const token = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant!)}/oauth2/v2.0/token`, {
@@ -251,8 +286,8 @@ export async function POST(request: Request) {
         method: "POST", redirect: "error", signal: AbortSignal.timeout(10_000),
         headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ message: {
-          subject: `${ref} Website contact: ${payload.service} — ${payload.name}`,
-          body: { contentType: "Text", content: formatEmailBody(payload) },
+          subject,
+          body: { contentType: "Text", content: text },
           toRecipients: [{ emailAddress: { address: mailbox } }],
           replyTo: [{ emailAddress: { address: payload.email } }],
         } }),
