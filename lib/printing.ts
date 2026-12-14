@@ -1,6 +1,25 @@
 export const PRINT_INQUIRY = "3D Printing";
 
 export const PRINT_CATEGORIES = {
+  "deck-boxes-and-life-counters": {
+    title: "Deck boxes & life counters",
+    description: "Choose a deck box for your cards or a rotating life counter for game night.",
+    prompt: "Pick a design below to start a quote. For deck boxes, tell us how many cards you play and whether you sleeve them.",
+    example: "I’d like one green Forest deck box for 100 double-sleeved cards.",
+    photos: [
+      { image: "/images/prints/tabletop/squirrel.jpg", caption: "Squirrel Knight deck box", alt: "Green and gold box with an armored squirrel and a window for a card" },
+      { image: "/images/prints/tabletop/dwarf.jpg", caption: "Dwarf King deck box", alt: "Red and black box with a king on a throne beside a card window" },
+      { image: "/images/prints/tabletop/shire.jpg", caption: "Shire deck box", alt: "Green and brown textured deck box with a round door and gold inscription" },
+      { image: "/images/prints/tabletop/white-tree.jpg", caption: "White Tree of Gondor deck box", alt: "White and silver woodgrain box with a blue tree medallion" },
+      { image: "/images/prints/tabletop/chocobo.jpg", caption: "Chocobo deck box", alt: "Yellow deck box with a white lid featuring a Chocobo", alternate: "/images/prints/tabletop/chocobo-open.jpg" },
+      { image: "/images/prints/tabletop/plains.jpg", caption: "Plains deck box", alt: "White box with a black sun on a yellow circle" },
+      { image: "/images/prints/tabletop/island.jpg", caption: "Island deck box", alt: "Blue box with a black water drop on a light blue circle" },
+      { image: "/images/prints/tabletop/swamp.jpg", caption: "Swamp deck box", alt: "Black box with a skull emblem on a white circle" },
+      { image: "/images/prints/tabletop/forest.jpg", caption: "Forest deck box", alt: "Green box with a black tree on a mint circle" },
+      { image: "/images/prints/tabletop/vault-tec.jpg", caption: "Vault-Tec life counter", alt: "Blue and yellow rotating number wheels beside a Dogmeat card and radiation token" },
+      { image: "/images/prints/tabletop/tmnt.jpg", caption: "TMNT life counter", alt: "Green life counters with four turtle faces in different mask colors" },
+    ],
+  },
   "ornaments-and-decorations": {
     photos: [
       { image: "/images/prints/winter-train.webp", caption: "Winter train scene", alt: "White locomotive crossing a bridge inside an open globe on a bronze-colored base" },
