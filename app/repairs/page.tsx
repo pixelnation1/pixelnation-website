@@ -1,3 +1,4 @@
+import { TestimonialsSection } from "@/components/seo/local/TestimonialsSection";
 import Image from "next/image";
 import Link from "next/link";
 import { RepairPageFaq } from "@/components/faq/RepairPageFaq";
@@ -5,7 +6,7 @@ import { RepairExpectations } from "@/components/services/RepairExpectations";
 import { RepairsStructuredData } from "@/components/services/RepairsStructuredData";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
-import { BOOK_REPAIR_HREF, repairRequestHref } from "@/lib/repair-request";
+import { repairRequestHref } from "@/lib/repair-request";
 import { REPAIR_CATEGORIES, REPAIRS_METADATA } from "@/lib/repairs-page";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { SITE } from "@/lib/site";
@@ -40,12 +41,13 @@ export default function RepairsPage() {
           <p className="mt-1 text-muted">Tell us what happened. Call before bringing in an appliance or shipping a device.</p>
           <div className="cta-group mt-4">
             <Button href={SITE.phoneHref}>Call {SITE.phone}</Button>
-            <Button href={BOOK_REPAIR_HREF} variant="secondary">Request a Repair</Button>
+            <Button href="/start-repair" variant="secondary">Request a Repair</Button>
             <Button href={repairRequestHref(undefined, true)} variant="outline">Mail in a device</Button>
           </div>
         </div>
       </section>
       <RepairExpectations />
+      <TestimonialsSection />
       <Section id="faq" title="Repair questions"><RepairPageFaq page="repairs" /></Section>
     </article>
   );

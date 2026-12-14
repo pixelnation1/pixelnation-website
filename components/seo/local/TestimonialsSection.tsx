@@ -1,72 +1,61 @@
-import { Section } from "@/components/Section";
+const placeId = "ChIJv-pg9NL30kwRMtoUjwgJiQM";
 
-type Testimonial = {
-  quote: string;
-  context: string;
-};
+export function ReviewLinks() {
+  return (
+    <a
+      className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-background hover:bg-accent-hover"
+      href={"https://search.google.com/local/writereview?placeid=" + placeId}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Leave a review
+    </a>
+  );
+}
 
-const BASE_TESTIMONIALS: Testimonial[] = [
+const highlights = [
   {
-    quote:
-      "They explained what was wrong with my charging port and fixed it at the board level when another shop said replace the phone.",
-    context: "Phone repair customer",
+    topic: "Controller stick drift repair",
+    excerpt: "The service and time done was well worth the wait",
   },
   {
-    quote:
-      "Mail-in was straightforward — tracking both ways and updates when my PS5 HDMI was done.",
-    context: "Console repair · mail-in",
-  },
-  {
-    quote:
-      "Recovered photos from a water-damaged phone I thought was gone. Honest about what was possible.",
-    context: "Data recovery",
+    topic: "Trading cards",
+    excerpt: "a great selection of singles",
   },
 ];
 
-const CITY_CONTEXT: Record<string, string> = {
-  Wichita: "Wichita area",
-  Topeka: "Topeka",
-  Manhattan: "Manhattan / K-State area",
-  Lawrence: "Lawrence",
-  Salina: "Salina",
-  "Kansas City": "KC metro",
-  Emporia: "Emporia",
-};
-
-type TestimonialsSectionProps = {
-  cityName?: string;
-  serviceName?: string;
-};
-
-export function TestimonialsSection({ cityName, serviceName }: TestimonialsSectionProps) {
-  const regionNote = cityName ? CITY_CONTEXT[cityName] ?? cityName : "Kansas";
-
+export function TestimonialsSection() {
   return (
-    <Section
+    <section
       id="reviews"
-      title="What customers say"
-      subtitle={
-        serviceName
-          ? `${serviceName} feedback from ${regionNote} and mail-in customers.`
-          : `Repair feedback from ${regionNote} and across Kansas.`
-      }
+      aria-labelledby="reviews-title"
+      className="scroll-mt-24 border-y border-white/10 bg-card"
     >
-      <ul className="grid gap-5 md:grid-cols-3">
-        {BASE_TESTIMONIALS.map((t) => (
-          <li
-            key={t.context}
-            className="rounded-xl border border-card-border bg-card p-5"
-          >
-            <blockquote className="text-sm leading-relaxed text-foreground">
-              &ldquo;{t.quote}&rdquo;
-            </blockquote>
-            <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted">
-              {t.context}
-              {cityName ? ` · ${regionNote}` : ""}
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-secondary">
+              Selected Google reviews
             </p>
-          </li>
-        ))}
-      </ul>
-    </Section>
+            <h2 id="reviews-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              What our customers say
+            </h2>
+          </div>
+          <ReviewLinks />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {highlights.map(({ topic, excerpt }) => (
+            <figure key={topic} className="rounded-xl border border-white/15 bg-background p-5 sm:p-6">
+              <figcaption className="mb-3 text-sm font-semibold text-accent-secondary">
+                {topic}
+              </figcaption>
+              <blockquote className="text-lg leading-relaxed sm:text-xl">
+                “{excerpt}”
+              </blockquote>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
