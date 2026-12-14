@@ -1,4 +1,3 @@
-import { RepairFinder } from "@/components/services/RepairFinder";
 import { HeroSection } from "@/components/home/HomePageSections";
 import { HOME_METADATA } from "@/lib/homepage";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -11,10 +10,5 @@ export const metadata = createPageMetadata({
 });
 
 export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <RepairFinder />
-    </>
-  );
+  return <HeroSection />;
 }
