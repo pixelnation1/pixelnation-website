@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 
-
-
 const repairGroups = [
   { title: "Phones & tablets", href: "/phone-repair", image: "phone-disassembly", symptom: "Cracked screen, weak battery, or charging trouble" },
   { title: "Game consoles", href: "/console-repair", image: "ps5-console", symptom: "No picture, overheating, or power issues" },
@@ -15,9 +13,12 @@ export function RepairFinder() {
   return (
     <section id="find-a-repair" aria-labelledby="repair-finder-heading" className="scroll-mt-24 border-b border-card-border bg-card py-8 sm:py-12">
       <div className="mx-auto max-w-6xl px-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
         <h2 id="repair-finder-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
           What needs fixing?
         </h2>
+        <Link className="inline-flex min-h-11 items-center text-sm text-accent underline" href="/repairs">See all repair services</Link>
+        </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {repairGroups.map(({ title, href, image, symptom }) => (
             <Link key={href} href={href} className="flex items-center gap-4 rounded-xl border border-card-border bg-background p-4 hover:border-accent-secondary">
@@ -27,7 +28,7 @@ export function RepairFinder() {
           ))}
         </div>
         <p className="mt-5 text-sm"><Link className="text-accent underline" href="/appliance-repair">Appliance repair</Link> · Call before bringing in an appliance.</p>
-        <Link className="inline-flex min-h-11 items-center text-sm text-accent underline" href="/repairs">See all repair services</Link>
+
       </div>
     </section>
   );

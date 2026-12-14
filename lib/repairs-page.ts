@@ -9,188 +9,65 @@ export const REPAIRS_METADATA = {
   canonical: "https://www.pixelnation.co/repairs",
 } as const;
 
-export const REPAIRS_SERVICE_CARDS = [
-  {
-    title: "Phone Repair",
-    seoLabel: "Phone Repair Emporia KS",
-    description:
-      "Screens, batteries, charging ports, cameras, and board-level phone faults for iPhone and Android.",
-    href: "/phone-repair",
+export const REPAIR_CATEGORIES = {
+  "phone-repair": {
+    title: "Phone repair",
+    description: "Cracked screen, short battery life, or a phone that only charges when you hold the cable at an angle? We can check your iPhone or Android.",
     image: "/images/repair-photos/phone-disassembly.webp",
-    imageAlt:
-      "Hands using a precision screwdriver on an opened smartphone",
+    imageAlt: "An opened smartphone on the repair bench",
+    links: [
+      { label: "Cracked screen or weak battery", href: "/phone-repair#phone-services" },
+      { label: "Phone won’t charge", href: "/services/charging-port-repair" },
+    ],
   },
-  {
-    title: "Computer & Laptop Repair",
-    seoLabel: "Computer Repair Emporia KS",
-    description:
-      "Hardware, software, storage upgrades, virus removal, and performance tuning for PCs and Macs.",
-    href: "/computer-repair",
-    image: "/images/repair-photos/laptop-motherboard-repair.webp",
-    imageAlt:
-      "A technician using a screwdriver inside an opened laptop",
-  },
-  {
-    title: "Appliance Diagnostics & Repair",
-    seoLabel: "Appliance Repair Emporia KS",
-    description:
-      "Structured troubleshooting for refrigerators, washers, dryers, ovens, and control board faults.",
-    href: "/appliance-repair",
-    image: "/images/repair-photos/appliance-technician.webp",
-    imageAlt:
-      "Technician reaching inside an opened appliance at a workbench",
-  },
-  {
-    title: "Console Repair",
-    seoLabel: "Console Repair Emporia KS",
-    description:
-      "PS5 HDMI repair, Xbox ports, overheating, power faults, and board-level console work.",
-    href: "/console-repair",
+  "console-repair": {
+    title: "Game console repair",
+    description: "If your console turns on but the TV shows no signal, bring it in. We check HDMI ports, power faults, and overheating on PlayStation, Xbox, and Nintendo systems.",
     image: "/images/repair-photos/ps5-console.webp",
-    imageAlt:
-      "PlayStation 5 console with a DualSense controller on top",
+    imageAlt: "PlayStation 5 and controller",
+    links: [
+      { label: "PS5 has no picture", href: PS5_HDMI_PATH },
+      { label: "Xbox has no picture or power", href: XBOX_REPAIR_PATH },
+    ],
   },
-  {
-    title: "Data Recovery",
-    seoLabel: "Data Recovery Emporia KS",
-    description:
-      "Recover photos, documents, and files from phones, hard drives, SSDs, USB drives, and SD cards.",
-    href: "/data-recovery",
+  "computer-repair": {
+    title: "Computer & laptop repair",
+    description: "A laptop that won’t start and a desktop that slows down mid-game need different checks. Tell us what happens when you press the power button.",
+    image: "/images/repair-photos/laptop-motherboard-repair.webp",
+    imageAlt: "A technician inspecting a laptop motherboard",
+    links: [
+      { label: "Computer won’t start", href: "/computer-repair#common-problems" },
+      { label: "Slow laptop or desktop", href: "/computer-repair#services" },
+    ],
+  },
+  "data-recovery": {
+    title: "Data recovery",
+    description: "If the photos or files matter more than the device, tell us what you need back. We assess recovery options for phones, hard drives, and solid-state storage.",
     image: "/images/repair-photos/hard-drive-components.webp",
-    imageAlt:
-      "Disassembled hard drive with the platters and actuator exposed",
+    imageAlt: "Hard drive with its platters exposed",
+    links: [
+      { label: "Photos on a dead phone", href: "/data-recovery#phone-recovery" },
+      { label: "Drive won’t open", href: "/data-recovery#drive-recovery" },
+    ],
   },
-  {
-    title: "Microsoldering & Board-Level Repair",
-    seoLabel: "Board Repair Emporia KS · Microsoldering Emporia KS",
-    description:
-      "Charging port microsoldering, HDMI ports, trace repair, liquid damage, and no-power diagnostics.",
-    href: "/board-repair",
+  "board-repair": {
+    title: "Board repair & microsoldering",
+    description: "A broken connector or a fault on the motherboard can stop an otherwise usable device. We inspect the board under a microscope and explain your options.",
     image: "/images/repair-photos/circuit-board-microsoldering.webp",
-    imageAlt:
-      "Technician working on exposed electronics with a soldering iron",
+    imageAlt: "Soldering equipment and an exposed circuit board",
+    links: [
+      { label: "Device has no power", href: "/board-repair#dead-device" },
+      { label: "Damaged board connector", href: "/board-repair#microsoldering" },
+    ],
   },
-  {
-    title: "Training",
-    seoLabel: "Repair training courses",
-    description:
-      "Hands-on courses for technicians who want practical microsoldering and diagnostics skills.",
-    href: "/training",
-    image: "/images/repair-photos/circuit-board-soldering.webp",
-    imageAlt:
-      "Hands soldering components on an exposed circuit board",
+  "appliance-repair": {
+    title: "Appliance repair",
+    description: "Dryer won’t heat or washer won’t drain? Call with the appliance type, model if known, and what it’s doing before bringing anything to the shop.",
+    image: "/images/repair-photos/appliance-technician.webp",
+    imageAlt: "Technician working inside an appliance",
+    links: [
+      { label: "Dryer won’t heat", href: "/appliance-repair#common-problems" },
+      { label: "Which appliances we service", href: "/appliance-repair#appliances" },
+    ],
   },
-] as const;
-
-export const POPULAR_REPAIRS = [
-  {
-    title: "iPhone & Android screen repair",
-    href: "/phone-repair",
-    text: "Cracked glass, touch issues, and display replacements with quality parts.",
-  },
-  {
-    title: "Charging port repair",
-    href: "/phone-repair",
-    text: "Loose ports, bent pins, and board-level charging circuit faults.",
-  },
-  {
-    title: "Laptop slow or not booting",
-    href: "/computer-repair",
-    text: "Diagnostics, SSD upgrades, virus removal, and hardware faults.",
-  },
-  {
-    title: "PS5 HDMI Port Repair",
-    href: PS5_HDMI_PATH,
-    text: "HDMI port replacement and no-picture diagnostics for PlayStation 5.",
-  },
-  {
-    title: "Xbox Series X/S Repair",
-    href: XBOX_REPAIR_PATH,
-    text: "HDMI port replacement, no-signal diagnostics, and power or overheating repair.",
-  },
-  {
-    title: "Refrigerator & dryer repair",
-    href: "/appliance-repair",
-    text: "Cooling, heating, and control faults on household appliances.",
-  },
-  {
-    title: "Dead phone data recovery",
-    href: "/data-recovery",
-    text: "Photos and files from phones that will not power on.",
-  },
-] as const;
-
-export const ADVANCED_REPAIR_POINTS = [
-  "Microsoldering for charging ports and HDMI connectors",
-  "Trace, pad, and connector restoration",
-  "Short circuit and power rail diagnostics",
-  "Liquid damage board evaluation and rework",
-  "No-power phone, console, and computer faults",
-  "Board-level data recovery access paths",
-] as const;
-
-export const COMMON_PROBLEMS = [
-  { label: "Phone not charging", href: "/phone-repair" },
-  { label: "Cracked phone screen", href: "/phone-repair" },
-  { label: "Laptop running slow", href: "/computer-repair" },
-  { label: "Computer will not turn on", href: "/computer-repair" },
-  { label: "Refrigerator not cooling", href: "/appliance-repair" },
-  { label: "Dryer not heating", href: "/appliance-repair" },
-  { label: "PS5 no display / HDMI damage", href: "/console-repair" },
-  { label: "Xbox overheating", href: "/console-repair" },
-  { label: "Lost photos or files", href: "/data-recovery" },
-  { label: "Liquid-damaged phone", href: "/phone-repair" },
-  { label: "Device with no power", href: "/board-repair" },
-  { label: "USB or SD card not recognized", href: "/data-recovery" },
-] as const;
-
-export const REPAIRS_FAQ = [
-  {
-    question: "What repair services does PixelNation offer?",
-    answer:
-      "PixelNation offers phone repair, computer and laptop repair, appliance diagnostics and repair, game console repair, data recovery, microsoldering, and board-level repair in Emporia, Kansas—with mail-in options nationwide.",
-  },
-  {
-    question: "Do you repair phones and computers?",
-    answer:
-      "Yes. PixelNation repairs iPhone and Android phones, tablets, laptops, desktops, gaming PCs, and Mac systems with structured diagnostics and clear communication before work begins.",
-  },
-  {
-    question: "Do you repair appliances?",
-    answer:
-      "Yes. We diagnose and repair refrigerators, washers, dryers, ovens, dishwashers, and other household appliances when faults fall within our service scope.",
-  },
-  {
-    question: "Do you repair game consoles?",
-    answer:
-      "Yes. PixelNation repairs PlayStation, Xbox, Nintendo Switch, Steam Deck, and related consoles—including HDMI port repair, overheating, and power faults.",
-  },
-  {
-    question: "Do you offer data recovery?",
-    answer:
-      "Yes. PixelNation recovers photos, documents, and critical files from phones, hard drives, SSDs, USB drives, SD cards, and other storage when recovery is realistic.",
-  },
-  {
-    question: "Do you perform board-level repair and microsoldering?",
-    answer:
-      "Yes. PixelNation performs board-level repair and microsoldering in Emporia, Kansas for charging ports, HDMI ports, traces, pads, shorts, liquid damage, and no-power faults.",
-  },
-  {
-    question: "Can I track my repair online?",
-    answer:
-      "Yes. Contact us by phone or email with your ticket information for status updates on your active repair.",
-  },
-] as const;
-
-export const AEO_ANSWERS = [
-  {
-    question: "What repair services are available in Emporia, Kansas at PixelNation?",
-    answer:
-      "PixelNation provides phone repair, computer repair, appliance repair, console repair, data recovery, microsoldering, and board-level repair in Emporia, Kansas.",
-  },
-  {
-    question: "Does PixelNation offer microsoldering in Emporia, KS?",
-    answer:
-      "Yes. PixelNation offers microsoldering and board-level repair for phones, computers, consoles, and electronics in Emporia, Kansas.",
-  },
-] as const;
+} as const;

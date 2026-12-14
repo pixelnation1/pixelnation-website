@@ -1,8 +1,7 @@
+import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
 import { repairRequestHref } from "@/lib/repair-request";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
-import Image from "next/image";
 import { RepairPageFaq } from "@/components/faq/RepairPageFaq";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { ComputerRepairStructuredData } from "@/components/services/ComputerRepairStructuredData";
 import { Section } from "@/components/Section";
@@ -13,12 +12,10 @@ import {
   COMPUTERS_WE_REPAIR,
   COMPUTER_REPAIR_METADATA,
   GAMING_PC_ITEMS,
-  HERO_BULLETS,
   REPAIR_SERVICES,
   SERVICE_PROCESS,
 } from "@/lib/computer-repair";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
-import { repairBreadcrumbs } from "@/lib/seo/schema";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(COMPUTER_REPAIR_METADATA);
@@ -29,59 +26,7 @@ export default function ComputerRepairPage() {
       <ComputerRepairStructuredData />
 
       {/* Hero */}
-      <section
-        className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16 md:py-24"
-        aria-labelledby="computer-repair-heading"
-      >
-        <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 px-4 sm:gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="min-w-0 order-1">
-            <Breadcrumbs items={repairBreadcrumbs("Computer Repair", "/computer-repair")} />
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent">
-              Computer Repair Emporia KS
-            </p>
-            <h1
-              id="computer-repair-heading"
-              className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              Professional Computer Repair in Emporia, KS
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              PixelNation repairs laptops, desktops, gaming PCs, and Macs with expert
-              diagnostics, hardware repair, software troubleshooting, performance
-              upgrades, and data recovery.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-muted">
-              {HERO_BULLETS.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="cta-group mt-8">
-              <Button href={repairRequestHref("computer-repair")}>Request a Repair Estimate</Button>
-              <Button href={SITE.phoneHref} variant="secondary" external>
-                Call {SITE.phone}
-              </Button>
-            </div>
-          </div>
-          <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
-            <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
-              <Image
-                src="/images/repair-photos/laptop-motherboard-repair.webp"
-                alt="A technician using a screwdriver inside an opened laptop"
-                fill
-                className="object-contain object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <RepairServiceIntro category="computer-repair" />
 
       <RepairExpectations />
 

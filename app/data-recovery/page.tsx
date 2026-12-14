@@ -1,3 +1,4 @@
+import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
 import { repairRequestHref } from "@/lib/repair-request";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
 import Image from "next/image";
@@ -14,7 +15,6 @@ import {
   DATA_LOSS_SITUATIONS,
   DATA_RECOVERY_METADATA,
   DEVICES_WE_RECOVER,
-  HERO_BULLETS,
   PHONE_RECOVERY_ITEMS,
   SERVICE_PROCESS,
 } from "@/lib/data-recovery-page";
@@ -28,69 +28,7 @@ export default function DataRecoveryPage() {
       <DataRecoveryStructuredData />
 
       {/* Hero */}
-      <section
-        className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16 md:py-24"
-        aria-labelledby="data-recovery-heading"
-      >
-        <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 px-4 sm:gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="min-w-0 order-1">
-            <nav className="mb-3 text-xs text-muted" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-accent">
-                Home
-              </Link>
-              <span className="mx-2">/</span>
-              <Link href="/repairs" className="hover:text-accent">
-                Repairs
-              </Link>
-              <span className="mx-2">/</span>
-              <span className="text-foreground">Data Recovery</span>
-            </nav>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent">
-              Data Recovery Emporia KS
-            </p>
-            <h1
-              id="data-recovery-heading"
-              className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              Professional Data Recovery in Emporia, KS
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              PixelNation recovers data from phones, computers, hard drives, SSDs, USB
-              drives, SD cards, and other storage devices using structured diagnostics
-              and advanced recovery techniques.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-muted">
-              {HERO_BULLETS.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="cta-group mt-8">
-              <Button href={repairRequestHref("data-recovery")}>Start a Recovery Request</Button>
-              <Button href={SITE.phoneHref} variant="secondary" external>
-                Call {SITE.phone}
-              </Button>
-            </div>
-          </div>
-          <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
-            <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
-              <Image
-                src="/images/repair-photos/hard-drive-components.webp"
-                alt="Disassembled hard drive with the platters and actuator exposed"
-                fill
-                className="object-contain object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <RepairServiceIntro category="data-recovery" />
 
       <RepairExpectations />
 

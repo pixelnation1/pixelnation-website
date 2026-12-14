@@ -10,9 +10,9 @@ const steps = [
 
 export function RepairExpectations() {
   return (
-    <section className="border-b border-card-border px-4 py-10 sm:py-12" aria-labelledby="repair-expectations-heading">
-      <div className="mx-auto max-w-6xl">
-        <h2 id="repair-expectations-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Before your repair</h2>
+    <section className="border-b border-card-border px-4 py-4" aria-labelledby="repair-expectations-heading">
+      <details className="mx-auto max-w-6xl">
+        <summary id="repair-expectations-heading" className="cursor-pointer py-3 font-semibold">Estimates, turnaround &amp; warranty</summary>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
             <div key={step.title} className="rounded-xl border border-card-border bg-card p-5">
@@ -27,7 +27,7 @@ export function RepairExpectations() {
           to confirm we can accept your item and get intake or packing instructions.
           See <Link href="/contact" className="font-medium text-accent-secondary hover:underline">store hours and directions</Link>.
         </p>
-      </div>
+      </details>
     </section>
   );
 }

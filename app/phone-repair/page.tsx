@@ -1,3 +1,4 @@
+import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
 import { repairRequestHref } from "@/lib/repair-request";
 import { RepairExpectations } from "@/components/services/RepairExpectations";
 import Image from "next/image";
@@ -5,11 +6,9 @@ import Link from "next/link";
 import { FaqSection } from "@/components/faq/FaqSection";
 import { resolveRepairPageFaqs, toSchemaFaqs } from "@/lib/faq";
 import { PhoneRepairStructuredData } from "@/components/services/PhoneRepairStructuredData";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { Button } from "@/components/ui/Button";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { repairBreadcrumbs } from "@/lib/seo/schema";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadata({
@@ -21,18 +20,6 @@ export const metadata = createPageMetadata({
   ogImage: "/images/repair-photos/phone-disassembly.webp",
   titleAbsolute: true,
 });
-
-const heroBullets = [
-  "Screen replacement",
-  "Battery replacement",
-  "Charging port repair",
-  "Camera repair",
-  "Speaker and microphone repair",
-  "Water damage recovery",
-  "No power diagnostics",
-  "Data recovery",
-  "Board-level microsoldering",
-];
 
 const commonProblems = [
   "Cracked or shattered screens",
@@ -163,48 +150,7 @@ export default function PhoneRepairPage() {
       />
 
       <article>
-        <section className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16 md:py-24">
-          <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 px-4 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div className="min-w-0 order-1">
-              <Breadcrumbs items={repairBreadcrumbs("Phone Repair", "/phone-repair")} />
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-                Phone Repair Emporia KS
-              </p>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                Professional Phone Repair in Emporia, KS
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-muted">
-                From cracked screens and weak batteries to charging port failures
-                and board-level faults, PixelNation repairs smartphones with
-                precision and real diagnostic experience.
-              </p>
-              <div className="mt-7">
-                <CheckList items={heroBullets} />
-              </div>
-              <div className="cta-group mt-8">
-                <Button href={repairRequestHref("phone-repair")}>Request a Repair Estimate</Button>
-                <a
-                  href={SITE.phoneHref}
-                  className="inline-flex items-center justify-center rounded-lg border border-card-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent-secondary hover:text-accent-secondary"
-                >
-                  Call {SITE.phone}
-                </a>
-              </div>
-            </div>
-            <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
-              <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-lg border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
-              <Image
-                src="/images/repair-photos/phone-disassembly.webp"
-                alt="Hands using a precision screwdriver on an opened smartphone"
-                fill
-                className="object-contain object-center"
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                priority
-              />
-              </div>
-            </div>
-          </div>
-        </section>
+        <RepairServiceIntro category="phone-repair" />
 
         <RepairExpectations />
 
@@ -217,6 +163,7 @@ export default function PhoneRepairPage() {
         </Section>
 
         <Section
+          id="phone-services"
           title="Phone Repair Services"
           subtitle="PixelNation provides practical smartphone repair in Emporia, KS for the problems customers deal with every day, plus advanced repairs for faults hidden below the surface."
           alt
