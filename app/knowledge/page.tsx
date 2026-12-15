@@ -70,6 +70,10 @@ export default function KnowledgeHubPage() {
         </div>
       </section>
 
+      <Section title="Repair bench breakdowns" alt>
+        <div className="rounded-2xl border border-card-border bg-card p-5 sm:p-7"><p className="max-w-3xl text-muted">Explore illustrated educational repair scenarios, including common board-level faults, no-picture consoles and data recovery challenges.</p><div className="cta-group mt-4"><Button href="/repair-bench">Explore repair breakdowns</Button></div></div>
+      </Section>
+
       <Section title="Featured repair guides" alt>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((article) => (

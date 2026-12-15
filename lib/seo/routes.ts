@@ -1,4 +1,5 @@
 import { guides } from "@/lib/repair-guides";
+import { BENCH_BREAKDOWNS } from "@/lib/repair-bench";
 import { PRINT_CATEGORIES } from "@/lib/printing";
 import { BLOG_POSTS } from "@/lib/seo/blog";
 import { KNOWLEDGE_CATEGORIES } from "@/lib/knowledge/categories";
@@ -28,6 +29,8 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/board-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/mail-in-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/repair-partners", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/repair-bench", changeFrequency: "weekly", priority: 0.85 },
+  ...BENCH_BREAKDOWNS.map(item => ({ path: "/repair-bench/" + item.slug, changeFrequency: "monthly" as const, priority: 0.75 })),
   { path: "/training", changeFrequency: "monthly", priority: 0.85 },
   { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },
   ...Object.keys(PRINT_CATEGORIES).map(slug => ({ path: "/3d-printing/" + slug, changeFrequency: "monthly" as const, priority: 0.7 })),

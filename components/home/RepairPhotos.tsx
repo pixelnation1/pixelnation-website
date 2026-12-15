@@ -14,7 +14,7 @@ export function RepairPhotos() {
         <p className="text-xs font-bold uppercase tracking-widest text-accent-secondary">From our repair bench</p>
         <h2 id="bench-title" className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">A PS5 with no picture</h2>
         <p className="mt-4 leading-relaxed text-muted">This PlayStation 5 came in with a damaged HDMI port. We removed the old connector, prepared the pads on the board and soldered a new port in place.</p>
-        <Link href={PS5_HDMI_PATH} className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">See PS5 HDMI repair details →</Link>
+        <div className="mt-3 flex flex-wrap gap-x-5"><Link href={PS5_HDMI_PATH} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">See PS5 HDMI repair details →</Link><Link href="/repair-bench" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Explore repair breakdowns →</Link></div>
       </div>
       <div>
         <div role="group" aria-label="Select repair photo" className="mb-3 flex gap-1 rounded-xl bg-card p-1">
