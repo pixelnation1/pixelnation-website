@@ -69,6 +69,7 @@ export default function RepairPartnersPage() {
           </div>
         </div>
       </section>
+      <section className="mx-auto max-w-6xl px-4 py-7"><h2 className="text-xl font-bold">Grow your in-house capabilities</h2><p className="mt-2 text-sm text-muted">Explore our equipment guides and training before investing in an advanced board repair bench.</p><div className="mt-3 flex flex-wrap gap-x-5 text-sm font-semibold text-accent"><Link href="/technician-resources" className="inline-flex min-h-11 items-center underline">Technician resources</Link><Link href="/training-courses" className="inline-flex min-h-11 items-center underline">Hands-on courses</Link></div></section>
       <section aria-labelledby="partner-faq" className="border-t border-card-border bg-card">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
           <h2 id="partner-faq" className="text-2xl font-bold">Repair partner questions</h2>

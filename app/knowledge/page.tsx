@@ -117,6 +117,7 @@ export default function KnowledgeHubPage() {
         </div>
       </Section>
 
+      <Section title="For repair technicians" alt><p className="max-w-3xl text-muted">Planning a repair workstation? Explore tool selection, microsoldering equipment, diagnostic gear and a free printable checklist.</p><div className="cta-group mt-4"><Button href="/technician-resources">Technician resource center</Button></div></Section>
       <Section title="Popular articles">
         <div className="grid gap-5 sm:grid-cols-2">
           {popular.map((article) => (

@@ -40,7 +40,7 @@ export default function RepairBenchPage() {
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:py-12">
         <div><h2 className="text-xl font-bold">Need help with your device?</h2><p className="mt-2 text-sm text-muted">Get a quote for local or nationwide repair.</p><Link href="/start-repair" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline">Request a repair →</Link></div>
         <div><h2 className="text-xl font-bold">Run a repair shop?</h2><p className="mt-2 text-sm text-muted">Send specialty jobs to PixelNation’s Kansas bench.</p><Link href="/repair-partners" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline">Repair shop partnerships →</Link></div>
-        <div><h2 className="text-xl font-bold">Want to learn board repair?</h2><p className="mt-2 text-sm text-muted">Explore our hands-on technician training.</p><Link href="/training-courses" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline">View training dates →</Link></div>
+        <div><h2 className="text-xl font-bold">Want to learn board repair?</h2><p className="mt-2 text-sm text-muted">Explore our hands-on technician training.</p><Link href="/training-courses" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline">View training dates →</Link><Link href="/technician-resources" className="inline-flex min-h-11 items-center font-semibold text-accent underline">Explore technician tools →</Link></div>
       </div>
     </section>
   </article>;
