@@ -30,7 +30,7 @@ export function getRepairRequest(repair: string | string[] | undefined) {
 export function repairRequestHref(repair?: string, mailIn = false) {
   const query = new URLSearchParams();
   if (getRepairRequest(repair) && repair) query.set("repair", repair);
-  if (mailIn) query.set("intake", "mail-in");
   const params = query.toString();
+  if (mailIn) return `/mail-in-repair${params ? `?${params}` : ""}#mail-in-request`;
   return `/contact${params ? `?${params}` : ""}#contact-form`;
 }

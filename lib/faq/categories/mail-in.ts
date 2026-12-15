@@ -6,7 +6,7 @@ export const MAIL_IN_REPAIR_FAQS: readonly EnrichedFaqItem[] = [
     question: "Do you accept mail-in repairs nationwide?",
     answer:
       "Yes. Customers across the U.S. ship devices to our Emporia, Kansas repair bench with tracking and status updates through diagnostics and return shipping.",
-    links: [{ label: "Start mail-in repair", href: "/contact" }],
+    links: [{ label: "Start mail-in repair", href: "/mail-in-repair" }],
   },
   {
     question: "How do I pack a device for mail-in repair?",

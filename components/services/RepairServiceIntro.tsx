@@ -20,6 +20,7 @@ export function RepairServiceIntro({ category }: { category: keyof typeof REPAIR
           <div className="cta-group mt-5">
             <Button href={repairRequestHref(category)}>Request a Repair</Button>
             <Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button>
+            {category !== "appliance-repair" && <Button href={repairRequestHref(category, true)} variant="secondary">Mail in your device</Button>}
           </div>
           <RepairStatusLink />
           <nav aria-label="Common repair questions" className="mt-3 flex flex-wrap gap-x-5">

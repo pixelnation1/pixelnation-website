@@ -10,6 +10,7 @@ const footerGroups = [
       { label: "Repair services", href: "/repairs" },
       { label: "Board repair", href: "/board-repair" },
       { label: "Data recovery", href: "/data-recovery" },
+      { label: "Nationwide mail-in repair", href: "/mail-in-repair" },
       { label: "3D printing & custom orders", href: "/3d-printing" },
       { label: "Local card preorders", href: "/tcg" },
     ],
@@ -19,6 +20,7 @@ const footerGroups = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Training", href: "/training" },
+      { label: "For repair shops", href: "/repair-partners" },
       { label: "Software & Websites", href: "/software-development" },
     ],
   },

@@ -54,6 +54,8 @@ export function HeroSection() {
           <nav aria-label="More repair options" className="mt-4 flex flex-wrap justify-center gap-x-6 text-sm font-medium text-accent underline underline-offset-4">
             <Link className="py-3" href={BOOK_REPAIR_HREF}>Other device or issue</Link>
             <Link className="py-3" href="/repairs">All repair services</Link>
+            <Link className="py-3" href="/mail-in-repair">Nationwide mail-in repair</Link>
+            <Link className="py-3" href="/repair-partners">For repair shops</Link>
             <Link className="py-3" href="#visit">Hours &amp; directions</Link>
             <a className="py-3" href="#track-repair">Track a repair</a>
             <Link className="py-3" href="#reviews">Customer reviews</Link>
