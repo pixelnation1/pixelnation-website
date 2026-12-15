@@ -51,6 +51,7 @@ export default function TechnicianResourcesPage() {
         </Link>
       </div>
     </section>
+    <section className="mx-auto max-w-6xl px-4 pt-8"><div className="rounded-2xl border border-accent-secondary/40 bg-accent-secondary-muted p-5 sm:p-7"><h2 className="text-2xl font-bold">PixelNation TechLab</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">Want continuing education beyond the free resource center? Explore our planned $19.99/month learning membership and join the free early-access list.</p><div className="cta-group mt-5"><Button href="/techlab">Explore TechLab</Button><Button href="/techlab/sample" variant="outline">Try a sample worksheet</Button></div></div></section>
     <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:py-14 lg:grid-cols-[1.4fr_1fr]">
       <div>
         <h2 className="text-2xl font-bold">Equipment is only half of the equation.</h2>

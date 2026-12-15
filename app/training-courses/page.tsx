@@ -83,6 +83,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
         <p className="mt-4 text-sm text-muted">Planning a bench of your own? <Link href="/technician-resources" className="font-semibold text-accent underline">Explore our equipment guides and free bench checklist</Link>.</p>
       </Section>
 
+      <Section id="continuing-education" title="Continuing learning after class" alt><p className="max-w-3xl text-sm text-muted">Explore PixelNation TechLab, a planned $19.99/month membership for repair technicians. Joining the early-access list is free and separate from course enrollment.</p><div className="cta-group mt-4"><Button href="/techlab" variant="secondary">Explore TechLab</Button></div></Section>
       <Section id="enrollment" title="Request your seat" subtitle="Choose a course and payment preference. We will confirm space and email your Square invoice." className="scroll-mt-24">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           <TrainingEnrollmentForm key={initialSession ?? "new"} today={today} initialSession={initialSession} preview={process.env.VERCEL_ENV === "preview"} />
