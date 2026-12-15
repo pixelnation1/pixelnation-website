@@ -83,7 +83,7 @@ export function options(
         label: "Recover photos or files",
         price: 500,
         from: true,
-        note: "Storage costs extra",
+        note: "Standard rate for eligible recoveries; storage extra. Complex cases quoted separately.",
       },
     ];
   if (category === "computer-repair")

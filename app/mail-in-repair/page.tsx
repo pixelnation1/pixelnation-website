@@ -24,7 +24,8 @@ const repairs = [
 
 export default async function MailInRepairPage({ searchParams }: { searchParams: Promise<{ repair?: string | string[]; sender?: string | string[] }> }) {
   const query = await searchParams;
-  const service = getRepairRequest(query.repair)?.inquiry;
+  const request = getRepairRequest(query.repair);
+  const service = request?.inquiry;
   const initialService = service && MAIL_IN_SERVICES.some(item => item === service) ? service : undefined;
   const initialShop = query.sender === "shop";
   return (
@@ -49,7 +50,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
             <Image src={"/images/repair-photos/" + repair.image + ".webp"} alt="" width={400} height={240} sizes="(min-width: 1024px) 270px, 48vw" className="aspect-[1.65] w-full object-cover"/>
             <div className="p-3 sm:p-4"><h3 className="font-bold">{repair.title}</h3><p className="mt-1 text-sm text-muted">{repair.detail}</p><span className="mt-3 inline-block text-sm font-semibold text-accent group-hover:underline">Request a quote →</span></div>
           </Link>)}</div>
-          <p className="mt-4 text-sm text-muted">Not sure if your device is eligible? Select “Not sure which repair” in the form. Contact us before sending loose boards, oversized equipment or battery-damaged devices.</p>
+          <p className="mt-4 text-sm text-muted">Not sure if your device is eligible? Select “Not sure which repair” in the form. If recovering files is the priority, visit our <Link href="/data-recovery" className="text-accent underline">data recovery center</Link> for specific options. Contact us before sending loose boards, oversized equipment or battery-damaged devices.</p>
         </div>
       </section>
       <section id="mail-in-request" aria-labelledby="mail-in-heading" className="scroll-mt-24">
@@ -77,7 +78,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           <div className="min-w-0 rounded-2xl border border-card-border bg-card p-5 sm:p-7">
             <h2 id="mail-in-heading" className="text-2xl font-bold">Request a mail-in repair</h2>
             <p className="mb-6 mt-2 text-sm leading-relaxed text-muted">You’re requesting an assessment, not purchasing a repair or a shipping label. We’ll review your request and respond during shop hours.</p>
-            <NationwideRequestForm key={String(initialService) + ":" + initialShop} mode="mail-in" initialService={initialService} initialShop={initialShop} preview={process.env.VERCEL_ENV !== "production"}/>
+            <NationwideRequestForm key={String(initialService) + ":" + String(query.repair) + ":" + initialShop} mode="mail-in" initialService={initialService} initialRequestCode={request && typeof query.repair === "string" ? query.repair : undefined} initialShop={initialShop} preview={process.env.VERCEL_ENV !== "production"}/>
           </div>
         </div>
       </section>

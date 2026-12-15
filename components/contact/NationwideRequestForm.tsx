@@ -4,16 +4,20 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { BATTERY_CONDITIONS, MAIL_IN_SENDERS, MAIL_IN_SERVICES, PARTNER_INTERESTS, PARTNER_VOLUME } from "@/lib/nationwide-repair";
 import { SITE } from "@/lib/site";
+import { getRepairRequest } from "@/lib/repair-request";
 
 const field = "min-h-11 w-full rounded-lg border border-card-border bg-background px-4 py-2.5 text-base text-foreground focus:border-accent-secondary focus:outline-none focus:ring-1 focus:ring-accent-secondary/40";
 const label = "mb-1.5 block text-sm font-semibold";
 
-function SelectField({ id, title, options, initial = "" }: { id: string; title: string; options: readonly string[]; initial?: string }) {
-  return <div><label htmlFor={id} className={label}>{title}</label><select name={id} id={id} required defaultValue={initial} className={field}><option value="">Choose an option</option>{options.map(option => <option key={option}>{option}</option>)}</select></div>;
+function SelectField({ id, title, options, initial = "", onChange }: { id: string; title: string; options: readonly string[]; initial?: string; onChange?: (value: string) => void }) {
+  return <div><label htmlFor={id} className={label}>{title}</label><select name={id} id={id} required defaultValue={initial} onChange={event => onChange?.(event.target.value)} className={field}><option value="">Choose an option</option>{options.map(option => <option key={option}>{option}</option>)}</select></div>;
 }
 
-export function NationwideRequestForm({ mode, preview, initialService, initialShop }: { mode: "partner" | "mail-in"; preview: boolean; initialService?: string; initialShop?: boolean }) {
+export function NationwideRequestForm({ mode, preview, initialService, initialShop, initialRequestCode }: { mode: "partner" | "mail-in"; preview: boolean; initialService?: string; initialShop?: boolean; initialRequestCode?: string }) {
   const partner = mode === "partner";
+  const [service, setService] = useState(initialService ?? "");
+  const requested = getRepairRequest(initialRequestCode);
+  const recovery = service === "Data Recovery";
   const [sender, setSender] = useState<string>(initialShop ? MAIL_IN_SENDERS[1] : MAIL_IN_SENDERS[0]);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
@@ -32,7 +36,7 @@ export function NationwideRequestForm({ mode, preview, initialService, initialSh
       partnerApplication: { shop: get("shop"), location: get("location"), website: get("website"), volume: get("volume"), interest: get("interest"), notes: get("notes"), confirmed },
     } : {
       ...contact, service: get("repairService"), description: "Nationwide mail-in request",
-      mailInRequest: { repairService: get("repairService"), sender, shop: get("shop"), reference: get("reference"), model: get("model"), zip: get("zip"), battery: get("battery"), symptoms: get("symptoms"), confirmed },
+      mailInRequest: { repairService: get("repairService"), requestCode: initialRequestCode, sender, shop: get("shop"), reference: get("reference"), model: get("model"), zip: get("zip"), battery: get("battery"), symptoms: get("symptoms"), confirmed },
     };
     const fields = JSON.stringify(payload);
     if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
@@ -56,7 +60,8 @@ export function NationwideRequestForm({ mode, preview, initialService, initialSh
       <fieldset disabled={sending || preview} className="space-y-5 disabled:opacity-75">
         {!partner && <>
           <div><label htmlFor="sender" className={label}>Who is sending the device?</label><select id="sender" value={sender} onChange={event => setSender(event.target.value)} className={field}>{MAIL_IN_SENDERS.map(option => <option key={option}>{option}</option>)}</select></div>
-          <SelectField id="repairService" title="Repair type" options={MAIL_IN_SERVICES} initial={initialService}/>
+          <SelectField id="repairService" title="Repair type" options={MAIL_IN_SERVICES} initial={initialService} onChange={setService}/>
+          {requested && requested.inquiry === service && <p className="rounded-lg border border-card-border bg-background p-3 text-sm">Requested service: <strong>{requested.label}</strong></p>}
         </>}
         {(partner || sender === MAIL_IN_SENDERS[1]) && <div><label htmlFor="shop" className={label}>Business / repair shop name</label><input id="shop" name="shop" required maxLength={160} autoComplete="organization" className={field}/></div>}
         {partner ? <>
@@ -73,7 +78,7 @@ export function NationwideRequestForm({ mode, preview, initialService, initialSh
           </div>
           <SelectField id="battery" title="Battery condition" options={BATTERY_CONDITIONS}/>
           {sender === MAIL_IN_SENDERS[1] && <div><label htmlFor="reference" className={label}>Your shop ticket reference (optional)</label><input id="reference" name="reference" maxLength={100} className={field}/></div>}
-          <div><label htmlFor="symptoms" className={label}>What happened and what do you need fixed?</label><textarea id="symptoms" name="symptoms" required minLength={10} maxLength={2400} rows={4} placeholder="Describe symptoms, damage, previous repair attempts and whether recovering data is the priority." className={field}/></div>
+          <div><label htmlFor="symptoms" className={label}>{recovery ? "What happened and what files do you need recovered?" : "What happened and what do you need fixed?"}</label><textarea id="symptoms" name="symptoms" required minLength={10} maxLength={2400} rows={4} placeholder={recovery ? "Describe the model, symptoms, any backup and file types you need. Do not include passwords or private files." : "Describe symptoms, damage, previous repair attempts and whether recovering data is the priority."} className={field}/></div>
         </>}
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label htmlFor="name" className={label}>Contact name</label><input id="name" name="name" autoComplete="name" required maxLength={120} className={field}/></div>

@@ -48,8 +48,10 @@ export const REPAIR_CATEGORIES = {
     image: "/images/repair-photos/hard-drive-components.webp",
     imageAlt: "Hard drive with its platters exposed",
     links: [
-      { label: "Photos on a dead phone", href: "/data-recovery#phone-recovery" },
-      { label: "Drive won’t open", href: "/data-recovery#drive-recovery" },
+      { label: "iPhone data recovery", href: "/data-recovery/iphone" },
+      { label: "Android data recovery", href: "/data-recovery/android" },
+      { label: "Hard drive recovery", href: "/data-recovery/hard-drive" },
+      { label: "SSD recovery", href: "/data-recovery/ssd" },
     ],
   },
   "board-repair": {

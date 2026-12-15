@@ -16,6 +16,13 @@ const repairRequests = {
   "computer-repair": { label: "Computer repair", inquiry: "Computer Repair", device: "" },
   "appliance-repair": { label: "Appliance repair", inquiry: "Appliance Repair", device: "" },
   "data-recovery": { label: "Data recovery", inquiry: "Data Recovery", device: "" },
+  "iphone-data-recovery": { label: "iPhone data recovery", inquiry: "Data Recovery", device: "" },
+  "android-data-recovery": { label: "Samsung & Android data recovery", inquiry: "Data Recovery", device: "" },
+  "tablet-data-recovery": { label: "iPad & tablet data recovery", inquiry: "Data Recovery", device: "" },
+  "hard-drive-data-recovery": { label: "Hard drive & external drive data recovery", inquiry: "Data Recovery", device: "" },
+  "ssd-data-recovery": { label: "SSD & solid-state drive data recovery", inquiry: "Data Recovery", device: "" },
+  "usb-sd-data-recovery": { label: "USB flash drive & memory card data recovery", inquiry: "Data Recovery", device: "" },
+  "severe-damage-data-recovery": { label: "Liquid-damaged & dead device data recovery", inquiry: "Data Recovery", device: "" },
   "board-repair": { label: "Board repair", inquiry: "Board Repair", device: "" },
   microsoldering: { label: "Microsoldering", inquiry: "Board Repair", device: "" },
 } satisfies Record<string, { label: string; inquiry: RepairInquiry; device: string }>;

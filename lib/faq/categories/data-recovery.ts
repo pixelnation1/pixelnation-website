@@ -1,4 +1,5 @@
 import type { EnrichedFaqItem } from "@/lib/faq/types";
+import { RECOVERY_PRICE } from "@/lib/data-recovery-center";
 
 export const DATA_RECOVERY_FAQS: readonly EnrichedFaqItem[] = [
   {
@@ -15,8 +16,8 @@ export const DATA_RECOVERY_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "How much does data recovery cost?",
     answer:
-      "Cost depends on device type, damage, and whether board repair is required first. We quote after inspection—no work proceeds without your approval.",
-    links: [{ label: "Request data recovery", href: "/contact" }],
+      RECOVERY_PRICE.faq,
+    links: [{ label: "Request data recovery", href: "/data-recovery" }],
   },
   {
     question: "Do you recover files from SSDs and hard drives?",
@@ -37,7 +38,7 @@ export const DATA_RECOVERY_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "Can water-damaged phones still yield photos?",
     answer:
-      "Often, if storage was not shorted for long. Quick power-off helps. We clean corrosion and repair rails before attempting extraction.",
+      "Sometimes. The condition of the original storage, board, security hardware and available credentials determines what is feasible. Stop charging a wet device and request an evaluation.",
     links: [{ label: "Liquid damage repair", href: "/services/liquid-damage-repair" }],
   },
 ];
