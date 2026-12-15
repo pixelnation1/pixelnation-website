@@ -27,7 +27,7 @@ export const TRAINING_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "How do I enroll in a PixelNation course?",
     answer:
-      "Contact us for current schedules, pricing, and seat availability. We keep class sizes small for hands-on time.",
-    links: [{ label: "Contact enrollment", href: "/contact" }],
+      "Select a scheduled class, choose a deposit or full tuition, and request enrollment online. PixelNation confirms space and sends a Square invoice. Public groups are limited to six students.",
+    links: [{ label: "Request enrollment", href: "/training-courses#enrollment" }],
   },
 ];
