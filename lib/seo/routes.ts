@@ -45,6 +45,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/portfolio", changeFrequency: "monthly", priority: 0.87 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/why-choose-pixelnation", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/repair-standards", changeFrequency: "monthly", priority: 0.75 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.4 },

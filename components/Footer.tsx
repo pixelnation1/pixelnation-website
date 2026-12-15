@@ -20,6 +20,8 @@ const footerGroups = [
     title: "PixelNation",
     links: [
       { label: "About Us", href: "/about" },
+      { label: "Why choose PixelNation?", href: "/why-choose-pixelnation" },
+      { label: "Repair standards & warranty", href: "/repair-standards" },
       { label: "Training", href: "/training" },
       { label: "For repair shops", href: "/repair-partners" },
       { label: "Software & Websites", href: "/software-development" },
