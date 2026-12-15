@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { REPAIR_TRACK_INSTRUCTOR } from "@/lib/training-courses-page";
 
 export function RepairTrackInstructor() {
@@ -15,6 +16,7 @@ export function RepairTrackInstructor() {
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted">{REPAIR_TRACK_INSTRUCTOR.disclaimer}</p>
+      <Link href="/about#founder" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">More about Nathan and PixelNation</Link>
     </article>
   );
 }

@@ -53,7 +53,7 @@ export const REPAIR_TRACK_INSTRUCTOR = {
   eyebrow: "About Your Instructor",
   name: "Nathan Jobe",
   paragraphs: [
-    "Nathan Jobe has extensive hands-on experience in electronics repair, microsoldering, and board-level diagnostics.",
+    "Nathan Jobe is the founder of PixelNation and brings 20+ years of experience across repair and technical service, including electronics repair, microsoldering, and board-level diagnostics.",
     "His professional training includes hands-on microsoldering instruction with Jessa Jones of iPad Rehab and board-level MacBook repair training with Louis Rossmann.",
     "Since that training, Nathan has spent years applying board-level diagnostic and microsoldering techniques to real customer devices including smartphones, tablets, laptops, game consoles, liquid-damaged electronics, and component-level board failures.",
   ],

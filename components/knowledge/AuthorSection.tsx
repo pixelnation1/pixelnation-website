@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/site";
 
@@ -31,7 +32,7 @@ export function AuthorSection({
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-foreground">{authorName}</p>
         <p className="text-xs text-muted">
-          {SITE.name} · {SITE.address.region}
+          <Link href="/about" className="text-accent underline underline-offset-4">{SITE.name}</Link> · {SITE.address.region}
         </p>
       </div>
       <div className="flex flex-wrap gap-3 text-xs text-muted">

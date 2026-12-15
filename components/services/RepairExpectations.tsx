@@ -25,7 +25,8 @@ export function RepairExpectations() {
           Visit us at {SITE.address.streetLine1}, {SITE.address.cityStateZip}. For mail-in service,
           appliances, or larger equipment, <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">call {SITE.phone}</a> first
           to confirm we can accept your item and get intake or packing instructions.
-          See <Link href="/contact" className="font-medium text-accent-secondary hover:underline">store hours and directions</Link>.
+          See <Link href="/contact" className="font-medium text-accent-secondary hover:underline">store hours and directions</Link>.{" "}
+          Review our <Link href="/repair-standards" className="font-medium text-accent-secondary hover:underline">repair standards and warranty guide</Link>.
         </p>
       </details>
     </section>

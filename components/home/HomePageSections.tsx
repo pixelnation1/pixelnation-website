@@ -63,6 +63,19 @@ export function HeroSection() {
         </div>
       </section>
       <RepairPromises />
+      <section aria-label="About our repair experience" className="border-b border-card-border">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-5">
+          <div>
+            <h2 className="font-bold">20+ years of repair and technical service experience</h2>
+            <p className="mt-1 text-sm text-muted">Independent shop. Hands-on board-level expertise. Founder-led training.</p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 text-sm font-semibold text-accent">
+            <Link href="/about#founder" className="inline-flex min-h-11 items-center underline underline-offset-4">Meet our founder</Link>
+            <Link href="/why-choose-pixelnation" className="inline-flex min-h-11 items-center underline underline-offset-4">Why choose us?</Link>
+            <Link href="/repair-standards" className="inline-flex min-h-11 items-center underline underline-offset-4">Repair &amp; warranty standards</Link>
+          </div>
+        </div>
+      </section>
       <RepairPhotos />
       <TestimonialsSection />
       <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-24 border-b border-white/15">
