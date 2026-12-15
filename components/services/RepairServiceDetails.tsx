@@ -76,7 +76,8 @@ export function RepairServiceDetails({ category, questions, children }: Props) {
         <div className="cta-group mt-5">
           <Button href={repairRequestHref(category)}>Request a Repair</Button>
           <Button href={SITE.maps.directionsUrl} variant="secondary">Get directions</Button>
-          <Link className="inline-flex min-h-11 items-center justify-center text-sm text-accent underline" href={repairRequestHref(category, true)}>Mail-in request</Link>
+          {category !== "appliance-repair" && <Link className="inline-flex min-h-11 items-center justify-center text-sm text-accent underline" href={repairRequestHref(category, true)}>Mail-in request</Link>}
+          {(category === "board-repair" || category === "data-recovery" || category === "console-repair") && <Link className="inline-flex min-h-11 items-center justify-center text-sm text-accent underline" href="/repair-partners">For repair shops</Link>}
         </div>
       </div>
     </>

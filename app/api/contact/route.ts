@@ -1,4 +1,5 @@
 import { syncRepair } from "@/lib/repairforge";
+import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
 import { enrollmentSummary } from "@/lib/training-program";
 import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
 import { FORM_SERVICE_OPTIONS, PREFERRED_CONTACT_OPTIONS, isRepairInquiry } from "@/lib/contact-page";
@@ -13,6 +14,8 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  partnerApplication?: unknown;
+  mailInRequest?: unknown;
   trainingEnrollment?: { sessionId?: unknown; paymentOption?: unknown; notes?: unknown };
   investigatorEnrollment?: InvestigatorRequest;
   name: string;
@@ -58,7 +61,7 @@ function getClientIp(request: Request): string | null {
   return request.headers.get("x-real-ip");
 }
 
-function formatNotification(data: StoredContactSubmission, ref: string) {
+function formatNotification(data: StoredContactSubmission, ref: string, partner = false) {
   const repair = isRepairInquiry(data.service);
   const lines = data.description.split(/\r?\n/);
   // The booking form appends these fields after the customer's own notes.
@@ -77,7 +80,7 @@ function formatNotification(data: StoredContactSubmission, ref: string) {
   const summary = device && device !== service ? device + " — " + service : service;
   const clean = (value: string, max: number) =>
     value.replace(/\s+/g, " ").trim().slice(0, max);
-  const subject = clean(summary, 100) + " | " + clean(data.name, 60);
+  const subject = (partner ? "Repair shop partner application" : (intake === "Mail-in" ? "Mail-in · " : "") + clean(summary, 100)) + " | " + clean(data.name, 60);
   const digits = data.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
   const phone = digits.length === 10
     ? digits.replace(/^(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3")
@@ -146,7 +149,29 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  if (body.investigatorEnrollment !== undefined && body.trainingEnrollment !== undefined) return Response.json({ error: "Select only one training enrollment type." }, { status: 400 });
+  const specialized = [body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
+  if (specialized.length > 1) return Response.json({ error: "Select only one request type." }, { status: 400 });
+
+  if (body.partnerApplication !== undefined || body.mailInRequest !== undefined) {
+    if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live requests are disabled outside production." }, { status: 403 });
+    if (typeof body.email !== "string" || body.email.length > 254) return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
+    if (body.partnerApplication !== undefined) {
+      const summary = partnerSummary(body.partnerApplication);
+      if (!summary) return Response.json({ error: "Please complete the business details and confirm your application." }, { status: 400 });
+      body.service = "General Question";
+      body.description = summary;
+      body.deviceType = "";
+    } else {
+      const summary = mailInSummary(body.mailInRequest);
+      if (!summary) return Response.json({ error: "Please complete the device, shipping ZIP, symptoms and authorization details." }, { status: 400 });
+      body.service = summary.service;
+      body.description = summary.description;
+      body.deviceType = summary.model;
+    }
+    body.preferredContact = "Email";
+    body.smsConsent = false;
+    body.smsConsentSource = body.partnerApplication !== undefined ? "PixelNation repair partner application" : "PixelNation mail-in request";
+  }
 
   if (body.investigatorEnrollment !== undefined) {
     if (process.env.VERCEL_ENV === "preview") return Response.json({ error: "Enrollment requests are disabled in previews." }, { status: 403 });
@@ -262,7 +287,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid inquiry reference. Reload the form and retry." }, { status: 400 });
   }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
-  const { subject, text: notification } = formatNotification(payload, ref);
+  const { subject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
@@ -285,7 +310,7 @@ export async function POST(request: Request) {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
-        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.investigatorEnrollment !== undefined ? undefined : await draftReply(payload) })
+        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
     });
     if (!stored.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });

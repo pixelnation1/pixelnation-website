@@ -49,7 +49,7 @@ export default async function ContactPage({ searchParams }: {
             <span className="text-foreground">Contact</span>
           </nav>
           <h1 id="contact-heading" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            {booking ? "Request a repair in Emporia" : "Contact PixelNation"}
+            {mailIn ? "Request a mail-in repair" : booking ? "Request a repair in Emporia" : "Contact PixelNation"}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             {booking
@@ -173,8 +173,7 @@ export default async function ContactPage({ searchParams }: {
               <Button href={GOOGLE_MAPS_LINK} variant="secondary" external>Get Directions</Button>
             </div>
             <p className="mt-6 border-t border-card-border pt-5 text-sm leading-relaxed text-muted">
-              Need mail-in repair? Contact us before shipping so we can confirm your device
-              fits our services and share packing instructions.
+              Not local? Visit our <Link href="/mail-in-repair" className="font-medium text-accent underline">nationwide mail-in repair center</Link> for packing guidance and repair requests. Repair businesses can <Link href="/repair-partners" className="font-medium text-accent underline">apply for a partnership</Link>.
             </p>
           </aside>
         </div>

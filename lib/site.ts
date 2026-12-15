@@ -60,6 +60,8 @@ export const XBOX_REPAIR_PATH = "/locations/emporia/xbox-repair";
 
 export const REPAIRS_DROPDOWN_LINKS = [
   { label: "All repair services", href: "/repairs" },
+  { label: "Nationwide Mail-In Repair", href: "/mail-in-repair" },
+  { label: "For Repair Shops", href: "/repair-partners" },
   { label: "PS5 HDMI Port Repair", href: PS5_HDMI_PATH },
   { label: "Xbox Series X/S Repair", href: XBOX_REPAIR_PATH },
   { label: "Phone Repair", href: "/phone-repair" },
@@ -97,6 +99,8 @@ export const FOOTER_SERVICE_LINKS = [
 
 const REPAIR_ACTIVE_PATHS = [
   "/repairs",
+  "/mail-in-repair",
+  "/repair-partners",
   "/locations",
   "/services",
   "/phone-repair",
