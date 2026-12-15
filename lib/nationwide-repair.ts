@@ -1,4 +1,5 @@
 import { REPAIR_SERVICE_OPTIONS } from "@/lib/contact-page";
+import { getRepairRequest } from "@/lib/repair-request";
 
 export const MAIL_IN_SERVICES = REPAIR_SERVICE_OPTIONS.filter(service => service !== "Appliance Repair");
 export const PARTNER_VOLUME = ["Occasional / as needed", "1–5 jobs per month", "6–15 jobs per month", "16+ jobs per month", "Not sure yet"] as const;
@@ -50,6 +51,7 @@ export function mailInSummary(input: unknown) {
   const battery = choice(data.battery, BATTERY_CONDITIONS);
   const symptoms = field(data.symptoms, 2400, 10, true);
   const reference = field(data.reference, 100, 0);
+  const requested = typeof data.requestCode === "string" ? getRepairRequest(data.requestCode) : undefined;
   if (!service || !sender || shop === null || (sender === "Repair shop / business" && !shop) || !model || !zip || !/^\d{5}$/.test(zip) || !battery || !symptoms || reference === null) return null;
   return {
     service, model,
@@ -61,6 +63,7 @@ export function mailInSummary(input: unknown) {
       "Battery condition: " + battery,
       "Symptoms / requested outcome: " + symptoms,
       "Sender confirmed authority to request service and will wait for shipping instructions.",
+      ...(requested && requested.inquiry === service ? ["Requested repair: " + requested.label] : []),
       "Intake preference: Mail-in",
     ].join("\n"),
   };

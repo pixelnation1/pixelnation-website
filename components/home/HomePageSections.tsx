@@ -25,8 +25,8 @@ export function HeroSection() {
             {repairGroups.map(({ title, service, image, symptom }) => (
               <div key={service} className="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-card shadow-md hover:border-accent-secondary">
                 <a
-                  href={`/start-repair?category=${service}`}
-                  aria-label={`${title} — Start repair`}
+                  href={service === "data-recovery" ? "/data-recovery" : `/start-repair?category=${service}`}
+                  aria-label={service === "data-recovery" ? "Data recovery center" : `${title} — Start repair`}
                   className="group flex-1 focus-visible:outline-offset-[-3px]"
                 >
                   <Image
@@ -41,12 +41,12 @@ export function HeroSection() {
                     <h2 className="text-base font-bold tracking-tight sm:text-xl">{title}</h2>
                     <p className="mt-1 hidden text-sm text-muted sm:block">{symptom}</p>
                     <span className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent group-hover:underline">
-                      Start repair <span aria-hidden="true">→</span>
+                      {service === "data-recovery" ? "Recovery options" : "Start repair"} <span aria-hidden="true">→</span>
                     </span>
                   </div>
                 </a>
-                <Link href={`/${service}`} className="mx-3 flex min-h-11 items-center border-t border-white/15 text-sm text-muted hover:underline sm:mx-5" aria-label={`${title} service details`}>
-                  Service details
+                <Link href={service === "data-recovery" ? repairRequestHref("data-recovery") : `/${service}`} className="mx-3 flex min-h-11 items-center border-t border-white/15 text-sm text-muted hover:underline sm:mx-5" aria-label={service === "data-recovery" ? "Request data recovery" : `${title} service details`}>
+                  {service === "data-recovery" ? "Request recovery" : "Service details"}
                 </Link>
               </div>
             ))}

@@ -1,5 +1,6 @@
 import { guides } from "@/lib/repair-guides";
 import { BENCH_BREAKDOWNS } from "@/lib/repair-bench";
+import { RECOVERY_CATEGORIES } from "@/lib/data-recovery-center";
 import { PRINT_CATEGORIES } from "@/lib/printing";
 import { BLOG_POSTS } from "@/lib/seo/blog";
 import { KNOWLEDGE_CATEGORIES } from "@/lib/knowledge/categories";
@@ -26,6 +27,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/appliance-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/console-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/data-recovery", changeFrequency: "monthly", priority: 0.9 },
+  ...RECOVERY_CATEGORIES.map(item => ({ path: "/data-recovery/" + item.slug, changeFrequency: "monthly" as const, priority: 0.85 })),
   { path: "/board-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/mail-in-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/repair-partners", changeFrequency: "monthly", priority: 0.9 },

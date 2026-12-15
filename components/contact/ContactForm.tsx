@@ -225,7 +225,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
       <div>
         <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-          {optionalNotes ? "Additional notes (optional)" : isRepair ? "Description of the problem" : "Your message"} {!optionalNotes && <span className="text-accent">*</span>}
+          {form.service === "Data Recovery" ? "What happened and what files do you need recovered?" : optionalNotes ? "Additional notes (optional)" : isRepair ? "Description of the problem" : "Your message"} {!optionalNotes && <span className="text-accent">*</span>}
         </label>
         <textarea
           id="contact-description"
@@ -233,13 +233,14 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
           required={!optionalNotes}
           minLength={optionalNotes ? undefined : 10}
           rows={selection ? 2 : 5}
-          placeholder={isRepair
+          placeholder={form.service === "Data Recovery" ? "Describe the device model, symptoms, previous repairs, whether a backup exists, and file types you need." : isRepair
             ? "Describe symptoms, damage, and what you need recovered or repaired."
             : "Tell us what you need help with."}
           value={form.description}
           onChange={(e) => updateField("description", e.target.value)}
           className={`${fieldClass} resize-y ${selection ? "min-h-16" : "min-h-[120px]"}`}
         />
+        {form.service === "Data Recovery" && <p className="mt-2 text-xs text-muted">Do not enter passwords, passcodes, private files or sensitive information. Only request service for a device you own or are authorized to manage.</p>}
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">

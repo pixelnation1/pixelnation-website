@@ -1,8 +1,8 @@
 export const DATA_RECOVERY_METADATA = {
   title:
-    "Data Recovery in Emporia, KS | Hard Drive, SSD, Phone & Device Recovery | PixelNation",
+    "Nationwide Data Recovery | iPhone, Android, HDD & SSD | PixelNation Emporia KS",
   description:
-    "Professional data recovery in Emporia, KS for phones, computers, hard drives, SSDs, USB drives, and SD cards. Recover photos, documents, and critical files.",
+    "Request data recovery in Emporia, Kansas or nationwide by mail. iPhone, Android, tablets, hard drives, SSDs, USB and SD cards. $500 plus storage for eligible recoveries; complex cases quoted separately.",
   path: "/data-recovery",
   canonical: "https://www.pixelnation.co/data-recovery",
 } as const;
@@ -14,7 +14,7 @@ export const HERO_BULLETS = [
   "Hard drive and SSD recovery",
   "USB and SD card recovery",
   "External drive recovery",
-  "RAID and NAS recovery",
+  "RAID and NAS evaluation inquiries",
   "Board-level recovery for damaged devices",
 ] as const;
 
@@ -169,7 +169,7 @@ export const AEO_ANSWERS = [
   {
     question: "What devices does PixelNation recover data from in Emporia, Kansas?",
     answer:
-      "PixelNation recovers data from phones, computers, hard drives, SSDs, USB drives, SD cards, RAID systems, and other storage devices in Emporia, Kansas.",
+      "PixelNation evaluates data recovery from phones, computers, hard drives, SSDs, USB drives, SD cards and other eligible devices in Emporia, Kansas. Ask us about RAID and NAS evaluation or specialist referral.",
   },
   {
     question: "Can PixelNation recover photos from a phone that will not turn on?",
