@@ -13,7 +13,7 @@ export function TrainingCoursesStructuredData() {
       courses={ALL_COURSES.map((course) => ({
         name: `${course.track}: ${course.name}`,
         description: course.summary,
-        path: "/training-courses",
+        path: course.restricted ? "/law-enforcement-training" : "/training-courses",
         price: String(course.price),
       }))}
       includeLocalBusiness={false}

@@ -3,13 +3,12 @@ import Link from "next/link";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 import { TrainingPageFaq } from "@/components/faq/RepairPageFaq";
 import { TrainingCoursesStructuredData } from "@/components/services/TrainingCoursesStructuredData";
-import { CoursePricingCard } from "@/components/training/CoursePricingCard";
 import { RepairTrackInstructor } from "@/components/training/RepairTrackInstructor";
 import { RepairTrackPolicies } from "@/components/training/RepairTrackPolicies";
 import { TrainingEnrollmentForm } from "@/components/training/TrainingEnrollmentForm";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
-import { INVESTIGATOR_TRACK_COURSES, PAYMENT_POLICY, TRAINING_COURSES_METADATA } from "@/lib/training-courses-page";
+import { INVESTIGATOR_TRACK_COURSES, TRAINING_COURSES_METADATA } from "@/lib/training-courses-page";
 import { CLASS_HOURS, PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, PUBLIC_SESSIONS, centralToday, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 
@@ -100,10 +99,12 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
       </Section>
       <Section id="repair-registration-policies" title="Registration &amp; course policies" subtitle="Public repair track. Please review before requesting enrollment." alt className="scroll-mt-24"><RepairTrackPolicies /></Section>
 
-      <Section id="investigator-track" title="Investigator track" subtitle="Restricted professional training for authorized government personnel." className="scroll-mt-24">
-        <p className="mb-6 rounded-lg border border-card-border bg-card p-4 text-sm text-muted">Restricted to verified law enforcement, government agencies and authorized government investigative personnel. Not open for general public enrollment.</p>
-        <div className="grid items-start gap-5 lg:grid-cols-3">{INVESTIGATOR_TRACK_COURSES.map(course => <CoursePricingCard key={course.id} course={course}/>)}</div>
-        <div className="mt-5 rounded-xl border border-card-border p-5 text-sm text-muted space-y-2"><p>{PAYMENT_POLICY.payment}</p><p>{PAYMENT_POLICY.government}</p><p>{PAYMENT_POLICY.investigatorCancellation}</p></div>
+      <Section id="investigator-track" title="Law enforcement & digital forensics training" subtitle="A separate, restricted professional track for verified law enforcement and authorized government personnel." className="scroll-mt-24">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {INVESTIGATOR_TRACK_COURSES.map(course => <article key={course.id} id={course.id} className="scroll-mt-24 rounded-xl border border-card-border bg-card p-5"><p className="text-xs font-semibold text-accent-secondary">5 days · 35 instructional hours</p><h3 className="mt-2 text-lg font-bold">{course.name}</h3><p className="mt-3 text-2xl font-bold text-accent">{course.priceDisplay}</p><p className="mt-2 text-sm text-muted">{course.summary}</p><Link href={"/law-enforcement-training#" + course.id} className="mt-4 block font-semibold text-accent-secondary hover:underline">View investigator course →</Link></article>)}
+        </div>
+        <p className="mt-5 text-sm text-muted">Agency verification is required; government purchase orders and department invoices are available subject to approval. Scheduled group classes are limited to six students.</p>
+        <div className="cta-group mt-5"><Button href="/law-enforcement-training">View law enforcement training &amp; dates</Button><Button href="/law-enforcement-training#agency-enrollment" variant="secondary">Request agency enrollment</Button></div>
       </Section>
       <Section id="custom-training" title="Private and custom training" subtitle="Training designed around your team's goals, skill level and shop workflow." alt><div className="cta-group"><Button href="/contact">Request custom training</Button><Button href="/training" variant="secondary">Training overview</Button></div></Section>
       <Section id="faq" title="Training FAQs"><TrainingPageFaq title="Enrollment and training questions"/></Section>

@@ -30,6 +30,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },
   ...Object.keys(PRINT_CATEGORIES).map(slug => ({ path: "/3d-printing/" + slug, changeFrequency: "monthly" as const, priority: 0.7 })),
   { path: "/training-courses", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/law-enforcement-training", changeFrequency: "monthly", priority: 0.85 },
   { path: "/software-development", changeFrequency: "monthly", priority: 0.88 },
   { path: "/software-development/website-development", changeFrequency: "monthly", priority: 0.86 },
   { path: "/software-development/custom-saas-development", changeFrequency: "monthly", priority: 0.86 },

@@ -52,6 +52,7 @@ export const PRIMARY_NAV_LINKS = [
 export const TRAINING_DROPDOWN_LINKS = [
   { label: "Training Overview", href: "/training" },
   { label: "Training Courses", href: "/training-courses" },
+  { label: "Law Enforcement Training", href: "/law-enforcement-training" },
 ] as const;
 
 export const PS5_HDMI_PATH = "/locations/emporia/ps5-hdmi-repair";
@@ -113,7 +114,7 @@ const REPAIR_ACTIVE_PATHS = [
   "/microsoldering-emporia-ks",
 ] as const;
 
-const TRAINING_ACTIVE_PATHS = ["/training", "/training-courses"] as const;
+const TRAINING_ACTIVE_PATHS = ["/training", "/training-courses", "/law-enforcement-training"] as const;
 
 const SOFTWARE_ACTIVE_PATHS = [
   "/software-development",

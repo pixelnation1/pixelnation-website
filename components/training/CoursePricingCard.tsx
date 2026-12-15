@@ -110,7 +110,7 @@ export function CoursePricingCard({
         {course.restricted ? (
           <div className="mt-8 space-y-3">
             <Link
-              href="/contact"
+              href="/law-enforcement-training#agency-enrollment"
               className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition hover:bg-accent-hover"
             >
               Request Agency Enrollment
