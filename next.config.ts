@@ -37,6 +37,16 @@ const retiredStorefrontPaths = [
 ];
 
 const nextConfig: NextConfig = {
+  // Exact, licensed Wikimedia image URLs used by the educational repair bench.
+  images: {
+    remotePatterns: [
+      new URL("https://upload.wikimedia.org/wikipedia/commons/9/95/Sony_PlayStation_5_motherboard.jpg"),
+      new URL("https://upload.wikimedia.org/wikipedia/commons/e/ef/HDMI_Connector_port_-_electronics_and_soldering.JPG"),
+      new URL("https://upload.wikimedia.org/wikipedia/commons/e/ef/IPhone_disassembled.jpg"),
+      new URL("https://upload.wikimedia.org/wikipedia/commons/6/6a/Hard_Disk_Repairing.jpg"),
+      new URL("https://upload.wikimedia.org/wikipedia/commons/8/83/Soldering_Surface-mount_components_with_a_Stereo_microscope.jpg"),
+    ],
+  },
   redirects: async () => [
     { source: "/team", destination: "/about", permanent: true },
     ...retiredStorefrontPaths.map((source) => ({ source, destination: "/", permanent: true })),
