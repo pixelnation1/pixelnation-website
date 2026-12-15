@@ -57,6 +57,7 @@ export default function TrainingPage() {
           <div className="rounded-xl border border-card-border bg-background p-6"><h3 className="text-lg font-bold">Professional equipment</h3><ul className="mt-4 grid grid-cols-2 gap-3 text-sm text-muted">{TOOLS_EQUIPMENT.map(item => <li key={item}>{item}</li>)}</ul><p className="mt-4 text-sm text-muted">No need to bring your own tools for scheduled public classes.</p></div>
         </div>
         <RepairTrackInstructor />
+        <div className="mt-6 rounded-xl border border-card-border bg-background p-5"><h3 className="text-lg font-bold">Build your own bench after training</h3><p className="mt-2 text-sm leading-relaxed text-muted">Explore researched equipment examples, selection tips and a free printable bench checklist. No equipment purchase is required for scheduled public classes.</p><Link href="/technician-resources" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline">Technician resource center →</Link></div>
       </Section>
       <Section id="registration" title="Training that works for your budget" subtitle="Request a seat and select a deposit or full tuition. We confirm availability and invoice through Square.">
         <div className="grid gap-4 md:grid-cols-3">

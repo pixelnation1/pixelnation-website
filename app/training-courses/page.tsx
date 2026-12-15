@@ -80,6 +80,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
           </div>
         </div>
         <RepairTrackInstructor />
+        <p className="mt-4 text-sm text-muted">Planning a bench of your own? <Link href="/technician-resources" className="font-semibold text-accent underline">Explore our equipment guides and free bench checklist</Link>.</p>
       </Section>
 
       <Section id="enrollment" title="Request your seat" subtitle="Choose a course and payment preference. We will confirm space and email your Square invoice." className="scroll-mt-24">
