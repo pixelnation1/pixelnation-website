@@ -1,5 +1,6 @@
 import { guides } from "@/lib/repair-guides";
 import { BENCH_BREAKDOWNS } from "@/lib/repair-bench";
+import { TECHLAB_PATH } from "@/lib/techlab";
 import { RESOURCE_ROOT, RESOURCE_GUIDES } from "@/lib/technician-resources";
 import { RECOVERY_CATEGORIES } from "@/lib/data-recovery-center";
 import { PRINT_CATEGORIES } from "@/lib/printing";
@@ -34,6 +35,8 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/repair-partners", changeFrequency: "monthly", priority: 0.9 },
   { path: "/repair-bench", changeFrequency: "weekly", priority: 0.85 },
   ...BENCH_BREAKDOWNS.map(item => ({ path: "/repair-bench/" + item.slug, changeFrequency: "monthly" as const, priority: 0.75 })),
+  { path: TECHLAB_PATH, changeFrequency: "monthly", priority: 0.85 },
+  { path: TECHLAB_PATH + "/sample", changeFrequency: "monthly", priority: 0.75 },
   { path: RESOURCE_ROOT, changeFrequency: "monthly", priority: 0.85 },
   ...RESOURCE_GUIDES.map(g => ({ path: RESOURCE_ROOT + "/" + g.slug, changeFrequency: "monthly" as const, priority: 0.8 })),
   { path: RESOURCE_ROOT + "/suppliers", changeFrequency: "monthly", priority: 0.75 },

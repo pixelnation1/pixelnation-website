@@ -1,3 +1,4 @@
+import { techlabInterestSummary } from "@/lib/techlab";
 import { syncRepair } from "@/lib/repairforge";
 import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
 import { enrollmentSummary } from "@/lib/training-program";
@@ -14,6 +15,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  techlabInterest?: unknown;
   partnerApplication?: unknown;
   mailInRequest?: unknown;
   trainingEnrollment?: { sessionId?: unknown; paymentOption?: unknown; notes?: unknown };
@@ -149,8 +151,22 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const specialized = [body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
+  const specialized = [body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
   if (specialized.length > 1) return Response.json({ error: "Select only one request type." }, { status: 400 });
+
+  if (body.techlabInterest !== undefined) {
+    if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live TechLab requests are disabled outside production." }, { status: 403 });
+    if (typeof body.email !== "string" || body.email.length > 254) return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
+    const summary = techlabInterestSummary(body.techlabInterest);
+    if (!summary) return Response.json({ error: "Choose your experience and learning interest, and confirm the request." }, { status: 400 });
+    body.service = "Training";
+    body.description = summary;
+    body.deviceType = "";
+    body.phone = "";
+    body.preferredContact = "Email";
+    body.smsConsent = false;
+    body.smsConsentSource = "PixelNation TechLab early access";
+  }
 
   if (body.partnerApplication !== undefined || body.mailInRequest !== undefined) {
     if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live requests are disabled outside production." }, { status: 403 });
@@ -221,7 +237,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const isRepair = isRepairInquiry(service);
-  if (typeof phone !== "string" || (!isRepair && service !== PRINT_INQUIRY && !phone.trim()) || phone.length > 30 || (phone.trim() && !isValidUsPhone(phone))) {
+  if (typeof phone !== "string" || (!isRepair && service !== PRINT_INQUIRY && body.techlabInterest === undefined && !phone.trim()) || phone.length > 30 || (phone.trim() && !isValidUsPhone(phone))) {
     return Response.json(
       {
         error:
@@ -287,7 +303,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid inquiry reference. Reload the form and retry." }, { status: 400 });
   }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
-  const { subject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
+  const { subject: defaultSubject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
+  const subject = body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
@@ -310,7 +327,7 @@ export async function POST(request: Request) {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
-        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
+        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
     });
     if (!stored.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });
