@@ -1,4 +1,4 @@
-export const GROUP_CLASS_CAPACITY = 10;
+export const GROUP_CLASS_CAPACITY = 6;
 
 export const TRAINING_METADATA = {
   title:
@@ -133,7 +133,7 @@ export const SKILL_LEVELS = [
   {
     level: "Advanced",
     description:
-      "Short circuit diagnosis, multimeter-based fault isolation, power rail concepts, and complex board failures—covered in the Practical Board Repair Intensive and available through private training.",
+      "Short circuit diagnosis, multimeter-based fault isolation, power rail concepts, and complex board failures—covered in advanced board repair and available through private training.",
   },
 ] as const;
 
@@ -231,7 +231,7 @@ export const TRAINING_FAQ = [
   {
     question: "Do I need prior experience?",
     answer:
-      "No prior microsoldering experience is required for the Practical Board Repair Intensive. Basic familiarity with electronics or repair tools is helpful but not necessary.",
+      "No prior microsoldering experience is required for Level 1. Basic familiarity with electronics or repair tools is helpful but not necessary.",
   },
   {
     question: "Is the training hands-on?",
@@ -261,7 +261,7 @@ export const TRAINING_FAQ = [
   {
     question: "How do I book training?",
     answer:
-      "Reserve your seat through our training courses page or contact us for private training, custom schedules, and course availability in Emporia, Kansas.",
+      "Request your seat through our training courses page or contact us for private training, custom schedules, and course availability in Emporia, Kansas.",
   },
 ] as const;
 

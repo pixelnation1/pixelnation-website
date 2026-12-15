@@ -44,6 +44,7 @@ export { SOFTWARE_DEV_DROPDOWN_LINKS };
 export const PRIMARY_NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "3D Printing", href: "/3d-printing" },
+  { label: "Training", href: "/training" },
   { label: "Shop Cards", href: "https://pixelnationtcg-store.myshopify.com/" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -152,7 +153,7 @@ export function isNavLinkActive(pathname: string, href: string): boolean {
     return pathname === "/portfolio" || pathname.startsWith("/portfolio/");
   }
   if (href === "/repairs") return pathname === "/repairs";
-  if (href === "/training") return pathname === "/training";
+  if (href === "/training") return isTrainingNavActive(pathname);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

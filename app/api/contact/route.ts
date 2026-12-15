@@ -1,4 +1,5 @@
 import { syncRepair } from "@/lib/repairforge";
+import { enrollmentSummary } from "@/lib/training-program";
 import { FORM_SERVICE_OPTIONS, PREFERRED_CONTACT_OPTIONS, isRepairInquiry } from "@/lib/contact-page";
 import {
   isValidUsPhone,
@@ -11,6 +12,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  trainingEnrollment?: { sessionId?: unknown; paymentOption?: unknown; notes?: unknown };
   name: string;
   email: string;
   phone: string;
@@ -140,6 +142,20 @@ export async function POST(request: Request) {
 
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
+  }
+
+  if (body.trainingEnrollment !== undefined) {
+    if (process.env.VERCEL_ENV === "preview") return Response.json({ error: "Enrollment requests are disabled in previews." }, { status: 403 });
+    const details = body.trainingEnrollment;
+    if (body.service !== "Training" || !details || typeof details !== "object" || Array.isArray(details)) {
+      return Response.json({ error: "Invalid training enrollment request." }, { status: 400 });
+    }
+    const summary = enrollmentSummary(details.sessionId, details.paymentOption, details.notes);
+    if (!summary) return Response.json({ error: "Please select a future training date and valid payment option." }, { status: 400 });
+    body.description = summary;
+    body.deviceType = "";
+    body.preferredContact = "Email";
+    body.smsConsent = false;
   }
 
   const {

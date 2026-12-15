@@ -1,4 +1,4 @@
-import { GROUP_CLASS_CAPACITY } from "@/lib/training-page";
+import { PUBLIC_CLASS_CAPACITY as GROUP_CLASS_CAPACITY, PUBLIC_COURSES, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 
 export const TRAINING_COURSES_METADATA = {
@@ -34,68 +34,18 @@ export type TrainingCourse = {
   };
 };
 
-export const REPAIR_TRACK_COURSES: readonly TrainingCourse[] = [
-  {
-    id: "practical-board-repair-intensive",
-    name: "Practical Board Repair Intensive",
-    track: "Repair Track",
-    skillLevel: "Beginner to Intermediate",
-    duration: "3 Days / 15 Hours",
-    schedule: "Friday–Sunday, 10:00 AM–3:00 PM",
-    price: 1500,
-    priceDisplay: "$1,500",
-    priceNote: "Per student",
-    featured: true,
-    audience:
-      "Beginners and working technicians who want a single intensive covering the most common shop repairs—ports and connectors—plus practical board-level diagnostics.",
-    summary:
-      "An intensive 3-day hands-on board repair course that takes students from microsoldering fundamentals into practical board-level diagnostics and component-level repair.\n\nStudents work with professional repair equipment and practice boards while learning techniques and diagnostic processes used in real electronics repair environments.\n\nThe focus is not simply learning how to replace individual components. Students learn how to approach a failed device systematically, use diagnostic tools correctly, identify faults, perform board-level repairs, and recover from common microsoldering mistakes.",
-    learn: [
-      "Microsoldering fundamentals and proper heat control",
-      "Charging port replacement",
-      "Game console HDMI port replacement",
-      "FPC and board connector replacement",
-      "Pad repair and recovery",
-      "Jumper wire and trace repair",
-      "Component removal and replacement",
-      "Proper multimeter use for board diagnostics",
-      "Continuity, resistance, and diode-mode testing",
-      "Identifying and isolating short circuits",
-      "Troubleshooting power and charging problems",
-      "Understanding common board components and circuit behavior",
-      "Using DC power supplies for diagnostics",
-      "Introduction to schematics and boardviews",
-      "Understanding power rails and board-level logic",
-      "Liquid-damage inspection and diagnostic techniques",
-      "IC removal and replacement",
-      "Systematic fault isolation",
-      "Real-world board troubleshooting",
-    ],
-    comparison: {
-      topicsCovered: "Ports, connectors, pads, diagnostics, shorts, power, schematics",
-      handsOnPractice: "Ports, water damage, IC, trace, complex faults",
-      recommendedExperience: "None required; helpful if familiar with basic tools",
-    },
+export const REPAIR_TRACK_COURSES: readonly TrainingCourse[] = PUBLIC_COURSES.map((course) => ({
+  id: course.id, name: course.name, track: "Repair Track", skillLevel: course.skillLevel,
+  duration: course.days + " days / " + course.days * 7 + " instructional hours",
+  price: course.price, priceDisplay: money(course.price), priceNote: "Per student",
+  audience: course.audience, summary: course.summary,
+  learn: course.outcomes,
+  comparison: {
+    topicsCovered: course.curriculum.map(([day]) => day).join("; "),
+    handsOnPractice: course.outcomes.join(" "),
+    recommendedExperience: course.prerequisite,
   },
-] as const;
-
-/** Repair Track / Practical Board Repair Intensive only. Not used by Investigator Track. */
-export const PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING = {
-  url: SITE.emailHref + "?subject=" + encodeURIComponent("Next Practical Board Repair Intensive date"),
-  ctaLabel: "Ask about the next class",
-  paymentMessage:
-    "Full tuition is required at registration to reserve your seat.",
-  nextClassLabel: "Next Class",
-  nextClassDates: "Date to be announced",
-  details: [
-    "Friday–Sunday",
-    "10:00 AM–3:00 PM",
-    "15 Hours of Hands-On Training",
-    "$1,500 Per Student",
-    `Limited to ${GROUP_CLASS_CAPACITY} students`,
-  ],
-  includesNote: "One registration includes all three days of training.",
-} as const;
+}));
 
 /** Repair Track / Practical Board Repair Intensive only. */
 export const REPAIR_TRACK_INSTRUCTOR = {
@@ -197,42 +147,22 @@ export const INVESTIGATOR_TRACK_COURSES: readonly TrainingCourse[] = [
 
 /** Repair Track / Practical Board Repair Intensive only. Not used by Investigator Track. */
 export const REPAIR_TRACK_REGISTRATION_POLICIES = {
-  paymentNotice:
-    "Full tuition is required at registration to reserve your seat.",
+  paymentNotice: "Request enrollment first. We confirm availability and send a Square invoice for your selected payment option. Your seat is reserved only after payment is received.",
   sections: [
-    {
-      title: "Registration & Payment",
-      paragraphs: [
-        "Payment is required in full at the time of registration to reserve a seat.",
-        "Tuition covers all three days of instruction, use of training equipment, practice boards, and standard training materials unless otherwise specified. One $1,500 registration includes Friday, Saturday, and Sunday. Saturday and Sunday are continuation training days and are not separately bookable. Square uses the Friday class session as the customer-facing enrollment for the complete three-day program.",
-        "Because class sizes are intentionally limited, registration reserves a seat that may otherwise have been offered to another student.",
-      ],
-    },
-    {
-      title: "Cancellation & Rescheduling Policy",
-      paragraphs: [
-        "Please review these terms on this page before you continue to Square to pay.",
-        "Students may cancel within 7 days of registration for a full refund, provided the scheduled course is still at least 30 days away.",
-        "After the 7-day grace period, tuition is non-refundable.",
-        "If a student is unable to attend, they may request to transfer their registration to a future available class. Rescheduling is subject to availability and approval by PixelNation.",
-        "If PixelNation must cancel or reschedule a class, registered students may choose between transferring their tuition to another available course date or receiving a full refund of tuition paid.",
-        "Travel expenses, lodging, transportation, meals, and other personal expenses are not included in tuition and are not reimbursable by PixelNation.",
-      ],
-    },
-    {
-      title: "What Happens After Registration?",
-      paragraphs: [
-        "After registering, students will receive confirmation of their seat along with course information, what to expect, recommended travel planning information, and anything they should bring.",
-        "Students attending scheduled group training are not required to bring professional repair equipment unless otherwise stated.",
-        "Training equipment will be available during the course.",
-      ],
-    },
-    {
-      title: "Questions Before Booking?",
-      paragraphs: [
-        "Have questions about the course, your current experience level, travel, or whether this training is appropriate for you? Contact PixelNation before registering and we'll help you determine whether the course matches what you're looking to learn.",
-      ],
-    },
+    { title: "Registration & payment", paragraphs: [
+      "A public class request is not a confirmed reservation and does not charge you. We review your request, confirm space and send a Square invoice for the deposit or full tuition.",
+      "When you choose the deposit option, the amount is credited toward tuition. The remaining balance is due 14 days before the first day of training. Within 14 days, only full tuition is accepted. Unpaid balances may result in the seat being released after we contact you.",
+      "Tuition includes the entire course, use of training equipment, practice boards and standard materials. Each public class is limited to six students. The bootcamp covers the selected Level 1 and Level 2 sessions; availability must be confirmed for both."
+    ]},
+    { title: "Cancellation & rescheduling", paragraphs: [
+      "Students may cancel within seven days of paying their first invoice for a full refund, provided the first scheduled course is still at least 30 days away. After that grace period, payments are non-refundable. You may request a transfer to a future available class, subject to approval and availability.",
+      "If PixelNation cancels or reschedules a class, registered students may transfer their payment or receive a full refund for the affected course. For a bootcamp, we will coordinate a transfer or refund for any unprovided training.",
+      "Travel, lodging, meals and other personal expenses are not included. Please wait for written confirmation before purchasing non-refundable travel."
+    ]},
+    { title: "Before arriving", paragraphs: [
+      "After your seat is confirmed, we send the course schedule, preparation and arrival information. Professional equipment is provided; you do not need to bring your own tools unless arranged in advance.",
+      "Please review the course prerequisites and tell us your experience level on your request. Contact us if you need help selecting a course."
+    ]},
   ],
 } as const;
 
@@ -250,7 +180,7 @@ export const TRAINING_FORMAT_NOTES = [
 
 export const PAYMENT_POLICY = {
   payment:
-    "Payment is required in full at the time of registration. Tuition includes training only unless otherwise specified.",
+    "Investigator Track payment is required in full at registration unless an agency arrangement is approved. Public repair training offers deposit or full tuition by invoice.",
   government:
     "Government agencies: please call to arrange payment via check or money order.",
   investigatorCancellation:
@@ -285,7 +215,7 @@ export const COURSES_FAQ = [
   {
     question: "What experience level is required?",
     answer:
-      "The Practical Board Repair Intensive requires no prior microsoldering experience. Investigator track levels expect prior skills as described on each course card. Contact us if you are unsure which course fits.",
+      "Level 1 requires no prior microsoldering experience; Level 2 and specialty courses have prerequisites. Investigator track levels expect prior skills as described on each course card. Contact us if you are unsure which course fits.",
   },
   {
     question: "Are the courses hands-on?",
@@ -305,12 +235,12 @@ export const COURSES_FAQ = [
   {
     question: "What is included in the course fee?",
     answer:
-      "Tuition covers hands-on training, guided instruction, access to professional equipment during class, and practice boards/materials as specified. Payment is due in full at registration unless arranged otherwise for government agencies.",
+      "Tuition covers hands-on training, guided instruction, access to professional equipment during class, and practice boards/materials as specified. Public repair students may request a deposit or full-tuition invoice; remaining balances are due 14 days before training.",
   },
   {
     question: "How do I reserve my spot?",
     answer:
-      `Reserve through our training courses page or contact us at ${SITE.phone} or support@pixelnation.co. Seats are limited to ensure individual instruction.`,
+      `Request a seat through our training courses page or contact us at ${SITE.phone} or support@pixelnation.co. Seats are limited to ensure individual instruction.`,
   },
 ] as const;
 
@@ -318,7 +248,7 @@ export const AEO_ANSWERS = [
   {
     question: "How much does PixelNation microsoldering training cost?",
     answer:
-      "PixelNation offers multiple hands-on training courses with pricing based on course length, skill level, and customization options.",
+      "Public repair training starts at $599. Level 2 is $1,299, console board repair is $699, and mobile data recovery is $999. A Level 1 + Level 2 bootcamp is $1,699.",
   },
   {
     question: "What is included in the training courses?",

@@ -1,19 +1,14 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import type { TrainingCourse } from "@/lib/training-courses-page";
-import { PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING } from "@/lib/training-courses-page";
 
 type CoursePricingCardProps = {
   course: TrainingCourse;
-  /** Repair Track only — Investigator Track keeps the default contact booking CTA. */
-  squareBooking?: boolean;
 };
 
 export function CoursePricingCard({
   course,
-  squareBooking = false,
 }: CoursePricingCardProps) {
-  const booking = squareBooking ? PRACTICAL_BOARD_REPAIR_INTENSIVE_BOOKING : null;
   return (
     <article
       id={course.id}
@@ -42,7 +37,7 @@ export function CoursePricingCard({
         <p className="text-xs font-semibold uppercase tracking-wide text-accent-secondary">
           {course.track}
         </p>
-        <h3 className="mt-2 pr-24 text-xl font-bold text-foreground">{course.name}</h3>
+        <h3 className="mt-2 text-xl font-bold text-foreground">{course.name}</h3>
         <div className="mt-4 flex flex-wrap gap-2 text-xs">
           <span className="rounded-md border border-card-border px-2.5 py-1 text-muted">
             {course.skillLevel}
@@ -112,41 +107,7 @@ export function CoursePricingCard({
           scheduled group courses.
         </p>
 
-        {booking ? (
-          <div className="mt-8 space-y-4">
-            <div className="rounded-xl border border-accent-secondary/40 bg-accent-secondary-muted px-4 py-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent-secondary">
-                {booking.nextClassLabel}
-              </p>
-              <p className="mt-1 text-lg font-bold text-foreground">
-                {booking.nextClassDates}
-              </p>
-              <ul className="mt-3 space-y-1.5 text-sm text-muted">
-                {booking.details.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm font-medium text-foreground">
-                {booking.includesNote}
-              </p>
-            </div>
-            <p className="rounded-xl border border-card-border px-3 py-2.5 text-sm font-medium leading-snug text-foreground">
-              {booking.paymentMessage}{" "}
-              <Link
-                href="#repair-registration-policies"
-                className="font-semibold text-accent-secondary underline-offset-2 hover:underline"
-              >
-                Review cancellation policy
-              </Link>
-            </p>
-            <a
-              href={booking.url}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition hover:bg-accent-hover"
-            >
-              {booking.ctaLabel}
-            </a>
-          </div>
-        ) : course.restricted ? (
+        {course.restricted ? (
           <div className="mt-8 space-y-3">
             <Link
               href="/contact"

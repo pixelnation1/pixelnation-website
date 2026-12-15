@@ -1,406 +1,112 @@
 import Image from "next/image";
 import Link from "next/link";
-
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 import { TrainingPageFaq } from "@/components/faq/RepairPageFaq";
 import { TrainingCoursesStructuredData } from "@/components/services/TrainingCoursesStructuredData";
 import { CoursePricingCard } from "@/components/training/CoursePricingCard";
 import { RepairTrackInstructor } from "@/components/training/RepairTrackInstructor";
 import { RepairTrackPolicies } from "@/components/training/RepairTrackPolicies";
+import { TrainingEnrollmentForm } from "@/components/training/TrainingEnrollmentForm";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
-import {
-  AEO_ANSWERS,
-  ALL_COURSES,
-  INVESTIGATOR_TRACK_COURSES,
-  PAYMENT_POLICY,
-  REPAIR_TRACK_COURSES,
-  TRAINING_COURSES_METADATA,
-  TRAINING_FORMAT_NOTES,
-  WHAT_STUDENTS_LEARN,
-  WHO_SHOULD_ENROLL,
-} from "@/lib/training-courses-page";
+import { INVESTIGATOR_TRACK_COURSES, PAYMENT_POLICY, TRAINING_COURSES_METADATA } from "@/lib/training-courses-page";
+import { CLASS_HOURS, PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, PUBLIC_SESSIONS, centralToday, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(TRAINING_COURSES_METADATA);
+const requestLink = (id: string) => "/training-courses?session=" + encodeURIComponent(id) + "#enrollment";
 
-const HERO_BULLETS = [
-  "Beginner to advanced training",
-  "One-on-one instruction",
-  "Small group courses",
-  "Real devices and practical exercises",
-  "Structured troubleshooting methods",
-  "Flexible course options",
-] as const;
+export default async function TrainingCoursesPage({ searchParams }: { searchParams: Promise<{ session?: string | string[] }> }) {
+  const { session } = await searchParams;
+  const today = centralToday();
+  const sessions = PUBLIC_SESSIONS.filter(item => item.start > today);
+  const initialSession = typeof session === "string" ? session : undefined;
 
-export default function TrainingCoursesPage() {
   return (
     <article>
       <TrainingCoursesStructuredData />
-
-      {/* Hero */}
-      <section
-        className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16 md:py-24"
-        aria-labelledby="training-courses-heading"
-      >
-        <div className="mx-auto grid max-w-6xl min-w-0 items-center gap-8 px-4 sm:gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="min-w-0 order-1">
-            <nav className="mb-3 text-xs text-muted" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-accent">
-                Home
-              </Link>
-              <span className="mx-2">/</span>
-              <Link href="/training" className="hover:text-accent">
-                Training
-              </Link>
-              <span className="mx-2">/</span>
-              <span className="text-foreground">Training Courses</span>
-            </nav>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent">
-              Microsoldering Training Courses & Pricing
-            </p>
-            <h1
-              id="training-courses-heading"
-              className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
-            >
-              Microsoldering Training Courses & Pricing
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              Choose from hands-on training options designed to teach real board repair,
-              diagnostics, and microsoldering skills.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-muted">
-              {HERO_BULLETS.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="cta-group mt-8">
-              <Button href="#repair-track">View the board repair intensive</Button>
-              <Button href="/contact" variant="secondary">
-                Request Custom Training
-              </Button>
-              <Button href={SITE.phoneHref} variant="outline" external>
-                Call {SITE.phone}
-              </Button>
-            </div>
+      <section className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-9 px-4 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <nav className="mb-4 text-xs text-muted" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/training">Training</Link> / Courses</nav>
+            <p className="text-sm font-semibold uppercase text-accent">Professional training · Emporia, Kansas</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">2027 Microsoldering &amp; Board Repair Courses</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Hands-on training for repair shops and technicians. Build practical bench skills with classes starting at $599 and flexible deposit options.</p>
+            <div className="mt-6 flex flex-wrap gap-2 text-sm font-medium"><span className="rounded-lg border border-card-border px-3 py-2">{PUBLIC_CLASS_CAPACITY} students per class</span><span className="rounded-lg border border-card-border px-3 py-2">Equipment provided</span><span className="rounded-lg border border-card-border px-3 py-2">21–35 instructional hours</span></div>
+            <div className="cta-group mt-7"><Button href="#schedule">See 2027 dates</Button><Button href="#enrollment" variant="secondary">Request enrollment</Button></div>
           </div>
-          <div className="order-2 flex w-full min-w-0 justify-center lg:justify-end">
-            <div className="relative flex aspect-[4/3] w-full max-w-[380px] min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-card-border bg-background p-2 sm:max-w-[420px] sm:min-h-[280px] lg:max-w-none lg:min-h-[320px]">
-            <Image
-              src="/images/repair-photos/hands-on-soldering.webp"
-              alt="A person wearing safety glasses practices soldering on a circuit board"
-              fill
-              className="h-full w-full object-contain object-center"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
-            />
-            </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-card-border bg-card">
+            <Image src="/images/repair-photos/hands-on-soldering.webp" alt="Hands-on soldering practice on a circuit board" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain" priority/>
           </div>
         </div>
       </section>
 
-      {/* Repair track courses */}
-      <Section
-        id="repair-track"
-        title="Repair track course"
-        subtitle="Hands-on board repair training for beginners and working technicians."
-      >
-        <div className="grid max-w-2xl gap-8">
-          {REPAIR_TRACK_COURSES.map((course) => (
-            <CoursePricingCard
-              key={course.id}
-              course={course}
-              squareBooking={course.id === "practical-board-repair-intensive"}
-            />
+      <Section id="schedule" title="2027 training dates" subtitle={CLASS_HOURS + " · " + SITE.address.singleLine + ". Requests are subject to seat availability."} className="scroll-mt-24">
+        {sessions.length ? <div className="grid gap-3">
+          {sessions.map(item => {
+            const course = PUBLIC_COURSES.find(c => c.id === item.courseId)!;
+            return <div key={item.id} className="flex flex-col gap-4 rounded-xl border border-card-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div className="min-w-0"><p className="text-sm font-semibold text-accent-secondary">{item.dates}</p><Link href={"#" + course.id} className="mt-1 block font-bold text-foreground hover:text-accent">{course.name}</Link><p className="mt-1 text-sm text-muted">{course.days} days · {course.days * 7} instructional hours</p></div>
+              <div className="flex flex-wrap items-center gap-4 sm:justify-end"><div><p className="font-bold text-foreground">{money(course.price)}</p><p className="text-xs text-muted">{money(course.deposit)} deposit option</p></div><Button href={requestLink(item.id)} variant="secondary">Request a seat</Button></div>
+            </div>;
+          })}
+        </div> : <p className="text-muted">No future public dates are currently listed. <Link className="text-accent underline" href="/contact">Ask about upcoming classes.</Link></p>}
+        <p className="mt-4 text-sm text-muted">We confirm availability before invoicing. Public classes have six individual workstations; no payment is collected when you submit a request.</p>
+      </Section>
+
+      <Section id="repair-track" title="Repair technician courses" subtitle="Choose the right starting point for your experience. Expand each curriculum for a day-by-day breakdown." alt>
+        <div className="grid items-start gap-5 md:grid-cols-2">
+          {PUBLIC_COURSES.map(course => (
+            <article key={course.id} id={course.id} className="scroll-mt-24 rounded-2xl border border-card-border bg-background p-5 sm:p-7">
+              <p className="text-xs font-semibold text-accent-secondary">{course.skillLevel} · {course.days} days / {course.days * 7} hours</p>
+              <h3 className="mt-2 text-2xl font-bold">{course.name}</h3>
+              <div className="mt-4 flex flex-wrap items-baseline gap-3"><p className="text-3xl font-bold text-accent">{money(course.price)}</p><p className="text-sm text-muted">per student · {money(course.deposit)} deposit option</p></div>
+              <p className="mt-4 text-sm leading-relaxed text-muted">{course.summary}</p>
+              <p className="mt-4 text-sm"><strong>Who should attend:</strong> <span className="text-muted">{course.audience}</span></p>
+              <p className="mt-2 text-sm"><strong>Prerequisite:</strong> <span className="text-muted">{course.prerequisite}</span></p>
+              <h4 className="mt-5 font-semibold">Learning objectives</h4>
+              <ul className="mt-2 space-y-2 text-sm text-muted">{course.outcomes.map(outcome => <li key={outcome} className="flex gap-2"><span aria-hidden className="text-accent">✓</span>{outcome}</li>)}</ul>
+              <details className="mt-5 rounded-xl border border-card-border p-4">
+                <summary className="cursor-pointer font-semibold text-accent-secondary">View full day-by-day curriculum</summary>
+                <div className="mt-4 space-y-4">{course.curriculum.map(([title, topics], index) => <div key={title}><h4 className="font-semibold">Day {index + 1} — {title}</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{topics.map(topic => <li key={topic}>{topic}</li>)}</ul></div>)}</div>
+              </details>
+              <div className="mt-5 space-y-2">{sessions.filter(item => item.courseId === course.id).map(item => <Link key={item.id} className="block rounded-lg border border-card-border px-4 py-3 text-sm font-semibold text-accent-secondary hover:border-accent" href={requestLink(item.id)}>Request {item.dates} →</Link>)}</div>
+            </article>
           ))}
+        </div>
+        <div className="mt-6 rounded-2xl border border-accent/50 bg-accent-muted p-6 sm:p-8">
+          <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+            <div><h3 className="text-2xl font-bold">Board Repair Bootcamp</h3><p className="mt-2 text-muted">Level 1 + Level 2 · 8 days · 56 instructional hours. Take both courses for $1,699, a $199 saving compared with registering separately.</p><p className="mt-3 text-sm text-muted">$425 deposit option · $1,274 remaining, due 14 days before the first session. Both dates must be confirmed.</p></div>
+            <div><p className="text-3xl font-bold text-accent">$1,699</p><div className="mt-3 flex flex-col gap-2"><Button href={requestLink("bootcamp-spring")}>Request Feb + Mar bootcamp</Button><Button href={requestLink("bootcamp-summer")} variant="secondary">Request Apr + Jun bootcamp</Button></div></div>
+          </div>
         </div>
         <RepairTrackInstructor />
       </Section>
 
-      <Section
-        id="repair-registration-policies"
-        title="Registration & Course Policies"
-        subtitle="Terms for the Practical Board Repair Intensive. Please review before you register and pay."
-        alt
-      >
-        <RepairTrackPolicies />
-      </Section>
-
-      {/* Investigator track */}
-      <Section
-        id="investigator-track"
-        title="Investigator track"
-        subtitle="Restricted professional training for authorized government personnel."
-        alt
-      >
-        <div className="mb-8 rounded-xl border border-accent-secondary/40 bg-accent-secondary-muted p-5">
-          <p className="text-sm leading-relaxed text-muted">
-            <span className="font-semibold text-foreground">Enrollment is limited to:</span>{" "}
-            law enforcement personnel, government agencies, and other explicitly
-            authorized government investigative personnel. This track is not open as a
-            general public repair class. It focuses on device handling, diagnostics, and
-            recovery-focused repair for authorized professional workflows.
-          </p>
-        </div>
-        <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
-          {INVESTIGATOR_TRACK_COURSES.map((course) => (
-            <CoursePricingCard key={course.id} course={course} />
-          ))}
+      <Section id="enrollment" title="Request your seat" subtitle="Choose a course and payment preference. We will confirm space and email your Square invoice." className="scroll-mt-24">
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+          <TrainingEnrollmentForm key={initialSession ?? "new"} today={today} initialSession={initialSession} preview={process.env.VERCEL_ENV === "preview"} />
+          <aside className="rounded-2xl border border-card-border bg-card p-5 sm:p-7">
+            <h3 className="text-lg font-bold">How enrollment works</h3>
+            <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm text-muted">
+              <li>Submit a request for one student and your preferred dates.</li>
+              <li>We review availability and prerequisites, then send a Square invoice.</li>
+              <li>Pay the deposit or full tuition to secure your confirmed seat. Your deposit is credited toward the total.</li>
+              <li>If you choose a deposit, pay your remaining balance 14 days before class.</li>
+            </ol>
+            <p className="mt-4 border-t border-card-border pt-4 text-sm text-muted">Questions about experience, travel or private training? Call <a className="text-accent-secondary font-semibold" href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+          </aside>
         </div>
       </Section>
+      <Section id="repair-registration-policies" title="Registration &amp; course policies" subtitle="Public repair track. Please review before requesting enrollment." alt className="scroll-mt-24"><RepairTrackPolicies /></Section>
 
-      {/* Comparison */}
-      <Section
-        id="comparison"
-        title="Course comparison"
-        subtitle="Compare skill level, duration, topics, and pricing at a glance."
-      >
-        <div className="table-scroll overflow-x-auto rounded-2xl border border-card-border">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-card-border bg-card">
-                <th className="px-4 py-3 font-semibold text-foreground">Course</th>
-                <th className="px-4 py-3 font-semibold text-foreground">Skill level</th>
-                <th className="px-4 py-3 font-semibold text-foreground">Duration</th>
-                <th className="px-4 py-3 font-semibold text-foreground">Topics</th>
-                <th className="px-4 py-3 font-semibold text-foreground">Hands-on</th>
-                <th className="px-4 py-3 font-semibold text-foreground">Experience</th>
-                <th className="px-4 py-3 font-semibold text-accent">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ALL_COURSES.map((course) => (
-                <tr
-                  key={course.id}
-                  className="border-b border-card-border/60 bg-background/50 even:bg-card/30"
-                >
-                  <td className="px-4 py-3 font-medium text-foreground">
-                    <span className="block text-xs text-accent-secondary">{course.track}</span>
-                    {course.name}
-                  </td>
-                  <td className="px-4 py-3 text-muted">{course.skillLevel}</td>
-                  <td className="px-4 py-3 text-muted">{course.duration}</td>
-                  <td className="px-4 py-3 text-muted">
-                    {course.comparison.topicsCovered}
-                  </td>
-                  <td className="px-4 py-3 text-muted">
-                    {course.comparison.handsOnPractice}
-                  </td>
-                  <td className="px-4 py-3 text-muted">
-                    {course.comparison.recommendedExperience}
-                  </td>
-                  <td className="px-4 py-3 font-bold text-accent">
-                    {course.priceDisplay}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <Section id="investigator-track" title="Investigator track" subtitle="Restricted professional training for authorized government personnel." className="scroll-mt-24">
+        <p className="mb-6 rounded-lg border border-card-border bg-card p-4 text-sm text-muted">Restricted to verified law enforcement, government agencies and authorized government investigative personnel. Not open for general public enrollment.</p>
+        <div className="grid items-start gap-5 lg:grid-cols-3">{INVESTIGATOR_TRACK_COURSES.map(course => <CoursePricingCard key={course.id} course={course}/>)}</div>
+        <div className="mt-5 rounded-xl border border-card-border p-5 text-sm text-muted space-y-2"><p>{PAYMENT_POLICY.payment}</p><p>{PAYMENT_POLICY.government}</p><p>{PAYMENT_POLICY.investigatorCancellation}</p></div>
       </Section>
-
-      {/* Format & policies */}
-      <Section
-        id="policies"
-        title="Training format, payment & registration"
-        subtitle="What to expect when you enroll."
-        alt
-      >
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div>
-            <h3 className="font-semibold text-foreground">Training format</h3>
-            <ul className="mt-3 space-y-2">
-              {TRAINING_FORMAT_NOTES.map((note) => (
-                <li key={note} className="flex gap-2 text-sm text-muted">
-                  <span className="text-accent" aria-hidden>
-                    ✓
-                  </span>
-                  {note}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-muted">
-              All courses focus on active participation and real-world repair scenarios
-              in {SITE.address.region}.
-            </p>
-          </div>
-          <div className="space-y-4 text-sm text-muted">
-            <p>
-              Practical Board Repair Intensive payment and cancellation terms are in{" "}
-              <a
-                href="#repair-registration-policies"
-                className="font-medium text-accent-secondary underline-offset-2 hover:underline"
-              >
-                Registration &amp; Course Policies
-              </a>{" "}
-              above.
-            </p>
-            <div>
-              <h3 className="font-semibold text-foreground">Payment</h3>
-              <p className="mt-2 leading-relaxed">{PAYMENT_POLICY.payment}</p>
-              <p className="mt-2 leading-relaxed">{PAYMENT_POLICY.government}</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">Investigator Track cancellation policy</h3>
-              <p className="mt-2 leading-relaxed">{PAYMENT_POLICY.investigatorCancellation}</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">After registration</h3>
-              <p className="mt-2 leading-relaxed">{PAYMENT_POLICY.afterRegistration}</p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* What students learn */}
-      <Section
-        id="learning"
-        title="What students learn across our courses"
-        subtitle="Core skills taught throughout repair and investigator tracks."
-      >
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {WHAT_STUDENTS_LEARN.map((item) => (
-            <li
-              key={item}
-              className="rounded-lg border border-card-border bg-card px-4 py-3 text-sm text-muted"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8">
-          <Button href="/training" variant="secondary">
-            Training overview
-          </Button>
-        </div>
-      </Section>
-
-      {/* Who should enroll */}
-      <Section
-        id="who-enroll"
-        title="Who should enroll"
-        subtitle="Courses for shops, technicians, professionals, and motivated learners."
-        alt
-      >
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {WHO_SHOULD_ENROLL.map((item) => (
-            <li
-              key={item}
-              className="rounded-lg border border-card-border bg-card px-4 py-3 text-center text-sm font-medium text-muted"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* Custom training */}
-      <Section
-        id="custom-training"
-        title="Need custom training?"
-        subtitle="Private instruction tailored to your team or agency."
-      >
-        <p className="-mt-6 max-w-3xl text-muted leading-relaxed">
-          PixelNation offers private instruction and customized courses tailored to your
-          experience level and business goals—ideal for repair shops scaling into board work
-          or organizations needing focused skill development.
-        </p>
-        <div className="cta-group mt-8">
-          <Button href="/contact">Request Custom Training</Button>
-          <Button href={SITE.phoneHref} variant="secondary" external>
-            Call {SITE.phone}
-          </Button>
-          <Button href="/board-repair" variant="outline">
-            Board repair services
-          </Button>
-        </div>
-      </Section>
-
-      {/* AEO */}
-      <Section
-        id="quick-answers"
-        title="Quick answers"
-        subtitle="Training courses and pricing at PixelNation."
-      >
-        <div className="space-y-6">
-          {AEO_ANSWERS.map((item) => (
-            <article
-              key={item.question}
-              className="rounded-xl border border-card-border bg-card p-5"
-              itemScope
-              itemType="https://schema.org/Question"
-            >
-              <h3 className="font-semibold text-foreground" itemProp="name">
-                {item.question}
-              </h3>
-              <p
-                className="mt-2 text-sm leading-relaxed text-muted"
-                itemScope
-                itemType="https://schema.org/Answer"
-                itemProp="acceptedAnswer"
-              >
-                <span itemProp="text">{item.answer}</span>
-              </p>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* FAQ */}
-      <Section id="faq" title="Training courses FAQ" subtitle="Booking, tools, and what is included.">
-        <TrainingPageFaq title="Training courses FAQ" />
-      </Section>
-
-      {/* Final CTA */}
-      <section
-        className="border-t border-card-border bg-gradient-to-r from-accent-muted to-accent-secondary-muted py-12 sm:py-16 md:py-20"
-        aria-labelledby="courses-cta-heading"
-      >
-        <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 id="courses-cta-heading" className="text-2xl font-bold sm:text-3xl">
-            Ready to learn advanced repair skills?
-          </h2>
-          <p className="mt-3 text-muted">
-            Choose a training course and start building practical microsoldering and board
-            repair skills.
-          </p>
-          <div className="cta-group mt-8 justify-center">
-            <Button href="#repair-track">View the board repair intensive</Button>
-            <Button href="/contact" variant="secondary">
-              Request Custom Training
-            </Button>
-            <Button href={SITE.phoneHref} variant="outline" external>
-              Call {SITE.phone}
-            </Button>
-          </div>
-          <nav
-            className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-muted"
-            aria-label="Related pages"
-          >
-            <Link href="/training" className="hover:text-accent">
-              Training overview
-            </Link>
-            <Link href="/board-repair" className="hover:text-accent">
-              Board repair
-            </Link>
-            <Link href="/phone-repair" className="hover:text-accent">
-              Phone repair
-            </Link>
-            <Link href="/console-repair" className="hover:text-accent">
-              Console repair
-            </Link>
-            <Link href="/contact" className="hover:text-accent">
-              Contact
-            </Link>
-          </nav>
-        </div>
-      </section>
+      <Section id="custom-training" title="Private and custom training" subtitle="Training designed around your team's goals, skill level and shop workflow." alt><div className="cta-group"><Button href="/contact">Request custom training</Button><Button href="/training" variant="secondary">Training overview</Button></div></Section>
+      <Section id="faq" title="Training FAQs"><TrainingPageFaq title="Enrollment and training questions"/></Section>
     </article>
   );
 }
