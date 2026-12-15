@@ -1,5 +1,6 @@
 import { PUBLIC_CLASS_CAPACITY as GROUP_CLASS_CAPACITY, PUBLIC_COURSES, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
+import { INVESTIGATOR_COURSES, INVESTIGATOR_POLICY } from "@/lib/investigator-training";
 
 export const TRAINING_COURSES_METADATA = {
   title: "Microsoldering Training Courses & Pricing | PixelNation",
@@ -60,90 +61,17 @@ export const REPAIR_TRACK_INSTRUCTOR = {
     "This describes historical professional training only. Nathan Jobe and PixelNation are not currently affiliated with, endorsed by, sponsored by, or certified by Jessa Jones, iPad Rehab, Louis Rossmann, or their businesses.",
 } as const;
 
-export const INVESTIGATOR_TRACK_COURSES: readonly TrainingCourse[] = [
-  {
-    id: "investigator-level-1",
-    name: "Level 1 – Device Disassembly & Microsoldering Fundamentals",
-    track: "Investigator Track",
-    skillLevel: "Professional",
-    duration: "5 days",
-    price: 3500,
-    priceDisplay: "$3,500",
-    priceNote: "Per student",
-    restricted: true,
-    audience:
-      "Law enforcement personnel, government agencies, and other explicitly authorized government investigative personnel who require advanced device handling skills.",
-    summary:
-      "Foundational training in safe device handling and microsoldering with emphasis on preserving device integrity during repair and recovery workflows.",
-    learn: [
-      "Safe disassembly and reassembly procedures",
-      "Port and connector replacement",
-      "Foundational microsoldering techniques",
-      "Handling torn pads, misalignment, and common challenges",
-      "Best practices for maintaining device condition",
-    ],
-    comparison: {
-      topicsCovered: "Disassembly, ports, foundational microsoldering, integrity",
-      handsOnPractice: "Guided device-handling scenarios",
-      recommendedExperience: "Professional investigator or agency role",
-    },
+export const INVESTIGATOR_TRACK_COURSES: readonly TrainingCourse[] = INVESTIGATOR_COURSES.map(course => ({
+  id: course.id, name: course.name, track: "Investigator Track", skillLevel: course.skillLevel,
+  duration: "5 days / 35 instructional hours", price: course.price, priceDisplay: money(course.price),
+  priceNote: "Per student", restricted: true, audience: course.audience, summary: course.summary,
+  learn: course.outcomes,
+  comparison: {
+    topicsCovered: course.curriculum.map(([day]) => day).join("; "),
+    handsOnPractice: course.outcomes.join(" "),
+    recommendedExperience: course.prerequisite,
   },
-  {
-    id: "investigator-level-2",
-    name: "Level 2 – Board-Level Diagnostics",
-    track: "Investigator Track",
-    skillLevel: "Professional",
-    duration: "5 days",
-    price: 4000,
-    priceDisplay: "$4,000",
-    priceNote: "Per student",
-    restricted: true,
-    audience:
-      "Authorized law enforcement or government personnel who completed Level 1 or equivalent experience and need structured board-level diagnostic capability.",
-    summary:
-      "Builds on foundational skills with focus on diagnosing and resolving complex board-level issues using structured troubleshooting and power/data circuit analysis.",
-    learn: [
-      "Advanced multimeter usage",
-      "Faults in power and data circuits",
-      "Structured troubleshooting methods",
-      "Schematics and board-level analysis introduction",
-      "DC power supplies for device evaluation",
-    ],
-    handsOn: ["Real-world fault scenarios and guided repair work"],
-    comparison: {
-      topicsCovered: "Diagnostics, power/data circuits, schematics, evaluation",
-      handsOnPractice: "Real fault scenarios",
-      recommendedExperience: "Level 1 or approved equivalent",
-    },
-  },
-  {
-    id: "investigator-level-3",
-    name: "Level 3 – Advanced Board Work & Component Recovery",
-    track: "Investigator Track",
-    skillLevel: "Expert",
-    duration: "5 days",
-    price: 5000,
-    priceDisplay: "$5,000",
-    priceNote: "Per student",
-    restricted: true,
-    audience:
-      "Authorized agency personnel ready for complex board-level repairs, precision component work, and advanced recovery scenarios.",
-    summary:
-      "Advanced course for complex board repairs and component-level recovery—non-standard layouts, precision removal/replacement, and high-stakes troubleshooting workflows.",
-    learn: [
-      "Advanced troubleshooting workflows",
-      "Non-standard board layouts",
-      "Precision component removal and replacement",
-      "Advanced soldering techniques",
-      "Complex repair and recovery scenarios",
-    ],
-    comparison: {
-      topicsCovered: "Advanced recovery, components, complex boards",
-      handsOnPractice: "Complex guided scenarios",
-      recommendedExperience: "Level 2 or significant board-level background",
-    },
-  },
-] as const;
+}));
 
 /** Repair Track / Practical Board Repair Intensive only. Not used by Investigator Track. */
 export const REPAIR_TRACK_REGISTRATION_POLICIES = {
@@ -179,12 +107,9 @@ export const TRAINING_FORMAT_NOTES = [
 ] as const;
 
 export const PAYMENT_POLICY = {
-  payment:
-    "Investigator Track payment is required in full at registration unless an agency arrangement is approved. Public repair training offers deposit or full tuition by invoice.",
-  government:
-    "Government agencies: please call to arrange payment via check or money order.",
-  investigatorCancellation:
-    "One-week grace period for a full refund when the course date is more than 4 weeks away. After the grace period, cancellations may be refunded only if the seat can be filled; a $100 cancellation fee may apply. Rescheduling may be available based on availability if you cannot attend due to unforeseen circumstances.",
+  payment: INVESTIGATOR_POLICY.payment,
+  government: "Government agencies may request an approved purchase order or department invoice.",
+  investigatorCancellation: INVESTIGATOR_POLICY.cancellation,
   afterRegistration:
     "After registering, you receive a confirmation email with schedule, location, and preparation information.",
 } as const;

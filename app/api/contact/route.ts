@@ -1,5 +1,6 @@
 import { syncRepair } from "@/lib/repairforge";
 import { enrollmentSummary } from "@/lib/training-program";
+import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
 import { FORM_SERVICE_OPTIONS, PREFERRED_CONTACT_OPTIONS, isRepairInquiry } from "@/lib/contact-page";
 import {
   isValidUsPhone,
@@ -13,6 +14,7 @@ import { SITE } from "@/lib/site";
 type ContactPayload = {
   inquiryId?: string;
   trainingEnrollment?: { sessionId?: unknown; paymentOption?: unknown; notes?: unknown };
+  investigatorEnrollment?: InvestigatorRequest;
   name: string;
   email: string;
   phone: string;
@@ -144,6 +146,21 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
+  if (body.investigatorEnrollment !== undefined && body.trainingEnrollment !== undefined) return Response.json({ error: "Select only one training enrollment type." }, { status: 400 });
+
+  if (body.investigatorEnrollment !== undefined) {
+    if (process.env.VERCEL_ENV === "preview") return Response.json({ error: "Enrollment requests are disabled in previews." }, { status: 403 });
+    const details = body.investigatorEnrollment;
+    if (body.service !== "Training" || !details || typeof details !== "object" || Array.isArray(details)) return Response.json({ error: "Invalid investigator enrollment request." }, { status: 400 });
+    const summary = investigatorEnrollmentSummary(details);
+    if (!summary) return Response.json({ error: "Please select a future training date or private training, enter valid agency information and confirm authorization." }, { status: 400 });
+    if (typeof body.email !== "string" || body.email.length > 254) return Response.json({ error: "Please enter a valid work email." }, { status: 400 });
+    body.description = summary;
+    body.deviceType = "";
+    body.preferredContact = "Email";
+    body.smsConsent = false;
+  }
+
   if (body.trainingEnrollment !== undefined) {
     if (process.env.VERCEL_ENV === "preview") return Response.json({ error: "Enrollment requests are disabled in previews." }, { status: 403 });
     const details = body.trainingEnrollment;
@@ -268,7 +285,7 @@ export async function POST(request: Request) {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
-        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:await draftReply(payload) })
+        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.investigatorEnrollment !== undefined ? undefined : await draftReply(payload) })
     });
     if (!stored.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });

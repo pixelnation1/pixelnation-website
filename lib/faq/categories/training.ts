@@ -30,4 +30,9 @@ export const TRAINING_FAQS: readonly EnrichedFaqItem[] = [
       "Select a scheduled class, choose a deposit or full tuition, and request enrollment online. PixelNation confirms space and sends a Square invoice. Public groups are limited to six students.",
     links: [{ label: "Request enrollment", href: "/training-courses#enrollment" }],
   },
+  {
+    question: "Do you offer training for law enforcement and government agencies?",
+    answer: "Yes. PixelNation offers a restricted investigator track for verified law enforcement and authorized government investigative personnel. View the dedicated page for 2027 dates, tuition and agency enrollment.",
+    links: [{ label: "Law enforcement training", href: "/law-enforcement-training" }],
+  },
 ];
