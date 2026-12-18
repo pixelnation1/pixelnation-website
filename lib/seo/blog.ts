@@ -162,11 +162,11 @@ export function getBlogPost(slug: string) {
 }
 
 export function formatBlogDate(value: string) {
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(value + "T12:00:00Z"));
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" }).format(new Date(value.includes("T") ? value : value + "T12:00:00Z"));
 }
 
-export function getRelatedBlogPosts(post: BlogPost) {
-  return BLOG_POSTS.filter((item) => item.slug !== post.slug)
+export function getRelatedBlogPosts(post: BlogPost, posts: BlogPost[]) {
+  return posts.filter((item) => item.slug !== post.slug)
     .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category) ||
       b.keywords.filter((word) => post.keywords.includes(word)).length - a.keywords.filter((word) => post.keywords.includes(word)).length)
     .slice(0, 3);

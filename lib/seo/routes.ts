@@ -4,7 +4,7 @@ import { TECHLAB_PATH } from "@/lib/techlab";
 import { RESOURCE_ROOT, RESOURCE_GUIDES } from "@/lib/technician-resources";
 import { RECOVERY_CATEGORIES } from "@/lib/data-recovery-center";
 import { PRINT_CATEGORIES } from "@/lib/printing";
-import { BLOG_POSTS } from "@/lib/seo/blog";
+import type { BlogPost } from "@/lib/seo/blog";
 import { KNOWLEDGE_CATEGORIES } from "@/lib/knowledge/categories";
 import { KNOWLEDGE_ARTICLES } from "@/lib/knowledge/articles";
 import { PORTFOLIO_SLUGS } from "@/lib/portfolio";
@@ -117,8 +117,8 @@ function portfolioSitemapEntries(): SitemapEntry[] {
   }));
 }
 
-export function getAllSitemapEntries(): SitemapEntry[] {
-  const blogEntries: SitemapEntry[] = BLOG_POSTS.map((post) => ({
+export function getAllSitemapEntries(publishedBlogPosts: Pick<BlogPost, "slug">[] = []): SitemapEntry[] {
+  const blogEntries: SitemapEntry[] = publishedBlogPosts.map((post) => ({
     path: `/blog/${post.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,

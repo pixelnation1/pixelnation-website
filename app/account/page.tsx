@@ -8,6 +8,8 @@ import { DEFAULT_DISPLAY_NAME } from "@/lib/communities/constants";
 import { needsDisplayNameSetup } from "@/lib/communities/profile";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { hasBlogAdminAccess } from "@/lib/blog/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +35,7 @@ export default async function AccountPage() {
 
   const suspended = !isCommunityParticipationAllowed(profile);
   const email = user.email ?? "";
+  const blogAdmin = !suspended && await hasBlogAdminAccess(user.id);
   return (
     <div className="relative overflow-hidden">
       <div
@@ -87,6 +90,8 @@ export default async function AccountPage() {
             </dd>
           </div>
         </dl>
+
+        {blogAdmin && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">Blog Studio</h2><p className="mt-2 text-sm text-muted">Manage PixelNation articles, drafts and scheduled posts.</p><Link href="/admin/blog" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-hover">Open Blog Studio →</Link></section>}
 
         <section className="mt-10" aria-labelledby="edit-name-heading">
           <h2

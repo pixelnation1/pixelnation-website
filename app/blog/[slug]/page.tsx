@@ -4,18 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlogCard, BlogMeta } from "@/components/blog/BlogCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { BLOG_AUTHOR, BLOG_POSTS, getBlogPost, getRelatedBlogPosts } from "@/lib/seo/blog";
+import { BLOG_AUTHOR, getRelatedBlogPosts } from "@/lib/seo/blog";
+import { getPublishedBlogPost, getPublishedBlogPosts } from "@/lib/blog/store";
+import { cache } from "react";
+
+export const dynamic = "force-dynamic";
+const getArticle = cache(getPublishedBlogPost);
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildCanonical } from "@/lib/seo/site-seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map(({ slug }) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getBlogPost((await params).slug);
+  const post = await getArticle((await params).slug);
   if (!post) return {};
   const path = "/blog/" + post.slug;
   const base = createPageMetadata({ title: post.title, description: post.description, path, ogImage: post.image, ogImageAlt: post.imageAlt, keywords: post.keywords, noIndex: process.env.VERCEL_ENV !== "production" });
@@ -23,9 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogArticlePage({ params }: Props) {
-  const post = getBlogPost((await params).slug);
+  const post = await getArticle((await params).slug);
   if (!post) notFound();
-  const related = getRelatedBlogPosts(post);
+  const related = getRelatedBlogPosts(post, await getPublishedBlogPosts());
   const url = buildCanonical("/blog/" + post.slug);
   const schema = {
     "@context": "https://schema.org",
