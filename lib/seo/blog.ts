@@ -35,7 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Behind the Bench",
     datePublished: "2026-12-18",
     image: "/images/ps5-hdmi-port-repair-microscope.webp",
-    imageAlt: "Close-up of a console HDMI port at a microscope repair station",
+    imageAlt: "Four microscope views showing a console HDMI port before repair, the exposed solder pads, and the replacement connection",
     readTimeMinutes: 3,
     featured: true,
     keywords: ["PS5", "Xbox Series X", "HDMI", "microsoldering", "board repair", "no picture"],

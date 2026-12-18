@@ -17,13 +17,13 @@ export function BlogFeed({ posts }: { posts: BlogPost[] }) {
       if (!filtering && post.featured) return false;
       const haystack = [post.title, post.description, post.category, post.intro, ...post.keywords].join(" ").toLowerCase();
       return tokens.every((token) => haystack.includes(token));
-    }).sort((a, b) => sort === "latest" ? b.datePublished.localeCompare(a.datePublished) : a.datePublished.localeCompare(b.datePublished));
+    }).sort((a, b) => sort === "latest" ? b.datePublished.localeCompare(a.datePublished) || posts.indexOf(a) - posts.indexOf(b) : a.datePublished.localeCompare(b.datePublished) || posts.indexOf(b) - posts.indexOf(a));
   }, [posts, normalized, category, sort, filtering]);
 
   return (
     <section aria-labelledby="blog-feed-title" className="mt-12 scroll-mt-28 sm:mt-16" id="articles">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><h2 id="blog-feed-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Latest stories</h2><p className="mt-2 text-sm text-muted">Explore what interests you.</p></div>
+        <div><h2 id="blog-feed-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Latest stories</h2></div>
         <label className="relative block w-full sm:w-80">
           <span className="sr-only">Search the blog</span>
           <svg className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" strokeLinecap="round"/></svg>

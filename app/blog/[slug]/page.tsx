@@ -54,8 +54,8 @@ export default async function BlogArticlePage({ params }: Props) {
           <div><p className="text-sm font-semibold">{BLOG_AUTHOR}</p><BlogMeta post={post} /></div>
         </div>
       </header>
-      <div className="relative mt-8 aspect-[16/9] max-h-[500px] overflow-hidden rounded-2xl border border-card-border/40 bg-card sm:aspect-[21/9]">
-        <Image src={post.image} alt={post.imageAlt} fill preload sizes="(max-width: 1152px) 100vw, 1120px" className="object-cover" />
+      <div className={"relative mt-8 overflow-hidden rounded-2xl border border-card-border/40 bg-card " + (post.featured ? "aspect-[3/2] max-h-[620px]" : "aspect-[16/9] max-h-[500px] sm:aspect-[21/9]")}>
+        <Image src={post.image} alt={post.imageAlt} fill preload sizes="(max-width: 1152px) 100vw, 1120px" className={post.featured ? "object-contain" : "object-cover"} />
       </div>
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
         <div className="min-w-0 max-w-[70ch]">
