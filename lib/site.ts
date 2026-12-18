@@ -45,7 +45,7 @@ export const PRIMARY_NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "3D Printing", href: "/3d-printing" },
   { label: "Training", href: "/training" },
-  { label: "Shop Cards", href: "https://pixelnationtcg-store.myshopify.com/" },
+  { label: "Trading Cards", href: "/tcg" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
