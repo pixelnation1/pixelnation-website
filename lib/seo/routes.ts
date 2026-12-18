@@ -58,6 +58,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.4 },
   { path: "/knowledge", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/locations", changeFrequency: "weekly", priority: 0.85 },
   { path: "/services", changeFrequency: "weekly", priority: 0.85 },
   ...guides.map(g => ({ path: "/repairs/" + g.slug, changeFrequency: "weekly" as const, priority: 0.85 })),

@@ -46,6 +46,7 @@ export const PRIMARY_NAV_LINKS = [
   { label: "3D Printing", href: "/3d-printing" },
   { label: "Training", href: "/training" },
   { label: "Trading Cards", href: "/tcg" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
