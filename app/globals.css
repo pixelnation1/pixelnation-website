@@ -181,3 +181,6 @@ html:has(.pn-offer[open]) {overflow:hidden}
 .pn-submit:hover{background:#ffda71}
 .pn-offer :focus-visible{outline:3px solid #38ddf8;outline-offset:2px}
 @media(max-height:710px){.pn-banner{padding:9px 0 12px}.pn-head{font-size:72px}.pn-offer .pn-submit{margin-top:12px}}
+
+/* Dedicated design review shell: actual storefront is displayed inside iframe. */
+body:has(.retail-device-review) > header, body:has(.retail-device-review) > footer { display:none; }

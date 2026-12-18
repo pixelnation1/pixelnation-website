@@ -206,7 +206,7 @@ function MobileAccordion({
   );
 }
 
-export function Header() {
+export function Header({ retailPreview = false }: { retailPreview?: boolean }) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -261,7 +261,7 @@ export function Header() {
   }, [mobileOpen, closeMobile]);
 
 
-  const contactLinks = PRIMARY_NAV_LINKS.filter((l) => l.href !== "/");
+  const contactLinks = PRIMARY_NAV_LINKS.filter((l) => l.href !== "/").map(l => retailPreview && l.label === "Shop Cards" ? {...l, href: "/shop"} : l);
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-card-border bg-background/95 backdrop-blur print:hidden">

@@ -54,7 +54,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-screen overflow-x-hidden antialiased">
         <GlobalStructuredData />
-        <Header />
+        <Header retailPreview={process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development"} />
         <main id="main-content">{children}</main>
         <Footer />
         {(process.env.VERCEL_ENV !== "production" || process.env.PN_REPAIR_OFFER_ENABLED === "true") && <RepairOffer preview={process.env.VERCEL_ENV !== "production"} />}

@@ -13,6 +13,12 @@
 - Run `node --experimental-strip-types --test tests/retail/foundation.test.mjs` (Node 22.6+).
 - Blocker: both existing Supabase projects report inactive. Restore request for TCGKingdoms failed with unpaid invoices. No billing changes made; resume after owner settles billing. Do not create a replacement database or overwrite existing data.
 
+## Design approval gate (before Phase 2)
+- Preview-only /shop contains synthetic data, responsive browsing, filtering, grid/list and demo cart with capped quantities. /shop/review offers actual 1280px and 390px iframes. No checkout is active.
+- Third-party reference images are temporary visual placeholders for review only; replace with verified authorized catalog image sources before launch. One accessory photo uses existing PixelNation imagery. No actual stock or prices are implied.
+- Existing main site stays unchanged. The Shop Cards link targets the new storefront only on preview/development.
+- Review desktop + mobile and get owner's design approval before integrating live inventory. Both databases remain inactive.
+
 ## Phase 2 — private inventory and exact matching
 After restoration, inspect actual schema, catalog freshness and commercial source permissions. Add owner-authorized, private retail schema, review RLS and ensure service-role secrets stay server-only. Design stock identity as catalog ID + condition + finish + language and separate sealed/accessory SKUs. Atomic import batches, duplicate safety, quantity/cost/price validation, explicit review of ambiguous rows. CSV import preview must be revalidated on server before commit. No blind auto-price publication. Define durable storage, backups, transaction ledger and audit trail. Use explicit inventory reservation/release workflows and prevent negative stock under concurrent checkout.
 
