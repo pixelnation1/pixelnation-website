@@ -21,9 +21,6 @@ export default function TradingCardsPage() {
         <a href={`${SITE.emailHref}?subject=Trading%20card%20special%20order`} className="rounded-lg bg-accent px-5 py-3 font-semibold text-background hover:bg-accent-hover">
           Ask about a preorder
         </a>
-        <a href="https://pixelnationtcg-store.myshopify.com/" className="rounded-lg border border-card-border px-5 py-3 font-semibold text-foreground hover:text-accent">
-          Visit PixelNationTCG on Shopify
-        </a>
       </div>
       <p className="mt-7 text-sm text-muted">Local pickup · {SITE.address.singleLine}</p>
     </section>
