@@ -21,6 +21,17 @@ export const REPAIR_CATEGORIES = {
       { label: "Phone won’t charge", href: "/services/charging-port-repair" },
     ],
   },
+  "mobile-software-repair": {
+    title: "Advanced mobile software repair",
+    description: "Android diagnostics, firmware recovery, boot-loop repair and verified-owner account assistance.",
+    image: "/images/repair-photos/phone-disassembly.webp",
+    imageAlt: "Smartphone on a repair bench",
+    links: [
+      {label:"Forgot PIN or pattern",href:"/mobile-software-repair/forgotten-pin-pattern"},
+      {label:"Failed updates and boot loops",href:"/mobile-software-repair/failed-update"},
+      {label:"All software services and prices",href:"/mobile-software-repair"},
+    ],
+  },
   "console-repair": {
     title: "Game console repair",
     description: "If your console turns on but the TV shows no signal, bring it in. We check HDMI ports, power faults, and overheating on PlayStation, Xbox, and Nintendo systems.",

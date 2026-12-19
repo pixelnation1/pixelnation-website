@@ -1,5 +1,6 @@
 import { techlabInterestSummary } from "@/lib/techlab";
 import { syncRepair } from "@/lib/repairforge";
+import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
 import { enrollmentSummary } from "@/lib/training-program";
@@ -17,6 +18,7 @@ import { SITE } from "@/lib/site";
 type ContactPayload = {
   inquiryId?: string;
   applianceRequest?: unknown;
+  mobileSoftwareRequest?: unknown;
   techlabInterest?: unknown;
   partnerApplication?: unknown;
   mailInRequest?: unknown;
@@ -153,8 +155,16 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const specialized = [body.applianceRequest, body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
+  const specialized = [body.mobileSoftwareRequest, body.applianceRequest, body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
   if (specialized.length > 1) return Response.json({ error: "Select only one request type." }, { status: 400 });
+
+  const mobileSoftware = body.mobileSoftwareRequest !== undefined ? validateMobileSoftwareIntake(body.mobileSoftwareRequest) : null;
+  if (body.mobileSoftwareRequest !== undefined) {
+    if (!mobileSoftware || body.service !== "Phone Repair") return Response.json({ error: "Please select a valid software service, device, data preference and confirm authorization." }, { status: 400 });
+    body.description = mobileSoftware.description;
+    body.deviceType = mobileSoftware.device;
+    body.smsConsentSource = "PixelNation Mobile Software Repair";
+  }
 
   const appliance = body.applianceRequest !== undefined ? validateApplianceIntake(body.applianceRequest) : null;
   if (body.applianceRequest !== undefined) {
@@ -312,6 +322,10 @@ export async function POST(request: Request) {
   if (typeof inquiryId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(inquiryId)) {
     return Response.json({ error: "Invalid inquiry reference. Reload the form and retry." }, { status: 400 });
   }
+  // Exercise real validation and quote field mapping in preview without contacting any external service.
+  if (mobileSoftware && process.env.VERCEL_ENV !== "production") {
+    return Response.json({ok:true, preview:true, quote:mobileSoftwareQuoteFields(mobileSoftware)});
+  }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
   const { subject: defaultSubject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
   const subject = body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
@@ -337,14 +351,14 @@ export async function POST(request: Request) {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
-        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.applianceRequest !== undefined || body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
+        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.mobileSoftwareRequest !== undefined || body.applianceRequest !== undefined || body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
     });
     if (!stored.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });
       return deliveryError();
     }
     // HQX has accepted the request. Keep email delivery independent of the quote center.
-    const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined).catch(() => false);
+    const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
     const text = !isRepair ? notification : notification + (synced
       ? "\n\nRepairForge · Quote Center · Website"
       : "\n\nRepairForge sync unconfirmed. Check the Quote Center before adding this request manually.");

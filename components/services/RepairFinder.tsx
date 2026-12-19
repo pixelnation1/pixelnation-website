@@ -4,6 +4,7 @@ import Link from "next/link";
 
 export const repairGroups = [
   { title: "Phones & tablets", service: "phone-repair", image: "phone-disassembly", symptom: "Cracked screen, weak battery, or charging trouble" },
+  { title: "Android software repair", service: "mobile-software-repair", image: "phone-disassembly", symptom: "Boot loops, updates and owner account recovery" },
   { title: "Game consoles", service: "console-repair", image: "ps5-console", symptom: "No picture, overheating, or power issues" },
   { title: "Computers", service: "computer-repair", image: "laptop-motherboard-repair", symptom: "Slow laptop, broken display, or computer won’t start" },
   { title: "Appliances", service: "appliance-repair", image: "appliance-technician", symptom: "Washer, dryer, refrigerator, oven, or other appliance" },

@@ -21,6 +21,7 @@ export default async function StartRepair({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
+  if (query.category === "mobile-software-repair") redirect("/mobile-software-repair/request");
   if (query.category === "appliance-repair") redirect(applianceRequestHref());
   const group = repairGroups.find((g) => g.service === query.category);
   const category = group?.service ?? "";
