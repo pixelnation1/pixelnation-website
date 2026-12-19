@@ -11,7 +11,7 @@ export function JsonLd({ data }: JsonLdProps) {
           // eslint-disable-next-line react/no-danger
           key={`jsonld-${index}-${(item as { "@type"?: string })["@type"] ?? index}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, '\\u003c') }}
         />
       ))}
     </>

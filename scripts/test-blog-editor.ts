@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { centralToIso, centralLocal, newBlogInput, validateBlogInput, makeSlug, effectiveBlogStatus, readingMinutes } from "../lib/blog/editor";
+
+assert.equal(centralToIso("2026-12-19T09:00"), "2026-12-19T15:00:00.000Z");
+assert.equal(centralToIso("2027-07-10T09:00"), "2027-07-10T14:00:00.000Z");
+assert.equal(centralLocal("2026-12-19T15:00:00.000Z"), "2026-12-19T09:00");
+assert.equal(centralToIso("2027-03-14T02:30"), null);
+assert.equal(centralToIso("2027-11-07T01:30"), null);
+assert.equal(makeSlug("Test Article — 123!"), "test-article-123");
+const input = newBlogInput();
+input.title = "Example article";
+input.slug = "example-article";
+assert.equal(validateBlogInput(input, false).slug, "example-article");
+assert.throws(() => validateBlogInput(input, true), /Excerpt is required/);
+input.description = "Example excerpt";
+input.intro = "Intro";
+input.sections = [{ heading: "Example", paragraphs: ["Paragraph one"] }];
+assert.equal(validateBlogInput(input, true).sections.length, 1);
+assert.equal(readingMinutes(input), 1);
+assert.throws(() => validateBlogInput({ ...input, image: "https://example.invalid/asset.jpg" }, true), /valid PixelNation image/);
+assert.throws(() => validateBlogInput({ ...input, cta: { ...input.cta, href: "javascript:alert(1)" } }, true), /PixelNation service link/);
+assert.equal(effectiveBlogStatus({ status: "scheduled", publishAt: "2026-12-19T15:00:00.000Z" }, Date.parse("2026-12-19T14:59:59Z")), "scheduled");
+assert.equal(effectiveBlogStatus({ status: "scheduled", publishAt: "2026-12-19T15:00:00.000Z" }, Date.parse("2026-12-19T15:00:01Z")), "published");
+console.log("Blog editor validation and Central Time scheduling checks passed.");

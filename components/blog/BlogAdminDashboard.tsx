@@ -75,7 +75,7 @@ export function BlogAdminDashboard({ initialPosts, preview }: { initialPosts: Bl
       setPosts((old) => [result, ...old.filter((p) => p.id !== result.id)]);
       setSelected(result); setInput(toInput(result)); setKeywords(result.keywords.join(", "));
       setSchedule(result.publishAt && effectiveBlogStatus(result) === "scheduled" ? centralLocal(result.publishAt) : "");
-      setNotice(intent === "schedule" ? "Scheduled for " + dateText(result.publishAt) + "." : effectiveBlogStatus(result) === "published" ? "Article is published." : "Draft saved.");
+      setNotice(effectiveBlogStatus(result) === "scheduled" ? "Scheduled for " + dateText(result.publishAt) + "." : effectiveBlogStatus(result) === "published" ? "Article is published." : "Draft saved.");
       setDirty(false);
     } catch (error) { setFailure(error instanceof Error ? error.message : "Unable to save."); }
     finally { setSaving(false); }
@@ -114,7 +114,7 @@ export function BlogAdminDashboard({ initialPosts, preview }: { initialPosts: Bl
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="sm:col-span-2 text-sm font-medium">Title <input className={fieldClass} value={input.title} onChange={(e) => changeTitle(e.target.value)} maxLength={180} placeholder="Article headline" /></label>
               <label className="text-sm font-medium">Category<select className={fieldClass} value={input.category} onChange={(e) => patch("category", e.target.value as BlogCategory)}>{BLOG_CATEGORIES.map((category) => <option key={category}>{category}</option>)}</select></label>
-              <label className="text-sm font-medium">URL slug<input className={fieldClass} disabled={currentStatus === "published"} value={input.slug} onChange={(e) => patch("slug", makeSlug(e.target.value))} placeholder="article-url" maxLength={100} /></label>
+              <label className="text-sm font-medium">URL slug<input className={fieldClass} disabled={currentStatus === "published"} value={input.slug} onChange={(e) => patch("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} placeholder="article-url" maxLength={100} /></label>
               <label className="sm:col-span-2 text-sm font-medium">Excerpt<textarea className={fieldClass + " min-h-20 resize-y"} value={input.description} onChange={(e) => patch("description", e.target.value)} maxLength={400} placeholder="A short summary for the feed and search results." /></label>
               <label className="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={input.featured} onChange={(e) => patch("featured", e.target.checked)} className="size-4 accent-accent" /> Feature this article on the blog homepage</label>
             </div>
