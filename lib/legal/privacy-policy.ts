@@ -45,7 +45,7 @@ export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
     ],
     bullets: [
       "Contact details such as your name, email address, and mobile or other phone number",
-      "Repair and service details such as device type, symptoms, photos you choose to send, and appointment preferences",
+      "Repair and service details such as device or appliance type, symptoms, photos you choose to send, service location details you provide, and appointment preferences",
       "Product inquiry details, including past purchases and related correspondence",
       "Messages you send through our contact form, email, phone, or text",
       "SMS consent status and related disclosure records when you affirmatively opt in to text messages",

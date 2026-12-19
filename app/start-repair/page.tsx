@@ -1,5 +1,7 @@
 import { PreviewNotice } from "@/components/contact/PreviewNotice";
 import Image from "next/image";
+import { redirect } from "next/navigation";
+import { applianceRequestHref } from "@/lib/appliance-services";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { repairGroups } from "@/components/services/RepairFinder";
 import { galaxies, iphones } from "@/lib/phone-prices";
@@ -19,6 +21,7 @@ export default async function StartRepair({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
+  if (query.category === "appliance-repair") redirect(applianceRequestHref());
   const group = repairGroups.find((g) => g.service === query.category);
   const category = group?.service ?? "";
   const request = getRepairRequest(category);

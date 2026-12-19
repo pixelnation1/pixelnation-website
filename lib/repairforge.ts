@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import type { ApplianceQuoteDetails } from "@/lib/appliance-intake";
 
 const url = "https://www.getrepairforge.com/api/integrations/pixelnation";
 
@@ -43,7 +44,7 @@ type Repair = {
   sms_consent: boolean;
 };
 
-export async function syncRepair(id: string, data: Repair) {
+export async function syncRepair(id: string, data: Repair, appliance?: ApplianceQuoteDetails) {
   const [first_name, ...last] = data.name.split(/\s+/);
   const model = data.deviceType;
   const brand = /^(iPhone|iPad)/i.test(model)
@@ -62,9 +63,9 @@ export async function syncRepair(id: string, data: Repair) {
     last_name: last.join(" "),
     email: data.email,
     phone: data.phone.replace(/\D/g, ""),
-    device_type: data.service.replace(/ Repair$/, ""),
-    brand,
-    model,
+    device_type: appliance ? "Appliance - " + appliance.appliance : data.service.replace(/ Repair$/, ""),
+    brand: appliance ? appliance.brand : brand,
+    model: appliance ? appliance.model : model,
     issue: data.description,
   };
   for (let attempt = 0; attempt < 2; attempt++) {

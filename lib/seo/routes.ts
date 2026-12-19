@@ -2,6 +2,7 @@ import { guides } from "@/lib/repair-guides";
 import { BENCH_BREAKDOWNS } from "@/lib/repair-bench";
 import { TECHLAB_PATH } from "@/lib/techlab";
 import { RESOURCE_ROOT, RESOURCE_GUIDES } from "@/lib/technician-resources";
+import { APPLIANCE_SERVICES } from "@/lib/appliance-services";
 import { RECOVERY_CATEGORIES } from "@/lib/data-recovery-center";
 import { PRINT_CATEGORIES } from "@/lib/printing";
 import type { BlogPost } from "@/lib/seo/blog";
@@ -27,6 +28,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/phone-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/computer-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/appliance-repair", changeFrequency: "monthly", priority: 0.9 },
+  ...APPLIANCE_SERVICES.map(item => ({ path: "/appliance-repair/" + item.slug, changeFrequency: "monthly" as const, priority: 0.85 })),
   { path: "/console-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/data-recovery", changeFrequency: "monthly", priority: 0.9 },
   ...RECOVERY_CATEGORIES.map(item => ({ path: "/data-recovery/" + item.slug, changeFrequency: "monthly" as const, priority: 0.85 })),

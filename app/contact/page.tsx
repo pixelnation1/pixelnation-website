@@ -2,6 +2,8 @@ import { PreviewNotice } from "@/components/contact/PreviewNotice";
 import { ShopHoursToday } from "@/components/ShopHoursToday";
 import { RepairStatusLink } from "@/components/RepairStatusLink";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { applianceRequestHref } from "@/lib/appliance-services";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { FaqSection } from "@/components/faq/FaqSection";
@@ -20,6 +22,7 @@ export default async function ContactPage({ searchParams }: {
   searchParams: Promise<{ repair?: string | string[]; intake?: string | string[]; book?: string | string[] }>;
 }) {
   const { repair, intake, book } = await searchParams;
+  if (repair === "appliance-repair") redirect(applianceRequestHref());
   const request = getRepairRequest(repair);
   const mailIn = intake === "mail-in";
   const booking = book === "repair" || Boolean(request) || mailIn;
@@ -81,6 +84,7 @@ export default async function ContactPage({ searchParams }: {
               For urgent questions,
               call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
             </p>
+            <p className="mt-4 text-sm">Need an appliance service call? <Link href={applianceRequestHref()} className="font-semibold text-accent underline">Use the appliance request form</Link>.</p>
             <div className="mt-6">
               {process.env.VERCEL_ENV === "preview" ? (
                 <PreviewNotice path={`/contact?${liveQuery}#contact-form`} />

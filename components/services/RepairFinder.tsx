@@ -6,6 +6,7 @@ export const repairGroups = [
   { title: "Phones & tablets", service: "phone-repair", image: "phone-disassembly", symptom: "Cracked screen, weak battery, or charging trouble" },
   { title: "Game consoles", service: "console-repair", image: "ps5-console", symptom: "No picture, overheating, or power issues" },
   { title: "Computers", service: "computer-repair", image: "laptop-motherboard-repair", symptom: "Slow laptop, broken display, or computer won’t start" },
+  { title: "Appliances", service: "appliance-repair", image: "appliance-technician", symptom: "Washer, dryer, refrigerator, oven, or other appliance" },
   { title: "Data recovery", service: "data-recovery", image: "hard-drive-components", symptom: "Missing photos or files on a dead device" },
 ];
 
@@ -27,7 +28,7 @@ export function RepairFinder() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-sm"><Link className="text-accent underline" href="/appliance-repair">Appliance repair</Link> · Call before bringing in an appliance.</p>
+        <p className="mt-5 text-sm text-muted">For appliance repair, request a service call or confirm drop-off before moving your appliance.</p>
 
       </div>
     </section>

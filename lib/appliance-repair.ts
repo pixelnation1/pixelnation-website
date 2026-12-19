@@ -1,3 +1,5 @@
+import { APPLIANCE_SERVICE_FEE_COPY } from "@/lib/appliance-services";
+
 export const APPLIANCE_REPAIR_METADATA = {
   title:
     "Appliance Repair in Emporia, KS | Refrigerator, Washer, Dryer & Oven Repair | PixelNation",
@@ -119,6 +121,8 @@ export const SERVICE_PROCESS = [
 ] as const;
 
 export const APPLIANCE_FAQ = [
+  { question: "How much is an appliance service call?", answer: APPLIANCE_SERVICE_FEE_COPY },
+  { question: "Can I schedule a service call online?", answer: "Yes. Submit the appliance type, symptoms, service location and preferred appointment window. We will confirm availability and timing before a visit." },
   {
     question: "What types of appliances do you repair?",
     answer:

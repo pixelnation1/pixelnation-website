@@ -1,5 +1,6 @@
 import { techlabInterestSummary } from "@/lib/techlab";
 import { syncRepair } from "@/lib/repairforge";
+import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
 import { enrollmentSummary } from "@/lib/training-program";
 import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
@@ -15,6 +16,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  applianceRequest?: unknown;
   techlabInterest?: unknown;
   partnerApplication?: unknown;
   mailInRequest?: unknown;
@@ -151,8 +153,16 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const specialized = [body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
+  const specialized = [body.applianceRequest, body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
   if (specialized.length > 1) return Response.json({ error: "Select only one request type." }, { status: 400 });
+
+  const appliance = body.applianceRequest !== undefined ? validateApplianceIntake(body.applianceRequest) : null;
+  if (body.applianceRequest !== undefined) {
+    if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live appliance requests are disabled outside production." }, { status: 403 });
+    if (!appliance || body.service !== "Appliance Repair") return Response.json({ error: "Please complete the appliance details, symptoms and service location." }, { status: 400 });
+    body.description = appliance.description;
+    body.deviceType = appliance.device;
+  }
 
   if (body.techlabInterest !== undefined) {
     if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live TechLab requests are disabled outside production." }, { status: 403 });
@@ -327,14 +337,14 @@ export async function POST(request: Request) {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
-        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
+        service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.applianceRequest !== undefined || body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
     });
     if (!stored.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });
       return deliveryError();
     }
     // HQX has accepted the request. Keep email delivery independent of the quote center.
-    const synced = isRepair && await syncRepair(inquiryId, payload).catch(() => false);
+    const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined).catch(() => false);
     const text = !isRepair ? notification : notification + (synced
       ? "\n\nRepairForge · Quote Center · Website"
       : "\n\nRepairForge sync unconfirmed. Check the Quote Center before adding this request manually.");

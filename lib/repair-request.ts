@@ -1,3 +1,4 @@
+import { applianceRequestHref } from "@/lib/appliance-services";
 import type { REPAIR_SERVICE_OPTIONS } from "@/lib/contact-page";
 
 export const BOOK_REPAIR_HREF = "/contact?book=repair#contact-form";
@@ -35,6 +36,7 @@ export function getRepairRequest(repair: string | string[] | undefined) {
 }
 
 export function repairRequestHref(repair?: string, mailIn = false) {
+  if (repair === "appliance-repair") return applianceRequestHref();
   const query = new URLSearchParams();
   if (getRepairRequest(repair) && repair) query.set("repair", repair);
   const params = query.toString();
