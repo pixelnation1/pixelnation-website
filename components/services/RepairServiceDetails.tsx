@@ -32,7 +32,7 @@ const topics = {
   ],
   "appliance-repair": [
     { id: "appliances", title: "Which appliances we service", body: "Call about refrigerators, washers, dryers, and ovens. A photo of the model label and any error code helps us confirm whether we can service your unit." },
-    { id: "common-problems", title: "Dryer won’t heat or washer won’t drain", body: "Tell us what happens during a cycle. For a dryer, does the drum turn without heat? For a washer, does water remain after the cycle? Call before moving a large appliance." },
+    { id: "common-problems", title: "Dryer won’t heat or washer won’t drain", body: "Tell us what happens during a cycle. For a dryer, does the drum turn without heat? For a washer, does water remain after the cycle? Leave the appliance in place; we come to you." },
   ],
 } as const;
 
@@ -48,7 +48,7 @@ const dropOffNotes = {
   "console-repair": "For a PS5 HDMI repair: " + PS5_DROP_OFF + " For other console repairs, call if you’re unsure what to bring.",
   "data-recovery": "Bring the device or drive that holds the files and tell us which files matter most.",
   "board-repair": "Call before bringing a loose board so we can confirm what we need for testing.",
-  "appliance-repair": "Call with the model number before moving your appliance.",
+  "appliance-repair": "Have the model number available at your service location. We come to you.",
 };
 
 export function RepairServiceDetails({ category, questions, children }: Props) {
@@ -71,7 +71,7 @@ export function RepairServiceDetails({ category, questions, children }: Props) {
           <summary className="cursor-pointer py-4 font-semibold">More questions about {REPAIR_CATEGORIES[category].title.toLowerCase()}</summary>
           <FaqSection id={category + "-faq"} title="Repair questions" items={questions} initialVisible={3} className="pb-4" />
         </details>
-        <p className="mt-4 text-sm"><strong>What to bring</strong> · {dropOffNotes[category]}</p>
+        <p className="mt-4 text-sm"><strong>{category === "appliance-repair" ? "Before your service call" : "What to bring"}</strong> · {dropOffNotes[category]}</p>
         <ShopHoursToday />
         <div className="cta-group mt-5">
           <Button href={repairRequestHref(category)}>Request a Repair</Button>

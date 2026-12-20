@@ -84,7 +84,7 @@ export default async function ContactPage({ searchParams }: {
               For urgent questions,
               call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
             </p>
-            <p className="mt-4 text-sm">Need an appliance service call? <Link href={applianceRequestHref()} className="font-semibold text-accent underline">Use the appliance request form</Link>.</p>
+            <p className="mt-4 text-sm">Need an on-site appliance service call? <Link href={applianceRequestHref()} className="font-semibold text-accent underline">Use the appliance request form</Link>.</p>
             <div className="mt-6">
               {process.env.VERCEL_ENV === "preview" ? (
                 <PreviewNotice path={`/contact?${liveQuery}#contact-form`} />
@@ -172,7 +172,7 @@ export default async function ContactPage({ searchParams }: {
                 </dd>
               </div>
             </dl>
-            {booking && <p className="mt-5 text-sm text-muted">Walk-ins are welcome for phone, computer, and console repairs during shop hours. Call ahead for appliances or larger equipment.</p>}
+            {booking && <p className="mt-5 text-sm text-muted">Walk-ins are welcome for phone, computer, and console repairs during shop hours. Appliance service is on-site only; we come to your home or business.</p>}
             <div className="cta-group mt-6">
               <Button href={GOOGLE_MAPS_LINK} variant="secondary" external>Get Directions</Button>
             </div>

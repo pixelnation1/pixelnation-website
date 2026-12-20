@@ -66,7 +66,7 @@ export const REPAIR_CATEGORIES = {
   },
   "appliance-repair": {
     title: "Appliance repair",
-    description: "Dryer won’t heat or washer won’t drain? Call with the appliance type, model if known, and what it’s doing before bringing anything to the shop.",
+    description: "Dryer won’t heat or washer won’t drain? Request an on-site service call with the appliance type, model if known and symptoms. We come to you.",
     image: "/images/repair-photos/appliance-technician.webp",
     imageAlt: "Technician working inside an appliance",
     links: [

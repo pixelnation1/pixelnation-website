@@ -12,7 +12,6 @@ const labelClass = "mb-1.5 block text-sm font-semibold text-foreground";
 export function ApplianceRequestForm({ initialAppliance, preview }: { initialAppliance: string; preview: boolean }) {
   const [appliance, setAppliance] = useState(initialAppliance);
   const [symptom,setSymptom] = useState("");
-  const [method, setMethod] = useState("On-site service");
   const [status,setStatus] = useState<"idle"|"submitting"|"success"|"error">("idle");
   const [error,setError] = useState("");
   const attempt = useRef({ fields:"", id:"" });
@@ -31,7 +30,7 @@ export function ApplianceRequestForm({ initialAppliance, preview }: { initialApp
       name: value("name"), email: value("email"), phone,
       service: "Appliance Repair",
       preferredContact: phone ? "Either" : "Email",
-      applianceRequest: { appliance, brand: value("brand"), model: value("model"), symptom, details: value("details"), errorCode: value("errorCode"), serviceMethod: method, address: value("address"), city: value("city"), zip: value("zip"), preferredTime: value("preferredTime") },
+      applianceRequest: { appliance, brand: value("brand"), model: value("model"), symptom, details: value("details"), errorCode: value("errorCode"), serviceMethod: "On-site service", address: value("address"), city: value("city"), zip: value("zip"), preferredTime: value("preferredTime") },
       smsConsent,
       smsConsentText: smsConsent ? SMS_CONSENT_DISCLOSURE : "",
       smsConsentSource: SMS_CONSENT_SOURCE_CONTACT + " – Appliance Request",
@@ -47,7 +46,7 @@ export function ApplianceRequestForm({ initialAppliance, preview }: { initialApp
     } catch {setError("Unable to send your request. Please try again or call " + SITE.phone + ".");setStatus("error");}
   }
 
-  if(status==="success") return <div role="status" className="rounded-2xl border border-accent-secondary/40 bg-accent-secondary-muted p-8"><h2 className="text-xl font-bold">Appliance request received</h2><p className="mt-3 text-muted">We’ll contact you during business hours to confirm your next step. Your appointment is not yet booked.</p><Link href="/appliance-repair" className="mt-4 inline-flex min-h-11 items-center text-accent underline">Return to appliance services</Link></div>;
+  if(status==="success") return <div role="status" className="rounded-2xl border border-accent-secondary/40 bg-accent-secondary-muted p-8"><h2 className="text-xl font-bold">Appliance request received</h2><p className="mt-3 text-muted">We’ll contact you during business hours to confirm your on-site service appointment. Your appointment is not yet booked.</p><Link href="/appliance-repair" className="mt-4 inline-flex min-h-11 items-center text-accent underline">Return to appliance services</Link></div>;
 
   return <form onSubmit={submit} className="space-y-6">
     {preview && <p role="status" className="rounded-lg border border-accent-secondary/40 bg-card p-4 text-sm">Preview only. You can explore the form; submission is disabled so no live RepairForge requests are created.</p>}
@@ -64,11 +63,9 @@ export function ApplianceRequestForm({ initialAppliance, preview }: { initialApp
     </fieldset>
     <fieldset className="space-y-4 rounded-xl border border-card-border bg-card p-4 sm:p-6">
       <legend className="px-2 text-lg font-bold">Service request</legend>
-      <div><label htmlFor="appliance-method" className={labelClass}>Preferred service *</label><select id="appliance-method" name="serviceMethod" value={method} onChange={e=>setMethod(e.target.value)} className={fieldClass}><option value="On-site service">On-site service call — ${APPLIANCE_SERVICE_CALL}</option><option value="Shop drop-off (by confirmation)">Shop drop-off (confirm first)</option><option value="Not sure">Not sure yet</option></select></div>
-      {method==="On-site service" && <>
-        <div><label htmlFor="appliance-address" className={labelClass}>Service street address (optional)</label><input id="appliance-address" name="address" maxLength={160} className={fieldClass} autoComplete="street-address" placeholder="You can provide this when we confirm"/></div>
-        <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor="appliance-city" className={labelClass}>Service city *</label><input id="appliance-city" name="city" required maxLength={100} autoComplete="address-level2" className={fieldClass}/></div><div><label htmlFor="appliance-zip" className={labelClass}>ZIP code *</label><input id="appliance-zip" name="zip" required pattern="[0-9]{5}(-[0-9]{4})?" maxLength={10} autoComplete="postal-code" inputMode="numeric" className={fieldClass}/></div></div>
-      </>}
+      <p className="rounded-lg border border-card-border bg-background p-3 text-sm font-semibold">We come to your home or business. Appliance service is on-site only.</p>
+      <div><label htmlFor="appliance-address" className={labelClass}>Service street address *</label><input id="appliance-address" name="address" required minLength={3} maxLength={160} className={fieldClass} autoComplete="street-address" placeholder="Street address and apartment or unit number"/></div>
+      <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor="appliance-city" className={labelClass}>Service city *</label><input id="appliance-city" name="city" required maxLength={100} autoComplete="address-level2" className={fieldClass}/></div><div><label htmlFor="appliance-zip" className={labelClass}>ZIP code *</label><input id="appliance-zip" name="zip" required pattern="[0-9]{5}(-[0-9]{4})?" maxLength={10} autoComplete="postal-code" inputMode="numeric" className={fieldClass}/></div></div>
       <div><label htmlFor="appliance-time" className={labelClass}>Preferred appointment window (optional)</label><input id="appliance-time" name="preferredTime" maxLength={120} placeholder="e.g. Tuesday afternoon" className={fieldClass}/><p className="mt-2 text-xs text-muted">We’ll confirm the date, time and service area with you.</p></div>
       <p className="text-sm text-muted">On-site service calls are ${APPLIANCE_SERVICE_CALL}. Parts and repair labor are quoted separately; no payment or repair authorization is required to request service.</p>
     </fieldset>

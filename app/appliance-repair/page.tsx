@@ -22,7 +22,7 @@ export default function ApplianceRepairPage() {
           <div>
             <Breadcrumbs items={repairBreadcrumbs("Appliance Repair", "/appliance-repair")} />
             <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Appliance Repair in Emporia, KS</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">Refrigerator not cooling? Dryer not heating? We diagnose mechanical and electronic appliance problems, explain your options and confirm repair costs before work begins.</p>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">Refrigerator not cooling? Dryer not heating? We come to your home or business to diagnose mechanical and electronic appliance problems, explain your options and confirm repair costs before work begins.</p>
             <div className="mt-5 flex items-center gap-3"><span className="text-3xl font-bold text-accent">${APPLIANCE_SERVICE_CALL}</span><span className="text-sm text-muted">On-site service call<br />Parts and repair labor quoted separately</span></div>
             <div className="cta-group mt-5"><Button href={applianceRequestHref()}>Request appliance service</Button><Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button></div>
             <RepairStatusLink />
@@ -43,8 +43,8 @@ export default function ApplianceRepairPage() {
           </div>
         </section>
         <section id="common-problems" className="grid gap-5 sm:grid-cols-[1fr_1fr]">
-          <div className="rounded-2xl border border-card-border bg-card p-6"><h2 className="text-2xl font-bold">How appliance service works</h2><ol className="mt-4 list-decimal space-y-3 pl-5 text-muted"><li>Select the appliance and describe the symptoms.</li><li>We confirm availability, the service location and a preferred time.</li><li>We diagnose the problem and discuss repair costs with you.</li><li>Once you approve, we arrange the repair and verification.</li></ol></div>
-          <div className="rounded-2xl border border-card-border bg-background p-6"><h2 className="text-2xl font-bold">Service-call pricing</h2><p className="mt-3 text-3xl font-bold text-accent">${APPLIANCE_SERVICE_CALL}</p><p className="mt-3 leading-relaxed text-muted">{APPLIANCE_SERVICE_FEE_COPY}</p><p className="mt-3 text-sm text-muted">Please contact us before moving a large appliance or removing a control board. Service outside Emporia is subject to confirmation.</p><div className="mt-5"><Button href={applianceRequestHref()}>Request a service call</Button></div></div>
+          <div className="rounded-2xl border border-card-border bg-card p-6"><h2 className="text-2xl font-bold">How appliance service works</h2><ol className="mt-4 list-decimal space-y-3 pl-5 text-muted"><li>Select the appliance, describe the symptoms and provide your service address.</li><li>We confirm availability, the service location and a preferred time.</li><li>We come to you, diagnose the problem and discuss repair costs.</li><li>Once you approve, we arrange the repair and verification.</li></ol></div>
+          <div className="rounded-2xl border border-card-border bg-background p-6"><h2 className="text-2xl font-bold">Service-call pricing</h2><p className="mt-3 text-3xl font-bold text-accent">${APPLIANCE_SERVICE_CALL}</p><p className="mt-3 leading-relaxed text-muted">{APPLIANCE_SERVICE_FEE_COPY}</p><p className="mt-3 text-sm text-muted">All appliance repairs are handled at your location; please do not bring appliances to the shop. Service outside Emporia is subject to confirmation.</p><div className="mt-5"><Button href={applianceRequestHref()}>Request a service call</Button></div></div>
         </section>
         <FaqSection id="appliance-repair-faq" title="Appliance repair questions" items={APPLIANCE_FAQ} initialVisible={4} />
       </div>

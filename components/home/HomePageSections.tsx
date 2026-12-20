@@ -95,7 +95,7 @@ export function HeroSection() {
               </details>
               <Link className="inline-flex min-h-11 items-center text-accent underline" href={repairRequestHref(undefined, true)}>Mail in a device</Link>
             </div>
-            <p className="text-sm text-muted">Call before bringing in an <Link href="/appliance-repair" className="text-accent underline">appliance</Link>.</p>
+            <p className="text-sm text-muted">Need <Link href="/appliance-repair" className="text-accent underline">appliance repair</Link>? We come to you.</p>
           </div>
           <div id="track-repair" className="scroll-mt-24 rounded-2xl border border-white/15 bg-card p-5 sm:p-7">
             <h2 className="text-xl font-bold">Track your repair</h2>

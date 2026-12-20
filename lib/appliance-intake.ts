@@ -7,7 +7,7 @@ export type ApplianceIntake = {
   symptom: string;
   details: string;
   errorCode: string;
-  serviceMethod: "On-site service" | "Shop drop-off (by confirmation)" | "Not sure";
+  serviceMethod: "On-site service";
   address: string;
   city: string;
   zip: string;
@@ -28,17 +28,14 @@ export function validateApplianceIntake(raw: unknown) {
   const brand = field("brand", 80), model = field("model", 100), symptom = field("symptom", 120);
   const details = field("details", 1800, 10), errorCode = field("errorCode", 80);
   const serviceMethod = r.serviceMethod;
-  if (serviceMethod !== "On-site service" && serviceMethod !== "Shop drop-off (by confirmation)" && serviceMethod !== "Not sure") return null;
+  if (serviceMethod !== "On-site service") return null;
   if (brand === null || model === null || symptom === null || details === null || errorCode === null) return null;
   if (symptom !== "Other / not sure" && !(item.symptoms as readonly string[]).includes(symptom)) return null;
-  const address = field("address", 160), city = field("city", 100), zip = field("zip", 10), preferredTime = field("preferredTime", 120);
+  const address = field("address", 160, 3), city = field("city", 100, 1), zip = field("zip", 10), preferredTime = field("preferredTime", 120);
   if (address === null || city === null || zip === null || preferredTime === null) return null;
-  if (serviceMethod === "On-site service" && (!city || !/^\d{5}(?:-\d{4})?$/.test(zip))) return null;
-  if (zip && !/^\d{5}(?:-\d{4})?$/.test(zip)) return null;
+  if (!/^\d{5}(?:-\d{4})?$/.test(zip)) return null;
 
-  const location = serviceMethod === "On-site service"
-    ? [address, city, zip].filter(Boolean).join(", ")
-    : "";
+  const location = [address, city, zip].join(", ");
   return {
     appliance: item.short,
     brand,
@@ -52,7 +49,7 @@ export function validateApplianceIntake(raw: unknown) {
       "Symptoms/details: " + details,
       ...(errorCode ? ["Error code: " + errorCode] : []),
       "Requested service: " + serviceMethod,
-      ...(location ? ["Service location: " + location] : []),
+      "Service location: " + location,
       ...(preferredTime ? ["Preferred appointment window: " + preferredTime] : []),
       "Service-call fee: $" + APPLIANCE_SERVICE_CALL + " (on-site); repair quote and scheduling pending confirmation.",
     ].join("\n"),

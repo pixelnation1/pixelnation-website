@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { applianceRequestHref } from "@/lib/appliance-services";
 import { useRef, useState } from "react";
 import {
   FORM_SERVICE_OPTIONS,
@@ -204,6 +205,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
           value={form.service}
           onChange={(e) => {
             const service = e.target.value;
+            if (service === "Appliance Repair") { window.location.assign(applianceRequestHref()); return; }
             setForm((prev) => ({
               ...prev,
               service,
