@@ -201,7 +201,7 @@ export const POPULAR_SERVICES = [
   {
     title: "Appliance Diagnostics & Repair",
     description:
-      "Structured troubleshooting and repair for household and specialty appliances.",
+      "On-site troubleshooting and repair for household and specialty appliances.",
     href: "/appliance-repair",
     image: "/images/repair-photos/appliance-technician.webp",
     imageAlt:
@@ -259,7 +259,7 @@ export const REPAIR_SERVICE_CARDS = [
   {
     title: "Appliance Diagnostics & Repair",
     description:
-      "Structured troubleshooting and repair for household and specialty appliances.",
+      "On-site troubleshooting and repair for household and specialty appliances.",
     href: "/appliance-repair",
     image: "/images/repair-photos/appliance-technician.webp",
     imageAlt:
@@ -328,7 +328,7 @@ export const FAQ_ITEMS = [
   {
     question: "Do you repair appliances as well as electronics?",
     answer:
-      "Yes. Appliance diagnostics and repair are a core part of our shop. We troubleshoot power, control, and mechanical issues on eligible units.",
+      "Yes. We come to your home or business for appliance diagnostics and repair. We troubleshoot power, control, and mechanical issues on eligible units.",
   },
   {
     question: "What is board-level repair?",

@@ -4,7 +4,7 @@ export const APPLIANCE_REPAIR_METADATA = {
   title:
     "Appliance Repair in Emporia, KS | Refrigerator, Washer, Dryer & Oven Repair | PixelNation",
   description:
-    "Professional appliance repair in Emporia, KS for refrigerators, washers, dryers, ovens, dishwashers, and more. Expert diagnostics and dependable repairs.",
+    "On-site appliance repair in Emporia, KS for refrigerators, washers, dryers, ovens, dishwashers, and more. We come to your home or business.",
   path: "/appliance-repair",
   canonical: "https://www.pixelnation.co/appliance-repair",
 } as const;
@@ -116,12 +116,13 @@ export const SERVICE_PROCESS = [
   },
   {
     title: "Repair and verification",
-    text: "After approval, we complete the repair and verify normal operation before return.",
+    text: "After approval, we complete the repair and verify normal operation at your location.",
   },
 ] as const;
 
 export const APPLIANCE_FAQ = [
   { question: "How much is an appliance service call?", answer: APPLIANCE_SERVICE_FEE_COPY },
+  { question: "Do I need to bring my appliance to PixelNation?", answer: "No. All appliance service is on-site. We come to your home or business after confirming your service address and appointment." },
   { question: "Can I schedule a service call online?", answer: "Yes. Submit the appliance type, symptoms, service location and preferred appointment window. We will confirm availability and timing before a visit." },
   {
     question: "What types of appliances do you repair?",

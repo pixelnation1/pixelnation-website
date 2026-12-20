@@ -29,7 +29,7 @@ export function RepairFinder() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-sm text-muted">For appliance repair, request a service call or confirm drop-off before moving your appliance.</p>
+        <p className="mt-5 text-sm text-muted">For appliance repair, we come to your home or business. Request an on-site service call.</p>
 
       </div>
     </section>

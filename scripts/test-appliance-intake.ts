@@ -19,7 +19,10 @@ async function main() {
   assert.equal(validateApplianceIntake({...applianceRequest, symptom:"No heat"}), null);
   assert.equal(validateApplianceIntake({...applianceRequest, zip:"bad"}), null);
   assert.equal(validateApplianceIntake({...applianceRequest, details:"x"}), null);
-  assert.ok(validateApplianceIntake({...applianceRequest, serviceMethod:"Shop drop-off (by confirmation)", city:"", zip:"", address:""}));
+  assert.equal(validateApplianceIntake({...applianceRequest, serviceMethod:"Shop drop-off (by confirmation)", city:"", zip:"", address:""}), null);
+  assert.equal(validateApplianceIntake({...applianceRequest, serviceMethod:"Not sure"}), null);
+  assert.equal(validateApplianceIntake({...applianceRequest, address:""}), null);
+  assert.equal(validateApplianceIntake({...applianceRequest, city:""}), null);
   const savedFetch=globalThis.fetch, savedEnv={...process.env};
   const calls: {url:string,body:Record<string,unknown>}[]=[];
   try {
@@ -50,6 +53,10 @@ async function main() {
       return new Response(null,{status:204});
     };
     response=await POST(request({...base,service:"General Question"}));
+    assert.equal(response.status,400); assert.equal(calls.length,0);
+    response=await POST(request({...base, applianceRequest:{...applianceRequest, address:""}}));
+    assert.equal(response.status,400); assert.equal(calls.length,0);
+    response=await POST(request({...base, applianceRequest:undefined, description:"Generic appliance request"}));
     assert.equal(response.status,400); assert.equal(calls.length,0);
     response=await POST(request(base));
     assert.equal(response.status,200); assert.equal((await response.json()).ok,true);

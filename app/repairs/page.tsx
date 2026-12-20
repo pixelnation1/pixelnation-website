@@ -38,7 +38,7 @@ export default function RepairsPage() {
         </div>
         <div className="mt-8 rounded-xl border border-card-border p-5">
           <h2 className="text-xl font-semibold">Unsure what needs fixing?</h2>
-          <p className="mt-1 text-muted">Tell us what happened. Call before bringing in an appliance or shipping a device.</p>
+          <p className="mt-1 text-muted">Tell us what happened. For appliance repair, we come to your home or business. Call before shipping electronics.</p>
           <div className="cta-group mt-4">
             <Button href={SITE.phoneHref}>Call {SITE.phone}</Button>
             <Button href="/start-repair" variant="secondary">Request a Repair</Button>

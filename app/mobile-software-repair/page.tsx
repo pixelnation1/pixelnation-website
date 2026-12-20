@@ -14,7 +14,7 @@ const groups = [
   { id: "imei", key: "IMEI & device identity", title: "IMEI & device identity recovery" },
   { id: "data", key: "Data & refurbishment", title: "Data & refurbishment services" },
 ] as const;
-const description="Android software repair, forgotten password assistance, failed updates, cellular network diagnostics original IMEI recovery, data backup, transfers and refurbishment in Emporia, Kansas. Browse services and starting prices.";
+const description="Android software repair, forgotten password assistance, failed updates, cellular network diagnostics, original IMEI recovery, data backup, transfers and refurbishment in Emporia, Kansas. Browse services and starting prices.";
 export const metadata=createPageMetadata({title:title+" in Emporia, KS | PixelNation",description,path:MOBILE_SOFTWARE_PATH,titleAbsolute:true,noIndex:process.env.VERCEL_ENV!=="production"});
 const breadcrumbs=[{name:"Home",path:"/"},{name:"Repair services",path:"/repairs"},{name:title,path:MOBILE_SOFTWARE_PATH}];
 export default function MobileSoftwarePage(){return <article>

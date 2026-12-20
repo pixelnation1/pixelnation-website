@@ -44,7 +44,7 @@ export const HOME_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "Do you repair appliances?",
     answer:
-      "Yes. We troubleshoot power, control, and mechanical issues on eligible appliance units.",
+      "Yes. We troubleshoot power, control, and mechanical issues on eligible appliances at your home or business.",
     links: [{ label: "Appliance repair", href: "/appliance-repair" }],
   },
 ];

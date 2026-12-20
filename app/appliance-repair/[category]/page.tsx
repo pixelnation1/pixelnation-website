@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const item = getApplianceService((await params).category);
   if (!item) return {};
-  return createPageMetadata({ title: item.name + " Repair in Emporia, KS | PixelNation", description: item.description + " Request appliance service with PixelNation in Emporia, Kansas.", path: "/appliance-repair/" + item.slug, titleAbsolute: true });
+  return createPageMetadata({ title: item.name + " Repair in Emporia, KS | PixelNation", description: item.description + " Request on-site appliance service with PixelNation in Emporia, Kansas.", path: "/appliance-repair/" + item.slug, titleAbsolute: true });
 }
 
 export default async function ApplianceCategoryPage({ params }: Props) {
@@ -29,14 +29,14 @@ export default async function ApplianceCategoryPage({ params }: Props) {
   const description = item.description + " Request service in Emporia, Kansas.";
   const faq = [
     { question: "How much does a service call cost?", answer: APPLIANCE_SERVICE_FEE_COPY },
-    { question: "What information should I provide?", answer: "Include the brand, model number if available, symptoms, any error code and your preferred service time. We confirm eligibility and service arrangements before you move the appliance." },
+    { question: "What information should I provide?", answer: "Include the brand, model number if available, symptoms, any error code, your service address and preferred time. We come to your home or business once your appointment is confirmed." },
     { question: "Is my requested time guaranteed?", answer: "No. We will contact you to confirm the appointment, service location and availability." },
   ];
   return <article>
     <PageStructuredData breadcrumbs={breadcrumbs} service={{name, description, serviceType:"Appliance repair", path}} faq={faq} />
     <header className="border-b border-card-border bg-gradient-to-br from-accent-secondary-muted via-background to-card">
       <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:py-12 lg:grid-cols-[1.2fr_0.8fr]">
-        <div><Breadcrumbs items={breadcrumbs}/><h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{item.name} repair in Emporia, KS</h1><p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{item.description}</p><div className="cta-group mt-6"><Button href={applianceRequestHref(item.slug)}>Request {item.short.toLowerCase()} service</Button><Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button></div></div>
+        <div><Breadcrumbs items={breadcrumbs}/><h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{item.name} repair in Emporia, KS</h1><p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{item.description} We come to your home or business for on-site appliance service.</p><div className="cta-group mt-6"><Button href={applianceRequestHref(item.slug)}>Request {item.short.toLowerCase()} service</Button><Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button></div></div>
         {"image" in item ? <Image src={item.image} alt={item.imageAlt} width={640} height={420} priority sizes="(min-width: 1024px) 480px, 92vw" className="aspect-[16/10] w-full rounded-2xl border border-card-border object-cover"/> : <div className="rounded-2xl border border-card-border bg-card p-6 sm:p-8"><p className="font-semibold text-muted">On-site service call</p><p className="mt-2 text-5xl font-bold text-accent">${APPLIANCE_SERVICE_CALL}</p><p className="mt-3 text-muted">Parts and repair labor are quoted separately. We confirm your appointment before coming out.</p></div>}
       </div>
     </header>

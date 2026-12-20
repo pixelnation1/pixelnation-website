@@ -167,9 +167,10 @@ export async function POST(request: Request) {
   }
 
   const appliance = body.applianceRequest !== undefined ? validateApplianceIntake(body.applianceRequest) : null;
+  if (body.service === "Appliance Repair" && body.applianceRequest === undefined) return Response.json({ error: "Appliance repair is on-site only. Please use the dedicated appliance service request form." }, { status: 400 });
   if (body.applianceRequest !== undefined) {
     if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live appliance requests are disabled outside production." }, { status: 403 });
-    if (!appliance || body.service !== "Appliance Repair") return Response.json({ error: "Please complete the appliance details, symptoms and service location." }, { status: 400 });
+    if (!appliance || body.service !== "Appliance Repair") return Response.json({ error: "Please complete the appliance details, symptoms and full on-site service address." }, { status: 400 });
     body.description = appliance.description;
     body.deviceType = appliance.device;
   }

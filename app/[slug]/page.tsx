@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { LocalLandingTemplate } from "@/components/seo/LocalLandingTemplate";
 import { ServicePageTemplate } from "@/components/ServicePageTemplate";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -55,6 +55,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function SlugPage({ params }: Props) {
   const { slug } = await params;
+  if (slug === "appliance-repair-emporia-ks") redirect("/appliance-repair");
 
   if (isLocalLandingSlug(slug)) {
     const page = getLocalLanding(slug);
