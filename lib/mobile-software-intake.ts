@@ -9,7 +9,8 @@ export function validateMobileSoftwareIntake(value: unknown): MobileSoftwareQuot
   if (!service || !brand || !MOBILE_SOFTWARE_BRANDS.some(b=>b===brand) || model===null || firmware===null || carrier===null || !details || details.length<10 || !INTAKE_METHODS.some(m=>m===method) || !DATA_PREFERENCES.some(p=>p===dataPreference) || (deviceType!=="Phone" && deviceType!=="Tablet") || input.ownership!==true || input.consent!==true) return null;
   const description = [
     "Advanced Mobile Software Repair — " + service.name,
-    "Starting estimate: " + softwarePrice(service.price) + " + applicable tax; final quote pending compatibility review.",
+    "Starting estimate: " + softwarePrice(service.price) + (service.price === null ? "; final quote pending hardware evaluation." : " + applicable tax; final quote pending compatibility review."),
+    ...(service.group === "IMEI & device identity" ? ["Original identity only: verify ownership and original manufacturer-assigned identity before any restoration; no changes to identifiers, cloning or blacklist removal."] : []),
     "Device: " + deviceType + " | " + brand + " | " + (model || "Model unknown"),
     "Android version / security patch: " + (firmware || "Unknown"), "Carrier: " + (carrier || "Unknown"),
     "Data preference: " + dataPreference, "Intake: " + method,

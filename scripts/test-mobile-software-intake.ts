@@ -6,8 +6,12 @@ const requestBody={service:"boot-loop",brand:"Samsung",model:"SM-S921U",deviceTy
 const base={inquiryId:"8135aee1-81de-49b2-9503-fada850d6c01",name:"Preview Customer",email:"preview@example.com",phone:"",service:"Phone Repair",preferredContact:"Email",smsConsent:false,mobileSoftwareRequest:requestBody};
 const request=(payload:unknown)=>new Request("https://example.com/api/contact",{method:"POST",body:JSON.stringify(payload)});
 async function main(){
-  assert.equal(new Set(MOBILE_SOFTWARE_SERVICES.map(s=>s.slug)).size,13);
+  assert.equal(new Set(MOBILE_SOFTWARE_SERVICES.map(s=>s.slug)).size,21);
   for(const s of MOBILE_SOFTWARE_SERVICES){const parsed=validateMobileSoftwareIntake({...requestBody,service:s.slug,price:0});assert.ok(parsed);assert.ok(parsed.description.includes(softwarePrice(s.price)));}
+  assert.equal(softwarePrice(MOBILE_SOFTWARE_SERVICES.find(s=>s.slug==="blacklist-check")!.price),"$14.99");
+  assert.equal(softwarePrice(MOBILE_SOFTWARE_SERVICES.find(s=>s.slug==="original-imei-recovery")!.price),"$129.99");
+  assert.equal(softwarePrice(MOBILE_SOFTWARE_SERVICES.find(s=>s.slug==="board-level-network")!.price),"Custom quote");
+  assert.match(validateMobileSoftwareIntake({...requestBody,service:"original-imei-recovery"})!.description,/Original identity only/);
   assert.equal(validateMobileSoftwareIntake({...requestBody,ownership:false}),null);
   assert.equal(validateMobileSoftwareIntake({...requestBody,consent:false}),null);
   assert.equal(validateMobileSoftwareIntake({...requestBody,dataPreference:"Erase now"}),null);
@@ -25,7 +29,7 @@ async function main(){
       if(url.includes("/api/integrations/pixelnation")){assert.ok(new Headers(init?.headers).get("x-pn-signature"));assert.equal(body.op,"quote");for(const [key,value] of Object.entries(expected))assert.equal(body.quote[key],value);assert.equal(body.id,base.inquiryId);return Response.json({received:base.inquiryId});}
       assert.equal(url,"https://example.com/mock");assert.match(body.text,/RepairForge · Quote Center · Website/);return new Response(null,{status:204});};
     const response=await POST(request(base));assert.equal(response.status,200);assert.equal((await response.json()).ok,true);assert.equal(calls,3);
-    console.log("PASS: all 13 service prices; ownership and authorization; preview isolation; canonical RepairForge quote mapping; signed bridge and notifications (mocked)");
+    console.log("PASS: all 21 service prices; ownership and authorization; preview isolation; canonical RepairForge quote mapping; signed bridge and notifications (mocked)");
   }finally{globalThis.fetch=savedFetch;for(const key of Object.keys(process.env))if(!(key in savedEnv))delete process.env[key];Object.assign(process.env,savedEnv);}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
