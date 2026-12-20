@@ -4,22 +4,23 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { MOBILE_SOFTWARE_PATH, MOBILE_SOFTWARE_SERVICES, SOFTWARE_FAQ, SOFTWARE_PRICING_NOTE, mobileSoftwareRequestHref, softwarePrice } from "@/lib/mobile-software";
+import { MOBILE_SOFTWARE_PATH, MOBILE_SOFTWARE_SERVICES, SOFTWARE_FAQ, SOFTWARE_PRICING_NOTE, mobileSoftwareRequestHref, servicePrice } from "@/lib/mobile-software";
 import { SITE } from "@/lib/site";
-const title="Android Software & Network Repair";
+const title="Android Software, Data & Network Repair";
 const groups = [
-  { id: "locked-out", key: "Owner account assistance", title: "Locked out of your phone" },
-  { id: "software", key: "Diagnostics & recovery", title: "Phone won’t start, freezes or crashes" },
-  { id: "network", key: "Network & device checks", title: "No signal, Wi-Fi or mobile data" },
+  { id: "locked-out", key: "Owner account assistance", title: "Account recovery & device setup" },
+  { id: "software", key: "Diagnostics & recovery", title: "Advanced software repair" },
+  { id: "network", key: "Network & device checks", title: "Network & connectivity" },
   { id: "imei", key: "IMEI & device identity", title: "IMEI & device identity recovery" },
+  { id: "data", key: "Data & refurbishment", title: "Data & refurbishment services" },
 ] as const;
-const description="Android software repair, forgotten password assistance, failed updates, cellular network diagnostics and original IMEI recovery in Emporia, Kansas. Browse services and starting prices.";
+const description="Android software repair, forgotten password assistance, failed updates, cellular network diagnostics original IMEI recovery, data backup, transfers and refurbishment in Emporia, Kansas. Browse services and starting prices.";
 export const metadata=createPageMetadata({title:title+" in Emporia, KS | PixelNation",description,path:MOBILE_SOFTWARE_PATH,titleAbsolute:true,noIndex:process.env.VERCEL_ENV!=="production"});
 const breadcrumbs=[{name:"Home",path:"/"},{name:"Repair services",path:"/repairs"},{name:title,path:MOBILE_SOFTWARE_PATH}];
 export default function MobileSoftwarePage(){return <article>
   <PageStructuredData breadcrumbs={breadcrumbs} service={{name:title,description,serviceType:title,path:MOBILE_SOFTWARE_PATH}} faq={SOFTWARE_FAQ}/>
   <header className="border-b border-card-border bg-gradient-to-br from-accent-secondary-muted via-background to-card"><div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-9 sm:py-14 lg:grid-cols-[1.2fr_0.8fr]">
-    <div><Breadcrumbs items={breadcrumbs}/><h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Android software & network repair</h1><p className="mt-4 text-lg leading-relaxed text-muted">Locked out of your phone? Stuck on the startup screen? Lost your cell signal? Tell us what’s wrong and we’ll help you find the right repair.</p><p className="mt-3 font-semibold text-accent-secondary">Software diagnostics from $29.99 · Emporia, KS</p><div className="cta-group mt-5"><Button href={mobileSoftwareRequestHref()}>Request software repair</Button><Button href="#services" variant="secondary">View services & pricing</Button></div></div>
+    <div><Breadcrumbs items={breadcrumbs}/><h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Android software, data &amp; network repair</h1><p className="mt-4 text-lg leading-relaxed text-muted">Locked out of your phone? Stuck on the startup screen? Lost your cell signal or need to move your files to a new phone? We’ll help you find the right service.</p><p className="mt-3 font-semibold text-accent-secondary">Software diagnostics from $29.99 · Emporia, KS</p><div className="cta-group mt-5"><Button href={mobileSoftwareRequestHref()}>Request software repair</Button><Button href="#services" variant="secondary">View services & pricing</Button></div></div>
     <Image src="/images/repair-photos/phone-disassembly.webp" alt="Smartphone on an electronics repair bench" width={640} height={420} priority sizes="(min-width: 1024px) 460px, 92vw" className="aspect-[16/10] w-full rounded-2xl border border-card-border object-cover"/>
   </div></header>
   <div className="mx-auto max-w-6xl space-y-10 px-4 py-9 sm:py-12">
@@ -39,14 +40,14 @@ export default function MobileSoftwarePage(){return <article>
             {group.id === "imei" && <p className="mt-1 text-sm leading-relaxed text-muted">An IMEI is your phone’s unique network identification number. We only evaluate recovery of its verified original identity.</p>}
           </div>
           <ul className="divide-y divide-card-border">
-            {MOBILE_SOFTWARE_SERVICES.filter(s => s.group === group.key).map(s => <li key={s.slug} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 px-4 py-4 sm:px-6 sm:py-5 lg:grid-cols-[minmax(0,1fr)_8rem_10rem] lg:items-center lg:gap-6">
+            {MOBILE_SOFTWARE_SERVICES.filter(s => s.group === group.key).map(s => <li key={s.slug} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 px-4 py-4 sm:px-6 sm:py-5 lg:grid-cols-[minmax(0,1fr)_10rem_10rem] lg:items-center lg:gap-6">
               <div className="min-w-0">
                 <h4 className="font-semibold leading-snug">{s.name}</h4>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{s.description}</p>
               </div>
               <div className="text-right lg:text-left">
                 {s.price !== null && <span className="block text-xs font-medium text-muted">Starting at</span>}
-                <span className="block whitespace-nowrap text-base font-bold tabular-nums text-accent sm:text-lg">{softwarePrice(s.price)}</span>
+                <span className="block text-base font-bold tabular-nums text-accent sm:text-lg">{servicePrice(s)}</span>
               </div>
               <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 lg:col-span-1 lg:flex-col lg:items-stretch lg:gap-1">
                 <Link href={mobileSoftwareRequestHref(s.slug)} aria-label={"Request " + s.name} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background transition hover:bg-accent-hover">Request quote</Link>
