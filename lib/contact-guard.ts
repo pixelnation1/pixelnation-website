@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
+import { normalizeSender } from "@/lib/security/types";
 
 export type ReviewReason = "directed_abuse" | "violent_language" | "review_sender";
 export type ContactReview = {
@@ -119,4 +120,16 @@ export async function permitContact(ip: string | null): Promise<boolean> {
 export async function preserveContactReview(review: ContactReview): Promise<boolean> {
   const result = await dbRequest("pn_contact_review", review);
   return !!result?.ok;
+}
+
+// Sender controls enter the existing review queue; they never identify a person
+// or automatically discard evidence. No sender rules are exposed to the client.
+export async function matchesSenderRule(email:string, phone:string):Promise<boolean> {
+  if (!dbConfig()) return false;
+  const result=await dbRequest("rpc/pn_security_sender_match",{
+    p_email:normalizeSender("email",email), p_phone:normalizeSender("phone",phone),
+  });
+  if(result?.ok){try{return (await result.json()) === true;}catch{/* fallback */}}
+  console.warn("[contact guard] Sender rule lookup unavailable; continuing existing checks.");
+  return false;
 }

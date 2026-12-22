@@ -124,7 +124,7 @@ export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
     id: "security",
     title: "Data security",
     paragraphs: [
-      "We limit repeated form submissions and may retain suspected abusive or threatening messages, associated contact details and request metadata in a restricted security review queue. These records are reviewed for security, dispute resolution, and legal obligations and are not used for marketing.",
+      "We use browser-based automated-request verification (Vercel BotID) and rate limiting to protect our website. We may retain suspected abusive or threatening messages, associated contact details and request metadata in a restricted security review queue. These records are reviewed for security, dispute resolution, and legal obligations and are not used for marketing.",
       "We use reasonable administrative, technical, and physical safeguards designed to protect personal information against unauthorized access, loss, misuse, or alteration. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.",
       "Please protect your own account credentials, device access codes, and any sensitive information you share with us.",
     ],

@@ -10,6 +10,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { hasBlogAdminAccess } from "@/lib/blog/auth";
+import { hasSecurityOwnerAccess } from "@/lib/security/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,7 @@ export default async function AccountPage() {
   const suspended = !isCommunityParticipationAllowed(profile);
   const email = user.email ?? "";
   const blogAdmin = !suspended && await hasBlogAdminAccess(user.id);
+  const securityOwner = !suspended && !!user.email_confirmed_at && await hasSecurityOwnerAccess(user.id);
   return (
     <div className="relative overflow-hidden">
       <div
@@ -92,6 +94,8 @@ export default async function AccountPage() {
         </dl>
 
         {blogAdmin && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">Blog Studio</h2><p className="mt-2 text-sm text-muted">Manage PixelNation articles, drafts and scheduled posts.</p><Link href="/admin/blog" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-hover">Open Blog Studio →</Link></section>}
+
+        {securityOwner && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">Security Center</h2><p className="mt-2 text-sm text-muted">Review held messages, preserve evidence, and manage sender restrictions.</p><Link href="/admin/security" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-hover">Open Security Center →</Link></section>}
 
         <section className="mt-10" aria-labelledby="edit-name-heading">
           <h2
