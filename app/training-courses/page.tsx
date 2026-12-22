@@ -24,19 +24,20 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
   return (
     <article>
       <TrainingCoursesStructuredData />
-      <section className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16">
+      <section className="border-b border-card-border bg-gradient-to-br from-card via-background to-accent-secondary-muted py-12 sm:py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-9 px-4 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <nav className="mb-4 text-xs text-muted" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/training">Training</Link> / Courses</nav>
-            <p className="text-sm font-semibold uppercase text-accent">Professional training · Emporia, Kansas</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">2027 Microsoldering &amp; Board Repair Courses</h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Hands-on training for repair shops and technicians. Build practical bench skills with classes starting at $599 and flexible deposit options.</p>
+            <nav className="mb-4 text-xs text-muted" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/training">Repair Academy</Link> / Courses</nav>
+            <p className="text-sm font-semibold uppercase text-accent">PixelNation Repair Academy · Emporia, Kansas</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">2027 Repair Academy courses &amp; schedule</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Choose your next step in microsoldering, board-level diagnostics or specialist repair. Public courses start at $599 with a deposit option, instructor-led practical work and a six-student limit.</p>
             <div className="mt-6 flex flex-wrap gap-2 text-sm font-medium"><span className="rounded-lg border border-card-border px-3 py-2">{PUBLIC_CLASS_CAPACITY} students per class</span><span className="rounded-lg border border-card-border px-3 py-2">Equipment provided</span><span className="rounded-lg border border-card-border px-3 py-2">21–35 instructional hours</span></div>
             <div className="cta-group mt-7"><Button href="#schedule">See 2027 dates</Button><Button href="#enrollment" variant="secondary">Request enrollment</Button></div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-card-border bg-card">
-            <Image src="/images/repair-photos/hands-on-soldering.webp" alt="Hands-on soldering practice on a circuit board" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain" priority/>
-          </div>
+          <figure className="overflow-hidden rounded-2xl border border-card-border bg-card shadow-2xl shadow-background/50">
+            <div className="relative aspect-[4/3] overflow-hidden"><Image src="/images/repair-photos/hands-on-soldering.webp" alt="Hands-on soldering practice on a circuit board" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" priority/></div>
+            <figcaption className="border-t border-card-border px-4 py-3 text-xs text-muted">Illustrative soldering practice.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -108,7 +109,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
         <p className="mt-5 text-sm text-muted">Agency verification is required; government purchase orders and department invoices are available subject to approval. Scheduled group classes are limited to six students.</p>
         <div className="cta-group mt-5"><Button href="/law-enforcement-training">View law enforcement training &amp; dates</Button><Button href="/law-enforcement-training#agency-enrollment" variant="secondary">Request agency enrollment</Button></div>
       </Section>
-      <Section id="custom-training" title="Private and custom training" subtitle="Training designed around your team's goals, skill level and shop workflow." alt><div className="cta-group"><Button href="/contact">Request custom training</Button><Button href="/training" variant="secondary">Training overview</Button></div></Section>
+      <Section id="custom-training" title="Private and custom training" subtitle="Training designed around your team's goals, skill level and shop workflow." alt><div className="cta-group"><Button href="/contact">Request custom training</Button><Button href="/training" variant="secondary">Academy overview</Button></div></Section>
       <Section id="faq" title="Training FAQs"><TrainingPageFaq title="Enrollment and training questions"/></Section>
     </article>
   );

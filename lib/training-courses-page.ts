@@ -3,9 +3,9 @@ import { SITE } from "@/lib/site";
 import { INVESTIGATOR_COURSES, INVESTIGATOR_POLICY } from "@/lib/investigator-training";
 
 export const TRAINING_COURSES_METADATA = {
-  title: "Microsoldering Training Courses & Pricing | PixelNation",
+  title: "Repair Academy Courses, Dates & Pricing | PixelNation",
   description:
-    "Explore PixelNation microsoldering and board repair training courses, pricing, and hands-on instruction options. Learn advanced diagnostics and real-world repair skills.",
+    "Explore PixelNation Repair Academy’s microsoldering, board diagnostics, console repair and mobile data recovery courses, 2027 dates, tuition and deposit options in Emporia, Kansas.",
   path: "/training-courses",
   canonical: "https://www.pixelnation.co/training-courses",
 } as const;

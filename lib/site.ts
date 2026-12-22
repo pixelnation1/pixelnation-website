@@ -44,15 +44,15 @@ export { SOFTWARE_DEV_DROPDOWN_LINKS };
 export const PRIMARY_NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "3D Printing", href: "/3d-printing" },
-  { label: "Training", href: "/training" },
+  { label: "Academy", href: "/training" },
   { label: "Trading Cards", href: "/tcg" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const TRAINING_DROPDOWN_LINKS = [
-  { label: "Training Overview", href: "/training" },
-  { label: "Training Courses", href: "/training-courses" },
+  { label: "Repair Academy", href: "/training" },
+  { label: "Academy Courses", href: "/training-courses" },
   { label: "Law Enforcement Training", href: "/law-enforcement-training" },
 ] as const;
 
@@ -83,7 +83,7 @@ export const FOOTER_COMPANY_LINKS = [
   { label: "Software Development", href: "/software-development" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Knowledge Hub", href: "/knowledge" },
-  { label: "Training", href: "/training" },
+  { label: "Academy", href: "/training" },
   { label: "Locations", href: "/locations" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
@@ -293,7 +293,7 @@ export const REPAIR_SERVICE_CARDS = [
       "Technician working on exposed electronics with a soldering iron",
   },
   {
-    title: "Training",
+    title: "Repair Academy",
     description:
       "Hands-on courses for technicians who want practical microsoldering and diagnostics skills.",
     href: "/training",

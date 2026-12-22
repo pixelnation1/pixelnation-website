@@ -16,13 +16,13 @@ export default function TrainingPage() {
   return (
     <article>
       <TrainingStructuredData />
-      <section className="border-b border-card-border bg-gradient-to-b from-accent-muted via-accent-secondary-muted to-background py-12 sm:py-16 md:py-20">
+      <section className="border-b border-card-border bg-gradient-to-br from-card via-background to-accent-secondary-muted py-12 sm:py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-9 px-4 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <nav className="mb-4 text-xs text-muted" aria-label="Breadcrumb"><Link href="/">Home</Link> / Training</nav>
-            <p className="text-sm font-semibold uppercase text-accent">Professional training · Emporia, Kansas</p>
-            <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Learn to diagnose. Repair with confidence.</h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted">PixelNation's hands-on microsoldering and board repair training gives independent repair technicians the opportunity to build real bench skills without spending thousands just to get started.</p>
+            <nav className="mb-4 text-xs text-muted" aria-label="Breadcrumb"><Link href="/">Home</Link> / Repair Academy</nav>
+            <p className="text-sm font-semibold uppercase text-accent">Hands-on professional training · Emporia, Kansas</p>
+            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">PixelNation <span className="block text-accent">Repair Academy</span></h1>
+            <p className="mt-4 text-lg leading-relaxed text-muted">Real skills. Real repairs. Hands-on training. Build practical microsoldering, diagnostics and board-level repair skills with instructor-guided bench work at our downtown Emporia shop.</p>
             <div className="mt-6 grid max-w-md grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-card-border bg-card p-3"><p className="text-xl font-bold text-accent">$599</p><p className="text-xs text-muted">Courses from</p></div>
               <div className="rounded-xl border border-card-border bg-card p-3"><p className="text-xl font-bold text-accent">{PUBLIC_CLASS_CAPACITY}</p><p className="text-xs text-muted">Students per class</p></div>
@@ -30,12 +30,13 @@ export default function TrainingPage() {
             </div>
             <div className="cta-group mt-7"><Button href="/training-courses#schedule">View 2027 dates &amp; pricing</Button><Button href="/training-courses#enrollment" variant="secondary">Request enrollment</Button></div><p className="mt-4 text-sm text-muted">Law enforcement or government agency? <Link href="/law-enforcement-training" className="font-semibold text-accent-secondary hover:underline">View restricted investigator training →</Link></p>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-card-border bg-card">
-            <Image src="/images/repair-photos/hands-on-soldering.webp" alt="A person practicing soldering on a circuit board" fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-contain" priority/>
-          </div>
+          <figure className="overflow-hidden rounded-2xl border border-card-border bg-card shadow-2xl shadow-background/50">
+            <div className="relative aspect-[4/3] overflow-hidden"><Image src="/images/repair-photos/hands-on-soldering.webp" alt="A person practicing soldering on a circuit board" fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" priority/></div>
+            <figcaption className="border-t border-card-border px-4 py-3 text-xs text-muted">Illustrative soldering practice. Individual workstations and standard training materials are provided for public courses.</figcaption>
+          </figure>
         </div>
       </section>
-      <Section id="course-options" title="Choose your training path" subtitle="Start with foundational microsoldering, advance into board diagnosis, or focus on a specialty.">
+      <Section id="course-options" title="Build your skills, one course at a time" subtitle="Start with Level 1, progress to Level 2, or specialize in console repair and authorized mobile data recovery.">
         <div className="grid gap-5 sm:grid-cols-2">
           {PUBLIC_COURSES.map(course => (
             <article key={course.id} className="flex flex-col rounded-2xl border border-card-border bg-card p-6">
