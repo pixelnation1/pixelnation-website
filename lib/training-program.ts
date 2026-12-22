@@ -1,6 +1,7 @@
 // Public class catalog; shared by the training pages and server-side request validation.
 export const PUBLIC_CLASS_CAPACITY = 6;
-export const CLASS_HOURS = "9:00 AM–5:00 PM Central (one-hour lunch break)";
+export const CLASS_HOURS = "9:00 AM–3:00 PM Central (one-hour lunch break)";
+export const PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY = 5;
 export const PUBLIC_COURSES = [
   {
     "id": "practical-board-repair-intensive",

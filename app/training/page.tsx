@@ -7,7 +7,7 @@ import { RepairTrackInstructor } from "@/components/training/RepairTrackInstruct
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
 import { TRAINING_METADATA, TOOLS_EQUIPMENT, TRAINING_FORMATS } from "@/lib/training-page";
-import { PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, CLASS_HOURS, money } from "@/lib/training-program";
+import { PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, CLASS_HOURS, PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(TRAINING_METADATA);
@@ -40,7 +40,7 @@ export default function TrainingPage() {
         <div className="grid gap-5 sm:grid-cols-2">
           {PUBLIC_COURSES.map(course => (
             <article key={course.id} className="flex flex-col rounded-2xl border border-card-border bg-card p-6">
-              <p className="text-xs font-semibold text-accent-secondary">{course.skillLevel} · {course.days} days / {course.days * 7} hours</p>
+              <p className="text-xs font-semibold text-accent-secondary">{course.skillLevel} · {course.days} days / {course.days * PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY} hours</p>
               <h3 className="mt-2 text-xl font-bold">{course.name}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.summary}</p>
               <p className="mt-5 text-2xl font-bold text-accent">{money(course.price)} <span className="text-sm font-normal text-muted">· {money(course.deposit)} deposit option</span></p>
