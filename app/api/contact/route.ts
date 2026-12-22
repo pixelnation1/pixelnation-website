@@ -1,3 +1,4 @@
+import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
 import { syncRepair } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
@@ -17,6 +18,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  contactWebsite?: unknown;
   applianceRequest?: unknown;
   mobileSoftwareRequest?: unknown;
   techlabInterest?: unknown;
@@ -56,15 +58,6 @@ type StoredContactSubmission = {
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function getClientIp(request: Request): string | null {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip");
 }
 
 function formatNotification(data: StoredContactSubmission, ref: string, partner = false) {
@@ -143,16 +136,24 @@ async function draftReply(payload: StoredContactSubmission): Promise<string | un
 }
 
 export async function POST(request: Request) {
+  if (crossSite(request)) return Response.json({ error: "Please submit requests from the PixelNation website." }, { status: 403 });
   let body: ContactPayload;
 
   try {
-    body = (await request.json()) as ContactPayload;
-  } catch {
+    body = (await readBoundedJson(request)) as ContactPayload;
+  } catch (error) {
+    if (error instanceof BodyTooLarge) return Response.json({ error: "Your request is too large. Please shorten your message." }, { status: 413 });
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
+  }
+
+  if (body.contactWebsite != null && typeof body.contactWebsite !== "string") return Response.json({ error: "Invalid request body." }, { status: 400 });
+  if (typeof body.contactWebsite === "string" && body.contactWebsite.trim()) return Response.json({ error: "Unable to accept this request. Please try again or contact us by phone." }, { status: 400 });
+  for (const field of [body.smsConsentText, body.smsConsentTimestamp, body.smsConsentSource]) {
+    if (field != null && (typeof field !== "string" || field.length > 1000)) return Response.json({ error: "Invalid consent details." }, { status: 400 });
   }
 
   const specialized = [body.mobileSoftwareRequest, body.applianceRequest, body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
@@ -254,7 +255,7 @@ export async function POST(request: Request) {
   if (typeof name !== "string" || !name.trim() || name.length > 120) {
     return Response.json({ error: "Please enter your full name." }, { status: 400 });
   }
-  if (typeof email !== "string" || !email.trim() || !isValidEmail(email)) {
+  if (typeof email !== "string" || !email.trim() || email.length > 254 || !isValidEmail(email)) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const isRepair = isRepairInquiry(service);
@@ -276,9 +277,9 @@ export async function POST(request: Request) {
   if (isRepair && deviceType != null && (typeof deviceType !== "string" || deviceType.length > 120)) {
     return Response.json({ error: "Please enter a device type." }, { status: 400 });
   }
-  if (typeof description !== "string" || description.trim().length < 10) {
+  if (typeof description !== "string" || description.trim().length < 10 || description.length > 4000) {
     return Response.json(
-      { error: "Please enter a message (at least 10 characters)." },
+      { error: "Please enter a message between 10 and 4,000 characters." },
       { status: 400 },
     );
   }
@@ -315,8 +316,8 @@ export async function POST(request: Request) {
       ? (smsConsentTimestamp?.trim() || new Date().toISOString())
       : null,
     sms_consent_source: smsConsentSource?.trim() || SMS_CONSENT_SOURCE_CONTACT,
-    ip_address: getClientIp(request),
-    user_agent: request.headers.get("user-agent"),
+    ip_address: clientIp(request),
+    user_agent: request.headers.get("user-agent")?.slice(0, 1024) ?? null,
   };
 
   const inquiryId = body.inquiryId ?? crypto.randomUUID();
@@ -326,6 +327,24 @@ export async function POST(request: Request) {
   // Exercise real validation and quote field mapping in preview without contacting any external service.
   if (mobileSoftware && process.env.VERCEL_ENV !== "production") {
     return Response.json({ok:true, preview:true, quote:mobileSoftwareQuoteFields(mobileSoftware)});
+  }
+  // Preview requests never reach live providers or the private review queue.
+  if (process.env.VERCEL_ENV === "preview") return Response.json({ error: "Live requests are disabled in previews." }, { status: 403 });
+  const reason = reviewReason(payload.name, payload.email, payload.description, process.env.PN_FORM_REVIEW_EMAILS ?? "");
+  if (!(await permitContact(payload.ip_address))) {
+    return Response.json({ error: "Too many requests. Please wait a few minutes or call us." }, { status: 429, headers: { "Retry-After": "600", "Cache-Control": "no-store" } });
+  }
+  if (reason) {
+    const saved = await preserveContactReview({
+      inquiry_id: inquiryId, name: payload.name, email: payload.email, phone: payload.phone,
+      service: payload.service, message: payload.description, client_ip: payload.ip_address,
+      user_agent: payload.user_agent, reason,
+    });
+    if (!saved) {
+      console.error("[contact guard] Unable to preserve a review submission.");
+      return Response.json({ error: "Unable to accept this request right now. Please try again later." }, { status: 503 });
+    }
+    return Response.json({ ok: true, message: "Your message has been received for review." });
   }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
   const { subject: defaultSubject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);

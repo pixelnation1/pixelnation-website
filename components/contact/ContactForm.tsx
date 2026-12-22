@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import Link from "next/link";
 import { applianceRequestHref } from "@/lib/appliance-services";
 import { useRef, useState } from "react";
@@ -99,6 +101,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const contactWebsite = String(new FormData(e.currentTarget).get("contactWebsite") ?? "");
     setErrorMessage("");
 
     if ((!selection || selection.needsDetails) && form.description.trim().length < 10) {
@@ -141,7 +144,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }),
+        body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }),
       });
       const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
 
@@ -194,6 +197,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <ContactHoneypot />
       {!selection && <div>
         <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
           {booking ? "What needs repair?" : "Inquiry type"} <span className="text-accent">*</span>
