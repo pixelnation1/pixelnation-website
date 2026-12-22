@@ -1,3 +1,5 @@
+import { verifyBot } from "@/lib/security/bot-check";
+import { matchesSenderRule } from "@/lib/contact-guard";
 import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
 import { syncRepair } from "@/lib/repairforge";
@@ -330,11 +332,19 @@ export async function POST(request: Request) {
   }
   // Preview requests never reach live providers or the private review queue.
   if (process.env.VERCEL_ENV === "preview") return Response.json({ error: "Live requests are disabled in previews." }, { status: 403 });
-  const reason = reviewReason(payload.name, payload.email, payload.description, process.env.PN_FORM_REVIEW_EMAILS ?? "");
+  const contentReason = reviewReason(payload.name, payload.email, payload.description, process.env.PN_FORM_REVIEW_EMAILS ?? "");
   if (!(await permitContact(payload.ip_address))) {
     return Response.json({ error: "Too many requests. Please wait a few minutes or call us." }, { status: 429, headers: { "Retry-After": "600", "Cache-Control": "no-store" } });
   }
+  // Enforce the real invisible CAPTCHA on production builds only. Local mocked scripts
+  // continue to exercise delivery without contacting Vercel.
+  if (process.env.NODE_ENV === "production") {
+    const verdict = await verifyBot();
+    if (verdict !== "passed") return Response.json({ error: "We could not verify your request. Reload the form, try again, or call PixelNation." }, { status: verdict === "blocked" ? 403 : 503 });
+  }
+  const reason = contentReason ?? ((await matchesSenderRule(payload.email,payload.phone)) ? "review_sender" : null);
   if (reason) {
+
     const saved = await preserveContactReview({
       inquiry_id: inquiryId, name: payload.name, email: payload.email, phone: payload.phone,
       service: payload.service, message: payload.description, client_ip: payload.ip_address,

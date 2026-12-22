@@ -15,7 +15,7 @@ async function main() {
   const saved = {...process.env}, originalFetch = globalThis.fetch;
   const calls: string[] = [];
   const request=(body:unknown, headers:Record<string,string>={})=>new Request("https://www.pixelnation.co/api/contact",{method:"POST",headers:{"Content-Type":"application/json","x-vercel-forwarded-for":"192.0.2.5",...headers},body:JSON.stringify(body)});
-  let limited = false, storageFailed = false;
+  let limited = false, storageFailed = false, restricted = false;
   try {
     process.env.VERCEL_ENV="production";
     process.env.NEXT_PUBLIC_SUPABASE_URL="https://example.com";
@@ -30,9 +30,10 @@ async function main() {
         const p=JSON.parse(String(init?.body)); assert.match(p.p_key,/^[a-f0-9]{64}$/);
         assert.notEqual(p.p_key,"192.0.2.5"); return Response.json(!limited);
       }
+      if(url.endsWith("/rpc/pn_security_sender_match")){const p=JSON.parse(String(init?.body));assert.equal(p.p_email,base.email);assert.equal(p.p_phone,"6205550101");return Response.json(restricted);}
       if(url.endsWith("/pn_contact_review")){
         const p=JSON.parse(String(init?.body)); assert.equal(p.inquiry_id,base.inquiryId);
-        assert.equal(p.client_ip,"192.0.2.5");assert.equal(p.reason,"directed_abuse");
+        assert.equal(p.client_ip,"192.0.2.5");assert.equal(p.reason,restricted?"review_sender":"directed_abuse");
         return new Response(null,{status:storageFailed?503:201});
       }
       if(url.includes("/api/pixelnation-inquiries"))return Response.json({id:"pn-"+base.inquiryId});
@@ -53,7 +54,11 @@ async function main() {
     const limitedResponse=await POST(request(base));assert.equal(limitedResponse.status,429);assert.ok(limitedResponse.headers.get("retry-after"));assert.equal(calls.length,1);
     calls.length=0; limited=false;
     assert.equal((await POST(request(base))).status,200);
-    assert.equal(calls.length,3);assert.ok(calls[1].includes("/api/pixelnation-inquiries"));assert.equal(calls[2],"https://example.com/mock-delivery");
+    assert.equal(calls.length,4);assert.ok(calls[2].includes("/api/pixelnation-inquiries"));assert.equal(calls[3],"https://example.com/mock-delivery");
+    calls.length=0; restricted=true; storageFailed=false;
+    assert.equal((await POST(request(base))).status,200);
+    assert.deepEqual(calls,["https://example.com/rest/v1/rpc/pn_contact_rate_allow","https://example.com/rest/v1/rpc/pn_security_sender_match","https://example.com/rest/v1/pn_contact_review"]);
+    restricted=false;
     calls.length=0; process.env.VERCEL_ENV="preview";
     assert.equal((await POST(request(base))).status,403);assert.equal(calls.length,0);
     console.log("PASS: normal, complaint, review, private storage failure, rate limit, cross-site, honeypot, malformed and large body, preview isolation.");

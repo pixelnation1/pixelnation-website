@@ -13,3 +13,10 @@ This change covers the shared `/api/contact` endpoint (general, repair, applianc
 
 ## Rollout
 Database migration was applied independently of production traffic. Deploy the branch preview, check the website's server-only Supabase configuration, run the mocked regression checks, then promote only after approval. Do not submit live fake tickets or send test emails to real customers.
+
+## Phase 2 — Security Center
+- Production owner-only page: `/admin/security` (accessible from Account). Owner membership is granted through the database to the verified owner, not via a public role or browser flag. Preview displays synthetic records only.
+- Review status is stored separately from the immutable original. Evidence exports contain the original submission and metadata; handle securely. Exact email/phone sender rules route submissions to review, not a discard list; rule edits and status changes are audited. Owners can disable rules and reopen reviews.
+- Vercel BotID Basic is initialized before hydration and verified server-side for POST /api/contact. Basic uses the free mode, not Deep Analysis. Production verification failure returns a retry/call message; the preview-only CAPTCHA test never creates live inquiries. A human sender can still pass CAPTCHA; sender rules and existing checks remain important.
+- The Vercel edge firewall is separate. Current integration lacks permission to read the firewall configuration. Reconnect with project firewall permissions before adding a path-scoped POST /api/contact rate limit; prefer observe/log first, then enforce only after reviewing traffic. Do not change whole-site rules or unrelated APIs.
+- The database migration does not include any real owner identity or sender addresses. Seed the owner privately through the verified Supabase account. Do not copy review evidence or restrictions into GitHub.
