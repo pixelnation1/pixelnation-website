@@ -3,7 +3,7 @@ import { PUBLIC_SESSIONS, PUBLIC_CLASS_CAPACITY, ENROLLMENT_OPTIONS, balanceDueD
 export const STAGES = ["inquiry", "invoiced", "waitlisted", "confirmed", "completed", "cancelled"] as const;
 export type Stage = typeof STAGES[number];
 export const STAGE_LABELS: Record<Stage, string> = { inquiry: "New inquiry", invoiced: "Invoice sent", waitlisted: "Waitlisted", confirmed: "Confirmed", completed: "Completed", cancelled: "Cancelled" };
-export type Enrollment = { id: string; name: string; optionId: string; stage: Stage; paidCents: number; preference: "deposit" | "full"; note: string };
+export type Enrollment = { id: string; name: string; optionId: string; stage: Stage; paidCents: number; preference: "deposit" | "full"; note: string; email?: string; phone?: string; invoiceReference?: string; version?: number; source?: "manual" | "website"; createdAt?: string; updatedAt?: string };
 export const optionFor = (id: string) => ENROLLMENT_OPTIONS.find(option => option.id === id);
 export function sessionIds(optionId: string): string[] {
   if (optionId === "bootcamp-spring") return ["level1-feb", "level2-mar"];
@@ -22,7 +22,7 @@ export const currency = (cents: number) => new Intl.NumberFormat("en-US", { styl
 export function validateEnrollment(row: Enrollment, rows: Enrollment[], today: string): string | null {
   const option = optionFor(row.optionId);
   if (!option || !sessionIds(row.optionId).length) return "Choose a published course or bootcamp.";
-  if (!row.name.trim() || row.name.length > 80 || row.note.length > 500) return "Enter a sample learner label (80 characters max) and a short note.";
+  if (!row.name.trim() || row.name.length > 120 || row.note.length > 1000) return "Enter a student name (120 characters max) and notes (1,000 characters max).";
   if (!STAGES.includes(row.stage) || !["deposit", "full"].includes(row.preference)) return "Choose a valid stage and payment preference.";
   if (!Number.isSafeInteger(row.paidCents) || row.paidCents < 0 || row.paidCents > option.price * 100) return "Recorded payments must be between zero and the tuition amount.";
   if (reservesSeat(row)) {
