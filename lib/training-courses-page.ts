@@ -1,11 +1,11 @@
-import { PUBLIC_CLASS_CAPACITY as GROUP_CLASS_CAPACITY, PUBLIC_COURSES, money } from "@/lib/training-program";
+import { PUBLIC_CLASS_CAPACITY as GROUP_CLASS_CAPACITY, PUBLIC_COURSES, PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 import { INVESTIGATOR_COURSES, INVESTIGATOR_POLICY } from "@/lib/investigator-training";
 
 export const TRAINING_COURSES_METADATA = {
-  title: "Microsoldering Training Courses & Pricing | PixelNation",
+  title: "Repair Academy Courses, Dates & Pricing | PixelNation",
   description:
-    "Explore PixelNation microsoldering and board repair training courses, pricing, and hands-on instruction options. Learn advanced diagnostics and real-world repair skills.",
+    "Explore PixelNation Repair Academy’s microsoldering, board diagnostics, console repair and mobile data recovery courses, 2027 dates, tuition and deposit options in Emporia, Kansas.",
   path: "/training-courses",
   canonical: "https://www.pixelnation.co/training-courses",
 } as const;
@@ -37,7 +37,7 @@ export type TrainingCourse = {
 
 export const REPAIR_TRACK_COURSES: readonly TrainingCourse[] = PUBLIC_COURSES.map((course) => ({
   id: course.id, name: course.name, track: "Repair Track", skillLevel: course.skillLevel,
-  duration: course.days + " days / " + course.days * 7 + " instructional hours",
+  duration: course.days + " days / " + course.days * PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY + " instructional hours",
   price: course.price, priceDisplay: money(course.price), priceNote: "Per student",
   audience: course.audience, summary: course.summary,
   learn: course.outcomes,

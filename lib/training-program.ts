@@ -1,6 +1,7 @@
 // Public class catalog; shared by the training pages and server-side request validation.
 export const PUBLIC_CLASS_CAPACITY = 6;
-export const CLASS_HOURS = "9:00 AM–5:00 PM Central (one-hour lunch break)";
+export const CLASS_HOURS = "9:00 AM–3:00 PM Central (one-hour lunch break)";
+export const PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY = 5;
 export const PUBLIC_COURSES = [
   {
     "id": "practical-board-repair-intensive",
@@ -207,6 +208,13 @@ export const PUBLIC_COURSES = [
 ] as const;
 export const PUBLIC_SESSIONS = [
   {
+    "id": "level2-jan",
+    "courseId": "advanced-board-repair",
+    "dates": "January 25–29, 2027",
+    "start": "2027-01-25",
+    "end": "2027-01-29"
+  },
+  {
     "id": "level1-feb",
     "courseId": "practical-board-repair-intensive",
     "dates": "February 5–7, 2027",
@@ -226,6 +234,13 @@ export const PUBLIC_SESSIONS = [
     "dates": "April 9–11, 2027",
     "start": "2027-04-09",
     "end": "2027-04-11"
+  },
+  {
+    "id": "level1-may",
+    "courseId": "practical-board-repair-intensive",
+    "dates": "May 6–8, 2027",
+    "start": "2027-05-06",
+    "end": "2027-05-08"
   },
   {
     "id": "console-may",

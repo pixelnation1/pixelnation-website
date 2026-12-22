@@ -8,11 +8,11 @@ const { schema: trainingFaqSchema } = getTrainingFaqBundle();
 export function TrainingStructuredData() {
   return (
     <PageStructuredData
-      breadcrumbs={trainingBreadcrumbs("Training Overview", "/training")}
+      breadcrumbs={trainingBreadcrumbs("Repair Academy", "/training")}
       faq={trainingFaqSchema}
       courses={[
         {
-          name: "Hands-On Microsoldering & Board Repair Training",
+          name: "PixelNation Repair Academy — Microsoldering & Board Repair Training",
           description: TRAINING_METADATA.description,
           path: "/training",
         },

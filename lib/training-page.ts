@@ -2,9 +2,9 @@ export const GROUP_CLASS_CAPACITY = 6;
 
 export const TRAINING_METADATA = {
   title:
-    "Microsoldering & Board Repair Training | Hands-On Repair Courses | PixelNation",
+    "Repair Academy | Microsoldering & Board Repair Training | PixelNation",
   description:
-    "Hands-on microsoldering and board repair training from PixelNation. Learn diagnostics, component-level repair, charging ports, HDMI ports, trace repair, and real-world repair workflows.",
+    "Train at PixelNation Repair Academy in Emporia, Kansas. Small-group, hands-on microsoldering, board diagnostics, connector repair and specialist courses for repair technicians.",
   path: "/training",
   canonical: "https://www.pixelnation.co/training",
 } as const;

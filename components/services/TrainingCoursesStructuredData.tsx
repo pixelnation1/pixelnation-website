@@ -8,7 +8,7 @@ const { schema: coursesFaqSchema } = getTrainingFaqBundle();
 export function TrainingCoursesStructuredData() {
   return (
     <PageStructuredData
-      breadcrumbs={trainingBreadcrumbs("Training Courses", "/training-courses")}
+      breadcrumbs={trainingBreadcrumbs("Academy Courses", "/training-courses")}
       faq={coursesFaqSchema}
       courses={ALL_COURSES.map((course) => ({
         name: `${course.track}: ${course.name}`,
