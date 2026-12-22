@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import Link from "next/link";
 import { useState, useRef } from "react";
 import { TECHLAB_EXPERIENCE, TECHLAB_TOPICS, TECHLAB_PRICE } from "@/lib/techlab";
@@ -16,6 +18,7 @@ export function TechLabInterestForm({ preview }: { preview: boolean }) {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const contactWebsite = String(new FormData(event.currentTarget).get("contactWebsite") ?? "");
     if (preview || sending) return;
     const form = new FormData(event.currentTarget);
     const get = (key: string) => String(form.get(key) ?? "").trim();
@@ -28,7 +31,7 @@ export function TechLabInterestForm({ preview }: { preview: boolean }) {
     if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
     setStatus("submitting"); setError("");
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await res.json() as { ok?: boolean; error?: string };
       if (!res.ok || result.ok !== true) { setError(result.error || "We could not send your interest request. Please try again."); setStatus("error"); return; }
       setStatus("success");
@@ -41,6 +44,7 @@ export function TechLabInterestForm({ preview }: { preview: boolean }) {
   if (status === "success") return <div role="status" className="rounded-xl border border-accent-secondary/40 bg-accent-secondary-muted p-6"><h3 className="text-xl font-bold">You're on the early-access list.</h3><p className="mt-2 text-sm leading-relaxed text-muted">Thank you for telling us what you want to learn. We'll contact you about TechLab availability and membership details. You have not been charged or enrolled in a paid subscription.</p><Link href="/technician-resources" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline">Explore the free technician resources →</Link></div>;
 
   return <form onSubmit={submit} className="space-y-5">
+      <ContactHoneypot />
     {preview && <p className="rounded-lg border border-card-border p-3 text-sm text-muted">Preview only — please do not enter real information. Submissions are disabled.</p>}
     <fieldset disabled={sending || preview} className="space-y-5 disabled:opacity-75">
       <div className="grid gap-4 sm:grid-cols-2">

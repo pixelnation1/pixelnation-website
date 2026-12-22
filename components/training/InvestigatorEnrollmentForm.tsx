@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import { useRef, useState } from "react";
 import { AGENCY_PAYMENT_OPTIONS, INVESTIGATOR_CAPACITY, INVESTIGATOR_OPTIONS } from "@/lib/investigator-training";
 import { money } from "@/lib/training-program";
@@ -21,6 +23,7 @@ export function InvestigatorEnrollmentForm({ today, preview, initialSession }: {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const contactWebsite = String(new FormData(event.currentTarget).get("contactWebsite") ?? "");
     if (preview || (!selected && !privateTraining) || status === "submitting") return;
     const form = new FormData(event.currentTarget);
     const get = (key: string) => String(form.get(key) ?? "").trim();
@@ -38,7 +41,7 @@ export function InvestigatorEnrollmentForm({ today, preview, initialSession }: {
     if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
     setError(""); setStatus("submitting");
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json() as { ok?: boolean; error?: string };
       if (!response.ok || result.ok !== true) {
         setError(result.error || "We could not send your request. Please try again or contact us.");
@@ -55,6 +58,7 @@ export function InvestigatorEnrollmentForm({ today, preview, initialSession }: {
 
   return (
     <form onSubmit={submit} className="space-y-5 rounded-2xl border border-card-border bg-card p-5 sm:p-7">
+      <ContactHoneypot />
       {preview && <p className="rounded-lg border border-card-border p-3 text-sm text-muted">Preview only: live requests are disabled.</p>}
       <div>
         <label htmlFor="agency-session" className={label}>Course and date</label>

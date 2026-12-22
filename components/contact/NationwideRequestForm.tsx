@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { BATTERY_CONDITIONS, MAIL_IN_SENDERS, MAIL_IN_SERVICES, PARTNER_INTERESTS, PARTNER_VOLUME } from "@/lib/nationwide-repair";
@@ -26,6 +28,7 @@ export function NationwideRequestForm({ mode, preview, initialService, initialSh
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const contactWebsite = String(new FormData(event.currentTarget).get("contactWebsite") ?? "");
     if (preview || sending) return;
     const form = new FormData(event.currentTarget);
     const get = (key: string) => String(form.get(key) ?? "").trim();
@@ -42,7 +45,7 @@ export function NationwideRequestForm({ mode, preview, initialService, initialSh
     if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
     setStatus("submitting"); setError("");
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await res.json() as { ok?: boolean; error?: string };
       if (!res.ok || result.ok !== true) { setError(result.error || "We could not send your request. Please try again."); setStatus("error"); return; }
       setStatus("success");
@@ -56,6 +59,7 @@ export function NationwideRequestForm({ mode, preview, initialService, initialSh
 
   return (
     <form onSubmit={submit} className="space-y-5">
+      <ContactHoneypot />
       {preview && <p className="rounded-lg border border-card-border p-3 text-sm text-muted">Preview only — please do not enter real contact information. Submissions are disabled.</p>}
       <fieldset disabled={sending || preview} className="space-y-5 disabled:opacity-75">
         {!partner && <>

@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { APPLIANCE_BRANDS, APPLIANCE_SERVICES, getApplianceService, APPLIANCE_SERVICE_CALL } from "@/lib/appliance-services";
@@ -19,6 +21,7 @@ export function ApplianceRequestForm({ initialAppliance, preview }: { initialApp
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const contactWebsite = String(new FormData(event.currentTarget).get("contactWebsite") ?? "");
     if (preview || status === "submitting") return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
@@ -39,7 +42,7 @@ export function ApplianceRequestForm({ initialAppliance, preview }: { initialApp
     if (attempt.current.fields!==fields) attempt.current={fields,id:crypto.randomUUID()};
     setError(""); setStatus("submitting");
     try {
-      const response = await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,inquiryId:attempt.current.id,smsConsentTimestamp:smsConsent ? new Date().toISOString() : null})});
+      const response = await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ ...payload, contactWebsite, inquiryId:attempt.current.id,smsConsentTimestamp:smsConsent ? new Date().toISOString() : null})});
       const body = await response.json();
       if (!response.ok || body.ok!==true) {setError(body.error || "Unable to send the request. Please try again.");setStatus("error");return;}
       setStatus("success");
@@ -49,6 +52,7 @@ export function ApplianceRequestForm({ initialAppliance, preview }: { initialApp
   if(status==="success") return <div role="status" className="rounded-2xl border border-accent-secondary/40 bg-accent-secondary-muted p-8"><h2 className="text-xl font-bold">Appliance request received</h2><p className="mt-3 text-muted">We’ll contact you during business hours to confirm your on-site service appointment. Your appointment is not yet booked.</p><Link href="/appliance-repair" className="mt-4 inline-flex min-h-11 items-center text-accent underline">Return to appliance services</Link></div>;
 
   return <form onSubmit={submit} className="space-y-6">
+      <ContactHoneypot />
     {preview && <p role="status" className="rounded-lg border border-accent-secondary/40 bg-card p-4 text-sm">Preview only. You can explore the form; submission is disabled so no live RepairForge requests are created.</p>}
     <fieldset className="space-y-4 rounded-xl border border-card-border bg-card p-4 sm:p-6">
       <legend className="px-2 text-lg font-bold">Appliance details</legend>

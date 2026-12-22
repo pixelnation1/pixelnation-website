@@ -9,7 +9,7 @@ export const PRIVACY_POLICY_METADATA = {
   titleAbsolute: true,
 } as const;
 
-export const PRIVACY_POLICY_EFFECTIVE_DATE = "July 28, 2026";
+export const PRIVACY_POLICY_EFFECTIVE_DATE = "December 22, 2026";
 
 export type LegalSection = {
   id: string;
@@ -49,7 +49,7 @@ export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
       "Product inquiry details, including past purchases and related correspondence",
       "Messages you send through our contact form, email, phone, or text",
       "SMS consent status and related disclosure records when you affirmatively opt in to text messages",
-      "Technical information such as browser type, device type, referring pages, and general usage data collected through cookies or similar technologies",
+      "Technical information such as IP address, browser type, device type, referring pages, and general usage data collected through cookies or similar technologies",
       "Payment-related information when you pay for goods or services (processed by our payment providers; we do not store full payment card numbers on our website)",
     ],
   },
@@ -124,6 +124,7 @@ export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
     id: "security",
     title: "Data security",
     paragraphs: [
+      "We limit repeated form submissions and may retain suspected abusive or threatening messages, associated contact details and request metadata in a restricted security review queue. These records are reviewed for security, dispute resolution, and legal obligations and are not used for marketing.",
       "We use reasonable administrative, technical, and physical safeguards designed to protect personal information against unauthorized access, loss, misuse, or alteration. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.",
       "Please protect your own account credentials, device access codes, and any sensitive information you share with us.",
     ],

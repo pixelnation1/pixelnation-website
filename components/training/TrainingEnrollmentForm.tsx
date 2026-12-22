@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import { useRef, useState } from "react";
 import { ENROLLMENT_OPTIONS, balanceDueDate, displayDate, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
@@ -21,6 +23,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession }: { tod
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const contactWebsite = String(new FormData(event.currentTarget).get("contactWebsite") ?? "");
     if (preview || !selected || status === "submitting") return;
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
@@ -33,7 +36,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession }: { tod
     setError("");
     setStatus("submitting");
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json() as { ok?: boolean; error?: string };
       if (!response.ok || result.ok !== true) {
         setError(result.error || "Unable to submit the request. Please try again or call us.");
@@ -56,6 +59,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession }: { tod
 
   return (
     <form onSubmit={submit} className="space-y-5 rounded-2xl border border-card-border bg-card p-5 sm:p-7">
+      <ContactHoneypot />
       {preview && <p className="rounded-lg border border-card-border p-3 text-sm text-muted">Preview only: you can explore the enrollment options, but live requests are disabled.</p>}
       <div>
         <label htmlFor="training-session" className={labelClass}>Choose a class and date</label>

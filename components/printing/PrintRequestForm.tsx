@@ -1,5 +1,7 @@
 "use client";
 
+import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
+
 import { useRef, useState, type FormEvent } from "react";
 import { PRINT_CATEGORIES, PRINT_INQUIRY, type PrintCategory } from "@/lib/printing";
 import { SITE } from "@/lib/site";
@@ -12,6 +14,7 @@ export function PrintRequestForm({ category, design }: { category: PrintCategory
   const attempt = useRef({ fields: "", id: "" });
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const contactWebsite = String(new FormData(event.currentTarget).get("contactWebsite") ?? "");
     if (status === "sending") return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
@@ -30,7 +33,7 @@ export function PrintRequestForm({ category, design }: { category: PrintCategory
     try {
       const fields = JSON.stringify(payload);
       if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, inquiryId: attempt.current.id }) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Your request could not be sent.");
       setStatus("sent");
@@ -42,6 +45,7 @@ export function PrintRequestForm({ category, design }: { category: PrintCategory
   if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. We’ll email you about your print, pricing, and pickup timing.</p>;
   return (
     <form onSubmit={submit} className="space-y-4">
+      <ContactHoneypot />
       <label className="block font-medium">What would you like printed?
         <textarea name="idea" required minLength={10} maxLength={3000} rows={3} placeholder={PRINT_CATEGORIES[category].example} className={field} />
       </label>
