@@ -1,3 +1,4 @@
+import { sendStudentNotice } from "@/lib/academy/mail";
 import { capturePrint } from "@/lib/print-lab/store";
 import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
@@ -384,6 +385,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, message: "Your message has been received for review." });
   }
   let model: string | undefined;
+  let studentEmail = false;
   let printSynced = false;
   let modelAccepted = false;
   if (modelUpload && typeof body.model === "string") {
@@ -498,6 +500,13 @@ export async function POST(request: Request) {
       console.error("[contact form] Delivery rejected", { status: response.status });
       return deliveryError();
     }
+    if (body.trainingEnrollment && academySynced === true && typeof body.trainingEnrollment.sessionId === "string") {
+      studentEmail = await sendStudentNotice({
+        stage: body.trainingEnrollment.waitlist ? "waitlisted" : "inquiry",
+        id: inquiryId, optionId: body.trainingEnrollment.sessionId, address: payload.email,
+      });
+      if (!studentEmail) console.warn("[academy] Receipt delivery unconfirmed", inquiryId);
+    }
     if (model) modelAccepted = response.headers.get("x-pn-model") === "accepted";
     if (photo) updates.push(response.headers.get("x-pn-photo") === "accepted" ? "Your photo was included in the shop email." : "Your request arrived, but photo delivery was not confirmed. Contact the shop with your reference.");
     if (body.receiptRequested) updates.push(response.headers.get("x-pn-receipt") === "accepted" ? "Your confirmation email was accepted for delivery." : "Email confirmation was not confirmed. Save your reference here. No need to submit again.");
@@ -509,7 +518,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
-    ...(body.trainingEnrollment ? {reference:ref.slice(1,-1)} : {}),
+    ...(body.trainingEnrollment ? {reference:ref.slice(1,-1), studentEmail} : {}),
     ...(service===PRINT_INQUIRY && printSynced ? {reference:ref.slice(1,-1)} : {}),
     ...(model ? { modelAccepted } : {}),
     ...(isRepair ? { reference: ref.slice(1, -1), updates } : {}),
