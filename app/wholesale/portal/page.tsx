@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { wholesaleAdmin } from "./access";
+import Link from "next/link";
 import { requireUserForPage } from "@/lib/communities/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { SITE } from "@/lib/site";
@@ -17,6 +17,7 @@ const button =
 const input =
   "mt-1 block w-full rounded-lg border border-white/30 bg-background p-3 text-white";
 const messages: Record<string, string> = {
+  badLabel: "Use a carrier PDF up to 600 KB and a valid tracking number.",
   saved: "Changes saved.",
   submitted: "Ticket received. Wait for instructions before shipping.",
   invalid:
@@ -124,7 +125,7 @@ export default async function Portal({
   const mine = admin ? null : data?.[0];
   const jobs = db
     .from("wholesale_jobs")
-    .select("*")
+    .select("*,wholesale_labels(tracking)")
     .order("updated_at", { ascending: false })
     .order("id")
     .range(start, start + 25);
@@ -212,6 +213,64 @@ export default async function Portal({
                   CT
                 </p>
                 <p className="whitespace-pre-wrap">{job.symptoms}</p>
+                <div className="flex flex-wrap gap-4 text-accent-secondary">
+                  <Link
+                    className="underline"
+                    href={"/wholesale/portal/" + job.id}
+                  >
+                    Print packing slip
+                  </Link>
+                  {stage === "Submitted" && job.wholesale_labels?.tracking && (
+                    <a
+                      className="underline"
+                      href={"/wholesale/portal/" + job.id + "/label"}
+                    >
+                      Download prepaid label · {job.wholesale_labels.tracking}
+                    </a>
+                  )}
+                </div>
+                {admin && stage === "Submitted" && (
+                  <details>
+                    <summary className="cursor-pointer">
+                      Manage inbound shipping label
+                    </summary>
+                    <form action={save} className="mt-4 grid gap-3">
+                      <input type="hidden" name="id" value={job.id} />
+                      <input type="hidden" name="owner" value={job.owner_id} />
+                      <label>
+                        Tracking number
+                        <input
+                          className={input}
+                          name="tracking"
+                          required
+                          maxLength={50}
+                        />
+                      </label>
+                      <label>
+                        Prepaid carrier PDF (600 KB max)
+                        <input
+                          className={input}
+                          type="file"
+                          name="pdf"
+                          accept="application/pdf"
+                          required
+                        />
+                      </label>
+                      <button className={button} name="action" value="label">
+                        Share label with shop
+                      </button>
+                      {job.wholesale_labels?.tracking && (
+                        <button
+                          formNoValidate
+                          name="action"
+                          value="removeLabel"
+                        >
+                          Remove shared label
+                        </button>
+                      )}
+                    </form>
+                  </details>
+                )}
                 {job.note && <p>Lab note · {job.note}</p>}
                 {job.cents && (
                   <p className="text-xl font-bold text-accent">
