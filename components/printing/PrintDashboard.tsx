@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { costFields, demoStock, type Stock, type CostInputs } from "@/lib/print-lab/costs";
+import { Inventory, CostPanel } from "./PrintCosts";
 import { blankJob, closed, money, parseJob, printers, reference, stages, type Job } from "@/lib/print-lab/jobs";
 
 const field="mt-1 block min-h-11 w-full rounded-lg border border-white/20 bg-background px-3 py-2 text-base text-white focus:border-accent";
@@ -8,7 +10,10 @@ const button="min-h-11 rounded-xl px-4 py-2 text-sm font-semibold";
 const label="text-xs font-semibold uppercase tracking-widest text-muted";
 const tones:Record<string,string>={Printing:"bg-cyan-400/15 text-cyan-200",Ready:"bg-emerald-400/15 text-emerald-200",Inquiry:"bg-amber-300/15 text-amber-200"};
 
-export function PrintDashboard({initial,today,preview}:{initial:Job[];today:string;preview:boolean}) {
+export function PrintDashboard({initial,today,preview,initialStock}:{initialStock?:Stock|null;initial:Job[];today:string;preview:boolean}) {
+  const [stock,setStock]=useState<Stock|null>(initialStock===undefined&&preview?demoStock:initialStock??null);
+  const [inventory,setInventory]=useState(false);
+  const [quote,setQuote]=useState("");
   const [jobs,setJobs]=useState(initial);
   const [filter,setFilter]=useState("Open");
   const [search,setSearch]=useState("");
@@ -24,6 +29,7 @@ export function PrintDashboard({initial,today,preview}:{initial:Job[];today:stri
   const visible=jobs.filter(j=>matches(j,filter)&&[j.title,j.customer,j.email,j.printer,"PN-"+j.id].join(" ").toLowerCase().includes(search.trim().toLowerCase()))
     .sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||b.created_at.localeCompare(a.created_at));
   function edit(job:Job) {
+    setQuote(job.quote_cents===null?"":(job.quote_cents/100).toFixed(2));
     setSelected(job);setError("");setNotice("");
     dialog.current?.showModal();
   }
@@ -32,12 +38,13 @@ export function PrintDashboard({initial,today,preview}:{initial:Job[];today:stri
     if (!selected || busy) return;
     const data=new FormData(event.currentTarget);
     const get=(key:string)=>String(data.get(key)??"").trim();
-    const job:Job={...selected,customer:get("customer"),email:get("email"),title:get("title"),quantity:Number(get("quantity")),
+    const costs=get("costEnabled")?Object.fromEntries(costFields.map(([key])=>[key,Number(get("cost_"+key))])) as CostInputs:null;
+    const job:Job={...selected,costs,customer:get("customer"),email:get("email"),title:get("title"),quantity:Number(get("quantity")),
       details:selected.source==="website"?selected.details:get("details"),notes:get("notes"),stage:get("stage") as Job["stage"],
       due:get("due")||null,printer:get("printer"),quote_cents:get("quote")?Math.round(Number(get("quote"))*100):null};
     setError("");setBusy(true);
     try {
-      parseJob(job);
+      Object.assign(job,parseJob(job));
       if (job.stage==="Printing"&&open.some(j=>j.id!==job.id&&j.stage==="Printing"&&j.printer===job.printer))
         throw new Error(job.printer+" is printing another job. Choose a different printer or queue this job.");
       let saved:Job;
@@ -48,6 +55,7 @@ export function PrintDashboard({initial,today,preview}:{initial:Job[];today:stri
         if (!res.ok||!result.job) throw new Error(result.error||"Save unconfirmed. Refresh the queue.");
         saved=result.job;
       }
+      setInventory(false);
       setJobs(prev=>[saved,...prev.filter(j=>j.id!==saved.id)]);
       setNotice(saved.title+" · "+saved.stage+(preview?" · Preview changes only":" · Saved"));
       if (!matches(saved,filter)) setFilter(closed(saved)?saved.stage:"Open");
@@ -64,6 +72,11 @@ export function PrintDashboard({initial,today,preview}:{initial:Job[];today:stri
       </div>
     </header>
     {preview&&<p className="mt-4 rounded-lg bg-accent-muted p-3 text-sm text-accent">Sample jobs only. Changes reset when you reload.</p>}
+    <nav aria-label="Print Lab views" className="mt-5 flex gap-2 border-b border-white/15 pb-3">
+      <button className={button+(!inventory?" bg-card text-accent":"")} aria-pressed={!inventory} onClick={()=>setInventory(false)}>Jobs</button>
+      <button className={button+(inventory?" bg-card text-accent":"")} aria-pressed={inventory} onClick={()=>setInventory(true)}>Filament {stock&&"· "+stock.spools.filter(s=>s.grams<=s.low_grams).length+" low"}</button>
+    </nav>
+    {inventory ? stock ? <Inventory stock={stock} setStock={setStock} jobs={jobs} preview={preview}/> : <p className="mt-6">Inventory unavailable. Refresh to retry.</p> : <>
     <div className="my-6 grid grid-cols-2 gap-3 md:grid-cols-4">
       {(["Inquiry","Printing","Ready","Overdue"] as const).map((key,i)=><button key={key} onClick={()=>{setFilter(key);setSearch("");}}
         className={"rounded-2xl border bg-card p-4 text-left "+(filter===key?"border-accent":"border-white/10 hover:border-accent-secondary")}>
@@ -95,6 +108,7 @@ export function PrintDashboard({initial,today,preview}:{initial:Job[];today:stri
         <span className="text-right font-semibold">{money(j.quote_cents)} <span className="text-accent">›</span></span>
       </button>)}
     </div>
+    </>}
     <dialog ref={dialog} aria-labelledby="edit-title" onCancel={e=>{if(busy)e.preventDefault()}} onClose={()=>setSelected(null)} className="fixed inset-0 m-auto max-h-[90dvh] w-[94vw] max-w-2xl overflow-y-auto rounded-2xl border border-white/20 bg-card p-5 text-white backdrop:bg-black/75">
       {selected&&<form key={selected.id} onSubmit={save} className="space-y-4 text-sm">
         <div className="flex items-center justify-between"><h2 id="edit-title" className="text-2xl font-bold">{selected.id?"Job details":"New job"}</h2><button type="button" disabled={busy} className={button} onClick={()=>dialog.current?.close()}>Close</button></div>
@@ -107,7 +121,8 @@ export function PrintDashboard({initial,today,preview}:{initial:Job[];today:stri
           <label>Stage<select name="stage" className={field} defaultValue={selected.stage}>{stages.map(s=><option key={s}>{s}</option>)}</select></label>
           <label>Printer<select name="printer" className={field} defaultValue={selected.printer}><option value="">Unassigned</option>{printers.map(p=><option key={p}>{p}</option>)}</select></label>
           <label>Due date · Central<input name="due" className={field} type="date" defaultValue={selected.due||""}/></label>
-          <label>Total quote ($)<input type="number" min={0} max={999999.99} step="0.01" name="quote" className={field} defaultValue={selected.quote_cents===null?"":selected.quote_cents/100}/></label>
+          <label>Total quote ($)<input type="number" min={0} max={999999.99} step="0.01" name="quote" className={field} value={quote} onChange={e=>setQuote(e.target.value)}/></label>
+          <CostPanel stock={stock||{spools:[],moves:[]}} job={selected} preview={preview} quote={quote} setQuote={setQuote}/>
           <label className="sm:col-span-2">Request details<textarea readOnly={selected.source==="website"} name="details" rows={5} maxLength={4000} className={field} defaultValue={selected.details}/></label>
           <label className="sm:col-span-2">Private shop notes<textarea name="notes" rows={3} maxLength={2000} className={field} defaultValue={selected.notes}/></label>
         </fieldset>

@@ -1,8 +1,9 @@
+import { parseCosts, type CostInputs } from "./costs";
 export const stages = ["Inquiry","Quoted","Approved","Queued","Printing","Ready","Picked up","Cancelled"] as const;
 export const printers = ["Kobra X","Printer 2"] as const;
 export type Stage = typeof stages[number];
 export type Job = {
-  id: string; version: number; source: "website" | "manual"; created_at: string;
+  costs?: CostInputs|null; id: string; version: number; source: "website" | "manual"; created_at: string;
   customer: string; email: string; title: string; details: string; quantity: number;
   stage: Stage; printer: string; due: string | null; quote_cents: number | null; notes: string;
 };
@@ -27,7 +28,7 @@ export function parseJob(value: unknown) {
   if (!Number.isInteger(j.quantity) || j.quantity < 1 || j.quantity > 9999) throw new Error("Enter a quantity from 1 to 9,999.");
   if (j.quote_cents !== null && (!Number.isSafeInteger(j.quote_cents) || j.quote_cents < 0 || j.quote_cents > 99999999)) throw new Error("Check the quote amount.");
   if (j.due !== null && (typeof j.due !== "string" || !/^\d{4}-\d\d-\d\d$/.test(j.due) || !Number.isFinite(Date.parse(j.due)) || new Date(j.due).toISOString().slice(0,10)!==j.due)) throw new Error("Check the due date.");
-  return {customer:j.customer.trim(),email:j.email.trim(),title:j.title.trim(),quantity:j.quantity,stage:j.stage,
+  return {costs:parseCosts(j.costs),customer:j.customer.trim(),email:j.email.trim(),title:j.title.trim(),quantity:j.quantity,stage:j.stage,
     printer:j.printer,due:j.due,quote_cents:j.quote_cents,notes:j.notes.trim(),details:j.details.trim()};
 }
 
