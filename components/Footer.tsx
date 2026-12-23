@@ -9,6 +9,7 @@ const footerGroups = [
     links: [
       { label: "Repair services", href: "/repairs" },
       { label: "Board repair", href: "/board-repair" },
+      { label: "Wholesale repair portal", href: "/wholesale" },
       { label: "Data recovery center", href: "/data-recovery" },
       { label: "Nationwide mail-in repair", href: "/mail-in-repair" },
       { label: "Repair bench", href: "/repair-bench" },
