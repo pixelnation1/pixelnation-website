@@ -1,4 +1,4 @@
-import { PUBLIC_SESSIONS, PUBLIC_CLASS_CAPACITY, ENROLLMENT_OPTIONS, balanceDueDate } from "../training-program";
+import { PUBLIC_SESSIONS, PUBLIC_CLASS_CAPACITY, ENROLLMENT_OPTIONS, displayDate, balanceDueDate } from "../training-program";
 
 export const STAGES = ["inquiry", "invoiced", "waitlisted", "confirmed", "completed", "cancelled"] as const;
 export type Stage = typeof STAGES[number];
@@ -60,3 +60,28 @@ export const SAMPLE_ENROLLMENTS: Enrollment[] = [
   { id: "demo-3", name: "Demo Learner C", optionId: "level2-jan", stage: "invoiced", paidCents: 0, preference: "deposit", note: "Sample only: awaiting payment." },
   { id: "demo-4", name: "Demo Learner D", optionId: "console-may", stage: "inquiry", paidCents: 0, preference: "full", note: "Sample only: asked about prerequisites." },
 ];
+
+export function waitlistStatus(row: Enrollment, rows: Enrollment[], today: string) {
+  const option = optionFor(row.optionId);
+  if (!option || option.starts <= today) return "Date passed · review alternatives";
+  const ids = sessionIds(row.optionId);
+  return ids.length && ids.every(id => seatCount(rows, id) < PUBLIC_CLASS_CAPACITY)
+    ? "Opening available · review before offering"
+    : "Waiting for space";
+}
+
+export function welcomeNote(row: Enrollment, location: string, hours: string) {
+  const option = optionFor(row.optionId);
+  if (row.stage !== "confirmed" || !option) return "";
+  return [
+    "Hi " + row.name + ",",
+    "Your seat is confirmed for " + option.name + " · " + option.dates + ".",
+    location + " · " + hours,
+    balance(row) > 0
+      ? "Balance due by " + displayDate(balanceDueDate(option.starts)) + " · " + currency(balance(row))
+      : "Your tuition is paid in full.",
+    "We provide tools and practice boards. Bring a question about a repair you want to improve. Please leave customer devices and private data at your shop.",
+    "Please reply if you need help planning your visit.",
+    "PixelNation Repair Academy",
+  ].join("\n\n");
+}

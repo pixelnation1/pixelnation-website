@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Link from "next/link";
 import { PUBLIC_SESSIONS, PUBLIC_COURSES, PUBLIC_CLASS_CAPACITY, CLASS_HOURS, ENROLLMENT_OPTIONS, balanceDueDate, displayDate } from "@/lib/training-program";
-import { STAGES, STAGE_LABELS, SAMPLE_ENROLLMENTS, type Enrollment, type Stage, optionFor, sessionIds, seatCount, balance, paymentStatus, currency, isBalanceDue, summarize, validateEnrollment } from "@/lib/academy/dashboard";
+import { SITE } from "@/lib/site";
+import { waitlistStatus, welcomeNote, STAGES, STAGE_LABELS, SAMPLE_ENROLLMENTS, type Enrollment, type Stage, optionFor, sessionIds, seatCount, balance, paymentStatus, currency, isBalanceDue, summarize, validateEnrollment } from "@/lib/academy/dashboard";
 
 const field = "mt-1 w-full min-w-0 rounded-lg border border-card-border bg-background px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-accent-secondary";
 const button = "rounded-lg border border-card-border px-3 py-2 text-sm font-semibold hover:border-accent-secondary focus-visible:outline-2 focus-visible:outline-accent-secondary";
@@ -32,6 +33,7 @@ export function AcademyDashboard({ today, preview, initialRows }: { today: strin
   useEffect(() => { if (editingId !== undefined) editPanel.current?.scrollIntoView({ block: "start" }); }, [editingId]);
   const [error, setError] = useState("");
   const stats = summarize(rows, today);
+  const savedStudent = editing && rows.find(row => row.id === editing.id);
   const selectedOption = editing ? optionFor(editing.optionId) : undefined;
   const visibleRows = rows.filter(e => (stage === "all" || e.stage === stage) && (session === "all" || sessionIds(e.optionId).includes(session)) && (e.name + " " + (e.email ?? "") + " " + (optionFor(e.optionId)?.name || "")).toLowerCase().includes(query.toLowerCase().trim()));
   const paymentRows = rows.filter(e => e.stage !== "cancelled" && (e.stage !== "inquiry" && e.stage !== "waitlisted" || e.paidCents > 0)).sort((a,b) => (optionFor(a.optionId)?.starts ?? "").localeCompare(optionFor(b.optionId)?.starts ?? ""));
@@ -89,7 +91,7 @@ export function AcademyDashboard({ today, preview, initialRows }: { today: strin
         })}</div>
       </section>
       <section className={panel+" self-start p-4 sm:p-6"}><h2 className="text-xl font-bold">Follow-up queue</h2><p className="mt-1 text-sm text-muted">Prioritize {preview ? "sample " : ""}students who need a response.</p><div className="mt-4 divide-y divide-card-border">
-        {rows.filter(e => ["inquiry","invoiced","waitlisted"].includes(e.stage) || isBalanceDue(e,today)).map(e => <div key={e.id} className="flex items-start justify-between gap-3 py-4"><div><p className="font-semibold">{e.name}</p><p className="mt-1 text-sm text-muted">{optionFor(e.optionId)?.name}</p><p className="mt-1 text-xs text-amber-200">{isBalanceDue(e,today) ? "Balance due" : e.stage === "invoiced" ? "Awaiting payment" : e.stage === "waitlisted" ? "Check availability" : "Review inquiry"}</p></div><button className={button} onClick={() => open(e)}>Open</button></div>)}
+        {rows.filter(e => ["inquiry","invoiced","waitlisted"].includes(e.stage) || isBalanceDue(e,today)).map(e => <div key={e.id} className="flex items-start justify-between gap-3 py-4"><div><p className="font-semibold">{e.name}</p><p className="mt-1 text-sm text-muted">{optionFor(e.optionId)?.name} · {optionFor(e.optionId)?.dates}</p><p className="mt-1 text-xs text-amber-200">{isBalanceDue(e,today) ? "Balance due" : e.stage === "invoiced" ? "Awaiting payment" : e.stage === "waitlisted" ? waitlistStatus(e, rows, today) : "Review inquiry"}</p></div><button className={button} onClick={() => open(e)}>Open</button></div>)}
         {stats.followUps === 0 && <p className="py-4 text-sm text-muted">No {preview ? "sample " : ""}follow-ups.</p>}
       </div></section>
     </div>}
@@ -117,6 +119,14 @@ export function AcademyDashboard({ today, preview, initialRows }: { today: strin
         <label className="text-sm text-muted">Recorded paid (USD)<input required inputMode="decimal" className={field} value={paid} onChange={e=>setPaid(e.target.value)} /></label>
         <div className="rounded-lg bg-background/70 p-3 text-sm"><p className="text-muted">Tuition · minimum deposit</p><p className="mt-1 font-bold">{currency((selectedOption?.price ?? 0)*100)} · {currency((selectedOption?.deposit ?? 0)*100)}</p>{selectedOption && <p className="mt-1 text-xs text-muted">Balance due {displayDate(balanceDueDate(selectedOption.starts))}</p>}</div>
         <label className="text-sm text-muted md:col-span-2">{preview ? "Sample notes" : "Enrollment notes"}<textarea rows={3} maxLength={1000} className={field} value={editing.note} onChange={e=>setEditing({...editing,note:e.target.value})} placeholder={preview ? "Fictional test notes only" : "Questions, experience or follow-up notes (no sensitive device information)"} /></label>
+        {savedStudent?.stage === "confirmed" && editing.stage === "confirmed" && editing.optionId === savedStudent.optionId && (
+          <details className="rounded-xl border border-card-border p-4 md:col-span-2">
+            <summary className="cursor-pointer font-semibold">Welcome message · saved booking</summary>
+            <p className="my-2 text-sm text-muted">Uses the last saved payment and name. Review and copy to email. Nothing is sent automatically.</p>
+            <textarea readOnly rows={10} className={field} aria-label="Welcome message" onFocus={e => e.target.select()}
+              value={welcomeNote(savedStudent, SITE.address.singleLine, CLASS_HOURS)} />
+          </details>
+        )}
         {error && <p role="alert" className="rounded-lg bg-red-400/10 p-3 text-sm text-red-200 md:col-span-2">{error}</p>}
         <div className="flex gap-3 md:col-span-2"><button type="submit" disabled={saving} className="rounded-lg bg-accent px-4 py-2 text-sm font-bold text-background disabled:opacity-50">{saving ? "Saving…" : preview ? "Save sample" : "Save enrollment"}</button><button type="button" className={button} onClick={()=>setEditing(null)}>Cancel</button></div>
       </fieldset></form>

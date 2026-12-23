@@ -26,8 +26,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
     const option = ENROLLMENT_OPTIONS.find(item => item.id === id);
     if (!option || option.starts <= today) return null;
     if (fullIds.includes(id)) {
-      const subject = encodeURIComponent("Waitlist request — " + option.name + " " + option.dates);
-      return <a className="font-semibold text-accent underline" href={SITE.emailHref + "?subject=" + subject}>Fully booked · Email for waitlist ({option.dates})</a>;
+      return <Button href={requestLink(id)} variant="secondary">Join waitlist · {option.dates}</Button>;
     }
     const remaining = seats?.[id];
     return <div>
@@ -103,14 +102,13 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
       </Section>
 
       <Section id="continuing-education" title="Continuing learning after class" alt><p className="max-w-3xl text-sm text-muted">Explore PixelNation TechLab, a planned $19.99/month membership for repair technicians. Joining the early-access list is free and separate from course enrollment.</p><div className="cta-group mt-4"><Button href="/techlab" variant="secondary">Explore TechLab</Button></div></Section>
-      <Section id="enrollment" title="Request your seat" subtitle="Choose a course and payment preference. We will confirm space and email your Square invoice." className="scroll-mt-24">
+      <Section id="enrollment" title="Request a seat or join a waitlist" subtitle="Select a date to see your options. No payment is collected here." className="scroll-mt-24">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
-          {initialSession && fullIds.includes(initialSession) && <div className="mb-4">{action(initialSession, "")}</div>}
           <TrainingEnrollmentForm fullIds={fullIds} key={initialSession ?? "new"} today={today} initialSession={initialSession} preview={process.env.VERCEL_ENV === "preview"} />
           <aside className="rounded-2xl border border-card-border bg-card p-5 sm:p-7">
             <h3 className="text-lg font-bold">How enrollment works</h3>
             <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm text-muted">
-              <li>Submit a request for one student and your preferred dates.</li>
+              <li>Submit a request for one student. Full dates accept waitlist requests only. We review openings before offering a seat.</li>
               <li>We review availability and prerequisites, then send a Square invoice.</li>
               <li>Pay the deposit or full tuition to secure your confirmed seat. Your deposit is credited toward the total.</li>
               <li>If you choose a deposit, pay your remaining balance 14 days before class.</li>
