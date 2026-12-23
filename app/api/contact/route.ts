@@ -370,7 +370,7 @@ export async function POST(request: Request) {
     const eligible = await checkRepairOffer(payload.email, body.offerCode);
     if (eligible === false) return Response.json({ error: "We couldn’t verify the code for that email. Check both or remove the code to continue." }, { status: 400 });
     const note = eligible ? "Code verified. Check final total and redeem at checkout." : "Offer verification pending. Check at checkout.";
-    payload.description = (payload.description + "\n" + note);
+    payload.description = note + "\n" + payload.description;
     if (payload.description.length > 4000) return Response.json({ error: "Please shorten the notes slightly to include your discount request." }, { status: 400 });
     updates.push(eligible ? "Your code matched. Show it at checkout for final eligibility. No discount has been redeemed." : "We’ll verify the offer at checkout. Bring your code.");
   }
