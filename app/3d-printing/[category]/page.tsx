@@ -44,7 +44,7 @@ export default async function PrintCategoryPage({ params }: Props) {
         Jump to the quote form
       </a>
       {category === "deck-boxes-and-life-counters" ? (
-        <TabletopGallery />
+        <TabletopGallery preview={process.env.VERCEL_ENV !== "production"} />
       ) : (
         <>
           <section aria-labelledby="gallery">
@@ -86,7 +86,7 @@ export default async function PrintCategoryPage({ params }: Props) {
               We’ll confirm design availability, price, and pickup timing by
               email.
             </p>
-            <PrintRequestForm category={category} />
+            <PrintRequestForm preview={process.env.VERCEL_ENV !== "production"} category={category} />
           </section>
         </>
       )}

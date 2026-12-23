@@ -9,7 +9,7 @@ const category = "deck-boxes-and-life-counters";
 const photos = PRINT_CATEGORIES[category].photos;
 const groups = ["Deck boxes", "Life counters"];
 
-export function TabletopGallery() {
+export function TabletopGallery({ preview }: { preview: boolean }) {
   const [design, setDesign] = useState("");
   const [open, setOpen] = useState(false);
   return (
@@ -103,7 +103,7 @@ export function TabletopGallery() {
             ))}
           </select>
         </label>
-        <PrintRequestForm category={category} design={design} />
+        <PrintRequestForm preview={preview} category={category} design={design} />
       </section>
     </>
   );
