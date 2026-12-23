@@ -2,12 +2,12 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { inquiryFields, type Job } from "./jobs";
 
-export async function capturePrint(input: {id:string; customer:string; email:string; details:string; model:boolean}) {
+export async function capturePrint(input: {id:string; customer:string; email:string; details:string; model:boolean; pickup?:boolean}) {
   if (process.env.VERCEL_ENV !== "production") return false;
   try {
-    const {model,...fields}=input;
+    const {model,pickup,...fields}=input;
     const {error}=await createSupabaseAdminClient().from("print_lab_jobs").upsert({
-      ...fields,...inquiryFields(input.details),source:"website",
+      ...fields,...(pickup?{pickup_email:input.email}:{}),...inquiryFields(input.details),source:"website",
       notes:model ? "Model supplied. Check the shop email for the STL using the full PN reference." : "",
     },{onConflict:"id",ignoreDuplicates:true});
     return !error;

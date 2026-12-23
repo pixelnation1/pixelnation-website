@@ -23,6 +23,7 @@ export default function PrintingPage() {
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <a href="#quote" className="rounded-xl bg-accent px-5 py-3 font-bold text-background hover:bg-accent-hover">Plan a custom print</a>
             <a href="#gallery" className="py-3 font-semibold text-accent-secondary underline underline-offset-4">Browse designs</a>
+            <Link href="/3d-printing/track" className="py-3 font-semibold underline">Track your print</Link>
           </div>
         </div>
         <figure className="relative bg-background">

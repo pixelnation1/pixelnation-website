@@ -22,6 +22,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  pickupEmail?: boolean;
   model?: unknown;
   modelRights?: unknown;
   devicePhoto?: unknown;
@@ -376,6 +377,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, message: "Your message has been received for review." });
   }
   let model: string | undefined;
+  let printSynced = false;
   let modelAccepted = false;
   if (modelUpload && typeof body.model === "string") {
     if (!process.env.PIXELNATION_CONTACT_KEY || process.env.CONTACT_WEBHOOK_URL?.trim()) {
@@ -433,8 +435,8 @@ export async function POST(request: Request) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });
       return deliveryError();
     }
-    const printSynced = service !== PRINT_INQUIRY || await capturePrint({
-      id: inquiryId, customer: payload.name, email: payload.email, details: payload.description, model: !!model,
+    printSynced = service !== PRINT_INQUIRY || await capturePrint({
+      id: inquiryId, customer: payload.name, email: payload.email, details: payload.description, model: !!model, pickup:process.env.NEXT_PUBLIC_PRINT_PICKUP_EMAIL==="enabled" && body.pickupEmail===true,
     });
     if (!printSynced) console.error("[print lab] Queue sync unconfirmed. HQX retains the inquiry.");
     // HQX has accepted the request. Record a training inquiry without reserving capacity or charging payment.
@@ -500,6 +502,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
+    ...(service===PRINT_INQUIRY && printSynced ? {reference:ref.slice(1,-1)} : {}),
     ...(model ? { modelAccepted } : {}),
     ...(isRepair ? { reference: ref.slice(1, -1), updates } : {}),
     message:
