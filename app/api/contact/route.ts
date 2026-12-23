@@ -1,3 +1,4 @@
+import { capturePrint } from "@/lib/print-lab/store";
 import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
 import { encodeMesh, readBinary, maxEncoded } from "@/lib/print-mesh";
@@ -432,12 +433,16 @@ export async function POST(request: Request) {
       console.error("[contact form] HQX intake rejected", { status:stored.status });
       return deliveryError();
     }
+    const printSynced = service !== PRINT_INQUIRY || await capturePrint({
+      id: inquiryId, customer: payload.name, email: payload.email, details: payload.description, model: !!model,
+    });
+    if (!printSynced) console.error("[print lab] Queue sync unconfirmed. HQX retains the inquiry.");
     // HQX has accepted the request. Record a training inquiry without reserving capacity or charging payment.
     const academySynced = !body.trainingEnrollment || await captureAcademyInquiry({id:inquiryId,name:payload.name,email:payload.email,phone:payload.phone,optionId:body.trainingEnrollment.sessionId,preference:body.trainingEnrollment.paymentOption,note:body.trainingEnrollment.notes});
     if (!academySynced) console.error("[academy intake] Roster sync unconfirmed; HQX retains the inquiry.");
     // Keep email delivery independent of the quote center and Academy roster.
     const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
-    const text = !isRepair ? notification + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + offerNote + (synced
+    const text = !isRepair ? notification + (printSynced ? "" : "\n\nPrint queue sync unconfirmed. Check HQX and the print queue before manual entry.") + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + offerNote + (synced
       ? "\n\nRepairForge · Quote Center · Website"
       : "\n\nRepairForge sync unconfirmed. Check the Quote Center before adding this request manually.");
     let response: Response;
