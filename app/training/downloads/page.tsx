@@ -30,6 +30,7 @@ export default function Downloads() {
       </div>
       <p>Open either HTML file in a browser to print it or save it as a PDF. For equipment planning, try our <Link className="underline" href="/technician-resources/bench-checklist">bench checklist</Link>.</p>
       <Payback />
+      <Link className="inline-block font-semibold underline" href="/training/manuals">Explore the training manuals →</Link>
     </AcademyGuide>
   );
 }

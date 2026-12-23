@@ -53,6 +53,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/training/about", changeFrequency: "monthly", priority: 0.65 },
   { path: "/training/why-us", changeFrequency: "monthly", priority: 0.65 },
   { path: "/training/downloads", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/training/manuals", changeFrequency: "monthly", priority: 0.65 },
   { path: "/training/faq", changeFrequency: "monthly", priority: 0.65 },
   { path: "/training/policies", changeFrequency: "monthly", priority: 0.65 },
   { path: "/training-courses", changeFrequency: "monthly", priority: 0.85 },
