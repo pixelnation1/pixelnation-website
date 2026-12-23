@@ -63,13 +63,13 @@ export async function saveAcademyEnrollment(actor:string,row:Enrollment,expected
   if (!saved) throw new AcademySaveError(503,"Save could not be verified. Reload the dashboard.");
   return fromRow(saved as Row);
 }
-export async function captureAcademyInquiry(input:{id:string;name:string;email:string;phone:string;optionId:unknown;preference:unknown;note:unknown}):Promise<boolean> {
+export async function captureAcademyInquiry(input:{id:string;name:string;email:string;phone:string;optionId:unknown;preference:unknown;waitlist:boolean;note:unknown}):Promise<boolean> {
   if(process.env.VERCEL_ENV!=="production" || typeof input.optionId!=="string" || !optionFor(input.optionId) || (input.preference!=="deposit"&&input.preference!=="full") || typeof input.note!=="string") return false;
   try {
     // Retry-safe: the website's request ID is also the enrollment ID. Never
     // overwrite a roster row after the owner has processed it.
     const {error}=await createSupabaseAdminClient().from("academy_enrollments").upsert({
-      id:input.id,name:input.name,email:input.email,phone:input.phone,option_id:input.optionId,preference:input.preference,note:input.note.trim(),stage:"inquiry",paid_cents:0,source:"website"
+      id:input.id,name:input.name,email:input.email,phone:input.phone,option_id:input.optionId,preference:input.preference,note:input.note.trim(),stage:input.waitlist ? "waitlisted" : "inquiry",paid_cents:0,source:"website"
     },{onConflict:"id",ignoreDuplicates:true});
     return !error;
   } catch { return false; }

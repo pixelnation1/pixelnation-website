@@ -7,7 +7,7 @@ import { checkRepairOffer, syncRepair } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
-import { enrollmentSummary } from "@/lib/training-program";
+import { enrollmentSummary, REGISTRATION_VERSION } from "@/lib/training-program";
 import { captureAcademyInquiry, getPublicSeats } from "@/lib/academy/store";
 import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
 import { FORM_SERVICE_OPTIONS, PREFERRED_CONTACT_OPTIONS, isRepairInquiry } from "@/lib/contact-page";
@@ -34,7 +34,7 @@ type ContactPayload = {
   techlabInterest?: unknown;
   partnerApplication?: unknown;
   mailInRequest?: unknown;
-  trainingEnrollment?: { sessionId?: unknown; paymentOption?: unknown; notes?: unknown };
+  trainingEnrollment?: { waitlist?: unknown; policyVersion?: unknown; sessionId?: unknown; paymentOption?: unknown; notes?: unknown };
   investigatorEnrollment?: InvestigatorRequest;
   name: string;
   email: string;
@@ -241,12 +241,19 @@ export async function POST(request: Request) {
     if (body.service !== "Training" || !details || typeof details !== "object" || Array.isArray(details)) {
       return Response.json({ error: "Invalid training enrollment request." }, { status: 400 });
     }
-    const summary = enrollmentSummary(details.sessionId, details.paymentOption, details.notes);
-    if (summary && typeof details.sessionId === "string" && (await getPublicSeats())?.[details.sessionId] === 0) {
-      return Response.json({ error: "This class is now full. Refresh the schedule for waitlist options or choose another date." }, { status: 409 });
+    if (details.policyVersion !== REGISTRATION_VERSION || typeof details.waitlist !== "boolean") {
+      return Response.json({ error: "Refresh the schedule and review the registration terms before submitting." }, { status: 400 });
     }
-    if (!summary) return Response.json({ error: "Please select a future training date and valid payment option." }, { status: 400 });
-    body.description = summary;
+    const summary = enrollmentSummary(details.sessionId, details.paymentOption, details.notes, new Date(), details.waitlist);
+    if (!summary || typeof details.sessionId !== "string") return Response.json({ error: "Please select a future training date and valid payment option." }, { status: 400 });
+    const remaining = (await getPublicSeats())?.[details.sessionId];
+    if (details.waitlist && remaining === undefined) {
+      return Response.json({ error: "We could not check the waitlist. Try again or contact the Academy." }, { status: 503 });
+    }
+    if ((remaining === 0) !== details.waitlist) {
+      return Response.json({ error: details.waitlist ? "A spot may have opened. Refresh to request a seat." : "This date just filled. Refresh to join the waitlist." }, { status: 409 });
+    }
+    body.description = summary + "\nRegistration terms acknowledged: " + REGISTRATION_VERSION + " at " + new Date().toISOString();
     body.deviceType = "";
     body.preferredContact = "Email";
     body.smsConsent = false;
@@ -406,7 +413,7 @@ export async function POST(request: Request) {
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
   const { subject: defaultSubject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
   const offerNote = body.offerCode ? "\n\nCustomer supplied offer for checkout verification: " + body.offerCode : "";
-  const subject = body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
+  const subject = body.trainingEnrollment?.waitlist ? "Academy waitlist " + ref : body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
@@ -440,7 +447,7 @@ export async function POST(request: Request) {
     });
     if (!printSynced) console.error("[print lab] Queue sync unconfirmed. HQX retains the inquiry.");
     // HQX has accepted the request. Record a training inquiry without reserving capacity or charging payment.
-    const academySynced = !body.trainingEnrollment || await captureAcademyInquiry({id:inquiryId,name:payload.name,email:payload.email,phone:payload.phone,optionId:body.trainingEnrollment.sessionId,preference:body.trainingEnrollment.paymentOption,note:body.trainingEnrollment.notes});
+    const academySynced = !body.trainingEnrollment || await captureAcademyInquiry({id:inquiryId,name:payload.name,email:payload.email,phone:payload.phone,waitlist:body.trainingEnrollment.waitlist === true,optionId:body.trainingEnrollment.sessionId,preference:body.trainingEnrollment.paymentOption,note:body.trainingEnrollment.notes});
     if (!academySynced) console.error("[academy intake] Roster sync unconfirmed; HQX retains the inquiry.");
     // Keep email delivery independent of the quote center and Academy roster.
     const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
@@ -502,6 +509,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
+    ...(body.trainingEnrollment ? {reference:ref.slice(1,-1)} : {}),
     ...(service===PRINT_INQUIRY && printSynced ? {reference:ref.slice(1,-1)} : {}),
     ...(model ? { modelAccepted } : {}),
     ...(isRepair ? { reference: ref.slice(1, -1), updates } : {}),
@@ -509,4 +517,3 @@ export async function POST(request: Request) {
       "Thank you for contacting PixelNation. We received your message and will respond during business hours.",
   });
 }
-

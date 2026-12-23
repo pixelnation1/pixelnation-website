@@ -37,7 +37,7 @@ export const TRAINING_FAQ_GROUPS = [
   {
     id: "booking", title: "Booking, payments and refunds", items: [
       faq("Does requesting a seat charge me?", registration.paragraphs[0], "Request a seat", "/training-courses#enrollment"),
-      faq("What happens if a date is full?", "Use the waitlist email link for the full session or contact us with your preferred date. A waitlist request does not reserve a seat."),
+      faq("What happens if a date is full?", "Select the full session and submit a waitlist request. We review openings before offering seats. A waitlist request does not reserve a seat."),
       faq("How much do I owe after a deposit?", "For example, a " + money(levelOne.deposit) + " Level 1 deposit leaves " + money(levelOne.price - levelOne.deposit) + " of the " + money(levelOne.price) + " tuition.", "See all balances", "/training/policies#balances"),
       faq("When is the balance due?", registration.paragraphs[1]),
       faq("Can I request a last-minute seat?", "You may request an available future session. Full tuition is due for bookings within 14 days. Wait for confirmation before traveling."),

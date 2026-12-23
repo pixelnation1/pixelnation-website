@@ -290,17 +290,19 @@ export function centralToday(now = new Date()) {
   const part = (type: string) => parts.find(item => item.type === type)?.value ?? "";
   return part("year") + "-" + part("month") + "-" + part("day");
 }
-export function enrollmentSummary(id: unknown, payment: unknown, notes: unknown, now = new Date()) {
+export const REGISTRATION_VERSION = "academy-2026-12-23-v1";
+
+export function enrollmentSummary(id: unknown, payment: unknown, notes: unknown, now = new Date(), waitlist = false) {
   const option = ENROLLMENT_OPTIONS.find((item) => item.id === id);
   if (!option || option.starts <= centralToday(now) || (payment !== "deposit" && payment !== "full") || typeof notes !== "string" || notes.length > 1000) return null;
   if (payment === "deposit" && centralToday(now) >= balanceDueDate(option.starts)) return null;
   return [
-    "TRAINING ENROLLMENT REQUEST — seat not yet reserved",
+    waitlist ? "TRAINING WAITLIST — no reservation or invoice" : "TRAINING ENROLLMENT REQUEST — seat not yet reserved",
     "Course: " + option.name,
     "Dates: " + option.dates,
     "Tuition: " + money(option.price),
-    payment === "deposit" ? "Payment preference: " + money(option.deposit) + " deposit; " + money(option.price - option.deposit) + " balance due " + displayDate(balanceDueDate(option.starts)) : "Payment preference: full tuition (" + money(option.price) + ")",
-    "Please confirm availability before sending a Square invoice. For a bootcamp, confirm both sessions.",
+    waitlist ? "Payment preference if offered a seat: " + payment + " (recheck deadline)" : payment === "deposit" ? "Payment preference: " + money(option.deposit) + " deposit; " + money(option.price - option.deposit) + " balance due " + displayDate(balanceDueDate(option.starts)) : "Payment preference: full tuition (" + money(option.price) + ")",
+    waitlist ? "Contact the student before moving to enrollment. Check both dates for a bootcamp." : "Please confirm availability before sending a Square invoice. For a bootcamp, confirm both sessions.",
     notes.trim() ? "Student experience / notes: " + notes.trim() : "",
   ].filter(Boolean).join("\n");
 }
