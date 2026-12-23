@@ -1,5 +1,6 @@
 "use server";
 
+import { wholesaleAdmin } from "./access";
 import { redirect } from "next/navigation";
 import { requireActiveUser } from "@/lib/communities/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -12,7 +13,7 @@ function finish(result: string): never {
 
 export async function save(form: FormData) {
   const { user, profile } = await requireActiveUser();
-  const admin = profile.appRole === "admin";
+  const admin = await wholesaleAdmin(user.id, profile.appRole);
   const db = createSupabaseAdminClient();
   const field = (key: string) => String(form.get(key) ?? "").trim();
   const action = field("action");

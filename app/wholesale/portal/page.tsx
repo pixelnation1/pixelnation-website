@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { wholesaleAdmin } from "./access";
 import { requireUserForPage } from "@/lib/communities/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { SITE } from "@/lib/site";
@@ -110,7 +111,7 @@ export default async function Portal({
   const { user, profile } = await requireUserForPage("/wholesale/portal");
   if (profile.accountStatus !== "active")
     return <p className="p-10">Account unavailable.</p>;
-  const admin = profile.appRole === "admin";
+  const admin = await wholesaleAdmin(user.id, profile.appRole);
   const db = createSupabaseAdminClient();
   const { result, p } = await searchParams;
   const page = /^[1-9]\d{0,4}$/.test(p ?? "") ? Number(p) : 1;
