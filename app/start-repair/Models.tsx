@@ -9,10 +9,21 @@ function normalize(value: string) {
     .replace(/[^a-z0-9]/g, "");
 }
 
+const aliases: Record<string, string[]> = {
+  "PlayStation 5": ["PS5", "PS 5"],
+  "PlayStation 4": ["PS4", "PS 4"],
+  "Xbox Series X": ["XSX"],
+  "Xbox Series S": ["XSS"],
+  "Xbox One": ["XB1"],
+  "Nintendo Switch Lite": ["Switch Lite", "NS Lite"],
+  "Nintendo Switch OLED": ["Switch OLED"],
+};
+
 export function Models({ models, base }: { models: string[]; base: string }) {
   const [query, setQuery] = useState("");
+  const term = normalize(query).replace(/^samsunggalaxy/, "galaxy").replace(/^samsung/, "").replace(/^apple/, "");
   const results = models.filter((model) =>
-    normalize(model).includes(normalize(query)),
+    [model, ...(aliases[model] ?? [])].some(name => normalize(name).includes(term)),
   );
   return (
     <>
@@ -28,7 +39,7 @@ export function Models({ models, base }: { models: string[]; base: string }) {
       )}
       {!results.length && (
         <p role="status" className="text-muted">
-          No match. Check the spelling or use the link above.
+          No matching model. <a className="underline" href={base + "other"}>Enter your device details for a quote</a>.
         </p>
       )}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

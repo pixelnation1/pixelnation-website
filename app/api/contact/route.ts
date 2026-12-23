@@ -5,7 +5,7 @@ import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/m
 import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
 import { enrollmentSummary } from "@/lib/training-program";
-import { captureAcademyInquiry } from "@/lib/academy/store";
+import { captureAcademyInquiry, getPublicSeats } from "@/lib/academy/store";
 import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
 import { FORM_SERVICE_OPTIONS, PREFERRED_CONTACT_OPTIONS, isRepairInquiry } from "@/lib/contact-page";
 import {
@@ -232,6 +232,9 @@ export async function POST(request: Request) {
       return Response.json({ error: "Invalid training enrollment request." }, { status: 400 });
     }
     const summary = enrollmentSummary(details.sessionId, details.paymentOption, details.notes);
+    if (summary && typeof details.sessionId === "string" && (await getPublicSeats())?.[details.sessionId] === 0) {
+      return Response.json({ error: "This class is now full. Refresh the schedule for waitlist options or choose another date." }, { status: 409 });
+    }
     if (!summary) return Response.json({ error: "Please select a future training date and valid payment option." }, { status: 400 });
     body.description = summary;
     body.deviceType = "";

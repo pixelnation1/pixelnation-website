@@ -9,8 +9,8 @@ import { SITE } from "@/lib/site";
 const fieldClass = "min-h-11 w-full rounded-lg border border-card-border bg-background px-4 py-2.5 text-base text-foreground focus:border-accent-secondary focus:outline-none focus:ring-1 focus:ring-accent-secondary/40";
 const labelClass = "mb-1.5 block text-sm font-semibold text-foreground";
 
-export function TrainingEnrollmentForm({ today, preview, initialSession }: { today: string; preview: boolean; initialSession?: string }) {
-  const available = ENROLLMENT_OPTIONS.filter(item => item.starts > today);
+export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds = [] }: { fullIds?: string[]; today: string; preview: boolean; initialSession?: string }) {
+  const available = ENROLLMENT_OPTIONS.filter(item => item.starts > today && !fullIds.includes(item.id));
   const [sessionId, setSessionId] = useState(available.some(item => item.id === initialSession) ? initialSession! : "");
   const [payment, setPayment] = useState<"deposit" | "full">("deposit");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -57,6 +57,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession }: { tod
     </div>
   );
 
+  if (!available.length) return <p>No classes are currently open. Call <a className="underline" href={SITE.phoneHref}>{SITE.phone}</a> for upcoming dates or waitlist requests.</p>;
   return (
     <form onSubmit={submit} className="space-y-5 rounded-2xl border border-card-border bg-card p-5 sm:p-7">
       <ContactHoneypot />

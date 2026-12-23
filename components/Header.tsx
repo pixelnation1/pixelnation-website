@@ -74,13 +74,27 @@ function DesktopDropdown({
   currentPageOnly,
 }: DesktopDropdownProps) {
   const navRef = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!navRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open, setOpen]);
 
   return (
     <div
       ref={navRef}
-      className="group relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      className="relative"
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      onKeyDown={e => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
     >
       <div className="flex items-center">
         <Link
@@ -103,10 +117,9 @@ function DesktopDropdown({
           className={`${navLinkClass(active)} flex items-center rounded-l-none pl-0.5 pr-1.5`}
           aria-expanded={open}
           aria-controls={menuId}
-          aria-haspopup="true"
+          ref={toggle}
           aria-label={ariaLabel}
           onClick={() => setOpen(!open)}
-          onFocus={() => setOpen(true)}
         >
           <ChevronIcon open={open} />
         </button>
@@ -114,25 +127,14 @@ function DesktopDropdown({
 
       <div
         id={menuId}
-        role="menu"
-        className={`absolute left-0 top-full z-50 pt-2 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${
-          open
-            ? "visible translate-y-0 opacity-100 pointer-events-auto"
-            : "invisible translate-y-1 opacity-0 pointer-events-none"
-        }`}
-        onFocus={() => setOpen(true)}
-        onBlur={(e) => {
-          if (!navRef.current?.contains(e.relatedTarget as Node)) {
-            setOpen(false);
-          }
-        }}
+        hidden={!open}
+        className="absolute left-0 top-full z-50 pt-2"
       >
         <ul className="min-w-[220px] overflow-hidden rounded-xl border border-card-border bg-card py-1.5 shadow-lg shadow-black/30">
           {links.map((link) => (
-            <li key={link.href} role="none">
+            <li key={link.href}>
               <Link
                 href={link.href}
-                role="menuitem"
                 className={dropdownLinkClass(isNavLinkActive(pathname, link.href))}
                 onClick={() => setOpen(false)}
               >
@@ -299,7 +301,7 @@ export function Header() {
             open={desktopRepairsOpen}
             setOpen={setDesktopRepairsOpen}
             menuId={repairsMenuId}
-            ariaLabel="Show repair services menu"
+            ariaLabel="Toggle repair services menu"
             links={REPAIRS_DROPDOWN_LINKS}
             pathname={pathname}
           />
