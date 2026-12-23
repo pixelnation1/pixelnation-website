@@ -49,14 +49,17 @@ export function AcademyDashboard({ today, preview, initialRows }: { today: strin
     setSaving(true);
     try {
       let saved = next;
+      let notice = "";
       if (!preview) {
         const response=await fetch("/api/admin/academy",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({...next,email:next.email??"",phone:next.phone??"",invoiceReference:next.invoiceReference??"",version:next.version??null})});
         const result=await response.json();
         if(!response.ok||!result.enrollment) throw new Error(result.error||"Save not verified; reload the dashboard before retrying.");
         saved=result.enrollment as Enrollment;
+        if (result.notice === true) notice = " Welcome email accepted for delivery.";
+        if (result.notice === false) notice = " Welcome email unconfirmed. Check the address and sent mail, then use the saved message if needed.";
       }
       setRows(prev => prev.some(r => r.id === saved.id) ? prev.map(r => r.id === saved.id ? saved : r) : [...prev, saved]);
-      setEditing(null); setError(""); setMessage(preview ? "Sample enrollment updated. Nothing was saved to a live system." : "Enrollment saved."); setTab("enrollments"); setQuery(""); setStage("all"); setSession("all");
+      setEditing(null); setError(""); setMessage(preview ? "Sample enrollment updated. Nothing was saved to a live system." : "Enrollment saved." + notice); setTab("enrollments"); setQuery(""); setStage("all"); setSession("all");
     } catch (err) {setError(err instanceof Error ? err.message : "Could not save. Reload the roster before retrying.");}
     finally {setSaving(false);}
   }
@@ -119,10 +122,12 @@ export function AcademyDashboard({ today, preview, initialRows }: { today: strin
         <label className="text-sm text-muted">Recorded paid (USD)<input required inputMode="decimal" className={field} value={paid} onChange={e=>setPaid(e.target.value)} /></label>
         <div className="rounded-lg bg-background/70 p-3 text-sm"><p className="text-muted">Tuition · minimum deposit</p><p className="mt-1 font-bold">{currency((selectedOption?.price ?? 0)*100)} · {currency((selectedOption?.deposit ?? 0)*100)}</p>{selectedOption && <p className="mt-1 text-xs text-muted">Balance due {displayDate(balanceDueDate(selectedOption.starts))}</p>}</div>
         <label className="text-sm text-muted md:col-span-2">{preview ? "Sample notes" : "Enrollment notes"}<textarea rows={3} maxLength={1000} className={field} value={editing.note} onChange={e=>setEditing({...editing,note:e.target.value})} placeholder={preview ? "Fictional test notes only" : "Questions, experience or follow-up notes (no sensitive device information)"} /></label>
+        {!preview && editing.stage === "confirmed" && (savedStudent?.stage !== "confirmed" || savedStudent.optionId !== editing.optionId) &&
+          <p className="text-sm md:col-span-2">Saving this confirmation sends the student a welcome email with dates and balance. Check the address first.</p>}
         {savedStudent?.stage === "confirmed" && editing.stage === "confirmed" && editing.optionId === savedStudent.optionId && (
           <details className="rounded-xl border border-card-border p-4 md:col-span-2">
             <summary className="cursor-pointer font-semibold">Welcome message · saved booking</summary>
-            <p className="my-2 text-sm text-muted">Uses the last saved payment and name. Review and copy to email. Nothing is sent automatically.</p>
+            <p className="my-2 text-sm text-muted">Uses the last saved payment and name. Review and copy to email. Confirming a seat triggers a welcome email. Check delivery before using this copy.</p>
             <textarea readOnly rows={10} className={field} aria-label="Welcome message" onFocus={e => e.target.select()}
               value={welcomeNote(savedStudent, SITE.address.singleLine, CLASS_HOURS)} />
           </details>

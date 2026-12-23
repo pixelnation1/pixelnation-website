@@ -19,6 +19,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds
   const selected = available.find(item => item.id === sessionId);
   const waitlist = fullIds.includes(sessionId);
   const [review, setReview] = useState(false);
+  const [sent, setSent] = useState(false);
   const [reference, setReference] = useState("");
   const depositAvailable = Boolean(selected && today < balanceDueDate(selected.starts));
   const effectivePayment = depositAvailable ? payment : "full";
@@ -40,12 +41,13 @@ export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds
     setStatus("submitting");
     try {
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
-      const result = await response.json() as { ok?: boolean; error?: string; reference?: string };
+      const result = await response.json() as { ok?: boolean; error?: string; reference?: string; studentEmail?: boolean };
       if (!response.ok || result.ok !== true) {
         setError(result.error || "Unable to submit the request. Please try again or call us.");
         setStatus("error");
         return;
       }
+      setSent(result.studentEmail === true);
       setReview(!result.reference);
       setReference(result.reference ?? "");
       setStatus("success");
@@ -61,6 +63,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds
       <h3 className="text-xl font-bold">{waitlist ? "Waitlist request received" : "Enrollment request received"}</h3>
       <p className="mt-3 font-semibold">{selected?.name} · {selected?.dates}</p>
       {reference && <p className="mt-1 break-all text-sm">Save your reference · {reference}</p>}
+      <p className="mt-3">{sent ? "Receipt accepted for email delivery. Check your inbox or spam folder." : "Email delivery unconfirmed. Keep this reference and contact us if needed. No need to submit again."}</p>
       <p className="mt-3">No charge or seat reservation has been made.</p>
       <ol className="mt-4 list-decimal space-y-2 pl-5">
         <li>{waitlist ? "We’ll review your request if space opens. Wait for an offer before arranging payment." : "Watch your email for our availability review. If there’s room, we’ll send a Square invoice."}</li>
@@ -101,7 +104,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds
       <div><label htmlFor="training-phone" className={labelClass}>Phone number</label><input id="training-phone" name="phone" type="tel" autoComplete="tel" required maxLength={30} className={fieldClass} placeholder="(620) 555-0123"/></div>
       <div><label htmlFor="training-notes" className={labelClass}>Repair experience or questions (optional)</label><textarea id="training-notes" name="notes" rows={3} maxLength={1000} className={fieldClass} placeholder="Tell us about your current skills and what you want to learn."/></div>
       <p className="text-sm text-muted">
-        Leave out passwords, card details and customer data. We use email to follow up.
+        Leave out passwords, card details and customer data. We email a receipt and send arrival details when your seat is confirmed.
         {" "}<a className="font-semibold text-accent-secondary underline" href="/privacy-policy#academy" target="_blank" rel="noopener noreferrer">Student privacy (opens in a new tab)</a>
       </p>
       <label className="flex items-start gap-3 text-sm text-muted"><input type="checkbox" name="policyVersion" value={REGISTRATION_VERSION} required className="mt-1 accent-current"/><span>I have reviewed the <a href="#repair-registration-policies" className="font-semibold text-accent-secondary underline">registration and cancellation policies</a> and understand that my request is not a confirmed reservation.</span></label>

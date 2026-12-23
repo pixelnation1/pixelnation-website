@@ -1,3 +1,4 @@
+import { sendStudentNotice } from "@/lib/academy/mail";
 import { AuthError } from "@/lib/communities/auth";
 import { requireAcademyAdmin } from "@/lib/academy/auth";
 import { getAcademyRoster,saveAcademyEnrollment,AcademySaveError } from "@/lib/academy/store";
@@ -35,7 +36,14 @@ export async function POST(request:Request) {
     const issue=validateEnrollment(row,rows,centralToday());
     if(issue) return respond({error:issue},400);
     const enrolled=await saveAcademyEnrollment(actor,row,r.version==null?null:Number(r.version));
-    return respond({enrollment:enrolled});
+    const previous = rows.find(item => item.id === enrolled.id);
+    const welcome = enrolled.stage === "confirmed" &&
+      (previous?.stage !== "confirmed" || previous.optionId !== enrolled.optionId);
+    const notice = welcome ? await sendStudentNotice({
+      stage: "confirmed", id: enrolled.id, address: enrolled.email,
+      optionId: enrolled.optionId, paidCents: enrolled.paidCents,
+    }) : null;
+    return respond({enrollment:enrolled, notice});
   } catch(error) {
     if(error instanceof AcademySaveError)return respond({error:error.message},error.status);
     return respond({error:"Unable to save the enrollment."},503);
