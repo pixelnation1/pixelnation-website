@@ -9,7 +9,7 @@ export const PRIVACY_POLICY_METADATA = {
   titleAbsolute: true,
 } as const;
 
-export const PRIVACY_POLICY_EFFECTIVE_DATE = "December 22, 2026";
+export const PRIVACY_POLICY_EFFECTIVE_DATE = "December 23, 2026";
 
 export type LegalSection = {
   id: string;
@@ -24,6 +24,16 @@ export const PRIVACY_POLICY_INTRO = [
 ] as const;
 
 export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
+  {
+    id: "academy",
+    title: "Repair Academy student information",
+    paragraphs: [
+      "When you request a class, we collect your name, email, phone number, course and dates, payment preference and any optional notes. We use them to check availability, discuss placement, arrange invoices and send course updates.",
+      "Our inquiry system, Academy roster and staff email notifications may each contain a copy of your request. Staff may also record your enrollment status, invoice reference and payment amounts. Square handles Academy invoice payments. Please keep card details, passwords and private customer information out of your notes.",
+      "The enrollment form uses email for follow-up. Providing your phone number here does not opt you into marketing texts. The TechLab interest list is separate.",
+      `To request access, correction or deletion, contact ${SITE.email} with your course and dates. We may need to verify your identity and retain records for billing, disputes or legal obligations.`,
+    ],
+  },
   { id: "repair-offer", title: "Repair discount codes", paragraphs: ["We use your email to send your code and match it to your repair at checkout. RepairForge stores the offer and redemption record. We use a masked network identifier to limit repeated requests and browser storage to remember your dismissal. Promotional email is optional. Contact support@pixelnation.co to withdraw your preference."] },
   {
     id: "business-contact",

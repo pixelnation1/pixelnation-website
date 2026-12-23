@@ -1,3 +1,4 @@
+import { AcademyNav } from "@/components/training/AcademyGuide";
 import Image from "next/image";
 import Link from "next/link";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
@@ -36,6 +37,7 @@ export default function TrainingPage() {
           </figure>
         </div>
       </section>
+      <AcademyNav />
       <Section id="course-options" title="Build your skills, one course at a time" subtitle="Start with Level 1, progress to Level 2, or specialize in console repair and authorized mobile data recovery.">
         <div className="grid gap-5 sm:grid-cols-2">
           {PUBLIC_COURSES.map(course => (
@@ -54,7 +56,7 @@ export default function TrainingPage() {
       </Section>
       <Section id="workshop" title="At the workbench, not just in the classroom" subtitle={CLASS_HOURS + " for public classes."} alt>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-xl border border-card-border bg-background p-6"><h3 className="text-lg font-bold">What is included</h3><ul className="mt-4 space-y-2 text-sm text-muted">{["Individual workstation for each student","Practice boards and repair materials","Instructor-guided practical exercises","Prepared fault scenarios and hands-on evaluation","Certificate of completion describing training completed"].map(item => <li key={item} className="flex gap-2"><span aria-hidden className="text-accent">✓</span>{item}</li>)}</ul></div>
+          <div className="rounded-xl border border-card-border bg-background p-6"><h3 className="text-lg font-bold">What is included</h3><ul className="mt-4 space-y-2 text-sm text-muted">{["Individual workstation for each student","Practice boards and repair materials","Instructor-guided practical exercises","Prepared fault scenarios and hands-on evaluation"].map(item => <li key={item} className="flex gap-2"><span aria-hidden className="text-accent">✓</span>{item}</li>)}</ul></div>
           <div className="rounded-xl border border-card-border bg-background p-6"><h3 className="text-lg font-bold">Professional equipment</h3><ul className="mt-4 grid grid-cols-2 gap-3 text-sm text-muted">{TOOLS_EQUIPMENT.map(item => <li key={item}>{item}</li>)}</ul><p className="mt-4 text-sm text-muted">No need to bring your own tools for scheduled public classes.</p></div>
         </div>
         <RepairTrackInstructor />
@@ -65,7 +67,7 @@ export default function TrainingPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {["Choose a course and scheduled date.", "We verify availability and send a Square invoice.", "Pay the deposit to secure your seat; the balance is due 14 days before training."].map((item,i) => <div key={item} className="rounded-xl border border-card-border bg-card p-5"><p className="text-sm font-bold text-accent-secondary">Step {i+1}</p><p className="mt-2 text-sm text-muted">{item}</p></div>)}
         </div>
-        <div className="cta-group mt-6"><Button href="/training-courses#enrollment">Request enrollment</Button><Button href="/training-courses#repair-registration-policies" variant="outline">Registration policies</Button></div>
+        <div className="cta-group mt-6"><Button href="/training-courses#enrollment">Request enrollment</Button><Button href="/training/policies" variant="outline">Registration policies</Button></div>
       </Section>
       <Section id="training-formats" title="Private, shop and investigator training" subtitle="Custom options for working technicians, teams and authorized agencies." alt>
         <div className="grid gap-4 sm:grid-cols-2">{TRAINING_FORMATS.filter(item => item.title !== "Small group classes").map(item => <article key={item.title} className="rounded-xl border border-card-border bg-background p-5"><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm text-muted">{item.description}</p></article>)}<article className="rounded-xl border border-card-border bg-background p-5"><h3 className="font-bold">Investigator track</h3><p className="mt-2 text-sm text-muted">Restricted enrollment for verified law enforcement and government investigative personnel. Three five-day courses from $1,995, with agency payment arrangements.</p><Link href="/law-enforcement-training" className="mt-3 block text-sm font-semibold text-accent-secondary">Law enforcement course dates &amp; enrollment →</Link></article></div>
@@ -75,7 +77,7 @@ export default function TrainingPage() {
         <p className="max-w-3xl text-muted">Classes take place at our downtown Emporia repair shop. Equipment and training materials are provided; arrange your own travel, lodging and meals. Wait for written enrollment confirmation before booking non-refundable travel. Contact us if you need help planning your arrival.</p>
         <div className="cta-group mt-5"><Button href={SITE.maps.directionsUrl} external variant="secondary">Get directions</Button><Button href={SITE.phoneHref} external variant="outline">Call {SITE.phone}</Button></div>
       </Section>
-      <Section id="faq" title="Training FAQs" alt><TrainingPageFaq title="Training questions"/></Section>
+      <Section id="faq" title="Training FAQs" alt><TrainingPageFaq title="Training questions"/><Link className="mt-5 inline-block font-semibold text-accent-secondary underline" href="/training/faq">See all student questions →</Link></Section>
     </article>
   );
 }
