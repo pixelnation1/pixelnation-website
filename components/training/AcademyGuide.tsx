@@ -5,8 +5,6 @@ import { SITE } from "@/lib/site";
 const pages = [
   ["/training/about", "About the Academy"],
   ["/training/why-us", "Why PixelNation"],
-  ["/training/downloads", "Free downloads"],
-  ["/training/manuals", "Manuals"],
   ["/training/faq", "Student FAQs"],
   ["/training/policies", "Payments & refunds"],
   ["/privacy-policy#academy", "Student privacy"],

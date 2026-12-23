@@ -19,7 +19,7 @@ export default function TechnicianResourcesPage() {
           <nav aria-label="Breadcrumb" className="mb-4 text-xs text-muted"><Link href="/" className="hover:text-accent">Home</Link> / Technician resources</nav>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Build a better repair bench.</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">The right tools make a difference. Explore equipment recommendations, learn what you actually need to get started and build your bench in stages without buying every specialty tool at once.</p>
-          <div className="cta-group mt-6"><Button href="#tool-guides">Explore tool guides</Button><Button href={RESOURCE_ROOT + "/bench-checklist"} variant="outline">Free bench checklist</Button><Button href="/training/downloads" variant="secondary">Free worksheets and calculator</Button></div>
+          <div className="cta-group mt-6"><Button href="#tool-guides">Explore tool guides</Button><Button href={RESOURCE_ROOT + "/bench-checklist"} variant="outline">Free bench checklist</Button></div>
         </div>
         <figure className="overflow-hidden rounded-2xl border border-card-border bg-card">
           <Image src="/images/repair-photos/microscope-repair-bench.webp" width={540} height={330} alt="Illustrative electronics microscope workbench" sizes="(min-width: 1024px) 520px, 92vw" className="aspect-[16/10] w-full object-cover"/>
