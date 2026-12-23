@@ -67,6 +67,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
   );
+  const [reference, setReference] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{
     phone?: string;
@@ -146,7 +147,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }),
       });
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      const data = (await res.json()) as { ok?: boolean; reference?: string; message?: string; error?: string };
 
       if (!res.ok || data.ok !== true) {
         setStatus("error");
@@ -155,6 +156,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
       }
 
       attempt.current = { fields: "", id: "" };
+      setReference(data.reference ?? "");
       setStatus("success");
       setForm(startingForm);
       setFieldErrors({});
@@ -174,6 +176,11 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         aria-live="polite"
       >
         <p className="text-lg font-semibold text-foreground">{booking ? "Repair request received" : "Message sent"}</p>
+        {reference && <div className="mt-4 rounded-xl border border-white/15 bg-background p-4 text-sm">
+          <p className="font-semibold">Save your request reference</p>
+          <code className="my-2 block select-all break-all text-accent">{reference}</code>
+          <p>Use this when contacting the shop. Online tracking uses the separate RF code issued at check-in.</p>
+        </div>}
         <p className="mt-3 text-sm leading-relaxed text-muted">
           {booking
             ? "We’ll follow up during shop hours to confirm your next step."

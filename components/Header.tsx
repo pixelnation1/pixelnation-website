@@ -266,6 +266,7 @@ export function Header() {
   const contactLinks = PRIMARY_NAV_LINKS.filter((l) => l.href !== "/");
 
   return (
+    <>
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-card-border bg-background/95 backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 lg:gap-4">
         <Link
@@ -426,5 +427,13 @@ export function Header() {
         </nav>
       ) : null}
     </header>
+    {!mobileOpen && !/^\/(admin|account|auth|login|start-repair|checkout|cart)(\/|$)/.test(pathname) && !pathname.endsWith("/request") && (
+      <nav aria-label="Quick repair actions" className="repair-actions fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr_1fr] items-center gap-1 border-t border-white/15 bg-background px-2 pt-2 text-center text-sm font-semibold shadow-2xl md:hidden print:hidden">
+        <a className="flex min-h-12 items-center justify-center text-foreground" href={SITE.phoneHref} aria-label="Call PixelNation">Call</a>
+        <a className="flex min-h-12 items-center justify-center rounded-xl bg-accent text-background" href="/start-repair">Start repair</a>
+        <a className="flex min-h-12 items-center justify-center text-foreground" href="/#track-repair">Track repair</a>
+      </nav>
+    )}
+    </>
   );
 }
