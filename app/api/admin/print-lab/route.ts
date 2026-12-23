@@ -22,7 +22,7 @@ export async function POST(request:Request) {
     const mutation=job.id
       ? db.update({...fields,actor,version:job.version+1}).eq("id",job.id).eq("version",job.version)
       : db.insert({...fields,actor,source:"manual"});
-    const {data,error}=await mutation.select("id,version,source,created_at,customer,email,title,details,quantity,stage,printer,due,quote_cents,notes").maybeSingle();
+    const {data,error}=await mutation.select("id,version,source,created_at,customer,email,title,details,quantity,stage,printer,due,quote_cents,notes,costs").maybeSingle();
     if (error?.code==="23505") return reply({error:"Printer busy. Refresh the queue and check active jobs."},409);
     if (error) throw error;
     if (!data) return reply({error:"Another edit was saved. Refresh the queue before editing again."},409);

@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { AuthError } from "@/lib/communities/auth";
 import { requirePrintAdmin } from "@/lib/print-lab/auth";
-import { getPrintJobs } from "@/lib/print-lab/store";
+import { demoStock } from "@/lib/print-lab/costs";
+import { getStock, getPrintJobs } from "@/lib/print-lab/store";
 import { blankJob, type Job } from "@/lib/print-lab/jobs";
 import { centralToday } from "@/lib/training-program";
 import { PrintDashboard } from "@/components/printing/PrintDashboard";
@@ -28,7 +29,8 @@ export default async function PrintLabAdmin() {
   const today=centralToday();
   try {
     const jobs=preview ? examples(today) : await getPrintJobs();
-    return <PrintDashboard initial={jobs} today={today} preview={preview} />;
+    const stock=preview?demoStock:await getStock().catch(()=>null);
+    return <PrintDashboard initialStock={stock} initial={jobs} today={today} preview={preview} />;
   } catch {
     return <div className="mx-auto max-w-xl px-5 py-16">Print queue unavailable. <a href="/admin/print-lab" className="text-accent underline">Retry</a></div>;
   }
