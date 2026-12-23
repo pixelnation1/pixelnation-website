@@ -36,6 +36,7 @@ export function printSummary(data: FormData, category: string, design?: string) 
   }
   const summary = [
     category, design && "Design: " + design, "Project: " + value("project"), "Quantity: " + quantity,
+    value("meshSize") && "Attached STL geometry (mm): " + value("meshSize"),
     value("size") && "Dimensions: " + value("size"), "Material preference: " + value("material"),
     "Colors: " + (data.getAll("color").join(", ") || "Open to suggestions"),
     value("date") && "Preferred pickup: " + value("date"),

@@ -1,5 +1,6 @@
 "use client";
 
+import { ModelField } from "./ModelField";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
 import { useRef, useState, type FormEvent } from "react";
@@ -11,6 +12,9 @@ const field = "mt-1 block w-full rounded-lg border border-card-border bg-backgro
 
 export function PrintRequestForm({ category, design, lab, preview }: { category: PrintCategory; design?: string; lab?: boolean; preview: boolean }) {
   const [project, setProject] = useState<string>(category === "ornaments-and-decorations" ? "Ornament or personalized gift" : "Custom print");
+  const [mesh, setMesh] = useState("");
+  const [reading, setReading] = useState(false);
+  const [delivery, setDelivery] = useState("");
   const [quantity, setQuantity] = useState("1");
   const selected = design ? (design.endsWith("life counter") ? "Life counter" : "Deck box") : project;
   const range = preview && pilotRange(selected, Number(quantity));
@@ -20,7 +24,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
   const attempt = useRef({ fields: "", id: "" });
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (preview || status === "sending") return;
+    if (preview || reading || status === "sending") return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
     const contactWebsite = value("contactWebsite");
@@ -32,21 +36,23 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
       setStatus("error");
       return;
     }
-    const payload = { service: PRINT_INQUIRY, name: value("name"), email: value("email"), phone: "", preferredContact: "Email", description };
+    const payload = { ...(mesh ? { model: mesh, modelRights: data.get("modelRights") === "on" } : {}), service: PRINT_INQUIRY, name: value("name"), email: value("email"), phone: "", preferredContact: "Email", description };
     setStatus("sending");
     try {
       const fields = JSON.stringify(payload);
       if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", ...(mesh ? { "x-pn-model": "1" } : {}) }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Your request could not be sent.");
+      if (mesh) setDelivery(result.modelAccepted ? "The shop email includes your model." : "We couldn’t confirm model delivery. Keep your file handy for our follow-up.");
+      setMesh(""); attempt.current = { fields: "", id: "" };
       setStatus("sent");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Your request could not be sent.");
       setStatus("error");
     }
   }
-  if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. We’ll email you about your print, pricing, and pickup timing.</p>;
+  if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. {delivery} We’ll email you about your print, pricing, and pickup timing.</p>;
   return (
     <form onSubmit={submit} className="space-y-4">
       <ContactHoneypot />
@@ -85,14 +91,17 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
         <label className="block font-medium">Your name<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
         <label className="block font-medium">Email<input required name="email" type="email" maxLength={254} autoComplete="email" className={field} /></label>
       </div>
+      <fieldset className="min-w-0" disabled={status === "sending"}>
+        <ModelField preview={preview} onChange={(value, busy) => { setMesh(value); setReading(busy); }} />
+      </fieldset>
       <label className="block font-medium">Model or reference link (optional)
         <input type="url" name="reference" className={field} maxLength={650} placeholder="https://…" pattern="https://.+" />
         <span className="mt-1 block text-xs text-muted">Share a view-only link to a model or photo you have permission to use.</span>
       </label>
       <label className="block font-medium">Preferred pickup date (optional)<input type="date" name="date" className={field + " sm:max-w-60"} /></label>
       {status === "error" && <p role="alert">{error} You can also call <a className="underline" href={SITE.phoneHref}>{SITE.phone}</a>.</p>}
-      <button disabled={preview || status === "sending"} className="min-h-11 rounded-lg bg-accent px-5 py-3 font-semibold text-background disabled:opacity-60">
-        {preview ? "Preview only" : status === "sending" ? "Sending…" : "Request a print quote"}
+      <button disabled={preview || reading || status === "sending"} className="min-h-11 rounded-lg bg-accent px-5 py-3 font-semibold text-background disabled:opacity-60">
+        {preview ? "Preview only" : reading ? "Reading model…" : status === "sending" ? "Sending…" : "Request a print quote"}
       </button>
     </form>
   );
