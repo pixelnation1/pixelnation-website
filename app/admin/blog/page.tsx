@@ -15,6 +15,6 @@ export default async function AdminBlogPage() {
     if (error instanceof AuthError && error.reason === "unauthenticated") redirect("/login?next=%2Fadmin%2Fblog");
     return <div className="mx-auto max-w-xl px-4 py-20"><h1 className="text-3xl font-bold">Admin access required</h1><p className="mt-4 text-muted">Only authorized PixelNation blog editors can manage the blog.</p><Link href="/account" className="mt-5 inline-block text-accent-secondary hover:underline">Return to account</Link></div>;
   }
-  try { const posts = await getAdminBlogPosts(); return <BlogAdminDashboard initialPosts={posts} preview={process.env.VERCEL_ENV !== "production"} />; }
+  try { const posts = await getAdminBlogPosts(); return <><div className="mx-auto max-w-6xl px-4 pt-6"><Link className="font-semibold text-accent-secondary underline" href="/admin/case-studies">Start a RepairForge case study →</Link></div><BlogAdminDashboard initialPosts={posts} preview={process.env.VERCEL_ENV !== "production"} /></>; }
   catch { return <div className="mx-auto max-w-xl px-4 py-20"><h1 className="text-3xl font-bold">Blog editor unavailable</h1><p className="mt-4 text-muted">The publishing database could not be reached. No posts were changed.</p><Link href="/admin/blog" className="mt-5 inline-block text-accent-secondary hover:underline">Try again</Link></div>; }
 }

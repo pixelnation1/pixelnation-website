@@ -18,7 +18,7 @@ export default function RepairBenchPage() {
         <nav aria-label="Breadcrumb" className="mb-4 text-xs text-muted"><Link href="/" className="hover:text-accent">Home</Link><span className="mx-2">/</span>Repair bench</nav>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">From the repair bench</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">What happens when a device has more than a broken screen? Explore common repair scenarios, the questions technicians ask and how an expert assessment can uncover the underlying problem.</p>
-        <div className="cta-group mt-6"><Button href="#breakdowns">Explore repair breakdowns</Button><Button href="/mail-in-repair" variant="secondary">Start a mail-in repair</Button></div>
+        <div className="cta-group mt-6"><Button href="#breakdowns">Explore repair breakdowns</Button><Button href="/advanced-repair-lab" variant="secondary">Advanced Repair Lab</Button><Button href="/mail-in-repair" variant="secondary">Start a mail-in repair</Button></div>
       </div>
     </header>
     <section id="breakdowns" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-8 sm:py-12" aria-labelledby="breakdowns-heading">

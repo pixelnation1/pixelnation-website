@@ -38,6 +38,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/board-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/mail-in-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/repair-partners", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/advanced-repair-lab", changeFrequency: "weekly", priority: 0.9 },
   { path: "/repair-bench", changeFrequency: "weekly", priority: 0.85 },
   ...BENCH_BREAKDOWNS.map(item => ({ path: "/repair-bench/" + item.slug, changeFrequency: "monthly" as const, priority: 0.75 })),
   { path: TECHLAB_PATH, changeFrequency: "monthly", priority: 0.85 },

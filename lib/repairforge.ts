@@ -148,3 +148,13 @@ export async function repairDetails(repair: string): Promise<{ timing?: string; 
     };
   } catch { return {}; }
 }
+
+export async function caseSource(reference: string) {
+  const result = await send({ op: "case_source", reference });
+  if (result?.status === 404) return null;
+  if (!result?.ok) throw new Error("RepairForge unavailable");
+  const { family } = await result.json();
+  if (typeof family !== "string" || !["Phone","Tablet","Console","Computer","Electronics"].includes(family))
+    throw new Error("Invalid case source");
+  return family;
+}

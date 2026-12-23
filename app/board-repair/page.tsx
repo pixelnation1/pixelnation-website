@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PS5_HDMI_QUOTE } from "@/lib/console-hdmi";
 import { RepairServiceDetails } from "@/components/services/RepairServiceDetails";
 import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
@@ -15,6 +16,7 @@ export default function BoardRepairPage() {
       <BoardRepairStructuredData />
       <RepairServiceIntro category="board-repair" />
       <RepairServiceDetails category="board-repair" questions={questions}>
+        <Link className="inline-block py-3 font-semibold text-accent-secondary underline" href="/advanced-repair-lab">Need a second opinion? Visit the Advanced Repair Lab →</Link>
         <details id="pricing" className="mt-4 scroll-mt-24 border-t border-card-border">
           <summary className="cursor-pointer py-3 font-semibold">Board repair pricing · from {BOARD_REPAIR_PRICING[0].price}</summary>
           <p className="mb-3 text-sm text-muted">{BOARD_REPAIR_PRICING_NOTE}</p>
