@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoField, clearChoice } from "./RepairExtras";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
 import Link from "next/link";
@@ -49,7 +50,8 @@ const initialState: FormState = {
   smsConsent: false,
 };
 
-export function ContactForm({ repairRequest, mailIn = false, booking = false, selection }: {
+export function ContactForm({ repairRequest, mailIn = false, booking = false, selection, preview = false }: {
+  preview?: boolean;
   selection?: { label: string; needsDetails: boolean };
   repairRequest?: ReturnType<typeof getRepairRequest>;
   mailIn?: boolean;
@@ -67,6 +69,11 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
   );
+  const [photo, setPhoto] = useState("");
+  const [preparing, setPreparing] = useState(false);
+  const [code, setCode] = useState("");
+  const [receipt, setReceipt] = useState(false);
+  const [updates, setUpdates] = useState<string[]>([]);
   const [reference, setReference] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{
@@ -102,6 +109,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (preview || preparing || status === "submitting") return;
     const contactWebsite = String(new FormData(e.currentTarget).get("contactWebsite") ?? "");
     setErrorMessage("");
 
@@ -126,6 +134,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
       isRepair && form.intake ? `Intake preference: ${form.intake}` : "",
     ].filter(Boolean);
     const payload = {
+      ...(selection ? { offerCode: code.trim().toUpperCase(), devicePhoto: photo || undefined, receiptRequested: receipt } : {}),
       name: form.name,
       email: form.email,
       phone: form.phone,
@@ -144,10 +153,10 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(selection && photo ? { "x-pn-photo": "1" } : {}) },
         body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }),
       });
-      const data = (await res.json()) as { ok?: boolean; reference?: string; message?: string; error?: string };
+      const data = (await res.json()) as { ok?: boolean; updates?: string[]; reference?: string; message?: string; error?: string };
 
       if (!res.ok || data.ok !== true) {
         setStatus("error");
@@ -157,6 +166,11 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
       attempt.current = { fields: "", id: "" };
       setReference(data.reference ?? "");
+      setUpdates(data.updates ?? []);
+      if (selection) {
+        setPhoto(""); setReceipt(false); setCode("");
+        clearChoice();
+      }
       setStatus("success");
       setForm(startingForm);
       setFieldErrors({});
@@ -176,6 +190,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         aria-live="polite"
       >
         <p className="text-lg font-semibold text-foreground">{booking ? "Repair request received" : "Message sent"}</p>
+        {updates.map(message => <p key={message} className="mt-3 text-sm text-muted">{message}</p>)}
         {reference && <div className="mt-4 rounded-xl border border-white/15 bg-background p-4 text-sm">
           <p className="font-semibold">Save your request reference</p>
           <code className="my-2 block select-all break-all text-accent">{reference}</code>
@@ -451,6 +466,19 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         </div>
       </fieldset>}
 
+      {selection && <fieldset disabled={status === "submitting"} className="min-w-0 space-y-4 rounded-xl border border-white/15 p-4">
+        <legend className="px-2 font-semibold">Optional repair details</legend>
+        <PhotoField onPhoto={(value, busy) => { setPhoto(value); setPreparing(busy); }} />
+        <div>
+          <label className="block font-semibold" htmlFor="offer-code">Repair discount code</label>
+          <input id="offer-code" value={code} onChange={e => setCode(e.target.value.toUpperCase())}
+            className={fieldClass + " mt-2"} placeholder="PN-XXXXXXXXXXXX" pattern="PN-[A-F0-9]{12}" maxLength={15}
+            title="Enter PN- followed by the 12 letters and numbers from your offer email." />
+          <p className="mt-2 text-sm text-muted">Use the email that received the offer. We check your code when you submit. $10 off eligible repairs of $75 or more before tax, applied at checkout after verification. One per customer. Cannot be combined.</p>
+        </div>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={receipt} onChange={e => setReceipt(e.target.checked)} />Email me a confirmation with my request reference.</label>
+      </fieldset>}
+
       {status === "error" && errorMessage ? (
         <p className="text-sm text-accent" role="alert">
           {errorMessage}
@@ -459,10 +487,10 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
       <button
         type="submit"
-        disabled={status === "submitting"}
+        disabled={preview || preparing || status === "submitting"}
         className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent-hover disabled:opacity-60 sm:w-auto"
       >
-        {status === "submitting" ? "Sending…" : isRepair ? "Send Repair Request" : "Send Message"}
+        {preview ? "Preview only" : preparing ? "Preparing photo…" : status === "submitting" ? "Sending…" : isRepair ? "Send Repair Request" : "Send Message"}
       </button>
       <p className="text-xs text-muted">
         Prefer to talk? Call{" "}

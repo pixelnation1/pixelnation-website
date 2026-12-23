@@ -1,3 +1,4 @@
+import { ResumeRepair } from "@/components/contact/RepairExtras";
 import { PriceFinder } from "./PriceFinder";
 import { ShopHoursToday } from "@/components/ShopHoursToday";
 import { RepairStatusActions } from "@/components/RepairStatusLink";
@@ -22,6 +23,7 @@ export function HeroSection() {
           <p className="mt-3 text-muted sm:text-lg">
             Choose a service to check pricing or <a href={SITE.phoneHref} className="whitespace-nowrap font-semibold text-accent underline underline-offset-4">call {SITE.phone}</a>.
           </p>
+          <ResumeRepair />
           <PriceFinder />
           <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-5 lg:grid-cols-3">
             {repairGroups.map(({ title, service, image, symptom }) => (
