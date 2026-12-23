@@ -20,7 +20,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
   const { session } = await searchParams;
   const today = centralToday();
   const seats = await getPublicSeats();
-  const fullIds = ENROLLMENT_OPTIONS.filter(item => seats?.[item.id] === 0).map(item => item.id);
+  const fullIds: string[] = ENROLLMENT_OPTIONS.filter(item => seats?.[item.id] === 0).map(item => item.id);
   function action(id: string, label: string) {
     const option = ENROLLMENT_OPTIONS.find(item => item.id === id);
     if (!option || option.starts <= today) return null;

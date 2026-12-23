@@ -10,8 +10,8 @@ function normalize(value: string) {
 }
 
 const aliases: Record<string, string[]> = {
-  "PlayStation 5": ["PS5", "PS 5"],
-  "PlayStation 4": ["PS4", "PS 4"],
+  "PlayStation 5": ["PS5"],
+  "PlayStation 4": ["PS4"],
   "Xbox Series X": ["XSX"],
   "Xbox Series S": ["XSS"],
   "Xbox One": ["XB1"],
