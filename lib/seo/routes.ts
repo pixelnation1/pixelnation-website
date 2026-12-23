@@ -47,6 +47,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: RESOURCE_ROOT + "/suppliers", changeFrequency: "monthly", priority: 0.75 },
   { path: RESOURCE_ROOT + "/bench-checklist", changeFrequency: "monthly", priority: 0.8 },
   { path: "/training", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/tcg", changeFrequency: "weekly", priority: 0.7 },
   { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },
   ...Object.keys(PRINT_CATEGORIES).map(slug => ({ path: "/3d-printing/" + slug, changeFrequency: "monthly" as const, priority: 0.7 })),
   { path: "/training-courses", changeFrequency: "monthly", priority: 0.85 },

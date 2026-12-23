@@ -25,7 +25,7 @@ export default function ApplianceRepairPage() {
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">Refrigerator not cooling? Dryer not heating? We come to your home or business to diagnose mechanical and electronic appliance problems, explain your options and confirm repair costs before work begins.</p>
             <div className="mt-5 flex items-center gap-3"><span className="text-3xl font-bold text-accent">${APPLIANCE_SERVICE_CALL}</span><span className="text-sm text-muted">On-site service call<br />Parts and repair labor quoted separately</span></div>
             <div className="cta-group mt-5"><Button href={applianceRequestHref()}>Request appliance service</Button><Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button></div>
-            <RepairStatusLink />
+            <RepairStatusLink appliance />
           </div>
           <Image src="/images/repair-photos/appliance-technician.webp" alt="Technician inspecting an opened appliance" width={640} height={420} priority sizes="(min-width: 1024px) 420px, 92vw" className="aspect-[16/10] w-full rounded-2xl border border-card-border object-cover" />
         </div>

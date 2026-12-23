@@ -1,7 +1,33 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Enrollment } from "@/lib/academy/dashboard";
-import { optionFor } from "@/lib/academy/dashboard";
+import { optionFor, sessionIds } from "@/lib/academy/dashboard";
+import { ENROLLMENT_OPTIONS, PUBLIC_CLASS_CAPACITY } from "@/lib/training-program";
+
+// Keep names, contact information and payment details out of the public page.
+export async function getPublicSeats(): Promise<Record<string, number> | null> {
+  if (process.env.VERCEL_ENV !== "production") return null;
+  try {
+    const { data, error, count } = await createSupabaseAdminClient()
+      .from("academy_enrollments")
+      .select("option_id", { count: "exact" })
+      .in("stage", ["confirmed", "completed"])
+      .abortSignal(AbortSignal.timeout(4000));
+    if (error || !data || data.length !== count) return null;
+    const used = new Map<string, number>();
+    for (const row of data) {
+      const ids = sessionIds(row.option_id);
+      if (!ids.length) return null;
+      for (const id of ids) used.set(id, (used.get(id) ?? 0) + 1);
+    }
+    return Object.fromEntries(ENROLLMENT_OPTIONS.map(option => {
+      const occupied = Math.max(...sessionIds(option.id).map(id => used.get(id) ?? 0));
+      return [option.id, Math.max(0, PUBLIC_CLASS_CAPACITY - occupied)];
+    }));
+  } catch {
+    return null;
+  }
+}
 
 type Row = {
   id:string; name:string; email:string; phone:string; option_id:string; stage:Enrollment["stage"]; paid_cents:number; preference:Enrollment["preference"];

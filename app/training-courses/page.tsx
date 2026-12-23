@@ -9,7 +9,8 @@ import { TrainingEnrollmentForm } from "@/components/training/TrainingEnrollment
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
 import { INVESTIGATOR_TRACK_COURSES, TRAINING_COURSES_METADATA } from "@/lib/training-courses-page";
-import { CLASS_HOURS, PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY, PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, PUBLIC_SESSIONS, centralToday, money } from "@/lib/training-program";
+import { getPublicSeats } from "@/lib/academy/store";
+import { ENROLLMENT_OPTIONS, CLASS_HOURS, PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY, PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, PUBLIC_SESSIONS, centralToday, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(TRAINING_COURSES_METADATA);
@@ -18,6 +19,21 @@ const requestLink = (id: string) => "/training-courses?session=" + encodeURIComp
 export default async function TrainingCoursesPage({ searchParams }: { searchParams: Promise<{ session?: string | string[] }> }) {
   const { session } = await searchParams;
   const today = centralToday();
+  const seats = await getPublicSeats();
+  const fullIds: string[] = ENROLLMENT_OPTIONS.filter(item => seats?.[item.id] === 0).map(item => item.id);
+  function action(id: string, label: string) {
+    const option = ENROLLMENT_OPTIONS.find(item => item.id === id);
+    if (!option || option.starts <= today) return null;
+    if (fullIds.includes(id)) {
+      const subject = encodeURIComponent("Waitlist request — " + option.name + " " + option.dates);
+      return <a className="font-semibold text-accent underline" href={SITE.emailHref + "?subject=" + subject}>Fully booked · Email for waitlist ({option.dates})</a>;
+    }
+    const remaining = seats?.[id];
+    return <div>
+      {remaining !== undefined && remaining <= 2 && <p className="text-sm font-semibold">{remaining} {remaining === 1 ? "seat" : "seats"} remaining</p>}
+      <Button href={requestLink(id)} variant="secondary">{label}</Button>
+    </div>;
+  }
   const sessions = PUBLIC_SESSIONS.filter(item => item.start > today);
   const initialSession = typeof session === "string" ? session : undefined;
 
@@ -47,7 +63,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
             const course = PUBLIC_COURSES.find(c => c.id === item.courseId)!;
             return <div key={item.id} className="flex flex-col gap-4 rounded-xl border border-card-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
               <div className="min-w-0"><p className="text-sm font-semibold text-accent-secondary">{item.dates}</p><Link href={"#" + course.id} className="mt-1 block font-bold text-foreground hover:text-accent">{course.name}</Link><p className="mt-1 text-sm text-muted">{course.days} days · {course.days * PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY} instructional hours</p></div>
-              <div className="flex flex-wrap items-center gap-4 sm:justify-end"><div><p className="font-bold text-foreground">{money(course.price)}</p><p className="text-xs text-muted">{money(course.deposit)} deposit option</p></div><Button href={requestLink(item.id)} variant="secondary">Request a seat</Button></div>
+              <div className="flex flex-wrap items-center gap-4 sm:justify-end"><div><p className="font-bold text-foreground">{money(course.price)}</p><p className="text-xs text-muted">{money(course.deposit)} deposit option</p></div>{action(item.id, seats ? "Request a seat" : "Check availability")}</div>
             </div>;
           })}
         </div> : <p className="text-muted">No future public dates are currently listed. <Link className="text-accent underline" href="/contact">Ask about upcoming classes.</Link></p>}
@@ -70,14 +86,14 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
                 <summary className="cursor-pointer font-semibold text-accent-secondary">View full day-by-day curriculum</summary>
                 <div className="mt-4 space-y-4">{course.curriculum.map(([title, topics], index) => <div key={title}><h4 className="font-semibold">Day {index + 1} — {title}</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">{topics.map(topic => <li key={topic}>{topic}</li>)}</ul></div>)}</div>
               </details>
-              <div className="mt-5 space-y-2">{sessions.filter(item => item.courseId === course.id).map(item => <Link key={item.id} className="block rounded-lg border border-card-border px-4 py-3 text-sm font-semibold text-accent-secondary hover:border-accent" href={requestLink(item.id)}>Request {item.dates} →</Link>)}</div>
+              <div className="mt-5 space-y-2">{sessions.filter(item => item.courseId === course.id).map(item => <div key={item.id}>{action(item.id, (seats ? "Request " : "Check availability for ") + item.dates)}</div>)}</div>
             </article>
           ))}
         </div>
         <div className="mt-6 rounded-2xl border border-accent/50 bg-accent-muted p-6 sm:p-8">
           <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-center">
             <div><h3 className="text-2xl font-bold">Board Repair Bootcamp</h3><p className="mt-2 text-muted">Level 1 + Level 2 · 8 days · {8 * PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY} instructional hours. Take both courses for $1,699, a $199 saving compared with registering separately.</p><p className="mt-3 text-sm text-muted">$425 deposit option · $1,274 remaining, due 14 days before the first session. Both dates must be confirmed.</p></div>
-            <div><p className="text-3xl font-bold text-accent">$1,699</p><div className="mt-3 flex flex-col gap-2"><Button href={requestLink("bootcamp-spring")}>Request Feb + Mar bootcamp</Button><Button href={requestLink("bootcamp-summer")} variant="secondary">Request Apr + Jun bootcamp</Button></div></div>
+            <div><p className="text-3xl font-bold text-accent">$1,699</p><div className="mt-3 flex flex-col gap-2">{action("bootcamp-spring", "Feb + Mar bootcamp")}{action("bootcamp-summer", "Apr + Jun bootcamp")}</div></div>
           </div>
         </div>
         <RepairTrackInstructor />
@@ -87,7 +103,8 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
       <Section id="continuing-education" title="Continuing learning after class" alt><p className="max-w-3xl text-sm text-muted">Explore PixelNation TechLab, a planned $19.99/month membership for repair technicians. Joining the early-access list is free and separate from course enrollment.</p><div className="cta-group mt-4"><Button href="/techlab" variant="secondary">Explore TechLab</Button></div></Section>
       <Section id="enrollment" title="Request your seat" subtitle="Choose a course and payment preference. We will confirm space and email your Square invoice." className="scroll-mt-24">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
-          <TrainingEnrollmentForm key={initialSession ?? "new"} today={today} initialSession={initialSession} preview={process.env.VERCEL_ENV === "preview"} />
+          {initialSession && fullIds.includes(initialSession) && <div className="mb-4">{action(initialSession, "")}</div>}
+          <TrainingEnrollmentForm fullIds={fullIds} key={initialSession ?? "new"} today={today} initialSession={initialSession} preview={process.env.VERCEL_ENV === "preview"} />
           <aside className="rounded-2xl border border-card-border bg-card p-5 sm:p-7">
             <h3 className="text-lg font-bold">How enrollment works</h3>
             <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm text-muted">

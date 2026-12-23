@@ -20,8 +20,20 @@ export const consoles = [
   "Xbox (original)",
   "Xbox (other model)",
   "Nintendo Switch",
+  "Nintendo Switch Lite",
+  "Nintendo Switch OLED",
   "Steam Deck",
 ];
+
+// Installed retail pricing before tax. Unlisted models need an individual quote.
+const hdmiPricing = new Map<string, number>([
+  ["PlayStation 5", 149.99],
+  ["Xbox Series X", 149.99],
+  ["PlayStation 4", 99.99],
+  ["Xbox One", 99.99],
+  ["Xbox One X", 99.99],
+  ["Xbox Series S", 99.99],
+]);
 
 function phoneOptions(p: Phone, samsung: boolean): Option[] {
   const result: Option[] = [];
@@ -94,6 +106,13 @@ export function options(
       { id: "board", label: "Board repair", price: 200, from: true },
     ];
   if (category === "console-repair") {
+    if (model === "Nintendo Switch Lite" || model === "Nintendo Switch OLED")
+      return [
+        { id: "port", label: "Charging port" },
+        { id: "power", label: "No power" },
+        { id: "battery", label: "Battery replacement" },
+        { id: "screen", label: model.endsWith("OLED") ? "OLED screen" : "LCD screen" },
+      ];
     if (model === "Nintendo Switch")
       return [
         { id: "port", label: "Charging port", price: 99.99 },
@@ -104,20 +123,9 @@ export function options(
     if (model === "Steam Deck")
       return [{ id: "port", label: "Charging port", price: 129.99 }];
     return [
-      {
-        id: "hdmi",
-        label: "HDMI port",
-        price: ["PlayStation 5", "Xbox Series X"].includes(model)
-          ? 149.99
-          : [
-                "PlayStation 4",
-                "Xbox One",
-                "Xbox One X",
-                "Xbox Series S",
-              ].includes(model)
-            ? 99.99
-            : null,
-      },
+      ...(model === "Xbox (original)" || model === "Xbox (other model)" || !model
+        ? [{ id: "video", label: "No picture or video output issue" }]
+        : [{ id: "hdmi", label: "HDMI port", price: hdmiPricing.get(model) ?? null }]),
       {
         id: "power",
         label: "No power",
