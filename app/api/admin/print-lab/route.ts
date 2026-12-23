@@ -1,3 +1,4 @@
+import { notifyPickup } from "@/lib/print-lab/pickup";
 import { AuthError } from "@/lib/communities/auth";
 import { requirePrintAdmin } from "@/lib/print-lab/auth";
 import { parseJob, type Job } from "@/lib/print-lab/jobs";
@@ -26,6 +27,7 @@ export async function POST(request:Request) {
     if (error?.code==="23505") return reply({error:"Printer busy. Refresh the queue and check active jobs."},409);
     if (error) throw error;
     if (!data) return reply({error:"Another edit was saved. Refresh the queue before editing again."},409);
-    return reply({job:data});
+    const pickup=data.stage==="Ready" ? await notifyPickup(data.id,data.version) : "";
+    return reply({job:data,pickup});
   } catch { return reply({error:"Could not confirm the save. Refresh the queue before retrying."},503); }
 }

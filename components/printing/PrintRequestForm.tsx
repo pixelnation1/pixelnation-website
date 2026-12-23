@@ -19,6 +19,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
   const selected = design ? (design.endsWith("life counter") ? "Life counter" : "Deck box") : project;
   const range = preview && pilotRange(selected, Number(quantity));
   const prompt = projects.find(p => p.label === selected)?.hint;
+  const [reference,setReference]=useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const attempt = useRef({ fields: "", id: "" });
@@ -36,7 +37,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
       setStatus("error");
       return;
     }
-    const payload = { ...(mesh ? { model: mesh, modelRights: data.get("modelRights") === "on" } : {}), service: PRINT_INQUIRY, name: value("name"), email: value("email"), phone: "", preferredContact: "Email", description };
+    const payload = { pickupEmail:data.has("pickupEmail"), ...(mesh ? { model: mesh, modelRights: data.get("modelRights") === "on" } : {}), service: PRINT_INQUIRY, name: value("name"), email: value("email"), phone: "", preferredContact: "Email", description };
     setStatus("sending");
     try {
       const fields = JSON.stringify(payload);
@@ -44,6 +45,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", ...(mesh ? { "x-pn-model": "1" } : {}) }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Your request could not be sent.");
+      if(result.reference) setReference(result.reference);
       if (mesh) setDelivery(result.modelAccepted ? "The shop email includes your model." : "We couldn’t confirm model delivery. Keep your file handy for our follow-up.");
       setMesh(""); attempt.current = { fields: "", id: "" };
       setStatus("sent");
@@ -52,7 +54,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
       setStatus("error");
     }
   }
-  if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. {delivery} We’ll email you about your print, pricing, and pickup timing.</p>;
+  if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. {delivery} We’ll email you about your print, pricing, and pickup timing.{reference && <span className="mt-3 block break-all">Save this reference <strong>{reference}</strong> · <a className="underline" href="/3d-printing/track">Track your print</a></span>}</p>;
   return (
     <form onSubmit={submit} className="space-y-4">
       <ContactHoneypot />
@@ -91,6 +93,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
         <label className="block font-medium">Your name<input required name="name" autoComplete="name" maxLength={120} className={field} /></label>
         <label className="block font-medium">Email<input required name="email" type="email" maxLength={254} autoComplete="email" className={field} /></label>
       </div>
+      {(preview || process.env.NEXT_PUBLIC_PRINT_PICKUP_EMAIL==="enabled") && <label className="block"><input type="checkbox" name="pickupEmail" /> Email me when my print is ready for pickup.</label>}
       <fieldset className="min-w-0" disabled={status === "sending"}>
         <ModelField preview={preview} onChange={(value, busy) => { setMesh(value); setReading(busy); }} />
       </fieldset>

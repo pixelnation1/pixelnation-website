@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { costFields, demoStock, type Stock, type CostInputs } from "@/lib/print-lab/costs";
+import { PrintBilling } from "./PrintBilling";
 import { Inventory, CostPanel } from "./PrintCosts";
 import { blankJob, closed, money, parseJob, printers, reference, stages, type Job } from "@/lib/print-lab/jobs";
 
@@ -12,7 +13,8 @@ const tones:Record<string,string>={Printing:"bg-cyan-400/15 text-cyan-200",Ready
 
 export function PrintDashboard({initial,today,preview,initialStock}:{initialStock?:Stock|null;initial:Job[];today:string;preview:boolean}) {
   const [stock,setStock]=useState<Stock|null>(initialStock===undefined&&preview?demoStock:initialStock??null);
-  const [inventory,setInventory]=useState(false);
+  const [view,setView]=useState("jobs");
+  const inventory=view==="stock";
   const [quote,setQuote]=useState("");
   const [jobs,setJobs]=useState(initial);
   const [filter,setFilter]=useState("Open");
@@ -48,16 +50,18 @@ export function PrintDashboard({initial,today,preview,initialStock}:{initialStoc
       if (job.stage==="Printing"&&open.some(j=>j.id!==job.id&&j.stage==="Printing"&&j.printer===job.printer))
         throw new Error(job.printer+" is printing another job. Choose a different printer or queue this job.");
       let saved:Job;
+      let pickup="";
       if (preview) saved={...job,id:job.id||crypto.randomUUID(),version:job.version+1,created_at:job.created_at||new Date().toISOString()};
       else {
         const res=await fetch("/api/admin/print-lab",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(job)});
         const result=await res.json();
         if (!res.ok||!result.job) throw new Error(result.error||"Save unconfirmed. Refresh the queue.");
         saved=result.job;
+        pickup=result.pickup||"";
       }
-      setInventory(false);
+      setView("jobs");
       setJobs(prev=>[saved,...prev.filter(j=>j.id!==saved.id)]);
-      setNotice(saved.title+" · "+saved.stage+(preview?" · Preview changes only":" · Saved"));
+      setNotice(saved.title+" · "+saved.stage+(preview?" · Preview changes only":" · Saved")+(pickup?" · "+pickup:""));
       if (!matches(saved,filter)) setFilter(closed(saved)?saved.stage:"Open");
       setSearch("");dialog.current?.close();
     } catch(e) { setError(e instanceof Error?e.message:"Save failed. Refresh the queue."); }
@@ -72,11 +76,13 @@ export function PrintDashboard({initial,today,preview,initialStock}:{initialStoc
       </div>
     </header>
     {preview&&<p className="mt-4 rounded-lg bg-accent-muted p-3 text-sm text-accent">Sample jobs only. Changes reset when you reload.</p>}
-    <nav aria-label="Print Lab views" className="mt-5 flex gap-2 border-b border-white/15 pb-3">
-      <button className={button+(!inventory?" bg-card text-accent":"")} aria-pressed={!inventory} onClick={()=>setInventory(false)}>Jobs</button>
-      <button className={button+(inventory?" bg-card text-accent":"")} aria-pressed={inventory} onClick={()=>setInventory(true)}>Filament {stock&&"· "+stock.spools.filter(s=>s.grams<=s.low_grams).length+" low"}</button>
+    <nav aria-label="Print Lab views" className="mt-5 flex flex-wrap gap-2 border-b border-white/15 pb-3">
+      <button className={button+(view==="jobs"?" bg-card text-accent":"")} aria-pressed={view==="jobs"} onClick={()=>setView("jobs")}>Jobs</button>
+      <button className={button+(inventory?" bg-card text-accent":"")} aria-pressed={inventory} onClick={()=>setView("stock")}>Filament {stock&&"· "+stock.spools.filter(s=>s.grams<=s.low_grams).length+" low"}</button>
+      {preview&&<button className={button+(view==="billing"?" bg-card text-accent":"")} aria-pressed={view==="billing"} onClick={()=>setView("billing")}>Billing & revenue</button>}
     </nav>
-    {inventory ? stock ? <Inventory stock={stock} setStock={setStock} jobs={jobs} preview={preview}/> : <p className="mt-6">Inventory unavailable. Refresh to retry.</p> : <>
+    {preview&&<div hidden={view!=="billing"}><PrintBilling/></div>}
+    {view==="billing" ? null : inventory ? stock ? <Inventory stock={stock} setStock={setStock} jobs={jobs} preview={preview}/> : <p className="mt-6">Inventory unavailable. Refresh to retry.</p> : <>
     <div className="my-6 grid grid-cols-2 gap-3 md:grid-cols-4">
       {(["Inquiry","Printing","Ready","Overdue"] as const).map((key,i)=><button key={key} onClick={()=>{setFilter(key);setSearch("");}}
         className={"rounded-2xl border bg-card p-4 text-left "+(filter===key?"border-accent":"border-white/10 hover:border-accent-secondary")}>
