@@ -1,5 +1,6 @@
 import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
+import { encodeMesh, readBinary, maxEncoded } from "@/lib/print-mesh";
 import { normalizeDevicePhoto } from "@/lib/device-photo";
 import { checkRepairOffer, syncRepair } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
@@ -20,6 +21,8 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  model?: unknown;
+  modelRights?: unknown;
   devicePhoto?: unknown;
   offerCode?: unknown;
   receiptRequested?: unknown;
@@ -143,9 +146,10 @@ async function draftReply(payload: StoredContactSubmission): Promise<string | un
 export async function POST(request: Request) {
   if (crossSite(request)) return Response.json({ error: "Please submit requests from the PixelNation website." }, { status: 403 });
   let body: ContactPayload;
+  const modelUpload = request.headers.get("x-pn-model") === "1";
 
   try {
-    body = (await readBoundedJson(request, request.headers.get("x-pn-photo") === "1" ? 765536 : 65536)) as ContactPayload;
+    body = (await readBoundedJson(request, modelUpload ? maxEncoded + 65536 : request.headers.get("x-pn-photo") === "1" ? 765536 : 65536)) as ContactPayload;
   } catch (error) {
     if (error instanceof BodyTooLarge) return Response.json({ error: "Your request is too large. Please shorten your message." }, { status: 413 });
     return Response.json({ error: "Invalid request body." }, { status: 400 });
@@ -267,6 +271,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const isRepair = isRepairInquiry(service);
+  if (modelUpload || body.model !== undefined) {
+    if (!modelUpload || service !== PRINT_INQUIRY || specialized.length || body.modelRights !== true ||
+        typeof body.model !== "string" || !body.model.length || body.model.length > maxEncoded ||
+        request.headers.has("x-pn-photo") || new TextEncoder().encode(JSON.stringify({ ...body, model: undefined })).length > 65536) {
+      return Response.json({ error: "Check the model and permission to print, or share a link instead." }, { status: 400 });
+    }
+  }
   const extras = body.devicePhoto !== undefined || body.offerCode !== undefined || body.receiptRequested !== undefined;
   if (extras && (!isRepair || specialized.length || (body.receiptRequested !== undefined && typeof body.receiptRequested !== "boolean") ||
       (body.offerCode !== undefined && (typeof body.offerCode !== "string" || (body.offerCode !== "" && !/^PN-[A-F0-9]{12}$/.test(body.offerCode)))))) {
@@ -363,6 +374,21 @@ export async function POST(request: Request) {
     }
     return Response.json({ ok: true, message: "Your message has been received for review." });
   }
+  let model: string | undefined;
+  let modelAccepted = false;
+  if (modelUpload && typeof body.model === "string") {
+    if (!process.env.PIXELNATION_CONTACT_KEY || process.env.CONTACT_WEBHOOK_URL?.trim()) {
+      return Response.json({ error: "File delivery is unavailable. Remove the file and use a reference link." }, { status: 503 });
+    }
+    try {
+      const bytes = Buffer.from(body.model, "base64");
+      if (bytes.toString("base64") !== body.model) throw new Error();
+      const positions = readBinary(new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+      model = Buffer.from(encodeMesh(positions)).toString("base64");
+    } catch {
+      return Response.json({ error: "Invalid model geometry. Try a different file or share a link." }, { status: 400 });
+    }
+  }
   const updates: string[] = [];
   const photo = body.devicePhoto === undefined ? undefined : await normalizeDevicePhoto(body.devicePhoto);
   if (photo === null) return Response.json({ error: "We couldn’t process the photo. Remove it or select a smaller image." }, { status: 400 });
@@ -430,7 +456,7 @@ export async function POST(request: Request) {
         method: "POST", redirect: "error", signal: AbortSignal.timeout(22000),
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${relayKey}` },
         body: JSON.stringify({ subject,
-          replyTo: payload.email, text, photo,
+          replyTo: payload.email, text, photo, model,
           confirmation: body.receiptRequested ? ref.slice(1, -1) : undefined }),
       });
     } else {
@@ -458,6 +484,7 @@ export async function POST(request: Request) {
       console.error("[contact form] Delivery rejected", { status: response.status });
       return deliveryError();
     }
+    if (model) modelAccepted = response.headers.get("x-pn-model") === "accepted";
     if (photo) updates.push(response.headers.get("x-pn-photo") === "accepted" ? "Your photo was included in the shop email." : "Your request arrived, but photo delivery was not confirmed. Contact the shop with your reference.");
     if (body.receiptRequested) updates.push(response.headers.get("x-pn-receipt") === "accepted" ? "Your confirmation email was accepted for delivery." : "Email confirmation was not confirmed. Save your reference here. No need to submit again.");
   } catch {
@@ -468,6 +495,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
+    ...(model ? { modelAccepted } : {}),
     ...(isRepair ? { reference: ref.slice(1, -1), updates } : {}),
     message:
       "Thank you for contacting PixelNation. We received your message and will respond during business hours.",
