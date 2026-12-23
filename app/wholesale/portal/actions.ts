@@ -1,6 +1,6 @@
 "use server";
-
 import { wholesaleAdmin } from "./access";
+
 import { redirect } from "next/navigation";
 import { requireActiveUser } from "@/lib/communities/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -94,6 +94,36 @@ export async function save(form: FormData) {
     .eq("id", field("id"))
     .maybeSingle();
   if (!job) finish("failed");
+  if (action === "label" || action === "removeLabel") {
+    if (!admin || job.stage !== "Submitted") finish("failed");
+    const labels = db.from("wholesale_labels");
+    if (action === "removeLabel") {
+      const { error } = await labels.delete().eq("job_id", job.id);
+      finish(error ? "failed" : "saved");
+    }
+    const file = form.get("pdf"),
+      tracking = field("tracking");
+    if (
+      !(file instanceof File) ||
+      file.size > 614400 ||
+      !/^[-A-Za-z0-9 ]{6,50}$/.test(tracking)
+    )
+      finish("badLabel");
+    const bytes = Buffer.from(await file.arrayBuffer());
+    if (
+      bytes.subarray(0, 5).toString() !== "%PDF-" ||
+      !bytes.subarray(-1024).includes("%%EOF")
+    )
+      finish("badLabel");
+    const { error } = await labels.upsert({
+      job_id: job.id,
+      pdf: bytes.toString("base64"),
+      tracking,
+      uploaded_by: user.id,
+      created_at: new Date().toISOString(),
+    });
+    finish(error ? "failed" : "saved");
+  }
   if (field("retry") === "retry" && admin && !job.synced) {
     finish(
       (await sync(job.id, job.reference, job.model, job.symptoms))
