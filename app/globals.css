@@ -181,3 +181,10 @@ html:has(.pn-offer[open]) {overflow:hidden}
 .pn-submit:hover{background:#ffda71}
 .pn-offer :focus-visible{outline:3px solid #38ddf8;outline-offset:2px}
 @media(max-height:710px){.pn-banner{padding:9px 0 12px}.pn-head{font-size:72px}.pn-offer .pn-submit{margin-top:12px}}
+
+@media screen and (max-width: 47.999rem) {
+  .repair-actions { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  body:has(.repair-actions) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  html:has(.repair-actions) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body:has(input:focus, textarea:focus, select:focus, dialog[open]) .repair-actions { display: none; }
+}

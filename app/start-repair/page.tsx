@@ -140,7 +140,7 @@ export default async function StartRepair({
                 ))}
               </div>
               <div className="mt-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
-                {stages[index]}{" "}
+                <span>Step {index + 1} of {stages.length} · {stages[index]}</span>
                 {group && (
                   <a className="text-accent underline" href={root}>
                     Start over

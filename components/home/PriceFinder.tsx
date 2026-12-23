@@ -1,0 +1,69 @@
+"use client";
+
+import { useState } from "react";
+import { matchesModel } from "@/lib/model-search";
+import { galaxies, iphones } from "@/lib/phone-prices";
+import { amount, consoles, options } from "@/lib/repair-options";
+
+const devices = [
+  ...consoles.map(model => ({ model, brand: "", phone: undefined })),
+  ...iphones.map(phone => ({ model: "iPhone " + phone.model, brand: "Apple iPhone", phone })),
+  ...galaxies.map(phone => ({ model: "Galaxy " + phone.model, brand: "Samsung Galaxy", phone })),
+];
+const repairs = devices.flatMap(({ model, brand, phone }) => {
+  const category = brand ? "phone-repair" : "console-repair";
+  return options(category, model, phone).map(item => {
+    const params = new URLSearchParams({ category, model, issue: item.id });
+    if (brand) params.set("brand", brand);
+    return { model, item, href: "/start-repair?" + params.toString() };
+  });
+});
+
+const featured = ["PlayStation 5", "Xbox Series X", "Nintendo Switch"].map(model =>
+  repairs.find(r => r.model === model && r.item.id === (model === "Nintendo Switch" ? "port" : "hdmi")),
+);
+
+export function PriceFinder() {
+  const [query, setQuery] = useState("");
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = words.length ? repairs.filter(({ model, item }) =>
+    words.every(word => matchesModel(model, word) || item.label.toLowerCase().includes(word)),
+  ).sort((a, b) => a.model.length - b.model.length) : [];
+
+  return (
+    <div className="mx-auto mt-5 max-w-3xl text-left">
+      <label htmlFor="price-search" className="sr-only">Search phone and console repair prices</label>
+      <div className="flex items-center gap-2 rounded-xl border border-white/25 bg-card px-4 focus-within:border-accent">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-accent-secondary">
+          <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+        </svg>
+        <input id="price-search" type="search" maxLength={80} autoComplete="off"
+          placeholder="Try PS5 HDMI or iPhone 15 battery" value={query}
+          onChange={e => setQuery(e.target.value)}
+          onKeyDown={e => { if (e.key === "Escape") setQuery(""); }}
+          className="min-h-13 min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted focus:outline-none" />
+      </div>
+      <p role="status" className="mt-2 text-sm text-muted">
+        {words.length ? (matches.length ? (matches.length > 6 ? "First 6 matches. Add a model or repair to narrow results." : "Choose a repair to continue.") : "No listed price found. Request a custom quote below.") : "Common repairs"}
+        {(!words.length || matches.length > 0) && " · Labor included, tax extra"}
+      </p>
+      {!words.length ? (
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          {featured.map(r => r && <a key={r.href} href={r.href} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium hover:underline">
+            {r.model.replace("PlayStation ", "PS")} {r.item.label} <strong className="text-accent">{amount(r.item)}</strong>
+          </a>)}
+        </div>
+      ) : (
+        <div className="mt-2 divide-y divide-white/10 rounded-xl border border-white/15 bg-card px-4">
+          {matches.slice(0, 6).map(({ model, item, href }) => (
+            <a key={href} href={href} className="flex min-h-14 items-center justify-between gap-3 py-3 text-sm hover:underline">
+              <span><strong>{model}</strong> · {item.label}{item.note && <small className="block text-muted">{item.note}</small>}</span>
+              <span className="shrink-0 font-bold text-accent">{amount(item)} →</span>
+            </a>
+          ))}
+          <a href="/contact?book=repair#contact-form" className="flex min-h-12 items-center text-sm font-semibold text-accent-secondary">Request a custom quote →</a>
+        </div>
+      )}
+    </div>
+  );
+}

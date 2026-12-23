@@ -1,3 +1,4 @@
+import { PriceFinder } from "./PriceFinder";
 import { ShopHoursToday } from "@/components/ShopHoursToday";
 import { RepairStatusActions } from "@/components/RepairStatusLink";
 import Image from "next/image";
@@ -21,7 +22,8 @@ export function HeroSection() {
           <p className="mt-3 text-muted sm:text-lg">
             Choose a service to check pricing or <a href={SITE.phoneHref} className="whitespace-nowrap font-semibold text-accent underline underline-offset-4">call {SITE.phone}</a>.
           </p>
-          <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-5 lg:grid-cols-4">
+          <PriceFinder />
+          <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:mt-8 sm:gap-5 lg:grid-cols-3">
             {repairGroups.map(({ title, service, image, symptom }) => (
               <div key={service} className="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-card shadow-md hover:border-accent-secondary">
                 <a
@@ -78,6 +80,24 @@ export function HeroSection() {
       </section>
       <RepairPhotos />
       <TestimonialsSection />
+      <section aria-labelledby="shop-more" className="border-b border-white/15">
+        <div className="mx-auto max-w-6xl px-4 py-9">
+          <h2 id="shop-more" className="text-2xl font-bold">More at PixelNation</h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {[
+              ["/3d-printing", "3D Print Lab", "Request a custom print or browse deck boxes and life counters for local pickup.", "Explore prints"],
+              ["/training-courses#schedule", "Repair Academy", "Learn microsoldering and board repair at your own bench in a class of up to six.", "View dates and tuition"],
+              ["/tcg", "Trading cards", "Ask about sealed Pokémon and Magic products for pickup in Emporia.", "Check preorder options"],
+            ].map(([href, title, description, action]) => (
+              <Link key={href} href={href} className="flex flex-col rounded-2xl border border-white/15 bg-card p-5 hover:border-accent">
+                <h3 className="text-lg font-bold">{title}</h3>
+                <p className="my-3 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+                <span className="font-semibold text-accent">{action} →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-24 border-b border-white/15">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-2">
           <div>

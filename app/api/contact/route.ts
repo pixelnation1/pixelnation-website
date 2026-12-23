@@ -440,6 +440,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
+    ...(isRepair ? { reference: ref.slice(1, -1) } : {}),
     message:
       "Thank you for contacting PixelNation. We received your message and will respond during business hours.",
   });

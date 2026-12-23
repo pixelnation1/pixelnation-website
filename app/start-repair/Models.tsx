@@ -2,29 +2,11 @@
 
 import { useState } from "react";
 
-function normalize(value: string) {
-  return value
-    .toLowerCase()
-    .replaceAll("+", "plus")
-    .replace(/[^a-z0-9]/g, "");
-}
-
-const aliases: Record<string, string[]> = {
-  "PlayStation 5": ["PS5"],
-  "PlayStation 4": ["PS4"],
-  "Xbox Series X": ["XSX"],
-  "Xbox Series S": ["XSS"],
-  "Xbox One": ["XB1"],
-  "Nintendo Switch Lite": ["Switch Lite", "NS Lite"],
-  "Nintendo Switch OLED": ["Switch OLED"],
-};
+import { matchesModel } from "@/lib/model-search";
 
 export function Models({ models, base }: { models: string[]; base: string }) {
   const [query, setQuery] = useState("");
-  const term = normalize(query).replace(/^samsunggalaxy/, "galaxy").replace(/^samsung/, "").replace(/^apple/, "");
-  const results = models.filter((model) =>
-    [model, ...(aliases[model] ?? [])].some(name => normalize(name).includes(term)),
-  );
+  const results = models.filter(model => matchesModel(model, query));
   return (
     <>
       {models.length > 10 && (
