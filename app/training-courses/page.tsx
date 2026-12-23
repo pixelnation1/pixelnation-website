@@ -1,3 +1,4 @@
+import { AcademyNav } from "@/components/training/AcademyGuide";
 import Image from "next/image";
 import Link from "next/link";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
@@ -56,6 +57,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
           </figure>
         </div>
       </section>
+      <AcademyNav />
 
       <Section id="schedule" title="2027 training dates" subtitle={CLASS_HOURS + " · " + SITE.address.singleLine + ". Requests are subject to seat availability."} className="scroll-mt-24">
         {sessions.length ? <div className="grid gap-3">
@@ -127,7 +129,7 @@ export default async function TrainingCoursesPage({ searchParams }: { searchPara
         <div className="cta-group mt-5"><Button href="/law-enforcement-training">View law enforcement training &amp; dates</Button><Button href="/law-enforcement-training#agency-enrollment" variant="secondary">Request agency enrollment</Button></div>
       </Section>
       <Section id="custom-training" title="Private and custom training" subtitle="Training designed around your team's goals, skill level and shop workflow." alt><div className="cta-group"><Button href="/contact">Request custom training</Button><Button href="/training" variant="secondary">Academy overview</Button></div></Section>
-      <Section id="faq" title="Training FAQs"><TrainingPageFaq title="Enrollment and training questions"/></Section>
+      <Section id="faq" title="Training FAQs"><TrainingPageFaq title="Enrollment and training questions"/><Link className="mt-5 inline-block font-semibold text-accent-secondary underline" href="/training/faq">See all student questions →</Link></Section>
     </article>
   );
 }

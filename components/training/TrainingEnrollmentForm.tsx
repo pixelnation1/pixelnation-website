@@ -84,6 +84,10 @@ export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds
       </div>
       <div><label htmlFor="training-phone" className={labelClass}>Phone number</label><input id="training-phone" name="phone" type="tel" autoComplete="tel" required maxLength={30} className={fieldClass} placeholder="(620) 555-0123"/></div>
       <div><label htmlFor="training-notes" className={labelClass}>Repair experience or questions (optional)</label><textarea id="training-notes" name="notes" rows={3} maxLength={1000} className={fieldClass} placeholder="Tell us about your current skills and what you want to learn."/></div>
+      <p className="text-sm text-muted">
+        Leave out passwords, card details and customer data. We use email to follow up.
+        {" "}<a className="font-semibold text-accent-secondary underline" href="/privacy-policy#academy" target="_blank" rel="noopener noreferrer">Student privacy (opens in a new tab)</a>
+      </p>
       <label className="flex items-start gap-3 text-sm text-muted"><input type="checkbox" required className="mt-1 accent-current"/><span>I have reviewed the <a href="#repair-registration-policies" className="font-semibold text-accent-secondary underline">registration and cancellation policies</a> and understand that my request is not a confirmed reservation.</span></label>
       {error && <p role="alert" className="rounded-lg border border-red-400/50 p-3 text-sm text-foreground">{error}</p>}
       <button type="submit" disabled={preview || !selected || status === "submitting"} className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-background transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50">{status === "submitting" ? "Sending request…" : "Request enrollment"}</button>
