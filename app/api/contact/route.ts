@@ -1,6 +1,7 @@
 import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
-import { syncRepair } from "@/lib/repairforge";
+import { normalizeDevicePhoto } from "@/lib/device-photo";
+import { checkRepairOffer, syncRepair } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
@@ -19,6 +20,9 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  devicePhoto?: unknown;
+  offerCode?: unknown;
+  receiptRequested?: unknown;
   contactWebsite?: unknown;
   applianceRequest?: unknown;
   mobileSoftwareRequest?: unknown;
@@ -141,7 +145,7 @@ export async function POST(request: Request) {
   let body: ContactPayload;
 
   try {
-    body = (await readBoundedJson(request)) as ContactPayload;
+    body = (await readBoundedJson(request, request.headers.get("x-pn-photo") === "1" ? 765536 : 65536)) as ContactPayload;
   } catch (error) {
     if (error instanceof BodyTooLarge) return Response.json({ error: "Your request is too large. Please shorten your message." }, { status: 413 });
     return Response.json({ error: "Invalid request body." }, { status: 400 });
@@ -263,6 +267,15 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   const isRepair = isRepairInquiry(service);
+  const extras = body.devicePhoto !== undefined || body.offerCode !== undefined || body.receiptRequested !== undefined;
+  if (extras && (!isRepair || specialized.length || (body.receiptRequested !== undefined && typeof body.receiptRequested !== "boolean") ||
+      (body.offerCode !== undefined && (typeof body.offerCode !== "string" || (body.offerCode !== "" && !/^PN-[A-F0-9]{12}$/.test(body.offerCode)))))) {
+    return Response.json({ error: "Check your repair details and discount code." }, { status: 400 });
+  }
+  if (request.headers.get("x-pn-photo") === "1" && (typeof body.devicePhoto !== "string" ||
+      new TextEncoder().encode(JSON.stringify({ ...body, devicePhoto: undefined })).length > 65536)) {
+    return Response.json({ error: "Please check your photo and shorten your message." }, { status: 413 });
+  }
   if (typeof phone !== "string" || (!isRepair && service !== PRINT_INQUIRY && body.techlabInterest === undefined && !phone.trim()) || phone.length > 30 || (phone.trim() && !isValidUsPhone(phone))) {
     return Response.json(
       {
@@ -350,8 +363,20 @@ export async function POST(request: Request) {
     }
     return Response.json({ ok: true, message: "Your message has been received for review." });
   }
+  const updates: string[] = [];
+  const photo = body.devicePhoto === undefined ? undefined : await normalizeDevicePhoto(body.devicePhoto);
+  if (photo === null) return Response.json({ error: "We couldn’t process the photo. Remove it or select a smaller image." }, { status: 400 });
+  if (typeof body.offerCode === "string" && body.offerCode) {
+    const eligible = await checkRepairOffer(payload.email, body.offerCode);
+    if (eligible === false) return Response.json({ error: "We couldn’t verify the code for that email. Check both or remove the code to continue." }, { status: 400 });
+    const note = eligible ? "Code verified. Check final total and redeem at checkout." : "Offer verification pending. Check at checkout.";
+    payload.description = note + "\n" + payload.description;
+    if (payload.description.length > 4000) return Response.json({ error: "Please shorten the notes slightly to include your discount request." }, { status: 400 });
+    updates.push(eligible ? "Your code matched. Show it at checkout for final eligibility. No discount has been redeemed." : "We’ll verify the offer at checkout. Bring your code.");
+  }
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
   const { subject: defaultSubject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
+  const offerNote = body.offerCode ? "\n\nCustomer supplied offer for checkout verification: " + body.offerCode : "";
   const subject = body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
@@ -386,7 +411,7 @@ export async function POST(request: Request) {
     if (!academySynced) console.error("[academy intake] Roster sync unconfirmed; HQX retains the inquiry.");
     // Keep email delivery independent of the quote center and Academy roster.
     const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
-    const text = !isRepair ? notification + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + (synced
+    const text = !isRepair ? notification + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + offerNote + (synced
       ? "\n\nRepairForge · Quote Center · Website"
       : "\n\nRepairForge sync unconfirmed. Check the Quote Center before adding this request manually.");
     let response: Response;
@@ -402,10 +427,11 @@ export async function POST(request: Request) {
       });
     } else if (relayKey) {
       response = await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact", {
-        method: "POST", redirect: "error", signal: AbortSignal.timeout(18000),
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(22000),
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${relayKey}` },
         body: JSON.stringify({ subject,
-          replyTo: payload.email, text }),
+          replyTo: payload.email, text, photo,
+          confirmation: body.receiptRequested ? ref.slice(1, -1) : undefined }),
       });
     } else {
       const token = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant!)}/oauth2/v2.0/token`, {
@@ -432,6 +458,8 @@ export async function POST(request: Request) {
       console.error("[contact form] Delivery rejected", { status: response.status });
       return deliveryError();
     }
+    if (photo) updates.push(response.headers.get("x-pn-photo") === "accepted" ? "Your photo was included in the shop email." : "Your request arrived, but photo delivery was not confirmed. Contact the shop with your reference.");
+    if (body.receiptRequested) updates.push(response.headers.get("x-pn-receipt") === "accepted" ? "Your confirmation email was accepted for delivery." : "Email confirmation was not confirmed. Save your reference here. No need to submit again.");
   } catch {
     // Never log the customer's message, credentials, or provider response body.
     console.error("[contact form] Delivery request failed or timed out.");
@@ -440,7 +468,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
-    ...(isRepair ? { reference: ref.slice(1, -1) } : {}),
+    ...(isRepair ? { reference: ref.slice(1, -1), updates } : {}),
     message:
       "Thank you for contacting PixelNation. We received your message and will respond during business hours.",
   });

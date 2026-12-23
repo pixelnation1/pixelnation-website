@@ -127,3 +127,24 @@ export async function requestRepairOffer(
     response?.ok && (await response.json().catch(() => null))?.accepted === true
   );
 }
+
+export async function checkRepairOffer(email: string, code: string): Promise<boolean | null> {
+  try {
+    const result = await send({ op: "check_offer", email, code });
+    if (!result?.ok) return null;
+    const body = await result.json();
+    return typeof body.eligible === "boolean" ? body.eligible : null;
+  } catch { return null; }
+}
+
+export async function repairDetails(repair: string): Promise<{ timing?: string; available?: boolean }> {
+  try {
+    const result = await send({ op: "repair_details", repair });
+    if (!result?.ok) return {};
+    const body = await result.json();
+    return {
+      timing: typeof body.timing === "string" ? body.timing : undefined,
+      available: typeof body.available === "boolean" ? body.available : undefined,
+    };
+  } catch { return {}; }
+}

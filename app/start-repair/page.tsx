@@ -1,4 +1,5 @@
-import { PreviewNotice } from "@/components/contact/PreviewNotice";
+import { SaveRepair } from "@/components/contact/RepairExtras";
+import { repairDetails } from "@/lib/repairforge";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { applianceRequestHref } from "@/lib/appliance-services";
@@ -63,6 +64,8 @@ export default async function StartRepair({
         : 3;
   const choice =
     step === 3 ? items.find((item) => item.id === query.issue) : undefined;
+  const details: { available?: boolean; timing?: string } = choice && model && choice !== other ? await repairDetails(model + "|" + choice.id) : {};
+  const preview = process.env.VERCEL_ENV === "preview";
   const stages = [
     "Device",
     ...(mobile ? ["Brand"] : []),
@@ -161,6 +164,11 @@ export default async function StartRepair({
                   <p className="mt-1 text-sm text-muted">
                     {choice.note && <span className="mb-2 block font-medium text-foreground">{choice.note}</span>}{note}
                   </p>
+                  <dl className="mt-4 space-y-2 text-sm">
+                    <div><dt className="font-semibold">Estimated turnaround</dt><dd className="text-muted">{details.timing || "We’ll estimate timing after inspection."}</dd></div>
+                    <div><dt className="font-semibold">Parts</dt><dd className="text-muted">{details.available === undefined ? "We’ll check availability before confirming." : details.available ? "In stock at last check. No part is reserved." : "No unreserved stock. We’ll check ordering options."}</dd></div>
+                  </dl>
+                  <SaveRepair path={issueUrl + "&issue=" + choice.id} />
                 </>
               )}
               <p className="mt-5 hidden text-sm text-muted md:block">
@@ -258,16 +266,16 @@ export default async function StartRepair({
                 Sending this request doesn’t authorize work. We’ll confirm timing, costs and any warranty coverage before you decide.
               </p>
             )}
-            {choice && request && (process.env.VERCEL_ENV === "preview" ? (
-              <PreviewNotice path={issueUrl + "&issue=" + choice.id} />
-            ) : (
+            {choice && request && (
               <>
+                {preview && <p className="mb-4 rounded-lg bg-card p-3 text-accent">Preview only. Try the form with sample details. Sending is disabled.</p>}
                 <p className="mb-5 text-muted">
                   Choose a preferred drop-off time or mail your device. We’ll
                   contact you to confirm before you visit or ship.
                 </p>
                 <ContactForm
                   booking
+                  preview={preview}
                   repairRequest={{ ...request, device: model === "Xbox (other model)" ? "" : model || "" }}
                   selection={{
                     label: [
@@ -284,7 +292,7 @@ export default async function StartRepair({
                   }}
                 />
               </>
-            ))}
+            )}
             {!choice && (
               <p className="mt-6 text-sm text-muted">
                 Need something else?{" "}
