@@ -133,7 +133,6 @@ export async function POST(request: Request) {
           allowTipping: false,
           askForShippingAddress: false,
           phoneCollection: "REQUIRED",
-          acceptedPaymentMethods: { bankAccount: false },
           redirectUrl: origin + "/3d-printing/confirmation?ref=" + reference,
         },
       },
