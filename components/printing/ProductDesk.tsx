@@ -1,4 +1,5 @@
 "use client";
+import { SquareRestock } from "./SquareRestock";
 import { SquareCompare } from "./SquareCompare";
 import Link from "next/link";
 import Image from "next/image";
@@ -32,10 +33,12 @@ const main = btn + " bg-accent text-background";
 const panel = "rounded-2xl border border-white/15 bg-card p-4 sm:p-6";
 const grid = "grid grid-cols-1 gap-4 sm:grid-cols-2";
 const pct = (x: number | null) => (x === null ? "—" : x.toFixed(1) + "%");
+const onHand = (r: Row) =>
+  r.product.squareId ? (r.squareUnits ?? null) : r.units;
 const low = (r: Row) =>
   !r.product.archived &&
   r.product.mode !== "Made to order" &&
-  r.units <= r.product.low;
+  (onHand(r) ?? Infinity) <= r.product.low;
 const photo = (s: string, images: Record<string, string>) =>
   s.startsWith("/") ? s : images[s] || api + "?photo=" + s;
 const date = (iso: string) =>
@@ -145,8 +148,8 @@ export function ProductDesk({
   ).sort();
   const summary = active.reduce(
     (a, r) => ({
-      units: a.units + r.units,
-      value: a.value + economics(r.product).cost * r.units,
+      units: a.units + (onHand(r) ?? 0),
+      value: a.value + economics(r.product).cost * (onHand(r) ?? 0),
     }),
     { units: 0, value: 0 },
   );
@@ -201,7 +204,7 @@ export function ProductDesk({
               p.sku,
               p.name,
               p.category,
-              r.units,
+              onHand(r) ?? "Unavailable",
               p.low,
               p.price === null ? "" : p.price / 100,
               p.sale === null ? "" : p.sale / 100,
@@ -424,6 +427,15 @@ export function ProductDesk({
         Only linked designs share prices and pickup status. Record completed
         sales here after collecting payment.
       </p>
+      {active.some((r) => r.product.squareId) && (
+        <p className="text-sm text-accent">
+          Square counts refresh on page load. Unknown counts are excluded from
+          totals. Square sales stay in Square reports.{" "}
+          <button className="underline" onClick={() => location.reload()}>
+            Refresh
+          </button>
+        </p>
+      )}
       <Stats
         values={[
           ["Active products", active.length],
@@ -545,7 +557,10 @@ export function ProductDesk({
                   </div>
                   <div className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {[
-                      ["On hand", r.units],
+                      [
+                        p.squareId ? "Square" : "On hand",
+                        onHand(r) ?? "Unknown",
+                      ],
                       [p.sale ? "Sale price" : "Retail", money(e.price)],
                       ["Unit profit", money(e.profit)],
                       ["Margin", pct(e.margin)],
@@ -569,7 +584,7 @@ export function ProductDesk({
                     <button className={btn} onClick={() => open(r)}>
                       {p.archived ? "Edit / restore" : "Edit product"}
                     </button>
-                    {!p.archived && (
+                    {!p.archived && !p.squareId && (
                       <button
                         className={btn + " text-accent"}
                         onClick={() => open(r, true)}
@@ -578,6 +593,9 @@ export function ProductDesk({
                       </button>
                     )}
                   </div>
+                  {r.restock && p.squareId && (
+                    <SquareRestock id={r.id} version={r.version} />
+                  )}
                 </article>
               );
             })}
@@ -825,7 +843,15 @@ function Editor({
     [uploads, setUploads] = useState<Images>({});
   const e = economics(p);
   const patch = (fields: Partial<Product>) =>
-    setP((old) => ({ ...old, ...fields }));
+    setP((old) => ({
+      ...old,
+      ...fields,
+      ...(fields.sku !== undefined ||
+      fields.listing === "" ||
+      fields.mode === "Made to order"
+        ? { squareId: "", ...(old.squareId ? { listing: "" } : {}) }
+        : {}),
+    }));
   function dollars(
     k: "price" | "sale" | "packaging" | "license" | "flat",
     label: string,
@@ -1053,7 +1079,22 @@ function Editor({
           </label>
         )}
       </div>
+      {row.product.squareId && !p.squareId && (
+        <p className="text-accent" role="alert">
+          Saving will disconnect Square. Review the local count of {row.units}{" "}
+          units before relisting.
+        </p>
+      )}
+      {p.squareId && !p.listing && (
+        <p role="alert" className="text-accent">
+          Choose a storefront design below to finish linking Square.
+        </p>
+      )}
       <SquareCompare
+        linked={p.squareId}
+        link={(squareId) =>
+          patch(squareId ? { squareId } : { squareId: "", listing: "" })
+        }
         key={p.sku}
         sku={p.sku}
         units={row.units}
@@ -1163,11 +1204,13 @@ function Editor({
         {p.listing && !p.archived && (
           <p className="mt-3 text-accent">
             Listing · {money(e.price)} ·{" "}
-            {row.units > 0 && p.mode !== "Made to order"
-              ? "Ready for pickup"
-              : p.mode === "Stocked"
-                ? "Check availability"
-                : "Made to order"}
+            {p.squareId
+              ? "Square-managed stock"
+              : row.units > 0 && p.mode !== "Made to order"
+                ? "Ready for pickup"
+                : p.mode === "Stocked"
+                  ? "Check availability"
+                  : "Made to order"}
           </p>
         )}
       </section>

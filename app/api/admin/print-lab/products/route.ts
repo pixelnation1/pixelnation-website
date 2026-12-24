@@ -1,3 +1,4 @@
+import { readStock } from "@/lib/print-lab/square-stock";
 import sharp from "sharp";
 import { requirePrintAdmin } from "@/lib/print-lab/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -72,6 +73,20 @@ export async function POST(request: Request) {
     const common = { pid: b.id, who_id, expected: b.version };
     if (b.kind === "save") {
       const details = clean(b.product);
+      if (details.squareId) {
+        const current = await readStock([
+          { id: b.id, product: details, units: 0, version: b.version },
+        ]);
+        const match = current.get(details.squareId);
+        if (!match || match.cents !== (details.sale ?? details.price))
+          return reply(
+            {
+              error:
+                "Check the linked Square SKU, tracked count and effective price.",
+            },
+            409,
+          );
+      }
       const images: Record<string, string> = {};
       for (const id of details.photos) {
         if (!isUUID(id)) continue;
@@ -103,6 +118,8 @@ export async function POST(request: Request) {
         .eq("id", b.id)
         .single();
       if (error || !data || data.version !== b.version) return conflict();
+      if (data.product.squareId)
+        return reply({ error: "Track this product through Square." }, 409);
       const entry = movement(
         data as Row,
         b.reason as Parameters<typeof movement>[1],

@@ -121,7 +121,13 @@ export const products: Item[] = (
 export type Offers = Partial<
   Record<
     string,
-    { cents: number; ready: boolean; featured: boolean; stocked: boolean }
+    {
+      checkout?: boolean;
+      cents: number;
+      ready: boolean;
+      featured: boolean;
+      stocked: boolean;
+    }
   >
 >;
 export function offer(item: Item, preview: boolean, offers: Offers = {}) {

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { money } from "@/lib/print-lab/jobs";
 type Result = {
+  variation: string;
   sku: string;
   label: string;
   cents: number | null;
@@ -14,11 +15,15 @@ export function SquareCompare({
   units,
   price,
   apply,
+  linked,
+  link,
 }: {
   sku: string;
   units: number;
   price: number | null;
   apply: (price: number) => void;
+  linked?: string;
+  link: (id: string) => void;
 }) {
   const [result, setResult] = useState<Result | null>(null),
     [error, setError] = useState(""),
@@ -61,6 +66,22 @@ export function SquareCompare({
       >
         {busy ? "Checking…" : "Check Square SKU"}
       </button>
+      {linked && (
+        <div className="mt-3">
+          <p>
+            Square manages this stock. Unlinking also clears storefront pricing
+            and restores your separate local count of {units}. Reconcile it
+            before publishing availability.
+          </p>
+          <button
+            type="button"
+            className="min-h-11 text-accent underline"
+            onClick={() => link("")}
+          >
+            Unlink Square
+          </button>
+        </div>
+      )}
       {error && (
         <p role="alert" className="mt-3 text-accent">
           {error}
@@ -69,6 +90,20 @@ export function SquareCompare({
       {active && (
         <div role="status" className="mt-3 space-y-2">
           <b>{active.label}</b>
+          {!linked &&
+            active.variation &&
+            active.tracked &&
+            active.cents &&
+            active.units !== null &&
+            active.units >= 0 && (
+              <button
+                type="button"
+                className="my-2 block min-h-11 text-accent underline"
+                onClick={() => link(active.variation)}
+              >
+                Use Square stock for this design
+              </button>
+            )}
           <p>
             Square{" "}
             {active.cents === null ? "price unavailable" : money(active.cents)}{" "}

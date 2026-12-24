@@ -1,5 +1,6 @@
 "use client";
 
+import { PickupCheckout } from "./PickupCheckout";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
@@ -80,7 +81,7 @@ function useLines() {
     window.dispatchEvent(new Event(key));
     return true;
   }
-  return { lines, total, error, save };
+  return { lines, total, error, save, raw };
 }
 
 export function CartLink() {
@@ -147,7 +148,16 @@ export function PrintCart({
   preview: boolean;
   offers: Offers;
 }) {
-  const { lines, total, error, save } = useLines();
+  const { lines, total, error, save, raw } = useLines();
+  const standard =
+    lines.length > 0 &&
+    new Set(lines.map((l) => l.slug)).size === lines.length &&
+    lines.every(
+      (l) =>
+        offers[l.slug]?.checkout &&
+        l.color === palette[0] &&
+        l.material === materials[0],
+    );
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [retained, setRetained] = useState(false);
@@ -179,8 +189,10 @@ export function PrintCart({
       <h1 className="mt-2 text-4xl font-bold">Your print cart</h1>
       <p className="my-4 text-muted">
         Request one quote for Emporia pickup. We’ll confirm colors,
-        availability, pricing and timing by email before you approve the job. No
-        payment is taken here.
+        availability, pricing and timing by email before you approve the job.{" "}
+        {standard
+          ? "For standard in-stock prints, you can also pay below."
+          : "No payment is taken for quotes."}
       </p>
       {error && <p role="alert">{error}</p>}
       {!sent && lines.length > 0 && (
@@ -281,6 +293,17 @@ export function PrintCart({
             Add another design →
           </Link>
         </fieldset>
+      )}
+      {!busy && !sent && standard && (
+        <PickupCheckout
+          preview={preview}
+          snapshot={raw}
+          lines={lines.map((l) => ({
+            slug: l.slug,
+            qty: l.qty,
+            cents: offers[l.slug]!.cents,
+          }))}
+        />
       )}
       <section
         id="quote"

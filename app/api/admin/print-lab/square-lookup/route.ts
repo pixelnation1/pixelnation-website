@@ -95,6 +95,7 @@ export async function POST(request: Request) {
     }
     return reply({
       sku,
+      variation: match.id,
       label: match.label,
       cents: match.cents,
       tracked: match.tracked,

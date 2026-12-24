@@ -19,6 +19,7 @@ export const reasons = [
 export type Reason = (typeof reasons)[number];
 export type Product = {
   listing?: string;
+  squareId?: string;
   name: string;
   sku: string;
   category: string;
@@ -43,6 +44,8 @@ export type Product = {
   flat: number;
 };
 export type Row = {
+  restock?: boolean;
+  squareUnits?: number | null;
   id: string;
   version: number;
   units: number;
@@ -192,7 +195,17 @@ export function clean(v: unknown): Product {
     (listing && !products.some((item) => item.slug === listing))
   )
     throw Error("Choose a valid storefront design.");
+  const squareId = p.archived ? "" : (p.squareId ?? "");
+  if (
+    typeof squareId !== "string" ||
+    (squareId &&
+      (!/^[A-Za-z0-9_-]{1,128}$/.test(squareId) ||
+        !listing ||
+        p.mode === "Made to order"))
+  )
+    throw Error("Square requires a linked stocked design.");
   const result = {
+    squareId,
     listing,
     name,
     sku,
