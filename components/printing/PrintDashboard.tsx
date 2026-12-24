@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useRef, useState, type FormEvent } from "react";
 import { costFields, demoStock, type Stock, type CostInputs } from "@/lib/print-lab/costs";
@@ -77,6 +78,7 @@ export function PrintDashboard({initial,today,preview,initialStock}:{initialStoc
     </header>
     {preview&&<p className="mt-4 rounded-lg bg-accent-muted p-3 text-sm text-accent">Sample jobs only. Changes reset when you reload.</p>}
     <nav aria-label="Print Lab views" className="mt-5 flex flex-wrap gap-2 border-b border-white/15 pb-3">
+      <Link href="/admin/print-lab/products" className={button+" border border-accent/40 text-accent"}>Products &amp; profit</Link>
       <button className={button+(view==="jobs"?" bg-card text-accent":"")} aria-pressed={view==="jobs"} onClick={()=>setView("jobs")}>Jobs</button>
       <button className={button+(inventory?" bg-card text-accent":"")} aria-pressed={inventory} onClick={()=>setView("stock")}>Filament {stock&&"· "+stock.spools.filter(s=>s.grams<=s.low_grams).length+" low"}</button>
       {preview&&<button className={button+(view==="billing"?" bg-card text-accent":"")} aria-pressed={view==="billing"} onClick={()=>setView("billing")}>Billing & revenue</button>}
