@@ -1,3 +1,4 @@
+import { AddPrint } from "@/components/printing/PrintCart";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -81,6 +82,7 @@ export default async function Page({ params }: Props) {
           <h1 className="my-4 text-4xl font-bold tracking-tight">{title}</h1>
           {info && <p className="mb-3 font-bold text-accent">{info.price}</p>}
           <p className="leading-relaxed text-muted">{details}</p>
+          {product && <AddPrint slug={slug} />}
           <p className="my-4 text-muted">
             We’ll email you to confirm availability, cost and timing before
             printing. Pickup at{" "}
