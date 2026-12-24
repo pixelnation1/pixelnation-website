@@ -1,3 +1,4 @@
+import { shop, shopSlugs } from "@/lib/print-store";
 import { guides } from "@/lib/repair-guides";
 import { BENCH_BREAKDOWNS } from "@/lib/repair-bench";
 import { TECHLAB_PATH } from "@/lib/techlab";
@@ -49,6 +50,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/training", changeFrequency: "monthly", priority: 0.85 },
   { path: "/tcg", changeFrequency: "weekly", priority: 0.7 },
   { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },
+  ...shopSlugs.map(slug => ({ path: shop + slug, changeFrequency: "weekly" as const, priority: 0.7 })),
   ...Object.keys(PRINT_CATEGORIES).map(slug => ({ path: "/3d-printing/" + slug, changeFrequency: "monthly" as const, priority: 0.7 })),
   { path: "/training/about", changeFrequency: "monthly", priority: 0.65 },
   { path: "/training/why-us", changeFrequency: "monthly", priority: 0.65 },
