@@ -1,3 +1,4 @@
+import {shop,slugFor} from "@/lib/print-store";
 import { TabletopGallery } from "@/components/printing/TabletopGallery";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,7 +70,7 @@ export default async function PrintCategoryPage({ params }: Props) {
                     />
                   </a>
                   <figcaption className="mt-1 text-sm font-medium">
-                    {photo.caption}
+                    <Link className="block py-3 text-accent underline" href={shop+slugFor(photo.caption)}>{photo.caption} →</Link>
                   </figcaption>
                 </figure>
               ))}

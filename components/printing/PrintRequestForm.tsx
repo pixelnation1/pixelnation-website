@@ -10,13 +10,13 @@ import { SITE } from "@/lib/site";
 
 const field = "mt-1 block w-full rounded-lg border border-card-border bg-background px-3 py-2.5 text-base text-foreground";
 
-export function PrintRequestForm({ category, design, lab, preview }: { category: PrintCategory; design?: string; lab?: boolean; preview: boolean }) {
-  const [project, setProject] = useState<string>(category === "ornaments-and-decorations" ? "Ornament or personalized gift" : "Custom print");
+export function PrintRequestForm({ category, design, lab, preview, initialProject, service }: { category: PrintCategory; initialProject?: typeof projects[number]["label"]; service?: string; design?: string; lab?: boolean; preview: boolean }) {
+  const [project, setProject] = useState<string>(initialProject ?? (category === "ornaments-and-decorations" ? "Ornament or personalized gift" : "Custom print"));
   const [mesh, setMesh] = useState("");
   const [reading, setReading] = useState(false);
   const [delivery, setDelivery] = useState("");
   const [quantity, setQuantity] = useState("1");
-  const selected = design ? (design.endsWith("life counter") ? "Life counter" : "Deck box") : project;
+  const selected = design && initialProject ? initialProject : design ? (design.endsWith("life counter") ? "Life counter" : "Deck box") : project;
   const range = preview && pilotRange(selected, Number(quantity));
   const prompt = projects.find(p => p.label === selected)?.hint;
   const [reference,setReference]=useState("");
@@ -31,7 +31,7 @@ export function PrintRequestForm({ category, design, lab, preview }: { category:
     const contactWebsite = value("contactWebsite");
     let description: string;
     try {
-      description = printSummary(data, lab ? "3D Print Lab" : PRINT_CATEGORIES[category].title, design);
+      description = printSummary(data, service ?? (lab ? "3D Print Lab" : PRINT_CATEGORIES[category].title), design);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Please check the details.");
       setStatus("error");

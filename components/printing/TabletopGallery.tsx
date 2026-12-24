@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { shop, slugFor } from "@/lib/print-store";
 import Image from "next/image";
 import { useState } from "react";
 import { PRINT_CATEGORIES } from "@/lib/printing";
@@ -57,7 +59,7 @@ export function TabletopGallery({ preview }: { preview: boolean }) {
                       />
                     </a>
                     <figcaption className="px-3 pt-3 font-semibold">
-                      {photo.caption}
+                      <Link className="underline underline-offset-4" href={shop + slugFor(photo.caption)}>{photo.caption}</Link>
                     </figcaption>
                     {alternate && (
                       <button

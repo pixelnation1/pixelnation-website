@@ -210,6 +210,8 @@ function MobileAccordion({
 
 export function Header() {
   const pathname = usePathname();
+  const printing = pathname === "/3d-printing" || pathname.startsWith("/3d-printing/");
+  const start = printing ? (pathname === "/3d-printing/track" ? "/3d-printing#quote" : "#quote") : "/start-repair";
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const repairsMenuId = useId();
@@ -334,11 +336,11 @@ export function Header() {
           </a>
 
           <Link
-            href="/start-repair"
+            href={start}
             onClick={closeMobile}
             className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-xs font-semibold text-background transition-colors hover:bg-accent-hover sm:px-4 sm:text-sm"
           >
-            Request a Repair
+            {printing ? "Start a print" : "Request a Repair"}
           </Link>
 
           <button
@@ -428,10 +430,10 @@ export function Header() {
       ) : null}
     </header>
     {!mobileOpen && !/^\/(admin|account|auth|login|start-repair|checkout|cart)(\/|$)/.test(pathname) && !pathname.endsWith("/request") && (
-      <nav aria-label="Quick repair actions" className="repair-actions fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr_1fr] items-center gap-1 border-t border-white/15 bg-background px-2 pt-2 text-center text-sm font-semibold shadow-2xl md:hidden print:hidden">
+      <nav aria-label={printing ? "Quick print actions" : "Quick repair actions"} className="repair-actions fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr_1fr] items-center gap-1 border-t border-white/15 bg-background px-2 pt-2 text-center text-sm font-semibold shadow-2xl md:hidden print:hidden">
         <a className="flex min-h-12 items-center justify-center text-foreground" href={SITE.phoneHref} aria-label="Call PixelNation">Call</a>
-        <a className="flex min-h-12 items-center justify-center rounded-xl bg-accent text-background" href="/start-repair">Start repair</a>
-        <a className="flex min-h-12 items-center justify-center text-foreground" href="/#track-repair">Track repair</a>
+        <a className="flex min-h-12 items-center justify-center rounded-xl bg-accent text-background" href={start}>{printing ? "Start a print" : "Start repair"}</a>
+        <a className="flex min-h-12 items-center justify-center text-foreground" href={printing ? "/3d-printing/track" : "/#track-repair"}>{printing ? "Track print" : "Track repair"}</a>
       </nav>
     )}
     </>
