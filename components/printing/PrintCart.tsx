@@ -273,7 +273,7 @@ export function PrintCart({ preview }: { preview: boolean }) {
         id="quote"
         className="mt-5 scroll-mt-24 rounded-2xl border border-white/15 bg-card p-5"
       >
-        {sent || lines.length > 0 ? (
+        {sent || busy || lines.length > 0 ? (
           <>
             <h2 className="mb-4 text-2xl font-bold">
               {sent ? "Quote requested" : "Request your quote"}
