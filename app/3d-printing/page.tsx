@@ -1,3 +1,4 @@
+import { CartLink } from "@/components/printing/PrintCart";
 import Image from "next/image";
 import Link from "next/link";
 import { PrintRequestForm } from "@/components/printing/PrintRequestForm";
@@ -70,6 +71,7 @@ export default function PrintingPage() {
           >
             Track your print ↗
           </Link>
+          <CartLink />
         </nav>
         <section className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-card">
           <div className="relative z-10 px-6 pt-8 sm:p-12 md:w-[56%] lg:py-16">
