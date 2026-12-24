@@ -118,12 +118,18 @@ export const products: Item[] = (
   }),
 );
 // Only publish shop-confirmed prices and finished goods. Never infer stock from a photo.
-const offers: Partial<Record<string, { cents: number; ready: number }>> = {};
-export function offer(item: Item, preview: boolean) {
+export type Offers = Partial<
+  Record<
+    string,
+    { cents: number; ready: boolean; featured: boolean; stocked: boolean }
+  >
+>;
+export function offer(item: Item, preview: boolean, offers: Offers = {}) {
   const data = offers[item.slug];
   const sample = preview && pilotRange(item.project, 1);
   return {
-    ready: !!data && data.ready > 0,
+    ready: data?.ready === true,
+    stocked: data?.stocked === true,
     price: data
       ? "$" + (data.cents / 100).toFixed(2)
       : sample

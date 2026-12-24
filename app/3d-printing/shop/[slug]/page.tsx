@@ -1,3 +1,5 @@
+import { getOffers } from "@/lib/print-lab/public-offers";
+export const dynamic = "force-dynamic";
 import { AddPrint } from "@/components/printing/PrintCart";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,7 +39,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const { title, details, product, service } = lookup(slug);
   const preview = process.env.VERCEL_ENV !== "production";
-  const info = product && offer(product, preview);
+  const info = product && offer(product, preview, await getOffers());
   return (
     <article className="mx-auto max-w-6xl px-4 py-8">
       <nav className="mb-7 flex flex-wrap gap-3 text-sm text-accent-secondary">
@@ -77,7 +79,11 @@ export default async function Page({ params }: Props) {
           )}
           <p className="mt-5 text-xs font-bold uppercase tracking-widest text-accent-secondary">
             Emporia, Kansas ·{" "}
-            {info?.ready ? "Ready for pickup" : "Custom printing"}
+            {info?.ready
+              ? "Ready for pickup"
+              : info?.stocked
+                ? "Check availability"
+                : "Custom printing"}
           </p>
           <h1 className="my-4 text-4xl font-bold tracking-tight">{title}</h1>
           {info && <p className="mb-3 font-bold text-accent">{info.price}</p>}

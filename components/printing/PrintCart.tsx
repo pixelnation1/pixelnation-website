@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import { products, shop } from "@/lib/print-store";
+import { products, shop, type Offers } from "@/lib/print-store";
 import { colors, pilotRange } from "@/lib/print-projects";
 import { PrintRequestForm } from "./PrintRequestForm";
 
@@ -140,7 +140,13 @@ export function AddPrint({ slug }: { slug: string }) {
   );
 }
 
-export function PrintCart({ preview }: { preview: boolean }) {
+export function PrintCart({
+  preview,
+  offers,
+}: {
+  preview: boolean;
+  offers: Offers;
+}) {
   const { lines, total, error, save } = useLines();
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -184,6 +190,7 @@ export function PrintCart({ preview }: { preview: boolean }) {
           </legend>
           {lines.map((l, i) => {
             const product = bySlug.get(l.slug)!;
+            const listing = offers[l.slug];
             const sample = preview && pilotRange(product.project, l.qty);
             return (
               <div
@@ -206,7 +213,13 @@ export function PrintCart({ preview }: { preview: boolean }) {
                       {product.title}
                     </Link>
                     <p className="text-sm text-muted">
-                      {sample ? "Sample $" + sample : "Quoted by the shop"}
+                      {listing
+                        ? "Base estimate $" +
+                          ((listing.cents * l.qty) / 100).toFixed(2) +
+                          " before tax"
+                        : sample
+                          ? "Sample $" + sample
+                          : "Quoted by the shop"}
                     </p>
                   </div>
                   <button

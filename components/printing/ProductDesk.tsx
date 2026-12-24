@@ -1,4 +1,5 @@
 "use client";
+import { SquareCompare } from "./SquareCompare";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
@@ -321,6 +322,18 @@ export function ProductDesk({
     try {
       const product = clean(value);
       if (
+        product.listing &&
+        data.rows.some(
+          (r) =>
+            r.id !== edit.id &&
+            !r.product.archived &&
+            r.product.listing === product.listing,
+        )
+      )
+        throw Error(
+          "Unlink the other product from that storefront design first.",
+        );
+      if (
         data.rows.some((r) => r.id !== edit.id && r.product.sku === product.sku)
       )
         throw Error("That SKU is already in use.");
@@ -408,8 +421,8 @@ export function ProductDesk({
             Preview · Sample inventory resets on reload.{" "}
           </strong>
         )}
-        Private catalog. Changes stay off the storefront. Record completed sales
-        here after collecting payment.
+        Only linked designs share prices and pickup status. Record completed
+        sales here after collecting payment.
       </p>
       <Stats
         values={[
@@ -1040,6 +1053,13 @@ function Editor({
           </label>
         )}
       </div>
+      <SquareCompare
+        key={p.sku}
+        sku={p.sku}
+        units={row.units}
+        price={p.price}
+        apply={(price) => patch({ price })}
+      />
       <h3 className="text-xl font-bold">Pricing & unit costs</h3>
       <div className={grid}>
         {dollars("price", "Retail price ($)")}
@@ -1117,6 +1137,40 @@ function Editor({
           </p>
         )}
       </div>
+      <section className={panel}>
+        <label className="font-bold">
+          Storefront synchronization
+          <select
+            className={field}
+            value={p.archived ? "" : (p.listing ?? "")}
+            disabled={p.archived}
+            onChange={(ev) => patch({ listing: ev.target.value })}
+          >
+            <option value="">Private only</option>
+            {products.map((item) => (
+              <option key={item.slug} value={item.slug}>
+                {item.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p className="mt-2 text-sm text-muted">
+          On the live site, saving a link shares the current sale or retail
+          price, featured selection and Lab pickup status for the selected
+          design. Private photos, notes and costs stay private. Unlinking
+          returns the design to quote only.
+        </p>
+        {p.listing && !p.archived && (
+          <p className="mt-3 text-accent">
+            Listing · {money(e.price)} ·{" "}
+            {row.units > 0 && p.mode !== "Made to order"
+              ? "Ready for pickup"
+              : p.mode === "Stocked"
+                ? "Check availability"
+                : "Made to order"}
+          </p>
+        )}
+      </section>
       <button className={main + " w-full"} disabled={pending}>
         Save product
       </button>

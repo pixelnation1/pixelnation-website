@@ -18,6 +18,7 @@ export const reasons = [
 ] as const;
 export type Reason = (typeof reasons)[number];
 export type Product = {
+  listing?: string;
   name: string;
   sku: string;
   category: string;
@@ -185,7 +186,14 @@ export function clean(v: unknown): Product {
     )
   )
     throw Error("Check the photos.");
+  const listing = p.archived ? "" : (p.listing ?? "");
+  if (
+    typeof listing !== "string" ||
+    (listing && !products.some((item) => item.slug === listing))
+  )
+    throw Error("Choose a valid storefront design.");
   const result = {
+    listing,
     name,
     sku,
     category,
@@ -209,6 +217,10 @@ export function clean(v: unknown): Product {
     flat: p.flat,
     photos: p.photos,
   };
+  if (listing && (!permitted(result) || !result.price))
+    throw Error(
+      "Confirm commercial rights and retail price before sharing a listing.",
+    );
   if (result.featured && !permitted(result))
     throw Error("Confirm commercial rights before marking a product featured.");
   return result;
