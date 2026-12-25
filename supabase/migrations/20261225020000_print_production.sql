@@ -23,6 +23,19 @@ revoke all on public.print_runs, public.print_fulfillment from public,anon,authe
 grant select,insert on public.print_runs to service_role;
 grant select,insert,update on public.print_fulfillment to service_role;
 
+-- The original dashboard must respect refund holds too.
+create function public.print_refund_guard() returns trigger
+language plpgsql security invoker set search_path='' as $$
+begin
+ if new.stage in ('Printing','Ready','Picked up') and exists(
+    select 1 from public.print_fulfillment where job_id=new.id and state='review'
+ ) then raise exception 'Check refund before fulfillment'; end if;
+ return new;
+end $$;
+revoke all on function public.print_refund_guard() from public,anon,authenticated;
+create trigger print_hold before update of stage on public.print_lab_jobs
+for each row execute function public.print_refund_guard();
+
 create function public.print_produce(a uuid, b jsonb) returns uuid
 language plpgsql security invoker set search_path='' as $$
 declare
@@ -39,7 +52,8 @@ begin
    return j.id;
  end if;
  select * into strict j from public.print_lab_jobs where id=(b->>'id')::uuid and version=(b->>'version')::integer for update;
- if exists(select 1 from public.print_fulfillment where job_id=j.id and state='review' for update) then raise exception 'Review refund'; end if;
+ perform 1 from public.print_fulfillment where job_id=j.id for update;
+ if exists(select 1 from public.print_fulfillment where job_id=j.id and state='review') then raise exception 'Review refund'; end if;
  if act='start' and j.stage='Queued' then
    update public.print_lab_jobs set stage='Printing',actor=a,printer=b->>'printer',version=version+1 where id=j.id;
  elsif act in ('finish','fail') and j.stage='Printing' then

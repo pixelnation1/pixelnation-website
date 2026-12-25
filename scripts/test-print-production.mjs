@@ -78,6 +78,7 @@ await db.exec(
 await assert.rejects(
   run({ id: second, action: "start", version: 1, printer: "Printer 2" }),
 );
+await assert.rejects(db.query("update print_lab_jobs set stage='Ready',version=version+1 where id=$1",[second]), /Check refund/);
 console.log(
   "Passed payment gate, duplicate dispatch, insufficient stock rollback, retry, waste, cost, refund hold and completion.",
 );
