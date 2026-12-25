@@ -18,7 +18,7 @@ export async function getPrintJobs() {
   const rows: Job[]=[];
   const db=createSupabaseAdminClient();
   for (let offset=0; ; offset+=250) {
-    const {data,error}=await db.from("print_lab_jobs").select("id,version,source,created_at,customer,email,title,details,quantity,stage,printer,due,quote_cents,notes,costs")
+    const {data,error}=await db.from("print_lab_jobs").select("id,version,source,created_at,customer,email,title,details,quantity,stage,printer,due,quote_cents,notes,costs,offer_deposit,deposit_state,deposit_cents")
       .order("created_at",{ascending:false}).order("id").range(offset,offset+249);
     if (error || !data) throw new Error("Queue unavailable.");
     rows.push(...data as Job[]);
@@ -35,3 +35,4 @@ export async function getStock():Promise<import("./costs").Stock> {
   if(spools.error||moves.error) throw new Error("Inventory unavailable.");
   return {spools:spools.data,moves:moves.data};
 }
+

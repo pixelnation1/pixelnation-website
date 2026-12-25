@@ -1,4 +1,5 @@
 import "server-only";
+import { readStock, connection } from "./square-stock";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Data, Move, Row } from "./products";
 export async function getCatalog(): Promise<Data> {
@@ -25,5 +26,12 @@ export async function getCatalog(): Promise<Data> {
       "created_at",
     ),
   ]);
+  const stock = await readStock(rows).catch(() => null);
+  const enabled = !!connection()?.restock;
+  for (const row of rows)
+    if (row.product.squareId) {
+      row.squareUnits = stock?.get(row.product.squareId)?.units ?? null;
+      row.restock = enabled && row.squareUnits !== null;
+    }
   return { rows, moves };
 }

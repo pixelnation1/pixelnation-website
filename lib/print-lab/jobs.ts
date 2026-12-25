@@ -3,6 +3,7 @@ export const stages = ["Inquiry","Quoted","Approved","Queued","Printing","Ready"
 export const printers = ["Kobra X","Printer 2"] as const;
 export type Stage = typeof stages[number];
 export type Job = {
+  offer_deposit?:boolean; deposit_state?:string|null; deposit_cents?:number|null;
   costs?: CostInputs|null; id: string; version: number; source: "website" | "manual"; created_at: string;
   customer: string; email: string; title: string; details: string; quantity: number;
   stage: Stage; printer: string; due: string | null; quote_cents: number | null; notes: string;
@@ -37,3 +38,4 @@ export function inquiryFields(description: string) {
   const prefix = description.match(/^[^\n]+\n(?:Design: ([^\n]+)\n)?Project: ([^\n]+)\nQuantity: ([1-9]\d{0,3})(?:\n|$)/);
   return {title:(prefix?.[1] || prefix?.[2] || "Custom print").slice(0,160),quantity:Number(prefix?.[3] || 1)};
 }
+

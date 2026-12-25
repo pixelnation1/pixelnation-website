@@ -1,5 +1,6 @@
 import { clientIp, crossSite, permitContact, readBoundedJson } from "@/lib/contact-guard";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { depositFor } from "@/lib/print-lab/quote";
 import { stages } from "@/lib/print-lab/jobs";
 
 const reply=(status:number,stage?:string)=>Response.json(stage?{stage}:{},{status,headers:{"Cache-Control":"private, no-store"}});
@@ -15,8 +16,11 @@ export async function POST(request:Request) {
   if(!id||!email||email.length>254) return reply(404);
   if(preview) return id==="22222222-2222-4222-8222-222222222222" && email==="demo@example.com" ? reply(200,"Printing"):reply(404);
   try {
-    const {data,error}=await createSupabaseAdminClient().from("print_lab_jobs").select("stage,email").eq("id",id).maybeSingle();
+    const {data,error}=await createSupabaseAdminClient().from("print_lab_jobs").select("stage,email,offer_deposit,quote_cents,version,deposit_state,deposit_cents,quantity").eq("id",id).maybeSingle();
     if(error) return reply(503);
-    return data?.email?.trim().toLowerCase()===email && stages.includes(data.stage) ? reply(200,data.stage):reply(404);
+    if(data?.email?.trim().toLowerCase()!==email || !stages.includes(data.stage))return reply(404);
+    const offer=data.stage==="Quoted"&&data.offer_deposit&&data.quote_cents>=1200&&process.env.PRINT_LAB_DEPOSITS==="production";
+    return Response.json({stage:data.stage,review:data.deposit_state==="review",paid:data.deposit_state==="paid"?data.deposit_cents:null,
+      ...(offer?{quote:{total:data.quote_cents,deposit:depositFor(data.quote_cents),version:data.version,quantity:data.quantity}}:{})},{headers:{"Cache-Control":"private, no-store"}});
   } catch {return reply(503);}
 }

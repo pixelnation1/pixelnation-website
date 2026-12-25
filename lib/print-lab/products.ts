@@ -18,6 +18,8 @@ export const reasons = [
 ] as const;
 export type Reason = (typeof reasons)[number];
 export type Product = {
+  listing?: string;
+  squareId?: string;
   name: string;
   sku: string;
   category: string;
@@ -42,6 +44,8 @@ export type Product = {
   flat: number;
 };
 export type Row = {
+  restock?: boolean;
+  squareUnits?: number | null;
   id: string;
   version: number;
   units: number;
@@ -185,7 +189,24 @@ export function clean(v: unknown): Product {
     )
   )
     throw Error("Check the photos.");
+  const listing = p.archived ? "" : (p.listing ?? "");
+  if (
+    typeof listing !== "string" ||
+    (listing && !products.some((item) => item.slug === listing))
+  )
+    throw Error("Choose a valid storefront design.");
+  const squareId = p.archived ? "" : (p.squareId ?? "");
+  if (
+    typeof squareId !== "string" ||
+    (squareId &&
+      (!/^[A-Za-z0-9_-]{1,128}$/.test(squareId) ||
+        !listing ||
+        p.mode === "Made to order"))
+  )
+    throw Error("Square requires a linked stocked design.");
   const result = {
+    squareId,
+    listing,
     name,
     sku,
     category,
@@ -209,6 +230,10 @@ export function clean(v: unknown): Product {
     flat: p.flat,
     photos: p.photos,
   };
+  if (listing && (!permitted(result) || !result.price))
+    throw Error(
+      "Confirm commercial rights and retail price before sharing a listing.",
+    );
   if (result.featured && !permitted(result))
     throw Error("Confirm commercial rights before marking a product featured.");
   return result;

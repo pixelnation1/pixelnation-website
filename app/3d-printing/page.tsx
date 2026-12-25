@@ -1,3 +1,5 @@
+import { getOffers } from "@/lib/print-lab/public-offers";
+export const dynamic = "force-dynamic";
 import { CartLink } from "@/components/printing/PrintCart";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,7 +47,7 @@ const examples = [
     "CC BY-SA 4.0",
   ],
 ];
-export default function PrintingPage() {
+export default async function PrintingPage() {
   return (
     <article className="mx-auto max-w-6xl space-y-12 px-4 pb-14 sm:space-y-16">
       <div>
@@ -119,7 +121,10 @@ export default function PrintingPage() {
           </Link>
         </section>
       </div>
-      <ShopGrid preview={process.env.VERCEL_ENV !== "production"} />
+      <ShopGrid
+        offers={await getOffers()}
+        preview={process.env.VERCEL_ENV !== "production"}
+      />
       <section id="services" className="scroll-mt-24">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           What can we make for you?

@@ -1,9 +1,10 @@
 "use client";
 
+import { PickupCheckout } from "./PickupCheckout";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import { products, shop } from "@/lib/print-store";
+import { products, shop, type Offers } from "@/lib/print-store";
 import { colors, pilotRange } from "@/lib/print-projects";
 import { PrintRequestForm } from "./PrintRequestForm";
 
@@ -80,7 +81,7 @@ function useLines() {
     window.dispatchEvent(new Event(key));
     return true;
   }
-  return { lines, total, error, save };
+  return { lines, total, error, save, raw };
 }
 
 export function CartLink() {
@@ -140,8 +141,23 @@ export function AddPrint({ slug }: { slug: string }) {
   );
 }
 
-export function PrintCart({ preview }: { preview: boolean }) {
-  const { lines, total, error, save } = useLines();
+export function PrintCart({
+  preview,
+  offers,
+}: {
+  preview: boolean;
+  offers: Offers;
+}) {
+  const { lines, total, error, save, raw } = useLines();
+  const standard =
+    lines.length > 0 &&
+    new Set(lines.map((l) => l.slug)).size === lines.length &&
+    lines.every(
+      (l) =>
+        offers[l.slug]?.checkout &&
+        l.color === palette[0] &&
+        l.material === materials[0],
+    );
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [retained, setRetained] = useState(false);
@@ -173,8 +189,10 @@ export function PrintCart({ preview }: { preview: boolean }) {
       <h1 className="mt-2 text-4xl font-bold">Your print cart</h1>
       <p className="my-4 text-muted">
         Request one quote for Emporia pickup. We’ll confirm colors,
-        availability, pricing and timing by email before you approve the job. No
-        payment is taken here.
+        availability, pricing and timing by email before you approve the job.{" "}
+        {standard
+          ? "For standard in-stock prints, you can also pay below."
+          : "No payment is taken for quotes."}
       </p>
       {error && <p role="alert">{error}</p>}
       {!sent && lines.length > 0 && (
@@ -184,6 +202,7 @@ export function PrintCart({ preview }: { preview: boolean }) {
           </legend>
           {lines.map((l, i) => {
             const product = bySlug.get(l.slug)!;
+            const listing = offers[l.slug];
             const sample = preview && pilotRange(product.project, l.qty);
             return (
               <div
@@ -206,7 +225,13 @@ export function PrintCart({ preview }: { preview: boolean }) {
                       {product.title}
                     </Link>
                     <p className="text-sm text-muted">
-                      {sample ? "Sample $" + sample : "Quoted by the shop"}
+                      {listing
+                        ? "Base estimate $" +
+                          ((listing.cents * l.qty) / 100).toFixed(2) +
+                          " before tax"
+                        : sample
+                          ? "Sample $" + sample
+                          : "Quoted by the shop"}
                     </p>
                   </div>
                   <button
@@ -268,6 +293,17 @@ export function PrintCart({ preview }: { preview: boolean }) {
             Add another design →
           </Link>
         </fieldset>
+      )}
+      {!busy && !sent && standard && (
+        <PickupCheckout
+          preview={preview}
+          snapshot={raw}
+          lines={lines.map((l) => ({
+            slug: l.slug,
+            qty: l.qty,
+            cents: offers[l.slug]!.cents,
+          }))}
+        />
       )}
       <section
         id="quote"

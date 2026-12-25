@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { products, shop, offer } from "@/lib/print-store";
+import { products, shop, offer, type Offers } from "@/lib/print-store";
 import { SITE } from "@/lib/site";
 
 const picks = [
@@ -11,7 +11,13 @@ const picks = [
   "Vault-Tec life counter",
   "Winter train scene",
 ];
-export function ShopGrid({ preview }: { preview: boolean }) {
+export function ShopGrid({
+  preview,
+  offers,
+}: {
+  preview: boolean;
+  offers: Offers;
+}) {
   const [filter, setFilter] = useState("Featured");
   const groups = [
     "Featured",
@@ -22,14 +28,17 @@ export function ShopGrid({ preview }: { preview: boolean }) {
     "Gifts",
     "Ready for pickup",
   ];
+  const featured = products.filter((p) => offers[p.slug]?.featured);
   const shown =
     filter === "Featured"
-      ? picks.map((name) => products.find((p) => p.title === name)!)
+      ? featured.length
+        ? featured
+        : picks.map((name) => products.find((p) => p.title === name)!)
       : products.filter(
           (p) =>
             filter === "All designs" ||
             filter === p.group ||
-            (filter === "Ready for pickup" && offer(p, preview).ready),
+            (filter === "Ready for pickup" && offer(p, preview, offers).ready),
         );
   return (
     <section id="gallery" className="scroll-mt-24">
@@ -58,7 +67,7 @@ export function ShopGrid({ preview }: { preview: boolean }) {
       </p>
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {shown.map((p) => {
-          const { price, ready } = offer(p, preview);
+          const { price, ready, stocked } = offer(p, preview, offers);
           return (
             <Link
               href={shop + p.slug}
@@ -76,7 +85,11 @@ export function ShopGrid({ preview }: { preview: boolean }) {
               </div>
               <div className="flex grow flex-col gap-1 p-3 sm:p-4">
                 <span className="text-xs font-medium text-muted">
-                  {ready ? "Ready for pickup" : "Made to order"}
+                  {ready
+                    ? "Ready for pickup"
+                    : stocked
+                      ? "Check availability"
+                      : "Made to order"}
                 </span>
                 <h3 className="mb-1 font-bold sm:text-lg">{p.title}</h3>
                 <span className="mt-auto text-sm font-semibold text-accent">
