@@ -137,6 +137,7 @@ export function Production(p: Props) {
         ← Print Lab
       </Link>
       <h1 className="text-4xl font-bold">Production</h1>
+      <Link className="text-accent" href="/admin/print-lab/growth">Growth and capacity →</Link>
       {preview && (
         <p className="text-amber-300">Demo orders · Changes reset on reload</p>
       )}
