@@ -1,3 +1,4 @@
+import { paidOrder } from "@/lib/print-lab/commerce";
 import { WebhooksHelper } from "square";
 import { createSquareClient } from "@/lib/square/client";
 import { CatalogCategoryResolver } from "@/lib/square/catalog";
@@ -142,6 +143,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, duplicate: true });
   }
 
+  const productionQueue = process.env.VERCEL_ENV==="production" && process.env.PRINT_LAB_PRODUCTION_QUEUE==="enabled";
   const awardsEnabled = isSquareSupportPointsEnabled();
   const configuredLocationId = getSquareLocationId();
 
@@ -228,6 +230,12 @@ export async function POST(request: Request) {
         return Response.json({ ok: true, ignored: true });
       }
 
+      if (productionQueue && configuredLocationId && order.referenceId && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(order.referenceId)
+        && paidOrder(order,payment,order.referenceId,configuredLocationId)) {
+        const {error}=await admin.from("print_fulfillment").update({state:"paid",paid_at:new Date().toISOString()})
+          .eq("order_id",orderId).eq("reference",order.referenceId).eq("state","pending");
+        if(error)throw Error("Print queue unavailable");
+      }
       const catalogResolver = new CatalogCategoryResolver(square);
       const result = await processCompletedSquareOrder({
         admin,
@@ -329,6 +337,10 @@ export async function POST(request: Request) {
       }
 
       const originalOrderId = payment.orderId ?? null;
+      if(productionQueue && originalOrderId){
+        const {error}=await admin.from("print_fulfillment").update({state:"review"}).eq("order_id",originalOrderId);
+        if(error)throw Error("Print refund review unavailable");
+      }
       const refundOrderId = refund.orderId ?? null;
 
       const originalOrder = originalOrderId
@@ -380,3 +392,4 @@ export async function POST(request: Request) {
     return new Response("Internal Server Error", { status: 500 });
   }
 }
+

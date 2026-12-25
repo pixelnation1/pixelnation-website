@@ -1,3 +1,4 @@
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
   clientIp,
   crossSite,
@@ -138,6 +139,13 @@ export async function POST(request: Request) {
       requestOptions,
     );
     if (!link?.orderId || !link.url || !safeLink(link.url, live)) throw Error();
+    if (live && process.env.PRINT_LAB_PRODUCTION_QUEUE==="enabled") {
+      const {error}=await createSupabaseAdminClient().from("print_fulfillment").upsert({
+        order_id:link.orderId, reference, items:lines.map(line=>line.qty+" × "+line.slug).join(", "),
+        units:lines.reduce((sum,line)=>sum+line.qty,0)
+      },{onConflict:"order_id",ignoreDuplicates:true})
+      if(error)throw Error()
+    }
     return reply({ url: link.url, order: link.orderId });
   } catch {
     return reply(
@@ -146,3 +154,4 @@ export async function POST(request: Request) {
     );
   }
 }
+
