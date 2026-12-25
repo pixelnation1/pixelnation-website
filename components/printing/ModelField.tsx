@@ -1,10 +1,13 @@
 "use client";
 
+import {priceMesh} from "@/lib/print-lab/quote";
+import {money} from "@/lib/print-lab/jobs";
 import { lazy, Suspense, useRef, useState } from "react";
 import type { loadPrint } from "@/lib/print-reader";
 const ModelPreview = lazy(() => import("./ModelPreview"));
 
-export function ModelField({ onChange, preview }: {
+export function ModelField({ onChange, preview, material, qty, colors }: {
+  material:string;qty:number;colors:number;
   onChange: (data: string, busy: boolean) => void;
   preview: boolean;
 }) {
@@ -18,8 +21,7 @@ export function ModelField({ onChange, preview }: {
     setModel(null); setMessage(""); onChange("",false);
   }
   const size = model?.dimensions.map(n => Number(n.toFixed(2))).join(" × ");
-  const low = (model?.cm3 || 0) * 1.24 * 0.2;
-  const high = low * 2;
+  const quote=model&&priceMesh(model.cm3,model.dimensions,material,qty,colors);
   return <div className="space-y-3 rounded-xl border border-white/20 p-4">
     <label htmlFor="lab-model" className="block font-semibold">Add a 3D model (optional)</label>
     <p className="text-sm text-muted">STL in millimeters or single-mesh 3MF · Up to 8 MB and 45,000 triangles. For assemblies or larger files, use the link below.</p>
@@ -44,11 +46,14 @@ export function ModelField({ onChange, preview }: {
       <Suspense fallback={<p>Loading 3D view…</p>}><ModelPreview vertices={model.vertices} /></Suspense>
       <p className="font-semibold">{size} mm · {(model.vertices.length/9).toLocaleString("en-US")} triangles</p>
       <input name="meshSize" type="hidden" value={size} />
-      {model.cm3 > 0 && high >= 1 ? <div className="rounded-lg bg-background p-3 text-sm">
-        <p className="font-semibold text-accent-secondary">Rough PLA estimate per piece</p>
-        <p className="mt-1">{Math.max(1,Math.round(low))}–{Math.ceil(high)} g · {Math.max(1,Math.round(low/18*60))}–{Math.ceil(high/8*60)} minutes</p>
-        <p className="mt-2 text-xs text-muted">Assumes 20–40% of solid volume at 1.24 g/cm³ and 8–18 g/hour. Supports, color changes and finishing are extra. We’ll check the slicer before quoting.</p>
-      </div> : <p className="text-sm text-muted">We’ll check material and time in the slicer.</p>}
+      <section aria-live="polite" className="rounded-xl bg-background p-4 space-y-2">
+        <p>{model.cm3>0?model.cm3.toFixed(2)+" cm³ solid volume per piece":"Unable to verify a closed model. Request a manual quote."}</p>
+        {quote?<><h3 className="text-lg font-bold text-accent">{preview?"Sample estimate":"Estimated total"} · {money(quote.total)} before tax</h3>
+        <p>{qty} × {material} · {quote.grams} g · {Math.floor(quote.minutes/60)} hr {quote.minutes%60} min of printing</p>
+        <p className="text-sm">Estimated 50% deposit {money(quote.deposit)}. No charge now.</p>
+        <input type="hidden" name="modelEstimate" value={quote.total}/>
+        <p className="text-xs text-muted">Based on uploaded scale, 35% of solid volume plus purge and color allowances. We check supports, fit, requested sizing and finishing before confirming a price.</p></>:model.cm3>0&&<p>{["PLA","PLA+","PETG"].includes(material)?"This job needs individual review.":"Select PLA, PLA+ or PETG to check estimated pricing."}</p>}
+      </section>
       <p className="text-sm text-muted">{preview ? "Preview only. Your file stays on this device." : "Submitting sends a geometry-only STL to the shop by email. Colors and slicer settings are omitted."}</p>
       <label className="flex gap-2 text-sm"><input type="checkbox" required name="modelRights" />I have permission to share and print this model.</label>
     </>}
