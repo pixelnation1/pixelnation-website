@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { demoKey } from "@/lib/print-lab/quote";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { printers, reference, money, type Job } from "@/lib/print-lab/jobs";
 import type { Spool } from "@/lib/print-lab/costs";
@@ -33,6 +34,40 @@ export function Production(p: Props) {
   const { jobs, runs, orders, spools, starts, preview, now } = state;
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
+  useEffect(() => {
+    if (!preview) return;
+    try {
+      const sample = JSON.parse(sessionStorage.getItem(demoKey) || "null");
+      if (
+        sample?.stage !== "Queued" ||
+        !Number.isInteger(sample.quantity) ||
+        sample.quantity < 1 ||
+        sample.quantity > 50
+      )
+        return;
+      const id = "22222222-2222-4222-8222-222222222222";
+      setState((old) =>
+        old.jobs.some((j) => j.id === id)
+          ? old
+          : {
+              ...old,
+              jobs: [
+                {
+                  id,
+                  version: 1,
+                  title: "Custom model · Demo deposit",
+                  printer: "",
+                  stage: "Queued",
+                  quantity: sample.quantity,
+                },
+                ...old.jobs,
+              ],
+            },
+      );
+    } catch {
+      /* The rest of the preview works without storage. */
+    }
+  }, [preview]);
   const held = new Set(
     orders.filter((t) => t.state === "review").map((t) => t.job_id),
   );
@@ -137,7 +172,9 @@ export function Production(p: Props) {
         ← Print Lab
       </Link>
       <h1 className="text-4xl font-bold">Production</h1>
-      <Link className="text-accent" href="/admin/print-lab/growth">Growth and capacity →</Link>
+      <Link className="text-accent" href="/admin/print-lab/growth">
+        Growth and capacity →
+      </Link>
       {preview && (
         <p className="text-amber-300">Demo orders · Changes reset on reload</p>
       )}

@@ -13,7 +13,7 @@ const dir = "supabase/migrations/";
 for (const name of readdirSync(dir)
   .sort()
   .filter((n) =>
-    /_(pixelnation_print_lab|print_lab_stock|print_lab_pickup|print_production)\.sql$/.test(
+    /_(pixelnation_print_lab|print_lab_stock|print_lab_pickup|print_production|print_deposits)\.sql$/.test(
       n,
     ),
   )) {
@@ -78,8 +78,70 @@ await db.exec(
 await assert.rejects(
   run({ id: second, action: "start", version: 1, printer: "Printer 2" }),
 );
-await assert.rejects(db.query("update print_lab_jobs set stage='Ready',version=version+1 where id=$1",[second]), /Check refund/);
+await assert.rejects(
+  db.query(
+    "update print_lab_jobs set stage='Ready',version=version+1 where id=$1",
+    [second],
+  ),
+  /Check refund/,
+);
 console.log(
   "Passed payment gate, duplicate dispatch, insufficient stock rollback, retry, waste, cost, refund hold and completion.",
+);
+for (const mode of ["paid", "cancel", "mismatch", "refund-first"]) {
+  const id = crypto.randomUUID();
+  await db.query(
+    "insert into print_lab_jobs(id,customer,email,source,title) values($1,'Demo','demo@example.test','website','Box')",
+    [id],
+  );
+  await db.query(
+    "update print_lab_jobs set actor=$1,stage='Quoted',version=2,quote_cents=2499,offer_deposit=true where id=$2",
+    [a, id],
+  );
+  const approve = async (price = 2499, email = "demo@example.test") =>
+    (await db.query("select print_approve($1,2,$2,$3) key", [id, email, price]))
+      .rows[0].key;
+  await assert.rejects(approve(1200));
+  await assert.rejects(approve(2499, "wrong@example.test"));
+  const ref = await approve();
+  assert.equal(await approve(), ref);
+  await db.query("update print_deposits set order_id=$1 where job_id=$2", [
+    mode,
+    id,
+  ]);
+  const settle = async (refund = false) =>
+    (
+      await db.query("select print_settle($1,$2,$3,$4,$5) result", [
+        mode,
+        ref,
+        "pay-" + mode,
+        mode === "mismatch" ? 1249 : 1250,
+        refund,
+      ])
+    ).rows[0].result;
+  if (mode === "cancel")
+    await db.query(
+      "update print_lab_jobs set stage='Cancelled',version=3 where id=$1",
+      [id],
+    );
+  if (mode === "refund-first") await settle(true);
+  assert.equal(await settle(), mode === "paid" ? "paid" : "review");
+  assert.equal(await settle(), mode === "paid" ? "paid" : "review");
+  const job = async () =>
+    (
+      await db.query("select stage,version from print_lab_jobs where id=$1", [
+        id,
+      ])
+    ).rows[0];
+  if (mode === "paid") {
+    assert.deepEqual(await job(), { stage: "Queued", version: 3 });
+    assert.equal(await settle(true), "review");
+    await assert.rejects(
+      run({ id, action: "start", version: 4, printer: "Printer 2" }),
+    );
+  } else assert.notEqual((await job()).stage, "Queued");
+}
+console.log(
+  "Passed approval, wrong price/email, replay, queue, cancellation and refunds",
 );
 await db.close();

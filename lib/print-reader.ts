@@ -72,6 +72,7 @@ export async function loadPrint(file: File) {
   if (dimensions.some(n=>n < 0.001 || n > 5000)) throw new Error("Check the model dimensions. STL files use millimeters.");
   const edges=new Map<string,number>();
   let volume=0;
+  let irregular=false;
   for (let i=0;i<vertices.length;i+=9) {
     const [a,b,c,d,e,f,g,h,j]=vertices.subarray(i,i+9);
     volume += a*(e*j-f*h)-b*(d*j-f*g)+c*(d*h-e*g);
@@ -79,9 +80,12 @@ export async function loadPrint(file: File) {
     for (let k=0;k<3;k++) {
       const start=keys[k],end=keys[(k+1)%3];
       const id=start<end ? start+":"+end : end+":"+start;
-      edges.set(id,(edges.get(id) || 0)+(start<end ? 1 : -1));
+      const previous=edges.get(id);
+      const direction=start<end ? 1 : -1;
+      if(start===end || (previous!==undefined && previous!==-direction)) irregular=true;
+      edges.set(id,(previous||0)+direction);
     }
   }
-  const cm3 = [...edges.values()].every(n=>n===0) ? Math.abs(volume)/6000 : 0;
+  const cm3 = !irregular && [...edges.values()].every(n=>n===0) ? Math.abs(volume)/6000 : 0;
   return {vertices, encoded:btoa(binary), dimensions, cm3};
 }

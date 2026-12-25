@@ -143,6 +143,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, duplicate: true });
   }
 
+  const deposits = process.env.VERCEL_ENV==="production" && process.env.PRINT_LAB_DEPOSITS==="production";
   const productionQueue = process.env.VERCEL_ENV==="production" && process.env.PRINT_LAB_PRODUCTION_QUEUE==="enabled";
   const awardsEnabled = isSquareSupportPointsEnabled();
   const configuredLocationId = getSquareLocationId();
@@ -230,11 +231,17 @@ export async function POST(request: Request) {
         return Response.json({ ok: true, ignored: true });
       }
 
-      if (productionQueue && configuredLocationId && order.referenceId && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(order.referenceId)
+      if ((productionQueue || deposits) && configuredLocationId && order.referenceId && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(order.referenceId)
         && paidOrder(order,payment,order.referenceId,configuredLocationId)) {
+        if(deposits){
+          const settled=await admin.rpc("print_settle",{oid:orderId,ref:order.referenceId,pid:payment.id,cents:Number(payment.amountMoney?.amount),refund:false});
+          if(settled.error)throw Error("Deposit reconciliation unavailable");
+        }
+        if(productionQueue){
         const {error}=await admin.from("print_fulfillment").update({state:"paid",paid_at:new Date().toISOString()})
           .eq("order_id",orderId).eq("reference",order.referenceId).eq("state","pending");
         if(error)throw Error("Print queue unavailable");
+        }
       }
       const catalogResolver = new CatalogCategoryResolver(square);
       const result = await processCompletedSquareOrder({
@@ -337,6 +344,10 @@ export async function POST(request: Request) {
       }
 
       const originalOrderId = payment.orderId ?? null;
+      if(deposits && originalOrderId){
+        const held=await admin.rpc("print_settle",{oid:originalOrderId,ref:"",pid:refund.paymentId,cents:0,refund:true});
+        if(held.error)throw Error("Deposit refund review unavailable");
+      }
       if(productionQueue && originalOrderId){
         const {error}=await admin.from("print_fulfillment").update({state:"review"}).eq("order_id",originalOrderId);
         if(error)throw Error("Print refund review unavailable");

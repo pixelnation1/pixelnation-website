@@ -42,7 +42,7 @@ export function PrintDashboard({initial,today,preview,initialStock}:{initialStoc
     const data=new FormData(event.currentTarget);
     const get=(key:string)=>String(data.get(key)??"").trim();
     const costs=get("costEnabled")?Object.fromEntries(costFields.map(([key])=>[key,Number(get("cost_"+key))])) as CostInputs:null;
-    const job:Job={...selected,costs,customer:get("customer"),email:get("email"),title:get("title"),quantity:Number(get("quantity")),
+    const job:Job={...selected,offer_deposit:get("offer")==="on"&&get("stage")==="Quoted",costs,customer:get("customer"),email:get("email"),title:get("title"),quantity:Number(get("quantity")),
       details:selected.source==="website"?selected.details:get("details"),notes:get("notes"),stage:get("stage") as Job["stage"],
       due:get("due")||null,printer:get("printer"),quote_cents:get("quote")?Math.round(Number(get("quote"))*100):null};
     setError("");setBusy(true);
@@ -132,6 +132,8 @@ export function PrintDashboard({initial,today,preview,initialStock}:{initialStoc
           <label>Printer<select name="printer" className={field} defaultValue={selected.printer}><option value="">Unassigned</option>{printers.map(p=><option key={p}>{p}</option>)}</select></label>
           <label>Due date · Central<input name="due" className={field} type="date" defaultValue={selected.due||""}/></label>
           <label>Total quote ($)<input type="number" min={0} max={999999.99} step="0.01" name="quote" className={field} value={quote} onChange={e=>setQuote(e.target.value)}/></label>
+          {selected.source==="website"&& !selected.deposit_state && <label className="block sm:col-span-2"><input type="checkbox" name="offer" defaultChecked={selected.offer_deposit}/> Offer a 50% deposit in tracking when saved as Quoted. Confirm slicer costs, total and email first. Minimum $12 and 40% margin. Checkout locks the terms. Send the customer their reference separately.</label>}
+          {selected.deposit_state&&<p className="sm:col-span-2 text-accent">{selected.deposit_state==="paid"?"Deposit paid "+money(selected.deposit_cents??null)+" · Remaining "+money((selected.quote_cents||0)-(selected.deposit_cents||0)):"Hold for deposit review in Square"}</p>}
           <CostPanel stock={stock||{spools:[],moves:[]}} job={selected} preview={preview} quote={quote} setQuote={setQuote}/>
           <label className="sm:col-span-2">Request details<textarea readOnly={selected.source==="website"} name="details" rows={5} maxLength={4000} className={field} defaultValue={selected.details}/></label>
           <label className="sm:col-span-2">Private shop notes<textarea name="notes" rows={3} maxLength={2000} className={field} defaultValue={selected.notes}/></label>
