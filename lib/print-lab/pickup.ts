@@ -16,6 +16,15 @@ export async function notifyPickup(id:string,version:number) {
 }
 
 async function dispatch(address:string,id:string){
+  const key=process.env.PIXELNATION_CONTACT_KEY?.trim();
+  if(key){
+    const response=await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact",{
+      method:"POST",redirect:"error",signal:AbortSignal.timeout(16000),
+      headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},
+      body:JSON.stringify({printPickup:{address,reference:"PN-"+id.toUpperCase()}})
+    });
+    return response.status===202&&response.headers.get("x-pn-pickup")==="accepted";
+  }
   const tenant=process.env.MICROSOFT_TENANT_ID;
   const client_id=process.env.MICROSOFT_CLIENT_ID;
   const client_secret=process.env.MICROSOFT_CLIENT_SECRET;
@@ -38,3 +47,4 @@ async function dispatch(address:string,id:string){
   });
   return response.status===202;
 }
+
