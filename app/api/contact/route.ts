@@ -4,10 +4,10 @@ import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permi
 import { techlabInterestSummary } from "@/lib/techlab";
 import { encodeMesh, readBinary, maxEncoded } from "@/lib/print-mesh";
 import { normalizeDevicePhoto } from "@/lib/device-photo";
-import { checkRepairOffer, syncRepair } from "@/lib/repairforge";
+import { checkRepairOffer, syncRepair, syncMail, type MailResult } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
-import { partnerSummary, mailInSummary } from "@/lib/nationwide-repair";
+import { partnerSummary, mailInSummary, validMailAddress } from "@/lib/nationwide-repair";
 import { enrollmentSummary, REGISTRATION_VERSION } from "@/lib/training-program";
 import { captureAcademyInquiry, getPublicSeats } from "@/lib/academy/store";
 import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
@@ -214,12 +214,15 @@ export async function POST(request: Request) {
     } else {
       const summary = mailInSummary(body.mailInRequest);
       if (!summary) return Response.json({ error: "Please complete the device, shipping ZIP, symptoms and authorization details." }, { status: 400 });
+      if (!validMailAddress(body.mailInRequest)) return Response.json({error:"Enter your street, city and two-letter US state. Refresh the page if you do not see these fields."},{status:400});
       body.service = summary.service;
       body.description = summary.description;
       body.deviceType = summary.model;
     }
     body.preferredContact = "Email";
-    body.smsConsent = false;
+    body.smsConsent = body.mailInRequest !== undefined && body.smsConsent===true;
+    body.smsConsentText=SMS_CONSENT_DISCLOSURE;
+    body.smsConsentTimestamp=new Date().toISOString();
     body.smsConsentSource = body.partnerApplication !== undefined ? "PixelNation repair partner application" : "PixelNation mail-in request";
   }
 
@@ -289,7 +292,7 @@ export async function POST(request: Request) {
     }
   }
   const extras = body.devicePhoto !== undefined || body.offerCode !== undefined || body.receiptRequested !== undefined;
-  if (extras && (!isRepair || specialized.length || (body.receiptRequested !== undefined && typeof body.receiptRequested !== "boolean") ||
+  if (extras && (!isRepair || (specialized.length && (body.mailInRequest===undefined || body.offerCode!==undefined)) || (body.receiptRequested !== undefined && typeof body.receiptRequested !== "boolean") ||
       (body.offerCode !== undefined && (typeof body.offerCode !== "string" || (body.offerCode !== "" && !/^PN-[A-F0-9]{12}$/.test(body.offerCode)))))) {
     return Response.json({ error: "Check your repair details and discount code." }, { status: 400 });
   }
@@ -386,6 +389,7 @@ export async function POST(request: Request) {
   }
   let model: string | undefined;
   let studentEmail = false;
+  let mail:MailResult|null=null;
   let printSynced = false;
   let modelAccepted = false;
   if (modelUpload && typeof body.model === "string") {
@@ -452,10 +456,14 @@ export async function POST(request: Request) {
     const academySynced = !body.trainingEnrollment || await captureAcademyInquiry({id:inquiryId,name:payload.name,email:payload.email,phone:payload.phone,waitlist:body.trainingEnrollment.waitlist === true,optionId:body.trainingEnrollment.sessionId,preference:body.trainingEnrollment.paymentOption,note:body.trainingEnrollment.notes});
     if (!academySynced) console.error("[academy intake] Roster sync unconfirmed; HQX retains the inquiry.");
     // Keep email delivery independent of the quote center and Academy roster.
-    const synced = isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
+    if(body.mailInRequest!==undefined && isRepair){
+      mail=await syncMail(inquiryId,payload,body.mailInRequest,SMS_CONSENT_DISCLOSURE,photo).catch(()=>null)
+      if(mail?.duplicate)return Response.json({ok:true,mail,reference:ref.slice(1,-1)},{headers:{"Cache-Control":"no-store"}})
+    }
+    const synced = body.mailInRequest!==undefined ? !!mail : isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
     const text = !isRepair ? notification + (printSynced ? "" : "\n\nPrint queue sync unconfirmed. Check HQX and the print queue before manual entry.") + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + offerNote + (synced
-      ? "\n\nRepairForge · Quote Center · Website"
-      : "\n\nRepairForge sync unconfirmed. Check the Quote Center before adding this request manually.");
+      ? mail ? "\n\nRepairForge · Mail-in " + mail.number : "\n\nRepairForge · Quote Center · Website"
+      : "\n\nRepairForge sync unconfirmed. Check Mail-In Repairs and the Quote Center before manual entry.");
     let response: Response;
     if (webhook) {
       response = await fetch(webhook, {
@@ -518,11 +526,12 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
+    ...(mail?{mail}:{}),
     ...(body.trainingEnrollment ? {reference:ref.slice(1,-1), studentEmail} : {}),
     ...(service===PRINT_INQUIRY && printSynced ? {reference:ref.slice(1,-1)} : {}),
     ...(model ? { modelAccepted } : {}),
     ...(isRepair ? { reference: ref.slice(1, -1), updates } : {}),
     message:
       "Thank you for contacting PixelNation. We received your message and will respond during business hours.",
-  });
+  },{headers:{"Cache-Control":"private, no-store"}});
 }

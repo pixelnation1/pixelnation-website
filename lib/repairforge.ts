@@ -148,3 +148,14 @@ export async function repairDetails(repair: string): Promise<{ timing?: string; 
     };
   } catch { return {}; }
 }
+
+export type MailResult={number?:string;token?:string;duplicate?:boolean}
+export async function syncMail(id:string,data:Repair,request:unknown,disclosure:string,photo?:string):Promise<MailResult|null>{
+ const r=request as Record<string,unknown>
+ const [first_name,...last]=data.name.split(/\s+/)
+ const result=await send({op:'mail',id,quote:{first_name,last_name:last.join(' '),email:data.email,phone:data.phone,device_type:data.service.replace(/ Repair$/,''),model:data.deviceType,issue:data.description,brand:/^(ps5|playstation)/i.test(data.deviceType)?'Sony':''},
+ address:{street:r.street,city:r.city,state:r.state,zip:r.zip},battery:r.battery,requestCode:r.requestCode,sms:data.sms_consent,disclosure,photo})
+ if(!result?.ok)return null
+ const value=await result.json()
+ return value?.received===id&&(value.duplicate||/^RF-[0-9]+$/.test(value.number))?{number:value.number,duplicate:value.duplicate,token:/^[a-f0-9]{48}$/.test(value.token)?value.token:undefined}:null
+}

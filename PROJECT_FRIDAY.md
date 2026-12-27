@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-27 • Phase 1H.1 and 1H.9 — connect nationwide intake to signed mail tickets
+
+- Audit confirmed the website previously saved a quote only. No production submission replayed. Added return address, photo, consent, receipt request, PS5 service selection, reference and private portal handoff. Reused protected contact intake and the shop relay. Requires the new RepairForge mail operation before release.
+- Preview pending. Synthetic database lifecycle tests passed in RepairForge. Live provider delivery, labels, rates and charges unverified and disabled for testing. Preserve existing wait-for-instructions policy. Next verify build and mobile form.
+
 - **Current phase** — Confirm the active scope against the latest changes below.
 - **Completed work** — See recent commits for recorded changes.
 - **Tests** — No results recorded in this handoff yet.
