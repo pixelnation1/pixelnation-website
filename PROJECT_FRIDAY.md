@@ -29,10 +29,12 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-24 · [7a09eca4ea](https://github.com/pixelnation1/pixelnation-website/commit/7a09eca4eaeb0e72d8c5dda906f3b6ca8dc53351) · <code>Print Lab phase 2 — combine customized designs in one quote cart (#50)</code>
+- 2026-12-27 · [442a5d312b](https://github.com/pixelnation1/pixelnation-website/commit/442a5d312b153685b0a710bf4fc9d16e16d9374a) · <code>Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records</code>
 
 ### Recent changes, newest first
 
+- 2026-12-27 · [442a5d312b](https://github.com/pixelnation1/pixelnation-website/commit/442a5d312b153685b0a710bf4fc9d16e16d9374a) · <code>Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records</code>
+- 2026-12-27 · [114a12c2d4](https://github.com/pixelnation1/pixelnation-website/commit/114a12c2d444117b231de947a6af5d370919c921) · <code>Phase 1H.1 and 1H.9 — connect nationwide intake to signed mail tickets</code>
 - 2026-12-24 · [e722bf5b02](https://github.com/pixelnation1/pixelnation-website/commit/e722bf5b02057c41f31e4e069f7e97848610303d) · <code>Release Print Lab 2C–2F and connect opt-in pickup notices</code>
 - 2026-12-24 · [bbd526c813](https://github.com/pixelnation1/pixelnation-website/commit/bbd526c813aac413df64b7d20b6c0c183f84f35e) · <code>Add private Print Lab product, finished inventory and margin dashboard (#51)</code>
 - 2026-12-24 · [7a09eca4ea](https://github.com/pixelnation1/pixelnation-website/commit/7a09eca4eaeb0e72d8c5dda906f3b6ca8dc53351) · <code>Print Lab phase 2 — combine customized designs in one quote cart (#50)</code>
@@ -41,6 +43,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-23 · [3ffb2fc66b](https://github.com/pixelnation1/pixelnation-website/commit/3ffb2fc66bbabe0ddf6f5d2427a3fbcd0474972b) · <code>Add wholesale repair applications, shop ticket tracking and lab quote decisions (#46)</code>
 - 2026-12-23 · [530fa21af0](https://github.com/pixelnation1/pixelnation-website/commit/530fa21af067d0646f2e0b774d04f40bb3a52251) · <code>Restrict Academy manuals and downloads to Academy admins (#43)</code>
 - 2026-12-23 · [61a7875ecd](https://github.com/pixelnation1/pixelnation-website/commit/61a7875ecd3cf46e23bfe1147ee11e17ce66f57f) · <code>Preview premium Academy manuals and verified Square fulfillment (#42)</code>
-- 2026-12-23 · [57ae22a313](https://github.com/pixelnation1/pixelnation-website/commit/57ae22a313dc9170330531a98e02429f8bd65d2d) · <code>Launch Academy free worksheet library and training payback calculator (#41)</code>
-- 2026-12-23 · [2d17ce8678](https://github.com/pixelnation1/pixelnation-website/commit/2d17ce86780f0830da26eff23c741432c18beb90) · <code>Send transactional Academy receipts and welcome emails (#40)</code>
 <!-- friday:end -->
