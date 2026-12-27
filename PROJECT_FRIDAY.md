@@ -4,6 +4,13 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-27 • Phase 1H.1–1H.9 — PixelNation pilot verification [skip ci]
+
+- Live application 442a5d31 on pixelnation.co and www.pixelnation.co. Vercel READY, Friday Actions 52189559466 successful, automatic documentation refresh 7d33f1b4 READY. No separate site regression workflow ran. Checked mail page, PS5 selection, home, repair start and method restrictions. Partner route initially returned 404 during the rollout, then 200 on both production aliases.
+- The website uses the RepairForge signed bridge. No PixelNation schema change. RepairForge migrations 20261227232726 and 20261227234339 applied. Existing real inquiry was a New quote with no matching subsequent ticket. Left untouched. New form requests capture one photo and consent. A private timeline accepts the original portal link. Shop communications and actual provider delivery remain unverified.
+- Synthetic PS5 form and timeline passed in isolated Chromium at 390 and 1280 pixels. Signed route test used isolated PostgreSQL, stubbed delivery and HQX. Repeated requests yielded one ticket. Second device reused the matched customer and recorded consent. No production form submission, payment or shipping test. [Operations](docs/mail-in.md).
+- Remaining 1H.2–1H.8 work in RepairForge includes provider sandbox validation, authenticated role walkthrough, label purchase, shipping refunds and insurance, Square checkout and posting, notification configuration and full shop automation. Shipping costs remain quoted separately. Review fee, shipping, packaging, return and warranty rules before launch. No existing settings changed.
+
 ### 2026-12-27 • Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records
 
 - PixelNation can request a scoped timeline with a private link through the signed bridge. RepairForge generates downloadable issued invoice and ledger payment PDFs for matching enabled mail portals. Shop notification failures preserve the customer's saved ticket. Standard contact and partner paths preserved.
