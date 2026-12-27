@@ -425,7 +425,7 @@ export async function POST(request: Request) {
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
   const client = process.env.MICROSOFT_CLIENT_ID?.trim();
   const secret = process.env.MICROSOFT_CLIENT_SECRET;
-  const deliveryError = () => Response.json(
+  const deliveryError = () => mail?.number?Response.json({ok:true,mail,reference:ref.slice(1,-1),updates:["Ticket saved. Email delivery is unconfirmed. Save your private link and contact the shop before shipping."]},{headers:{"Cache-Control":"private, no-store"}}):Response.json(
     { error: `Unable to send your message right now. Please call ${SITE.phone} or email ${SITE.email}.` },
     { status: 503 },
   );

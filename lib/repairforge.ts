@@ -159,3 +159,8 @@ export async function syncMail(id:string,data:Repair,request:unknown,disclosure:
  const value=await result.json()
  return value?.received===id&&(value.duplicate||/^RF-[0-9]+$/.test(value.number))?{number:value.number,duplicate:value.duplicate,token:/^[a-f0-9]{48}$/.test(value.token)?value.token:undefined}:null
 }
+
+export async function mailProgress(token:string){
+ const response=await send({op:'mail_status',token})
+ return response?.ok?response.json():null
+}

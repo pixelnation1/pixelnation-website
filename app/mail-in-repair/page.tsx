@@ -1,3 +1,4 @@
+import { MailTimeline } from "@/components/contact/MailTimeline";
 import Image from "next/image";
 import Link from "next/link";
 import { NationwideRequestForm } from "@/components/contact/NationwideRequestForm";
@@ -46,7 +47,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
       <section aria-labelledby="mail-services" className="border-b border-card-border">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
           <aside className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-card-border bg-background p-5">
-            <div><p className="text-xs font-semibold uppercase tracking-widest text-accent">Console repair</p><h2 className="mt-1 text-xl font-bold">PS5 HDMI port replacement · $149.99 plus tax</h2><p className="mt-1 text-sm text-muted">Shipping is quoted separately. Additional work requires your approval.</p></div>
+            <div><p className="text-xs font-semibold uppercase tracking-widest text-accent">Console repair</p><h2 className="mt-1 text-xl font-bold">PS5 HDMI port replacement · estimated $149.99 plus tax</h2><p className="mt-1 text-sm text-muted">Shipping is quoted separately. Additional work requires your approval.</p></div>
             <Link className="rounded-lg bg-accent px-4 py-3 font-bold text-background" href="/mail-in-repair?repair=ps5-hdmi-repair#mail-in-request">Request PS5 repair →</Link>
           </aside>
           <h2 id="mail-services" className="text-2xl font-bold tracking-tight sm:text-3xl">What can I send in?</h2>
@@ -100,6 +101,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           <div id="track-mail-in" className="scroll-mt-24 rounded-2xl border border-card-border bg-background p-5 sm:p-7">
             <h2 className="text-xl font-bold">Track your repair</h2>
             <p className="mt-2 text-sm text-muted">Once your repair has been accepted and tracking is enabled, use your ticket code and contact details. Carrier tracking is separate.</p>
+            <MailTimeline/>
             <RepairStatusActions/>
             <p className="mt-5 border-t border-card-border pt-4 text-sm text-muted">Need help before shipping? Call <a href={SITE.phoneHref} className="text-accent underline">{SITE.phone}</a>.</p>
           </div>

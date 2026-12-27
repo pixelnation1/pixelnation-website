@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-27 • Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records
+
+- PixelNation can request a scoped timeline with a private link through the signed bridge. RepairForge generates downloadable issued invoice and ledger payment PDFs for matching enabled mail portals. Shop notification failures preserve the customer's saved ticket. Standard contact and partner paths preserved.
+- Both initial previews READY. RepairForge verification 52188522345 passed. Isolated mobile and desktop Chromium form, queue and timeline passed at 390 and 1280. Eight targeted tests including signed requests, invalid tokens, delivery replays and return holds passed in local runs. Updated build and live verification pending. No real contact, postage, payment or test ticket in production. Provider credentials and further automation outstanding.
+
 ### 2026-12-27 • Phase 1H.1 and 1H.9 — connect nationwide intake to signed mail tickets
 
 - Audit confirmed the website previously saved a quote only. No production submission replayed. Added return address, photo, consent, receipt request, PS5 service selection, reference and private portal handoff. Reused protected contact intake and the shop relay. Requires the new RepairForge mail operation before release.
