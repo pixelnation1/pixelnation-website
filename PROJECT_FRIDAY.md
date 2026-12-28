@@ -6,7 +6,7 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ### CH2C · Native Collector Hub · 2026-12-28
 
-PixelNation login, private library, field guide, published trading, reservations, store meetings, staff moderation and stock matching. PixelNation migrations applied. Rollback-only SQL workflow passed, including private data isolation, rejecting non-participants, competing reservations and staff confirmation. Production application pending. Verify desktop/mobile, store stock and auth. TCG Kingdoms sync deferred. See COLLECTOR.md.
+PixelNation login, private library, field guide, published trading, reservations, store meetings, staff moderation and stock matching. PixelNation migrations applied. Rollback-only SQL workflow passed, including private data isolation, rejecting non-participants, competing reservations and staff confirmation. Isolated PostgreSQL with simulated auth passed browser saves, reload, listing, trade and acceptance checks at 390px and 1440px. Local scoped type check passed after fixing Square response typing. Production release pending. Check store stock and real email auth. TCG Kingdoms sync deferred. See COLLECTOR.md.
 
 ### 2026-12-27 • Phase 1H.10 — payment and postage test readiness [skip ci]
 

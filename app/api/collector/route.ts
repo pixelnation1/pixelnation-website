@@ -20,11 +20,11 @@ export async function POST(req:Request){
  const batch=ids.slice(i,i+100);
  let cursor:string|undefined;
  do{
- const res=await fetch("https://connect.squareup.com/v2/inventory/counts/batch-retrieve",{
+ const res:Response=await fetch("https://connect.squareup.com/v2/inventory/counts/batch-retrieve",{
  method:"POST",cache:"no-store",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json","Square-Version":"2025-10-16"},
  body:JSON.stringify({catalog_object_ids:batch,location_ids:[location],states:["IN_STOCK"],cursor}),signal:AbortSignal.timeout(12000)});
  if(!res.ok)return fail("Square lookup failed. Stock unchanged.",502);
- const body=await res.json();
+ const body:{cursor?:string;errors?:unknown[];counts?:{catalog_object_id:string;location_id:string;state:string;quantity:string}[]}=await res.json();
  if(body.errors?.length)return fail("Square returned an error. Stock unchanged.",502);
  for(const c of body.counts??[])if(c.location_id===location&&c.state==="IN_STOCK"&&batch.includes(c.catalog_object_id)&&Number.isFinite(+c.quantity))counts.set(c.catalog_object_id,Math.max(0,Math.floor(+c.quantity)));
  cursor=body.cursor;
