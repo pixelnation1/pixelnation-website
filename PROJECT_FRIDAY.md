@@ -172,6 +172,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [ce8cf09d83](https://github.com/pixelnation1/pixelnation-website/commit/ce8cf09d837e44f10c6e793e86b9a8ea6aa7a311) · <code>CH2P: Combine PixelDex print checklists, private wants and CSV export</code>
+- 2026-12-28 · [1cecae139a](https://github.com/pixelnation1/pixelnation-website/commit/1cecae139ad8b4a9c463ef6fd6848c03ae6ae9e9) · <code>CH2O: Record production checks [skip ci]</code>
 - 2026-12-28 · [bbe9973433](https://github.com/pixelnation1/pixelnation-website/commit/bbe9973433e20e732fbc0b0876e243964b6c2a55) · <code>CH2O: Save PixelDex pairs and explore missing prints privately</code>
 - 2026-12-28 · [0f33e1a11e](https://github.com/pixelnation1/pixelnation-website/commit/0f33e1a11e4b3b4c07816402b722c1b35b8f5277) · <code>CH2N: Record production checks [skip ci]</code>
 - 2026-12-28 · [c82c18adad](https://github.com/pixelnation1/pixelnation-website/commit/c82c18adadb81c4750e4b0ab8cbf2b19edf76723) · <code>CH2N: Share PixelDex profiles and compare species on the main site</code>
@@ -180,6 +182,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [0215a42c81](https://github.com/pixelnation1/pixelnation-website/commit/0215a42c81fcf49f79b72e2ece84c51fcbe2608b) · <code>CH2L: Record production checks [skip ci]</code>
 - 2026-12-28 · [9fa169da37](https://github.com/pixelnation1/pixelnation-website/commit/9fa169da3705bda39a5606239758d0f2e9777e40) · <code>CH2L: Save private hunt searches and filter store prices</code>
 - 2026-12-28 · [a4d732483f](https://github.com/pixelnation1/pixelnation-website/commit/a4d732483f3f25d96e6782c16b7c56e451ef86a6) · <code>CH2K: Record production checks [skip ci]</code>
-- 2026-12-28 · [f5847eb8c0](https://github.com/pixelnation1/pixelnation-website/commit/f5847eb8c0a6f57edae342ffc9341c45007dbe4d) · <code>CH2K: Correct past visits and file missed finds privately</code>
-- 2026-12-28 · [b3103b9476](https://github.com/pixelnation1/pixelnation-website/commit/b3103b9476fad0f36f86acd94235720ef6672cc0) · <code>CH2J: Record production checks [skip ci]</code>
 <!-- friday:end -->
