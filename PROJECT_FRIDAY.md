@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E.1–2E.6 · PixelDex live verification · 2026-12-28
+
+Release 3252b646 succeeded. Public Chromium checks passed at 390px touch and 1440px, including portraits, filters, sample collection and mobile swipe. Evolution, French editions, gallery, Kanto and full screen checks passed at 320, 768 and 1366px. Downloaded and decoded all 1,025 standard and 1,025 shiny small sprites. Larger portraits checked by manifest with live samples. Signed-in PixelDex passed using isolated database identities at 390 and 1440px. Real sign-in was throttled by the built-in email sender. User deferred that retest. No additional messages scheduled. Next verify production authentication when delivery is available.
+
 ### CH2E.1–2E.6 · PixelDex · 2026-12-28
 
 Guest and signed-in field guide now includes external species portraits, shiny variants, grid, list, type and generation filters, interactive stats, regional hunts, milestones, direct card adds, authorized stock and board lookup, full screen layout and swipe navigation. Verified 1,025 English names against PokeAPI species data and file presence for all regular/shiny sprites and portraits via PokeAPI/sprites tree d7b009d9. Artwork loads remotely and usage rights remain with its owners. Scoped types and 19 tests passed. Chromium with isolated authenticated roles at 390 and 1440px passed profile, private saves, listings, trade match and acceptance. Production pending. Next verify live guest and account views. SMTP limitation remains.
