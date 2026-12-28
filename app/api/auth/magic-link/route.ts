@@ -8,7 +8,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/trade/rate-limit";
 
 const SUCCESS_MESSAGE =
-  "Check your email. We sent you a secure PixelNation sign-in link.";
+  "Check your email for a PixelNation sign-in link. If it doesn’t arrive, check spam and wait a few minutes before retrying. Contact PixelNation if you still need help.";
 
 function clientKey(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");

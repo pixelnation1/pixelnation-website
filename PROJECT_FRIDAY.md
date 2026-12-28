@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E · Production customer verification · 2026-12-28
+
+Real dedicated nonstaff customer verified. Separate desktop signup and mobile returning email sign-in, profile setup, private saves, reload, mobile to desktop layout persistence, goal update, wishlist, guide, CSV download, checklist and sign-out passed. No public trade. Test card and wish removed. Retry fix e834ae73 verified on both layouts. Built-in auth email provider returned 429 on another desktop request even after the short cooldown. Public email delivery is a blocker. Clarified generic form response without exposing membership. Copy deployment pending. Next configure production SMTP and verify external customer delivery before CH2F.
+
 ### CH2E · Email login and retry · 2026-12-28
 
 Verified production signup, confirmation, profile setup, reload and logout at 1440px, plus returning email link at 390px touch with a dedicated customer account. Private goal, card and wishlist persisted. Field guide, CSV and checklist passed. Incomplete callback dropped the Hub destination. Keep the validated Hub path on retries. Six local callback cases passed. Deployment pending. Next retest live callback and cross-session persistence. No public listings or account privileges changed.
