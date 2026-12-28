@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2F · Production verification · 2026-12-28
+
+Vercel deployed 699c1999. Guest demo filters, search, seen state, reset and PixelDex passed at 320/390/768/1440px. Dedicated production account signed in at 1440px. Confirmed private dashboard, refresh, search, PixelDex artwork, local lookup, star, card and wishlist. Reloaded the same signed-in browser at 390px and verified persisted changes. Removed test entries. Separate mobile email hit provider quota. No live offers or inventory changes. Independent touch and desktop authenticated tests used isolated roles and synthetic inventory. Production email remains a blocker for wider beta.
+
 ### CH2F · My card hunt · 2026-12-28
 
 Combined private wishlist, wanted English prints and active visual binder goal gaps into a filterable hunt with on-open and manual matches, persistent seen status and an isolated guest demo. Existing library revisions and board permissions apply. No schema, email or SMTP changes. Scoped types, 23 tests, and isolated authenticated Chromium tests at 390 and 1440 passed including inventory, listing visibility, reload and trade workflow. Deployment pending. Next verify public production dashboard and authenticated views if email quota permits.
