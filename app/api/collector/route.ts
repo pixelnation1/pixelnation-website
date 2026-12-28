@@ -1,4 +1,4 @@
-import {requireActiveUser} from "@/lib/communities/auth";
+import {AuthError,requireActiveUser} from "@/lib/communities/auth";
 import {createSupabaseServerClient} from "@/lib/supabase/server";
 import {getSquareAccessToken,getSquareEnvironmentName,getSquareLocationId} from "@/lib/square/env";
 import type {Board} from "@/app/collector-hub/data";
@@ -35,5 +35,7 @@ export async function POST(req:Request){
  const saved=await db.rpc("pn_collector",{action:"stock",payload:{items,expected:board.stockDate}});
  if(saved.error)return fail("Stock update failed. Refresh and retry.",409);
  return Response.json({count:counts.size});
- }catch{return fail("Cannot refresh inventory right now.",503)}
+ }catch(error){
+ if(error instanceof AuthError)return error.reason==="unauthenticated"?fail("Sign in required.",401):fail("Staff access required.",403);
+ return fail("Cannot refresh inventory right now.",503)}
 }

@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2C · Production verification · 2026-12-28
+
+Release a1b15b27 and Friday refresh d045a887 served /collector-hub on both domains. Live Chromium at 390 and 1440 px passed entry from /tcg, CSV, guide, binder and login return URL. Account testing used simulated auth, the actual component and isolated PostgreSQL. Deployed rollback-only SQL tests passed. Stock API rejected anonymous writes with a generic error, now distinguish 401/403. No real email session, current singles file or Square variation stock verified. Staff must seed stock using COLLECTOR.md. Do not sync older exports or link TCG Kingdoms accounts automatically.
+
 ### CH2C · Native Collector Hub · 2026-12-28
 
 PixelNation login, private library, field guide, published trading, reservations, store meetings, staff moderation and stock matching. PixelNation migrations applied. Rollback-only SQL workflow passed, including private data isolation, rejecting non-participants, competing reservations and staff confirmation. Isolated PostgreSQL with simulated auth passed browser saves, reload, listing, trade and acceptance checks at 390px and 1440px. Local scoped type check passed after fixing Square response typing. Production release pending. Check store stock and real email auth. TCG Kingdoms sync deferred. See COLLECTOR.md.
