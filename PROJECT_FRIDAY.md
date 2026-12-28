@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2D · Collector Hub polish · 2026-12-28
+
+Added sample checklist, binder totals, retained filters during edits and lazy searchable set progress with paged missing cards. Coverage limited to available catalog records. No schema or stock changes. Scoped TypeScript with service stubs, guest/binder/checklist render checks and 17 import and discovery tests passed. Local Chromium binary missing. Production unverified at commit time. Next verify live guest flow and signed-in edits.
+
 ### CH2C · Production verification · 2026-12-28
 
 Release a1b15b27 and Friday refresh d045a887 served /collector-hub on both domains. Live Chromium at 390 and 1440 px passed entry from /tcg, CSV, guide, binder and login return URL. Account testing used simulated auth, the actual component and isolated PostgreSQL. Deployed rollback-only SQL tests passed. Stock API rejected anonymous writes with a generic error, now distinguish 401/403. No real email session, current singles file or Square variation stock verified. Staff must seed stock using COLLECTOR.md. Do not sync older exports or link TCG Kingdoms accounts automatically.

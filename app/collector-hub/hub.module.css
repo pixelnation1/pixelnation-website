@@ -26,3 +26,43 @@
 .hub button{white-space:normal}
 .hub :is(button,input,select):focus-visible{outline:2px solid #73e6fc}
 @media(max-width:600px){.hub label,.hub select,.hub input{width:100%}.hub article{display:block}.hub article button{margin-top:5px}.hub section{padding:12px}}
+
+.hero,.hub .overview{
+ background:radial-gradient(ellipse at top right,#15536480,transparent 62%),linear-gradient(125deg,#0c2731,#0d1221 75%);
+ border:1px solid #26505e;border-radius:24px;color:#f5fbff
+}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:32px;padding:clamp(20px,4vw,50px)}
+.hero h1{font-size:clamp(36px,5vw,66px);line-height:1.05;letter-spacing:-.05em;font-weight:800;margin:20px 0 14px}
+.hero p{color:#d5e5ef;font-size:18px;line-height:1.5;max-width:45ch}
+.hero .eyebrow,.hub .eyebrow{font-size:12px;font-weight:750;color:#83e9fc;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow span{background:#ffdb88;border-radius:5px;color:#221605;padding:3px 7px;margin-left:4px}
+.hero small{color:#bfd1dc;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
+.actions :is(button,a){border-radius:12px;font-weight:650;padding:12px 15px;border:1px solid #557387;cursor:pointer}
+.actions a,.hub .primary{background:#78e8ff;color:#06232f;border-color:transparent;font-weight:700}
+.actions :is(button,a):hover,.hub .primary:hover{background:#cdf6ff;color:#092632}
+.sample{border-radius:18px;padding:clamp(12px,2vw,22px);border:1px solid #355366;background:#091420ba;box-shadow:0 15px 35px #0003}
+.sample>div:first-child{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:15px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots>div{display:grid;text-align:center;gap:4px;padding:12px 0;background:linear-gradient(150deg,#1a5759,#112538);border-radius:12px;border:1px solid #458384;font-size:clamp(12px,1.1vw,16px)}
+.slots>div:last-child{background:#ffdb8809;border:1px dashed #ffdb88;color:#ffdb88}
+.slots span{font-size:32px;color:#83efca;font-weight:bold}
+.slots>div:last-child span{color:inherit}
+.slots small{font-size:12px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px}.sample{max-width:440px}}
+@media(max-width:480px){.hero{padding:16px}.actions>*{width:100%;text-align:center}.sample{padding:10px}.slots{gap:5px}.slots>div{font-size:11px}.hero .eyebrow{font-size:10px}}
+.hub .metrics,.hub .filters,.hub .picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metrics span{color:#b6cddb;font-size:14px}
+.metrics strong{display:block;font-size:clamp(19px,3vw,33px);font-weight:750;color:white;font-variant-numeric:tabular-nums}
+.hub .overview p{font-size:13px;color:#c2d6e2}
+.hub .filters{grid-template-columns:2fr 1fr 1fr 1.3fr}
+.hub .picker{grid-template-columns:1fr 1fr}
+.hub :is(.filters,.picker) :is(input,select){width:100%;min-width:0;max-width:none;margin:0}
+.hub .nav button{flex:1 1 210px}
+.hub fieldset>section:has(>details){padding-block:5px}
+.hub progress{width:100%;accent-color:#79e2fa}
+.hub .feedback:not(:empty){position:sticky;top:5rem;background:#102736;border:1px solid #365365;padding:10px;border-radius:10px;z-index:2}
+.hub :is(button,select,input){min-height:44px;font-size:16px}
+.hub :is(button:hover,button[aria-pressed=true]){padding:9px 12px;border-radius:9px}
+.hub summary:focus-visible{outline:2px solid #73e6fc}
+@media(max-width:760px){.hub .metrics,.hub .filters{grid-template-columns:1fr 1fr;gap:10px}.hub .picker{grid-template-columns:1fr}.hub .filters :is(input,select:last-child){grid-column:1/-1}}
