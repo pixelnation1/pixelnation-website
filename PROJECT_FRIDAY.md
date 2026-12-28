@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2N · Production checks · 2026-12-28
+
+Vercel release c82c18ad ready. Live guest Chrome at 320, 390, 768 and 1440 passed direct pair, swap, clipboard, new guest context, species picker and invalid link fallback. Both comparison sprites verified at 390 and 1440. Real customer email login worked. One live QA session at 390 and 1440 passed comparison and switch, private hunt save, desktop reload and removal. No public listings. Prior email quotas remain a general release consideration. No external DNS changes. The previous inactive Vercel domain assignment is unused. Next gather beta feedback on comparisons.
+
 ### CH2N · PixelDex comparisons and public links · 2026-12-28
 
 Subdomain dropped by request. Remove the unused host redirect, keep www.pixelnation.co/collector-hub as the only destination and leave external DNS unchanged. Open phase interpreted as comparison search, swap and sharing a profile or pair using validated species numbers only. Both roles use the same guide with their own data. TypeScript, 42 tests and isolated PostgreSQL member Chromium flows at 390 and 1440 passed including comparisons and private hunt, binder, history and trade checks. Production pending. Next check shared links and QA login.
