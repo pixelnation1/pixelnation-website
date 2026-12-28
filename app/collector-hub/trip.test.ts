@@ -82,3 +82,20 @@ test("History retains reviewed variants and never includes a previous visit in a
  assert.equal(second.receipts?.length,2);
  assert.ok(!tripCsv(second).includes("Pikachu"));
 });
+
+import {visitStats} from "./trip";
+test("Visit insights keep missing amounts separate from free finds and unbudgeted visits",()=>{
+ const base={date:"2026-12-28",pending:0,budget:0};
+ const free={...item,found:true,paid:0,filed:"Main"};
+ const unknown={...free,paid:null};
+ const stats=visitStats([{...base,finds:[free]},{...base,finds:[unknown]},
+ {...base,finds:[unknown,{...free,paid:325,filed:"Kanto"}]},
+ {...base,budget:null,finds:[{...free,paid:50}]}]);
+ assert.deepEqual(stats,{found:5,filed:5,spent:375,missing:2,over:1,within:1,binders:[["Main",4],["Kanto",1]]});
+});
+test("No matches or deleted history produces zero totals",()=>{
+ assert.equal(visitStats([]).spent,0);
+ assert.deepEqual(visitStats([]).binders,[]);
+ const visit=finishVisit(find,"today");
+ assert.equal(visitStats(visit.receipts!).filed,0);
+});

@@ -60,3 +60,26 @@ export function finishVisit(trip:Trip,date:string):Trip{
 export function forgetVisit(trip:Trip,receipt:Receipt):Trip{
  return {...trip,receipts:trip.receipts?.filter(r=>r!==receipt)};
 }
+
+export function visitStats(receipts:Receipt[]){
+ let found=0,filed=0,spent=0,missing=0,over=0,within=0;
+ const binders=new Map<string,number>();
+ for(const r of receipts){
+  let total=0,unknown=false;
+  for(const i of r.finds){
+   found++;
+   if(i.paid===null){missing++;unknown=true}
+   else total+=i.paid;
+   if(i.filed){
+    filed++;
+    binders.set(i.filed,(binders.get(i.filed)??0)+1);
+   }
+  }
+  spent+=total;
+  if(r.budget!==null){
+   if(total>r.budget)over++;
+   else if(!unknown)within++;
+  }
+ }
+ return {found,filed,spent,missing,over,within,binders:[...binders].sort((a,b)=>b[1]-a[1])};
+}

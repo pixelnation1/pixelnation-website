@@ -2,7 +2,7 @@
 import {useState} from "react";
 import type {Card} from "@/lib/imports/hub";
 import {describe,matches} from "./data";
-import {finishVisit,forgetVisit,binderCopy,cardId,cents,plan,tripCsv,usd,type Trip,type Stop} from "./trip";
+import {visitStats,finishVisit,forgetVisit,binderCopy,cardId,cents,plan,tripCsv,usd,type Trip,type Stop} from "./trip";
 import type {buildHunt} from "./hunts";
 import css from "./hunt.module.css";
 
@@ -25,7 +25,7 @@ export default function Visit({trip,rows,save,guest,cards,file}:{cards:Card[];fi
  return <div className={css.visit}>
  <h3>Store visit</h3>
  <p>{guest?"Sample only. ":"Private checklist. "}Pin one copy per card from your hunt. Checking it off won’t change your binder, wishlist or store inventory.</p>
- <Journal trip={trip} save={save} guest={guest}/>
+ <Journal key={trip.receipts?.length??0} trip={trip} save={save} guest={guest}/>
  <div className={css.goal}>
  <strong>{done} of {items.length} found</strong>
  <progress aria-label="Visit progress" value={done} max={items.length||1}/>
@@ -112,13 +112,35 @@ function CloseVisit({trip,save}:VisitProps){
 function Journal({trip,save,guest}:VisitProps&{guest:boolean}){
  const [query,search]=useState("");
  const receipts=trip.receipts??[];
+ const [period,select]=useState("All time");
+ const [now]=useState(()=>Date.now());
  if(!receipts.length)return null;
- const matches=receipts.filter(r=>r.finds.some(i=>
+ const cutoff=period==="All time"?0:now-(period==="30 days"?30:90)*86400000;
+ const matches=receipts.filter(r=>Date.parse(r.date)>=cutoff&&r.finds.some(i=>
   (describe(i.print??i.card)+" "+(i.filed??"")).toLowerCase().includes(query.trim().toLowerCase())));
+ const stats=visitStats(matches);
  return <details className={css.journal}>
  <summary>Visit history · {receipts.length}</summary>
  <p>{guest?"Sample history resets on exit.":"Private to your account."} Recorded spending excludes missing costs.</p>
+ <div className={css.tools}>{["All time","30 days","90 days"].map(label=>
+ <button type="button" aria-pressed={period===label} onClick={()=>select(label)} key={label}>{label}</button>)}</div>
+ <p>Totals include every card in matching visits.</p>
  <input type="search" aria-label="Search visit history" placeholder="Card, set or binder" value={query} onChange={e=>search(e.target.value)}/>
+ {matches.length>0&&<section className={css.insights} aria-label="Visit insights">
+ <strong>Visit insights · {matches.length} {matches.length===1?"visit":"visits"}</strong>
+ <div className={css.numbers}>
+ <div>Found<b>{stats.found}</b></div>
+ <div>Added to binders<b>{stats.filed}</b></div>
+ <div>Recorded spend<b>{usd(stats.spent)}</b></div>
+ </div>
+ <progress aria-label="Finds added to binders" max={stats.found||1} value={stats.filed}/>
+ <p>{stats.within} within budget · {stats.over} over budget · {stats.missing} missing costs</p>
+ <p>Only fully priced visits with a budget can count as within budget.</p>
+ {stats.binders.length>0&&<details>
+ <summary>Binder breakdown</summary>
+ {stats.binders.map(([name,count])=><div className={css.destination} key={name}><span>{name}</span><b>{count}</b></div>)}
+ </details>}
+ </section>}
  {!matches.length&&<p>No matching visits.</p>}
  {matches.map(r=>{
  const {spent,unknown,remaining}=plan({items:r.finds,budget:r.budget},[]);

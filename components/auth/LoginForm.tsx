@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type LoginFormProps = {
@@ -113,9 +114,16 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
       </div>
 
       {error ? (
+        <div>
         <p id="login-error" className="text-sm text-accent" role="alert">
           {error}
         </p>
+        {nextPath === "/collector-hub" && (
+          <Link href="/collector-hub" className="mt-2 inline-flex min-h-11 items-center text-accent-secondary underline">
+            Continue as a guest
+          </Link>
+        )}
+        </div>
       ) : null}
 
       <button

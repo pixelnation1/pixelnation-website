@@ -17,8 +17,7 @@ function clientKey(request: Request): string {
 }
 
 /**
- * Request a magic-link email. Always returns the same success shape when the
- * request is well-formed so we do not leak whether an email has an account.
+ * Expose service-wide outages only. Keep account-specific results indistinguishable.
  */
 export async function POST(request: Request) {
   let body: { email?: string; next?: string };
@@ -91,6 +90,11 @@ export async function POST(request: Request) {
   const origin = getAppOrigin(request);
   const emailRedirectTo = `${origin}/auth/callback?next=${encodeURIComponent(next)}`;
 
+  const unavailable = () => Response.json(
+    { error: "Sign-in email is temporarily unavailable. Please try again later." },
+    { status: 503, headers: { "Cache-Control": "no-store" } },
+  );
+
   try {
     const supabase = await createSupabaseServerClient();
     // Intentionally ignore detailed Supabase errors to avoid account enumeration.
@@ -103,23 +107,23 @@ export async function POST(request: Request) {
     });
     if (error) {
       console.error("[magic-link] Supabase signInWithOtp failed", {
-        message: error.message,
         status: error.status,
         code: error.code,
         hasSupabaseUrl,
         hasSupabaseAnonKey,
         emailRedirectToOrigin: origin,
       });
+      if (error.code === "over_email_send_rate_limit" || (error.status ?? 0) >= 500) {
+        return unavailable();
+      }
     }
-  } catch (err) {
-    // Still return success messaging — do not leak delivery/account state.
-    const message = err instanceof Error ? err.message : "unknown_error";
+  } catch {
     console.error("[magic-link] Unexpected signInWithOtp exception", {
-      message,
       hasSupabaseUrl,
       hasSupabaseAnonKey,
       emailRedirectToOrigin: origin,
     });
+    return unavailable();
   }
 
   return Response.json({ ok: true, message: SUCCESS_MESSAGE });

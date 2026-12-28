@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2J · Visit insights and email outage handling · 2026-12-28
+
+Interpreted open phase as private visit summaries with all-time, 30 and 90 day filters, search, binder counts and budget performance. Unknown costs excluded from within-budget wins. No database changes. Login returns a generic outage for sender quota or server failures, keeps account-specific responses indistinguishable and offers Collector Hub guest access. No sender configuration changes. Scoped type check, 34 tests, 5 mocked delivery outcomes and simulated member PostgreSQL/Chromium checks at 390 and 1440 passed after fixing a first-visit render error. Deployment pending. Next check live guest and QA login. Resend access requested.
+
 ### CH2I · Production verification · 2026-12-28
 
 Release 340f5f6f ready. Guest Chromium passed on www.pixelnation.co/collector-hub at 320, 390, 768 and 1440 px including finish and cancel, history search, over-budget details, delete confirmation, duplicate detection and PixelDex. Additional isolated same-account checks passed across 320, 1440 and 390 including carried priority, missing cost, stale write rejection and second-account isolation. Live QA login remains open. Supabase rejected the sign-in email with HTTP 429 after cooldown. No production QA writes or provider changes. Next verify private visit creation, history reload and cleanup with a live account when email delivery is available.
