@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH1 · Collector Hub · 2026-12-28
+
+Added /collector-hub and a /tcg entry point using the TCG Kingdoms account. No separate credentials or card uploads on this site. Reviewed routes, no full build or browser verification. Deployment unverified. Release after the TCG Kingdoms migration and signed-in flow pass.
+
 ### 2026-12-27 • Phase 1H.10 — payment and postage test readiness [skip ci]
 
 - No storefront, credential or database edits. The signed PS5 intake passed again against an isolated database with a simulated shop relay. Nine mail-in tests passed locally. RepairForge [offline provider checks](https://github.com/pixelnation1/repairforge/actions/runs/52192536657) passed. Real provider sandbox checks have not run. Production checkout and automatic labels remain unchanged. Next configure RepairForge's mail-sandbox environment and validate provider results before any live change. Documentation rebuild pending.
