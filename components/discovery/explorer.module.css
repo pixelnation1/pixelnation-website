@@ -64,3 +64,15 @@
 .root.expanded .top h2{font-size:24px}
 .root.expanded .top small{display:none}
 @media(max-width:390px){.root .grid{grid-template-columns:1fr}.root .tools select{width:100%}.root .top{gap:5px}}
+.compare{scroll-margin-top:96px;background:linear-gradient(120deg,#152e39,#1c183a);border:1px solid #426277;border-radius:18px;padding:clamp(12px,2vw,22px);margin:14px 0}
+.compare input{width:100%;min-width:0}
+.picker{margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;margin:14px 0}
+.pair>div{padding:10px 5px;background:#0a10248c;border:1px solid #416e76;border-radius:14px}
+.pair img{margin:auto;image-rendering:pixelated}
+.pair b,.duel b{color:var(--mint)}
+.pair>div+div b,.duel b:nth-child(3){color:var(--gold)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 10px;align-items:center;margin:9px 0;text-align:center}
+.duel b:first-child{text-align:left}.duel b:nth-child(3){text-align:right}
+.duel progress{grid-column:1;width:100%;height:8px;accent-color:var(--mint);direction:rtl}
+.duel progress:last-child{grid-column:3;accent-color:var(--gold);direction:ltr}

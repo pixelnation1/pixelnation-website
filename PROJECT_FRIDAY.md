@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2N · PixelDex comparisons and public links · 2026-12-28
+
+Subdomain dropped by request. Remove the unused host redirect, keep www.pixelnation.co/collector-hub as the only destination and leave external DNS unchanged. Open phase interpreted as comparison search, swap and sharing a profile or pair using validated species numbers only. Both roles use the same guide with their own data. TypeScript, 42 tests and isolated PostgreSQL member Chromium flows at 390 and 1440 passed including comparisons and private hunt, binder, history and trade checks. Production pending. Next check shared links and QA login.
+
 ### CH2M · Production verification · 2026-12-28
 
 Release c76dd93f ready. Live navigation, OG metadata, canonical and layout passed in Chromium at 320, 390, 1024, 1280 (rerun) and 1440. Guest binder, PixelDex, hunt, mocked feedback request and registration passed on phone and desktop. Real QA link and one session at 390 and 1440 passed home-to-Hub, feedback form, saved hunt reload, visit correction and historical binder add. Removed QA search, receipt and card, verified empty binder and signed out. No feedback sent. Sitemap includes Hub. PDF, QR PNG and share image matched live. QR decoded correctly. Pending GoDaddy DNS CNAME collect to ec6e2f97b20da1d6.vercel-dns-017.com. Verify HTTPS redirect once live.

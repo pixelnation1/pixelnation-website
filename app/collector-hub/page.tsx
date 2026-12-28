@@ -1,3 +1,4 @@
+import {startGuide} from "@/lib/discovery/links";
 import Link from "next/link";
 import {getAuthContext} from "@/lib/communities/auth";
 import {createSupabaseServerClient} from "@/lib/supabase/server";
@@ -13,9 +14,10 @@ const image="https://www.pixelnation.co/collector-hub-beta.jpg";
 export const metadata={title:{absolute:title},description,alternates:{canonical:url},
  openGraph:{type:"website",siteName:"PixelNation",url,title,description,images:[{url:image,width:1200,height:630,alt:"PixelNation Collector Hub beta"}]},
  twitter:{card:"summary_large_image",title,description,images:[image]}};
-export default async function Collector(){
+export default async function Collector({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const start=startGuide(await searchParams);
  const ctx=await getAuthContext();
- if(!ctx)return <Guest/>;
+ if(!ctx)return <Guest start={start}/>;
  if(ctx.profile.accountStatus!=="active")return <p className="mx-auto py-20">Community access is currently unavailable for this account.</p>;
  const db=await createSupabaseServerClient();
  const {data,error}=await db.rpc("pn_collector",{action:"load"});
@@ -24,7 +26,7 @@ export default async function Collector(){
  <Link href="/account" className="text-accent">← My account</Link>
  <h1 className="my-3 text-4xl font-bold">Collector Hub</h1>
  <p className="mb-4 text-muted">Welcome, {ctx.profile.displayName}. Your collection starts private.</p>
- <Hub initial={data.library} revision={data.rev} admin={data.admin} username={ctx.profile.displayName}/>
+ <Hub start={start} initial={data.library} revision={data.rev} admin={data.admin} username={ctx.profile.displayName}/>
  <Feedback/>
  </div>
 }

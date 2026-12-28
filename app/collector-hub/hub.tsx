@@ -22,7 +22,7 @@ const count=(cards:Card[])=>cards.reduce((n,c)=>n+c.qty,0);
 function value(cards:Card[]){
  return cards.reduce((n,c)=>n+Math.round(Number(c.price)*100)*c.qty,0)/100;
 }
-export default function Hub({admin,revision,initial,username}:{admin:boolean;username:string;revision:number;initial:Library}){
+export default function Hub({admin,revision,initial,username,start}:{start?:import("@/lib/discovery/links").Start;admin:boolean;username:string;revision:number;initial:Library}){
  const [hunt,setHunt]=useState(false);
  const [board,refresh]=useState<Board|null>(null),[social,switchTab]=useState(false);
  async function boardView(){await run(async()=>{refresh(await rpc("board"));switchTab(true);say("")})}
@@ -31,7 +31,7 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  refresh(b);return {ok:true as const,error:""};
  }
  const [album,open]=useState(false);
- const [guide,explore]=useState(false);
+ const [guide,explore]=useState(!!start?.species);
  const [lib,setLib]=useState(initial),[rev,setRev]=useState(revision);
  const [stage,preview]=useState<Card[]|null>(null),[digest,hash]=useState("");
  const [busy,lock]=useState(false),[message,say]=useState("");
@@ -103,7 +103,7 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
   const prior=new Set(lib.cards.map(key));
  if(guide)return <>
  <p role="status">{message}</p>
- <Explorer nearby={{load:()=>rpc<Board>("board"),visit:()=>{explore(false);void boardView()}}}
+ <Explorer start={start} nearby={{load:()=>rpc<Board>("board"),visit:()=>{explore(false);void boardView()}}}
  collect={async p=>{await save(merge(lib.cards,[{game:"Pokemon",binder:"Main",dex:p.ids[0],name:p.name,number:p.number,set:p.set,language:"English",qty:1,trade:false,condition:"",price:"",productId:"",rarity:p.rarity,finish:""}]),"",true)}}
  cards={lib.cards} prefs={lib.guide??{stars:[],artists:[],wants:[],target:25}} busy={busy} exit={()=>{explore(false);say("")}}
  watch={async (p,price)=>{

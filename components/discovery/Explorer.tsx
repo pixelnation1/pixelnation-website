@@ -1,4 +1,5 @@
 "use client";
+import Compare from "./Compare";
 import {PixelDex,type Nearby} from "./PixelDex";
 import {useMemo,useState,useRef,useEffect} from "react";
 import {fold, type Card} from "../../lib/imports/hub";
@@ -12,12 +13,13 @@ type Tab=typeof tabs[number];
 const toggle=<T,>(list:T[],x:T)=>list.includes(x)?list.filter(v=>v!==x):[...list,x];
 const number=(n:number)=>n.toLocaleString("en-US");
 
-export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearby,collect}:{
+export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearby,collect,start}:{
+ start?:import("../../lib/discovery/links").Start;
  nearby?:Nearby;collect?:(p:Print)=>Promise<void>;cards:Card[];prefs:Preferences;update:(p:Preferences)=>void;exit?:()=>void;busy?:boolean;watch?:Watch;
 }){
  const state=useMemo(()=>collection(cards),[cards]);
  const [tab,setTab]=useState<Tab>("Pokédex");
- const [chosen,select]=useState(25),[artist,focus]=useState("Mitsuhiro Arita");
+ const [chosen,select]=useState(start?.species??25),[artist,focus]=useState("Mitsuhiro Arita");
  const [query,search]=useState(""),[filter,filterBy]=useState("All"),[page,turn]=useState(0);
  const [art,display]=useState(false),[missing,hide]=useState(false);
  const [size,more]=useState(40);
@@ -125,6 +127,7 @@ export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearb
  {tab==="Pokédex"&&<select aria-label="Region" value={region} onChange={e=>restrict(e.target.value)}>{["All regions",...new Set(dex.map(p=>p.region))].map(r=><option key={r}>{r}</option>)}</select>}
  </div>
  {tab==="Pokédex"&&<>
+ <Compare id={id} initial={start?.compare} linked={!!start?.species} open={n=>{go("Pokédex");select(n)}}/>
  <PixelDex state={state} results={results} id={id} select={n=>{select(n);turn(0)}} region={region} hunt={hunt} nearby={nearby} reset={JSON.stringify([query,type,generation,region,filter])}/>
  <section className={css.hero}>
  <div><small>FIELD DATA · {profile.name}</small><p className={css.types}>{profile.types.join(" / ")} · {profile.height} m · {profile.weight} kg</p>

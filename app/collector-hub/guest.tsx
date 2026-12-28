@@ -6,10 +6,10 @@ import {useState} from "react";
 const HuntDemo=dynamic(()=>import("./Hunt").then(m=>m.HuntDemo),{ssr:false,loading:()=> <p>Opening sample hunt…</p>});
 const Demo=dynamic(()=>import("./album").then(m=>m.Demo),{ssr:false,loading:()=> <p>Opening binder…</p>});
 const Preview=dynamic(()=>import("@/components/discovery/Preview"),{ssr:false,loading:()=> <p>Opening field guide…</p>});
-export default function Guest(){
+export default function Guest({start}:{start?:import("@/lib/discovery/links").Start}){
  const [hunt,setHunt]=useState(false);
  const [album,open]=useState(false);
- const [show,toggle]=useState(false);
+ const [show,toggle]=useState(!!start?.species);
  return <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-10">
  <div className={styles.hero}>
  <div>
@@ -30,7 +30,7 @@ export default function Guest(){
  </div>
  </div>
  <div id="sample" style={{scrollMarginTop:90}}>
- {hunt?<HuntDemo close={()=>setHunt(false)}/>:album?<Demo exit={()=>open(false)}/>:show?<Preview/>:<ol className="my-6 grid gap-4 md:grid-cols-3">{[
+ {hunt?<HuntDemo close={()=>setHunt(false)}/>:album?<Demo exit={()=>open(false)}/>:show?<Preview start={start}/>:<ol className="my-6 grid gap-4 md:grid-cols-3">{[
  ["01 · Bring your collection","Import TCGplayer CSV or Excel, or add cards individually. Save private binders and track duplicates."],
  ["02 · Find the gaps","Browse the Pokédex and international checklists. Star your favorites and build custom hunts."],
  ["03 · Trade locally","Adults can opt in to a members-only board. Choose which cards to list and request a meeting in the store."]].map(([title,body])=><li key={title} className="rounded-2xl border border-accent/25 p-5"><h2 className="font-bold text-accent">{title}</h2><p className="mt-2 text-muted">{body}</p></li>)}</ol>}</div>
