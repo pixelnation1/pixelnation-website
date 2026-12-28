@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2G · Store visit · 2026-12-28
+
+Interpreted the open phase as a private visit checklist inside My card hunt. Pin, prioritize, mark found, record a cost, set a budget and export a checklist without prices. Signed-in data uses existing private library revisions. Guest state is disposable. No reservations, messages, inventory updates or automatic binder changes. Type check, 28 tests, and isolated authenticated Chromium on 390px and 1440px passed including reload and CSV checks. Next verify deployment, live guest and customer experience where email quota permits.
+
 ### CH2F · Production verification · 2026-12-28
 
 Vercel deployed 699c1999. Guest demo filters, search, seen state, reset and PixelDex passed at 320/390/768/1440px. Dedicated production account signed in at 1440px. Confirmed private dashboard, refresh, search, PixelDex artwork, local lookup, star, card and wishlist. Reloaded the same signed-in browser at 390px and verified persisted changes. Removed test entries. Separate mobile email hit provider quota. No live offers or inventory changes. Independent touch and desktop authenticated tests used isolated roles and synthetic inventory. Production email remains a blocker for wider beta.

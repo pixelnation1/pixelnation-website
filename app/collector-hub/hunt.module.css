@@ -18,3 +18,14 @@
 .hunt a,.hunt b,.hunt [role=status]{color:#84ecd5}
 .hunt a{text-decoration:underline;display:block;padding:12px 0}
 .grid b{display:block;margin-top:14px}
+.visit form,.numbers{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.visit label{display:grid;gap:4px;max-width:100%;min-width:0;flex:1 1 105px}
+.visit input{min-width:0}
+.numbers{margin:16px 0;gap:18px}
+.numbers div{font-size:14px;flex:1 1 120px}
+.numbers b{display:block;font-size:23px}
+.hunt button:disabled{opacity:.58;cursor:default}
+.hunt .remove{margin-top:14px;background:none;border:0;text-decoration:underline;color:#bfd6eb}
+.hunt .pin{margin:12px 0 0;border-color:#7be8d1}
+.hunt [role=status]:not(:empty){position:sticky;top:78px;z-index:2;background:#123246;padding:8px 12px;border-radius:10px}
+.visit [role=alert]{color:#ffba9a}

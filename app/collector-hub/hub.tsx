@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import type {FieldPrefs as Preferences} from "@/lib/discovery/field";
+import type {Trip} from "./trip";
 import type {Target} from "./catalog";
 const Hunt=dynamic(()=>import("./Hunt"),{loading:()=> <p>Opening card hunt…</p>});
 const Album=dynamic(()=>import("./album"),{loading:()=> <p>Opening binder…</p>});
@@ -16,7 +17,7 @@ import {excel,workbook} from "@/lib/imports/excel";
 import {MAX_CSV_BYTES} from "@/lib/imports/tcgplayer";
 import styles from "./hub.module.css";
 
-type Library={seenMatches?:string[];goal?:Target;guide?:Preferences;cards:Card[];history:{date:string;value:number;priced:number}[];files:string[]};
+type Library={visit?:Trip;seenMatches?:string[];goal?:Target;guide?:Preferences;cards:Card[];history:{date:string;value:number;priced:number}[];files:string[]};
 const count=(cards:Card[])=>cards.reduce((n,c)=>n+c.qty,0);
 function value(cards:Card[]){
  return cards.reduce((n,c)=>n+Math.round(Number(c.price)*100)*c.qty,0)/100;
@@ -82,6 +83,7 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  void run(async()=>{row.dex=(await import("@/lib/imports/hub")).dex(row.name,row.game);await save(merge(lib.cards,[row]));form.reset()});
  }
  if(hunt&&board)return <Hunt lib={lib} board={board} controls={{
+ trip:lib.visit??{budget:null,items:[]},save:next=>persist({...lib,visit:next}),
  close:()=>setHunt(false),refresh:async()=>refresh(await rpc("board")),
  board:()=>{setHunt(false);switchTab(true)},album:()=>{setHunt(false);open(true)},
  mark:async seenMatches=>persist({...lib,seenMatches})

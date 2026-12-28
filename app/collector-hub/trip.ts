@@ -1,0 +1,38 @@
+import {fold,gameKey} from "@/lib/imports/hub";
+import type {Face} from "./data";
+import type {buildHunt} from "./hunts";
+
+export type Stop={card:Face;found:boolean;priority:boolean;paid:number|null};
+export type Trip={budget:number|null;items:Stop[]};
+export const emptyTrip:Trip={budget:null,items:[]};
+export function cardId(c:Face){
+ return JSON.stringify([gameKey(c.game),c.name,c.set,c.number,c.language,c.finish,c.condition].map(fold));
+}
+export function cents(value:string){
+ if(!value.trim())return null;
+ if(!/^(?:\d{1,7}(?:\.\d{0,2})?|\.\d{1,2})$/.test(value.trim()))throw Error("Enter a nonnegative amount with up to two decimals.");
+ return Math.round(Number(value)*100);
+}
+export const usd=(amount:number)=>(amount/100).toLocaleString("en-US",{style:"currency",currency:"USD"});
+export function plan(trip:Trip,rows:ReturnType<typeof buildHunt>["rows"]){
+ const byId=new Map(rows.map(row=>[cardId(row.card),row]));
+ const items=trip.items.map(item=>{
+  const row=byId.get(cardId(item.card));
+  const prices=(row?.store??[]).map(c=>Number(c.price)).filter(n=>Number.isFinite(n)&&n>0);
+  const estimate=prices.length?Math.round(100*Math.min(...prices)):null;
+  return {...item,estimate,stock:!!row?.store.length,trades:row?.trades.length??0};
+ }).sort((a,b)=>Number(a.found)-Number(b.found)||Number(b.priority)-Number(a.priority));
+ const found=items.filter(i=>i.found);
+ const spent=found.reduce((n,i)=>n+(i.paid??0),0);
+ const remaining=trip.budget===null?null:trip.budget-spent;
+ const unknown=found.filter(i=>i.paid===null).length;
+ const pending=items.filter(i=>!i.found);
+ const estimate=pending.reduce((n,i)=>n+(i.estimate??0),0);
+ return {items,done:found.length,spent,remaining,unknown,estimate,unpriced:pending.filter(i=>i.estimate===null).length};
+}
+export function tripCsv(trip:Trip){
+ const safe=(s:string)=>'"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
+ const lines=plan(trip,[]).items.map(({card:c,found,priority})=>
+  [c.game,c.name,c.set,c.number,c.language,c.finish,c.condition,priority?"Priority":"",found?"Found":"Looking"].map(safe).join(","));
+ return "\uFEFFGame,Name,Set,Number,Language,Finish,Condition,Priority,Status\r\n"+lines.join("\r\n");
+}
