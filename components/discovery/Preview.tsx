@@ -13,7 +13,7 @@ export default function Preview(){
  return <main className={css.root}>
  <div className={css.panel}>
  <small>FIELD GUIDE PREVIEW · {status}</small>
- <p>Try the sample or open a TCGplayer CSV. This preview processes cards on your device. It resets when you refresh. Online artwork is optional.</p>
+ <p>Try the sample or open a TCGplayer CSV. This preview processes cards on your device. It resets when you refresh. Card artwork is optional. Species images load from GitHub.</p>
  <div className={css.tools}>
  <input type="file" aria-label="Open CSV" accept=".csv" onChange={async e=>{
  const file=e.target.files?.[0];e.target.value="";
@@ -25,6 +25,6 @@ export default function Preview(){
  }catch(error){say(error instanceof Error?error.message:"Cannot read file.")}
  }}/>
  <button onClick={()=>{setCards(sample);setPrefs(defaults);say("Sample binder")}}>Reset sample</button></div></div>
- <Explorer cards={cards} prefs={prefs} update={setPrefs}/>
+ <Explorer collect={async p=>setCards(rows=>[...rows,{game:"Pokemon",binder:"Preview",dex:p.ids[0],name:p.name,number:p.number,set:p.set,language:"English",qty:1,trade:false,condition:"",price:"",productId:"",rarity:p.rarity,finish:""}])} cards={cards} prefs={prefs} update={setPrefs}/>
  </main>
 }

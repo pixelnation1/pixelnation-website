@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E.1–2E.6 · PixelDex · 2026-12-28
+
+Guest and signed-in field guide now includes external species portraits, shiny variants, grid, list, type and generation filters, interactive stats, regional hunts, milestones, direct card adds, authorized stock and board lookup, full screen layout and swipe navigation. Verified 1,025 English names against PokeAPI species data and file presence for all regular/shiny sprites and portraits via PokeAPI/sprites tree d7b009d9. Artwork loads remotely and usage rights remain with its owners. Scoped types and 19 tests passed. Chromium with isolated authenticated roles at 390 and 1440px passed profile, private saves, listings, trade match and acceptance. Production pending. Next verify live guest and account views. SMTP limitation remains.
+
 ### CH2E · Delivery follow-up · 2026-12-28
 
 Vercel confirmed a59f4b6a. No more production messages requested after the sender quota was reached. Both sessions logged out. The cross-layout persistence check used one resized signed-in browser after a fresh desktop email was throttled. Resend connector lacks domain read access. Production SMTP and a fresh external-address test remain outstanding.

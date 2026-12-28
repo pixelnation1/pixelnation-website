@@ -16,9 +16,9 @@ export default function Guest(){
  <div className={styles.actions}>
  <a href="/login?next=%2Fcollector-hub">Sign in or create an account</a>
  <button aria-expanded={album} aria-controls="sample" onClick={()=>{toggle(false);open(!album)}}>{album?"Close binder":"Try a sample binder"}</button>
- <button aria-expanded={show} aria-controls="sample" onClick={()=>{open(false);toggle(!show)}}>{show?"Close preview":"Try the field guide"}</button>
+ <button aria-expanded={show} aria-controls="sample" onClick={()=>{open(false);toggle(!show);if(!show)requestAnimationFrame(()=>document.getElementById("sample")?.scrollIntoView())}}>{show?"Close preview":"Open PixelDex"}</button>
  </div>
- <small>Sign in by email to save your collection. Try the sample without an account.</small>
+ <small>Sign in by email to save your collection. Try the sample without an account. PixelDex loads species images from GitHub.</small>
  </div>
  <div className={styles.sample}>
  <div><strong>Sample checklist</strong><small>2 of 3 owned</small></div>
@@ -29,7 +29,7 @@ export default function Guest(){
  </div>
  </div>
  </div>
- <div id="sample">
+ <div id="sample" style={{scrollMarginTop:90}}>
  {album?<Demo exit={()=>open(false)}/>:show?<Preview/>:<ol className="my-6 grid gap-4 md:grid-cols-3">{[
  ["01 · Bring your collection","Import TCGplayer CSV or Excel, or add cards individually. Save private binders and track duplicates."],
  ["02 · Find the gaps","Browse the Pokédex and international checklists. Star your favorites and build custom hunts."],

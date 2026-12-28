@@ -92,7 +92,9 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
   const prior=new Set(lib.cards.map(key));
  if(guide)return <>
  <p role="status">{message}</p>
- <Explorer cards={lib.cards} prefs={lib.guide??{stars:[],artists:[],wants:[],target:25}} busy={busy} exit={()=>{explore(false);say("")}}
+ <Explorer nearby={{load:()=>rpc<Board>("board"),visit:()=>{explore(false);void boardView()}}}
+ collect={async p=>{await save(merge(lib.cards,[{game:"Pokemon",binder:"Main",dex:p.ids[0],name:p.name,number:p.number,set:p.set,language:"English",qty:1,trade:false,condition:"",price:"",productId:"",rarity:p.rarity,finish:""}]),"",true)}}
+ cards={lib.cards} prefs={lib.guide??{stars:[],artists:[],wants:[],target:25}} busy={busy} exit={()=>{explore(false);say("")}}
  watch={async (p,price)=>{
  const result=await addWishlistItem({game:"Pokemon",card_name:p.name,set_name:p.set,card_number:p.number,max_price:price,notification_enabled:true});
  return result.ok?"Saved. Refresh Local trades to check store matches.":result.error;
@@ -108,10 +110,10 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  <span><strong>{count(cards)-cards.length}</strong>Extra copies</span>
  <span><strong>{value(cards).toLocaleString("en-US",{style:"currency",currency:"USD"})}</strong>Entered value</span>
  </div>
- <p>{count(cards.filter(c=>!c.price))} copies without prices · Extras counted within each binder</p>
+ <p>{count(cards.filter(c=>!c.price))} copies without prices · Extras counted within each binder · PixelDex loads species images from GitHub</p>
  {!stage&&<div className={styles.nav}>
  <button className={styles.primary} disabled={busy} onClick={()=>{say("");open(true)}}>Visual binder & goals</button>
- <button disabled={busy} onClick={()=>{say("");explore(true)}}>Explore the Pokédex →</button>
+ <button disabled={busy} onClick={()=>{say("");explore(true)}}>Explore the PixelDex →</button>
  <button disabled={busy} onClick={boardView}>Wishlist · Local trades · Store{admin?" · Admin":""}</button>
  </div>}
  </section>
