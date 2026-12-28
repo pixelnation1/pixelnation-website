@@ -100,6 +100,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [a6088b8d11](https://github.com/pixelnation1/pixelnation-website/commit/a6088b8d115d08265912b70884c16a9684eb66d5) · <code>CH2G: Add private store visit checklist, budget, priorities and CSV</code>
+- 2026-12-28 · [bfb59b8f7d](https://github.com/pixelnation1/pixelnation-website/commit/bfb59b8f7ddd8f3c2968de554378476218da1cdb) · <code>CH2F: Record dashboard verification [skip ci]</code>
 - 2026-12-28 · [699c199938](https://github.com/pixelnation1/pixelnation-website/commit/699c199938897d68a14798a07da85a7bb933a940) · <code>CH2F: Connect card hunts to wishlist, binder goals, store and trade matches</code>
 - 2026-12-28 · [459103dcf5](https://github.com/pixelnation1/pixelnation-website/commit/459103dcf52526a1c544ace3ab8f6cc2b4cfab08) · <code>CH2E.1–2E.6: Record PixelDex verification [skip ci]</code>
 - 2026-12-28 · [3252b646d7](https://github.com/pixelnation1/pixelnation-website/commit/3252b646d78372deb8bbcc4731ed56c55f2d2d59) · <code>CH2E.1–2E.6: PixelDex portraits, hunts, binder and local discovery</code>
@@ -108,6 +110,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [e834ae732c](https://github.com/pixelnation1/pixelnation-website/commit/e834ae732cba34c6a763883a5627122eee30f81e) · <code>CH2E: Preserve Collector Hub destination for email sign-in retries</code>
 - 2026-12-28 · [e1900ab3eb](https://github.com/pixelnation1/pixelnation-website/commit/e1900ab3ebc44aeda53e87d2f66ed998424a210d) · <code>CH2E: Record Collector Hub production verification [skip ci]</code>
 - 2026-12-28 · [af742820cf](https://github.com/pixelnation1/pixelnation-website/commit/af742820cfd58e682eeaa1d2eafb6cc6db3c9aaf) · <code>CH2E: Add multilingual visual binder, collection goals and trade recommendations</code>
-- 2026-12-28 · [fb8154973d](https://github.com/pixelnation1/pixelnation-website/commit/fb8154973ded8d0ca79202747d87b2a4cdfdac6e) · <code>CH2D: Record Collector Hub production verification [skip ci]</code>
-- 2026-12-28 · [e9ede3f6aa](https://github.com/pixelnation1/pixelnation-website/commit/e9ede3f6aaef7c5025d20dc7478cdbb5c05b5171) · <code>CH2D: Refine Collector Hub onboarding, binder navigation and set progress</code>
 <!-- friday:end -->
