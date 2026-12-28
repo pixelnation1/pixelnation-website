@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2Q · Production checks · 2026-12-28
+
+Vercel production 515a6460 ready. Live Chromium guest checks passed at 320, 390, 768 and 1440px for set search and pagination, one-away, owned, missing and wanted jumps, CSV, comparison sharing and reset. Isolated member and cross-account tests passed including stale writes and public board exclusion. Live QA login at 22:33 UTC returned 503 from the site with Supabase 429 over_email_send_rate_limit. No new sign-in email. Next verify a temporary private want from the set view across both layouts and remove it once mail service permits.
+
 ### CH2Q · PixelDex pair progress by set · 2026-12-28
 
 Open phase scoped to English pair progress within each expansion. Search set names or codes and filter by in progress, one away, with wants or complete. Jump directly to the matching checklist. No new persistence or public data. Scoped type check and 50 tests passed. Isolated PostgreSQL and Chromium at 390 and 1440 passed private set navigation, reload, export and removal. Production pending. Next check live views and verify customer login if the sender allows it.
