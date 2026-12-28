@@ -1,8 +1,8 @@
-import {fold,gameKey} from "@/lib/imports/hub";
+import {fold,gameKey,dex,merge,type Card} from "@/lib/imports/hub";
 import type {Face} from "./data";
 import type {buildHunt} from "./hunts";
 
-export type Stop={card:Face;found:boolean;priority:boolean;paid:number|null};
+export type Stop={filed?:string;card:Face;found:boolean;priority:boolean;paid:number|null};
 export type Trip={budget:number|null;items:Stop[]};
 export const emptyTrip:Trip={budget:null,items:[]};
 export function cardId(c:Face){
@@ -35,4 +35,16 @@ export function tripCsv(trip:Trip){
  const lines=plan(trip,[]).items.map(({card:c,found,priority})=>
   [c.game,c.name,c.set,c.number,c.language,c.finish,c.condition,priority?"Priority":"",found?"Found":"Looking"].map(safe).join(","));
  return "\uFEFFGame,Name,Set,Number,Language,Finish,Condition,Priority,Status\r\n"+lines.join("\r\n");
+}
+
+export function binderCopy(card:Face,binder:string):Card{
+ const dest=binder.trim();
+ if(!dest||dest.length>64)throw Error("Enter a binder name up to 64 characters.");
+ return {...card,binder:dest,dex:dex(card.name,card.game),price:"",qty:1,trade:false,rarity:"",productId:""};
+}
+export function fileFind(trip:Trip,cards:Card[],id:string,copy:Card){
+ const item=trip.items.find(i=>cardId(i.card)===id);
+ if(!item?.found||item.filed)throw Error("This find is no longer available. Refresh your visit.");
+ const added=binderCopy({...item.card,set:copy.set,number:copy.number,finish:copy.finish,language:copy.language,condition:copy.condition},copy.binder);
+ return {cards:merge(cards,[added]),visit:{...trip,items:trip.items.map(i=>i===item?{...i,filed:added.binder}:i)}};
 }

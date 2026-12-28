@@ -29,3 +29,7 @@
 .hunt .pin{margin:12px 0 0;border-color:#7be8d1}
 .hunt [role=status]:not(:empty){position:sticky;top:78px;z-index:2;background:#123246;padding:8px 12px;border-radius:10px}
 .visit [role=alert]{color:#ffba9a}
+.visit .review{margin-top:18px;padding:14px;border-radius:12px;border:1px solid #558d93;background:#0b1c2d;align-items:stretch}
+.review strong,.review p{flex-basis:100%;margin:0}
+.review label{flex-basis:140px}
+.review strong{color:#84ecd5}

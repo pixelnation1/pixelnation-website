@@ -52,8 +52,8 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  const result=await rpc<{rev:number}>("save",{library:data,rev});
  setLib(data);setRev(result.rev);
  }
-  async function save(next:Card[],file="",keepFilters=false){
- const data:Library={...lib,cards:next,files:file?[...lib.files,file]:lib.files,
+  async function save(next:Card[],file="",keepFilters=false,visit=lib.visit){
+ const data:Library={...lib,visit,cards:next,files:file?[...lib.files,file]:lib.files,
  history:[...lib.history,{date:new Date().toISOString(),value:value(next),priced:count(next.filter(c=>c.price))}].slice(-100)};
  await persist(data);
  preview(null);hash("");if(!keepFilters)reset();say("Private binder saved. No listings created.");
@@ -83,6 +83,7 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  void run(async()=>{row.dex=(await import("@/lib/imports/hub")).dex(row.name,row.game);await save(merge(lib.cards,[row]));form.reset()});
  }
  if(hunt&&board)return <Hunt lib={lib} board={board} controls={{
+ file:(cards,visit)=>save(cards,"",true,visit),
  trip:lib.visit??{budget:null,items:[]},save:next=>persist({...lib,visit:next}),
  close:()=>setHunt(false),refresh:async()=>refresh(await rpc("board")),
  board:()=>{setHunt(false);switchTab(true)},album:()=>{setHunt(false);open(true)},

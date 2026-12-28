@@ -34,3 +34,26 @@ test("Exports escape spreadsheet formulas and exclude spending",()=>{
  assert.ok(output.includes('""test""'));
  assert.ok(!output.includes("765")&&!output.includes("500"));
 });
+
+import {binderCopy,fileFind} from "./trip";
+const find={...trip,items:[{...item,found:true,paid:325}]};
+const copy=binderCopy(card," Kanto ");
+test("File one private copy without copying spending or creating a listing",()=>{
+ const next=fileFind(find,[],cardId(card),copy);
+ assert.deepEqual([next.cards[0].price,next.cards[0].trade,next.cards[0].dex,next.cards[0].qty],["",false,25,1]);
+ assert.equal(next.visit.items[0].filed,"Kanto");
+ assert.equal(plan(next.visit,[]).spent,325);
+ assert.throws(()=>fileFind(next.visit,next.cards,cardId(card),copy));
+ assert.throws(()=>fileFind(trip,[],cardId(card),copy));
+ assert.throws(()=>binderCopy(card,"  "));
+});
+test("Review edits and duplicate merges preserve the existing card and cost",()=>{
+ const prior={...copy,price:"8",qty:2};
+ const next=fileFind(find,[prior],cardId(card),copy);
+ assert.equal(next.cards[0].qty,3);
+ assert.equal(next.cards[0].price,"8");
+ assert.equal(prior.qty,2);
+ const variant=fileFind(find,[prior],cardId(card),{...copy,language:"Japanese"});
+ assert.equal(variant.cards.length,2);
+ assert.equal(variant.cards[1].language,"Japanese");
+});

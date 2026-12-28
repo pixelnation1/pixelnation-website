@@ -1,14 +1,14 @@
 "use client";
 import {useMemo,useState} from "react";
-import {fold} from "@/lib/imports/hub";
+import {fold,type Card} from "@/lib/imports/hub";
 import {describe} from "./data";
 import {buildHunt,type LibraryHunt,type Listings} from "./hunts";
 import {languages} from "./catalog";
 import Visit from "./Visit";
-import {cardId,emptyTrip,type Trip} from "./trip";
+import {fileFind,cardId,emptyTrip,type Trip} from "./trip";
 import css from "./hunt.module.css";
 
-type Controls={trip:Trip;save:(next:Trip)=>Promise<void>;close:()=>void;refresh?:()=>Promise<void>;board?:()=>void;album?:()=>void;mark:(keys:string[])=>Promise<void>};
+type Controls={file:(cards:Card[],visit:Trip)=>Promise<void>;trip:Trip;save:(next:Trip)=>Promise<void>;close:()=>void;refresh?:()=>Promise<void>;board?:()=>void;album?:()=>void;mark:(keys:string[])=>Promise<void>};
 export default function Hunt({lib,board,controls}:{lib:LibraryHunt;board:Listings;controls:Controls}){
  const [visit,open]=useState(false);
  const {trip}=controls;
@@ -44,7 +44,10 @@ export default function Hunt({lib,board,controls}:{lib:LibraryHunt;board:Listing
  </div>
  {controls.refresh&&<p>{board.stockDate?"Store update · "+new Date(board.stockDate).toLocaleDateString():"No store inventory published yet."} {!board.visible&&"Trade matches require joining the adult trade board."} Matches update when you open or refresh this page.</p>}
  <p role="status">{busy?"Updating…":message}</p>
- {visit?<Visit trip={trip} rows={rows} guest={!controls.refresh} save={next=>run(()=>controls.save(next),"Visit updated.")}/>:<>
+ {visit?<Visit cards={lib.cards} file={(id,copy)=>run(async()=>{
+ const next=fileFind(trip,lib.cards,id,copy);
+ await controls.file(next.cards,next.visit);
+ },copy.name+" added to "+copy.binder+".")} trip={trip} rows={rows} guest={!controls.refresh} save={next=>run(()=>controls.save(next),"Visit updated.")}/>:<>
  <input aria-label="Search hunt" placeholder="Search name, game, set or number" type="search" value={query} onChange={e=>{search(e.target.value);show(12)}}/>
  <div className={css.tools}>{tabs.map((name,i)=><button key={name} aria-pressed={name===tab} onClick={()=>{choose(name);show(12)}}>{name} · {filters.filter(f=>f[i]).length}</button>)}</div>
  {!rows.length?<p>Add a wishlist item, mark a print as wanted in PixelDex or set a visual binder goal to get started.</p>:!filtered.length?<p>No cards match these filters.</p>:null}
@@ -70,11 +73,12 @@ export default function Hunt({lib,board,controls}:{lib:LibraryHunt;board:Listing
 }
 
 export function HuntDemo({close}:{close:()=>void}){
+ const [cards,setCards]=useState<Card[]>([]);
  const [trip,save]=useState(emptyTrip);
  const [seen,mark]=useState<string[]>([]);
  const sample=(name:string,number:string)=>({name,number,game:"Pokemon",language:"English",set:"Base",finish:"",condition:""});
  const board:Listings={me:"sample",visible:true,blocked:false,stockDate:"",stock:[{...sample("Pikachu","58"),qty:2,price:"4.50"}],posts:[
  ...[sample("Pikachu","58"),sample("Raichu","14"),sample("Venusaur","15")].map((card,i)=>({id:String(i),handle:"sample",card,kind:"want" as const,listed:false,price:null})),
  {id:"demo",handle:"other",card:sample("Raichu","14"),kind:"offer",listed:true,price:null}]};
- return <Hunt lib={{cards:[],seenMatches:seen}} board={board} controls={{trip,save:async next=>save(next),close,mark:async keys=>mark(keys)}}/>;
+ return <Hunt lib={{cards,seenMatches:seen}} board={board} controls={{trip,file:async (next,visit)=>{setCards(next);save(visit)},save:async next=>save(next),close,mark:async keys=>mark(keys)}}/>;
 }
