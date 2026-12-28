@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2J · Production verification · 2026-12-28
+
+Vercel release 207dccc1 ready. Guest Chromium passed at 320, 390, 768 and 1440 px. Mocked 503 on deployed login led to the demo at 390 and 1440. Real QA email arrived and the link opened a live account. One Chromium session at 390 saved a visit and binder copy. At 1440 after reload, budget, receipt, CSV and finishing a visit passed. Both layouts passed history reload, search, insights, 30-day filter and binder breakdown. Deleted QA receipt and card, confirmed empty binder after reload and signed out. No listings created. Isolated multi-date checks also passed. Delivery capacity for general customers remains unresolved. Next verify the sender domain and configure production email delivery once provider access is available.
+
 ### CH2J · Visit insights and email outage handling · 2026-12-28
 
 Interpreted open phase as private visit summaries with all-time, 30 and 90 day filters, search, binder counts and budget performance. Unknown costs excluded from within-budget wins. No database changes. Login returns a generic outage for sender quota or server failures, keeps account-specific responses indistinguishable and offers Collector Hub guest access. No sender configuration changes. Scoped type check, 34 tests, 5 mocked delivery outcomes and simulated member PostgreSQL/Chromium checks at 390 and 1440 passed after fixing a first-visit render error. Deployment pending. Next check live guest and QA login. Resend access requested.
