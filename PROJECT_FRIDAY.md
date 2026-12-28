@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E · Production verification · 2026-12-28
+
+Vercel deployed af742820. Live Chromium at 390px touch and 1440px passed sample visual binder, artwork loading, adding a card, target setting, missing filter, switching to French, field guide and login URL with Hub return path. Additional local UI smoke tests passed at 320, 768 and 1440px. Signed-in checks used isolated PostgreSQL and simulated auth identities as described below. No production sign-in, user edits or test listings. Next verify email authentication and save after reload with a dedicated test account.
+
 ### CH2E · Visual binder · 2026-12-28
 
 Private set goal in the versioned library, current milestones, optional external artwork, missing slots and opt-in board recommendations. No migration. 994 starter records replace or supplement partial sets from TCGdex /v2/{language}/sets/{id} (MIT, TCGDEX-LICENSE.txt). 100,111 catalog rows across 1,058 localized sets, not exhaustive. Scoped TypeScript, 19 tests, render checks and Chromium at 390/1440 passed with two simulated authenticated identities on isolated PostgreSQL, including goal persistence, private card exclusion, wishlist matching and trade acceptance. Production pending. Next verify public deployment and real email login when a test session is available.
