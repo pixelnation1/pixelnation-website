@@ -64,6 +64,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [af742820cf](https://github.com/pixelnation1/pixelnation-website/commit/af742820cfd58e682eeaa1d2eafb6cc6db3c9aaf) · <code>CH2E: Add multilingual visual binder, collection goals and trade recommendations</code>
+- 2026-12-28 · [fb8154973d](https://github.com/pixelnation1/pixelnation-website/commit/fb8154973ded8d0ca79202747d87b2a4cdfdac6e) · <code>CH2D: Record Collector Hub production verification [skip ci]</code>
 - 2026-12-28 · [e9ede3f6aa](https://github.com/pixelnation1/pixelnation-website/commit/e9ede3f6aaef7c5025d20dc7478cdbb5c05b5171) · <code>CH2D: Refine Collector Hub onboarding, binder navigation and set progress</code>
 - 2026-12-28 · [0217ab7b10](https://github.com/pixelnation1/pixelnation-website/commit/0217ab7b10364e1a761ff61c97fac0ae255b912c) · <code>CH2C · Explicit auth errors for staff inventory refresh and verification notes</code>
 - 2026-12-28 · [a1b15b2790](https://github.com/pixelnation1/pixelnation-website/commit/a1b15b27900666708d1dc6887a0f2e5136ab2b11) · <code>CH2C · Launch native PixelNation Collector Hub and local trades</code>
@@ -72,6 +74,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-27 · [442a5d312b](https://github.com/pixelnation1/pixelnation-website/commit/442a5d312b153685b0a710bf4fc9d16e16d9374a) · <code>Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records</code>
 - 2026-12-27 · [114a12c2d4](https://github.com/pixelnation1/pixelnation-website/commit/114a12c2d444117b231de947a6af5d370919c921) · <code>Phase 1H.1 and 1H.9 — connect nationwide intake to signed mail tickets</code>
 - 2026-12-24 · [e722bf5b02](https://github.com/pixelnation1/pixelnation-website/commit/e722bf5b02057c41f31e4e069f7e97848610303d) · <code>Release Print Lab 2C–2F and connect opt-in pickup notices</code>
-- 2026-12-24 · [bbd526c813](https://github.com/pixelnation1/pixelnation-website/commit/bbd526c813aac413df64b7d20b6c0c183f84f35e) · <code>Add private Print Lab product, finished inventory and margin dashboard (#51)</code>
-- 2026-12-24 · [7a09eca4ea](https://github.com/pixelnation1/pixelnation-website/commit/7a09eca4eaeb0e72d8c5dda906f3b6ca8dc53351) · <code>Print Lab phase 2 — combine customized designs in one quote cart (#50)</code>
 <!-- friday:end -->
