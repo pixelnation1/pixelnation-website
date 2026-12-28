@@ -72,6 +72,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [e834ae732c](https://github.com/pixelnation1/pixelnation-website/commit/e834ae732cba34c6a763883a5627122eee30f81e) · <code>CH2E: Preserve Collector Hub destination for email sign-in retries</code>
+- 2026-12-28 · [e1900ab3eb](https://github.com/pixelnation1/pixelnation-website/commit/e1900ab3ebc44aeda53e87d2f66ed998424a210d) · <code>CH2E: Record Collector Hub production verification [skip ci]</code>
 - 2026-12-28 · [af742820cf](https://github.com/pixelnation1/pixelnation-website/commit/af742820cfd58e682eeaa1d2eafb6cc6db3c9aaf) · <code>CH2E: Add multilingual visual binder, collection goals and trade recommendations</code>
 - 2026-12-28 · [fb8154973d](https://github.com/pixelnation1/pixelnation-website/commit/fb8154973ded8d0ca79202747d87b2a4cdfdac6e) · <code>CH2D: Record Collector Hub production verification [skip ci]</code>
 - 2026-12-28 · [e9ede3f6aa](https://github.com/pixelnation1/pixelnation-website/commit/e9ede3f6aaef7c5025d20dc7478cdbb5c05b5171) · <code>CH2D: Refine Collector Hub onboarding, binder navigation and set progress</code>
@@ -80,6 +82,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-27 · [96d9ffc70b](https://github.com/pixelnation1/pixelnation-website/commit/96d9ffc70b8bcdf64d3587082134afd150a0f8af) · <code>Phase 1H.10 — payment and postage test readiness [skip ci]</code>
 - 2026-12-27 · [de20949746](https://github.com/pixelnation1/pixelnation-website/commit/de209497468558d6c42abf496e9acc1375502016) · <code>Phase 1H.1–1H.9 — PixelNation pilot verification [skip ci]</code>
 - 2026-12-27 · [442a5d312b](https://github.com/pixelnation1/pixelnation-website/commit/442a5d312b153685b0a710bf4fc9d16e16d9374a) · <code>Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records</code>
-- 2026-12-27 · [114a12c2d4](https://github.com/pixelnation1/pixelnation-website/commit/114a12c2d444117b231de947a6af5d370919c921) · <code>Phase 1H.1 and 1H.9 — connect nationwide intake to signed mail tickets</code>
-- 2026-12-24 · [e722bf5b02](https://github.com/pixelnation1/pixelnation-website/commit/e722bf5b02057c41f31e4e069f7e97848610303d) · <code>Release Print Lab 2C–2F and connect opt-in pickup notices</code>
 <!-- friday:end -->
