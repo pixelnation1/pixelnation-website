@@ -132,6 +132,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [f5847eb8c0](https://github.com/pixelnation1/pixelnation-website/commit/f5847eb8c0a6f57edae342ffc9341c45007dbe4d) · <code>CH2K: Correct past visits and file missed finds privately</code>
+- 2026-12-28 · [b3103b9476](https://github.com/pixelnation1/pixelnation-website/commit/b3103b9476fad0f36f86acd94235720ef6672cc0) · <code>CH2J: Record production checks [skip ci]</code>
 - 2026-12-28 · [207dccc1d8](https://github.com/pixelnation1/pixelnation-website/commit/207dccc1d8a9065ce303a67a0796b234e74e0481) · <code>CH2J: Show visit insights and handle sign-in email outages</code>
 - 2026-12-28 · [cd980da837](https://github.com/pixelnation1/pixelnation-website/commit/cd980da8370367b1f0201f0a7821174bc1c586e7) · <code>CH2I: Record history verification [skip ci]</code>
 - 2026-12-28 · [340f5f6fe3](https://github.com/pixelnation1/pixelnation-website/commit/340f5f6fe3f1deb6a88fb4290437e33df151d3eb) · <code>CH2I: Save private store visit history and carry over missing cards</code>
@@ -140,6 +142,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [a5effa40d8](https://github.com/pixelnation1/pixelnation-website/commit/a5effa40d8220107f4f53ddbc1984734ba3f6fba) · <code>CH2G: Record store visit verification [skip ci]</code>
 - 2026-12-28 · [a6088b8d11](https://github.com/pixelnation1/pixelnation-website/commit/a6088b8d115d08265912b70884c16a9684eb66d5) · <code>CH2G: Add private store visit checklist, budget, priorities and CSV</code>
 - 2026-12-28 · [bfb59b8f7d](https://github.com/pixelnation1/pixelnation-website/commit/bfb59b8f7ddd8f3c2968de554378476218da1cdb) · <code>CH2F: Record dashboard verification [skip ci]</code>
-- 2026-12-28 · [699c199938](https://github.com/pixelnation1/pixelnation-website/commit/699c199938897d68a14798a07da85a7bb933a940) · <code>CH2F: Connect card hunts to wishlist, binder goals, store and trade matches</code>
-- 2026-12-28 · [459103dcf5](https://github.com/pixelnation1/pixelnation-website/commit/459103dcf52526a1c544ace3ab8f6cc2b4cfab08) · <code>CH2E.1–2E.6: Record PixelDex verification [skip ci]</code>
 <!-- friday:end -->
