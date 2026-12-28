@@ -67,6 +67,15 @@ export function HeroSection() {
         </div>
       </section>
       <RepairPromises />
+      <section aria-label="PixelNation Collector Hub" className="mx-auto max-w-6xl px-4 py-6">
+        <Link href="/collector-hub" className="grid overflow-hidden rounded-3xl border border-cyan-300/30 bg-[#10052b] text-white transition hover:border-cyan-300 sm:grid-cols-[42%_1fr] sm:items-center">
+          <img src="/collector-hub-beta.jpg" width="1200" height="630" alt="Collector Hub beta" className="w-full" />
+          <div className="p-6 sm:p-8"><p className="text-xs font-bold uppercase tracking-widest text-teal-300">Collector Hub · Beta</p>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">What’s missing from your binder?</h2>
+          <p className="mt-2 text-slate-200">Explore PixelDex, track your cards and look for local trades in Emporia.</p>
+          <span className="mt-4 inline-block rounded-xl bg-teal-200 px-5 py-3 font-bold text-slate-950">Explore Collector Hub →</span></div>
+        </Link>
+      </section>
       <section aria-label="About our repair experience" className="border-b border-card-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-5">
           <div>

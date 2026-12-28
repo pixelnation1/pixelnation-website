@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2M · Public launch · 2026-12-28
+
+Header and homepage placement, TCG entry, guest preview, account CTAs, social artwork, sitemap, feedback via existing contact workflow for both roles and downloadable QR sign. Vercel accepted collect.pixelnation.co. Host redirect targets the canonical www Hub to share account cookies. External DNS not yet connected. Printed PDF decoded to canonical URL. Production build and desktop/mobile verification pending. Next verify public navigation, metadata, account access and DNS.
+
 ### CH2L · Production checks · 2026-12-28
 
 Vercel release 9fa169da ready. Live guest Chromium passed at 390, 768 and 1440 and an individual 320 rerun after a parallel budget timeout. Verified a 4.49 ceiling excludes a 4.50 card, a 5.00 ceiling includes it, saved criteria restore, deletion and demo reset work. Private reload and seen counts passed with isolated member sessions at 390 and 1440. Live sign-in was blocked by Supabase email quota HTTP 429, surfaced as 503. No live private saves. Next check private saved search across both layouts after email recovery and clear QA search.

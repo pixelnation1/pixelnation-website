@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
     ],
   },
   redirects: async () => [
+    { source: "/:path*", has: [{ type: "host", value: "collect\\.pixelnation\\.co" }], destination: "https://www.pixelnation.co/collector-hub", permanent: false },
     { source: "/team", destination: "/about", permanent: true },
     ...retiredStorefrontPaths.map((source) => ({ source, destination: "/", permanent: true })),
     { source: "/phone-repair-emporia-ks", destination: "/phone-repair", permanent: true },

@@ -33,7 +33,7 @@ function ChevronIcon({ open }: { open?: boolean }) {
 
 function navLinkClass(active: boolean, desktop = true) {
   const base = desktop
-    ? "rounded-md px-2 py-2 text-xs font-medium transition-colors duration-200 xl:px-2.5 xl:text-sm"
+    ? "rounded-md px-2 py-2 text-xs font-medium transition-colors duration-200 xl:px-2 2xl:text-sm whitespace-nowrap"
     : "flex min-h-11 items-center rounded-lg px-3 py-3 text-sm font-medium transition-colors duration-200";
   return active
     ? `${base} text-accent`
@@ -238,7 +238,7 @@ export function Header() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const onResize = () => {
       if (desktop.matches) closeMobile();
     };
@@ -265,12 +265,13 @@ export function Header() {
   }, [mobileOpen, closeMobile]);
 
 
-  const contactLinks = PRIMARY_NAV_LINKS.filter((l) => l.href !== "/");
+  const contactLinks: {label:string;href:string}[] = PRIMARY_NAV_LINKS.filter(l=>l.href!=="/").map(l=>({label:l.label,href:l.href}));
+  contactLinks.splice(2,0,{label:"Collector Hub",href:"/collector-hub"});
 
   return (
     <>
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-card-border bg-background/95 backdrop-blur print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 lg:gap-4">
+      <div className="mx-auto flex max-w-[1480px] items-center gap-3 px-4 py-3 lg:gap-4">
         <Link
           href="/"
           className="flex shrink-0 items-center"
@@ -287,7 +288,7 @@ export function Header() {
         </Link>
 
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0 xl:gap-0.5 lg:flex"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-0 xl:gap-0.5 xl:flex"
           aria-label="Main"
         >
           <Link
@@ -316,7 +317,7 @@ export function Header() {
               className={navLinkClass(isNavLinkActive(pathname, link.href))}
               aria-current={isNavLinkActive(pathname, link.href) ? "page" : undefined}
             >
-              {link.label}
+              {link.label}{link.href==="/collector-hub" && <span className="ml-1 rounded bg-amber-300 px-1 py-0.5 text-[9px] font-bold text-black">BETA</span>}
             </Link>
           ))}
 
@@ -329,7 +330,7 @@ export function Header() {
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <a
             href={SITE.phoneHref}
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-3 py-2.5 text-xs font-semibold text-foreground hover:text-accent xl:inline-flex"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-3 py-2.5 text-xs font-semibold text-foreground hover:text-accent 2xl:inline-flex"
             aria-label={`Call PixelNation at ${SITE.phone}`}
           >
             Call Now
@@ -345,7 +346,7 @@ export function Header() {
 
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5 rounded-lg border border-card-border p-2.5 lg:hidden"
+            className="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5 rounded-lg border border-card-border p-2.5 xl:hidden"
             aria-expanded={mobileOpen}
             ref={menuButtonRef}
             aria-controls="mobile-nav-menu"
@@ -368,7 +369,7 @@ export function Header() {
       {mobileOpen ? (
         <nav
           id="mobile-nav-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain border-b border-t border-card-border bg-background px-4 py-4 shadow-xl lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain border-b border-t border-card-border bg-background px-4 py-4 shadow-xl xl:hidden"
           aria-label="Mobile"
         >
           <ul className="flex flex-col gap-1">
@@ -402,7 +403,7 @@ export function Header() {
                   onClick={closeMobile}
                   aria-current={isNavLinkActive(pathname, link.href) ? "page" : undefined}
                 >
-                  {link.label}
+                  {link.label}{link.href==="/collector-hub" && <span className="ml-1 rounded bg-amber-300 px-1 py-0.5 text-[9px] font-bold text-black">BETA</span>}
                 </Link>
               </li>
             ))}
