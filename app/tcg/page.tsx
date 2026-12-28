@@ -18,6 +18,7 @@ export default function TradingCardsPage() {
         We confirm availability, price, and an estimated pickup date before sending an invoice.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
+        <a href="/collector-hub" className="rounded-lg border border-accent px-5 py-3 font-semibold text-accent">Open Collector Hub →</a>
         <a href={`${SITE.emailHref}?subject=Trading%20card%20special%20order`} className="rounded-lg bg-accent px-5 py-3 font-semibold text-background hover:bg-accent-hover">
           Ask about a preorder
         </a>
