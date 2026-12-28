@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2I · Production verification · 2026-12-28
+
+Release 340f5f6f ready. Guest Chromium passed on www.pixelnation.co/collector-hub at 320, 390, 768 and 1440 px including finish and cancel, history search, over-budget details, delete confirmation, duplicate detection and PixelDex. Additional isolated same-account checks passed across 320, 1440 and 390 including carried priority, missing cost, stale write rejection and second-account isolation. Live QA login remains open. Supabase rejected the sign-in email with HTTP 429 after cooldown. No production QA writes or provider changes. Next verify private visit creation, history reload and cleanup with a live account when email delivery is available.
+
 ### CH2I · Private store visit history · 2026-12-28
 
 Interpreted open phase as finishing visits. Review and save found cards, recorded spending, missing costs, budget, binder destinations and reviewed print details. Carry outstanding priorities forward with a fresh budget. Search or remove individual visits independently of binder copies. Uses existing private revision checks. Guest history resets on exit. Scoped TypeScript and 32 tests passed. Chromium with simulated member identities and isolated PostgreSQL passed review, history reload, search, deletion, binder preservation and trade regression at 390 and 1440 px. Production pending. Next verify the guest demo and dedicated QA account on production. Previous sign-in emails were rate limited.
