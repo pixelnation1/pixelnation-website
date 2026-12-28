@@ -49,3 +49,17 @@ test("Pair export quotes formulas and omits private fields",()=>{
  assert.ok(csv.includes("'=X")&&csv.includes('""Y""'));
  assert.ok(!csv.includes("Private")&&!csv.includes("9.99"));
 });
+
+import {pairSets} from "./links";
+test("Pair set progress counts a shared print once and excludes owned wants",()=>{
+ const sets=pairSets(catalog,[25,133],new Set(["x","y"]),["x","z","a"]);
+ assert.deepEqual(sets.map(s=>[s.total,s.have,s.missing,s.wanted]),[[2,1,1,1],[1,1,0,0]]);
+ assert.deepEqual(sets,pairSets(catalog,[133,25],new Set(["x","y"]),["x","z"]));
+});
+test("Separate codes keep identically named sets distinct and prioritize fewer missing prints",()=>{
+ const sets=pairSets([...catalog,{...catalog[0],id:"extra",setId:"extra"}],[25,133],new Set(),["extra"]);
+ assert.equal(sets.length,3);
+ assert.equal(sets[0].code,"extra");
+ assert.equal(sets[2].missing,2);
+ assert.deepEqual(pairSets(catalog,[1,2],new Set(),[]),[]);
+});

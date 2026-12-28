@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {dex,label,prints} from "../../lib/discovery";
-import {pairList,pairCsv,savedPairs,pairKey,printProgress,type Pair,publicGuide} from "../../lib/discovery/links";
+import {pairSets,pairList,pairCsv,savedPairs,pairKey,printProgress,type Pair,publicGuide} from "../../lib/discovery/links";
 import {story} from "../../lib/discovery/field";
 import {fold} from "../../lib/imports/hub";
 import css from "./explorer.module.css";
@@ -85,7 +85,47 @@ function Checklist({left,right,owned,wants,want,busy,guest}:{left:number;right:n
   a.href=URL.createObjectURL(new Blob([pairCsv(rows)],{type:"text/csv;charset=utf-8"}));
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  }
- return <details className={css.checklist}>
+ const checklist=useRef<HTMLDetailsElement>(null);
+ const [view,setView]=useState("All sets"),[query,setQuery]=useState(""),[size,resize]=useState(5);
+ const groups=pairSets(prints,[left,right],owned,wants);
+ const views={
+  "All sets":groups,
+  "In progress":groups.filter(s=>s.have&&s.missing),
+  "One away":groups.filter(s=>s.missing===1),
+  "With wants":groups.filter(s=>s.wanted),
+  "Complete":groups.filter(s=>!s.missing)
+ };
+ const visible=views[view as keyof typeof views].filter(s=>fold(s.name+" "+s.code).includes(fold(query.trim())));
+ function jump(code:string,status:string){
+  search("");filter(code);choose(status);show(8);
+  if(checklist.current){
+   checklist.current.open=true;
+   checklist.current.querySelector("summary")?.focus({preventScroll:true});
+   checklist.current.scrollIntoView({block:"start"});
+  }
+ }
+ return <>
+ <details className={css.checklist}>
+ <summary>Pair progress by set · {views.Complete.length} of {groups.length} complete</summary>
+ <p>Counts only English prints of {dex[left-1].name} or {dex[right-1].name} in each set. Shared cards count once. {guest?"Preview uses sample cards.":"Based on your binder."}</p>
+ <input type="search" aria-label="Find sets by name or code" placeholder="Set name or code" value={query} onChange={e=>{setQuery(e.target.value);resize(5)}}/>
+ <div className={css.tools}>{Object.entries(views).map(([name,list])=>
+ <button key={name} aria-pressed={view===name} onClick={()=>{setView(name);resize(5)}}>{name} · {list.length}</button>)}</div>
+ <p aria-live="polite">{visible.length?("Showing "+Math.min(size,visible.length)+" of "+visible.length+" sets. Closest first."):"No matching sets."}</p>
+ {visible.slice(0,size).map(s=><div key={s.code} className={css.setRow}>
+ <b>{s.name} · {s.code}</b>
+ <progress aria-label={s.name+" pair progress"} value={s.have} max={s.total}/>
+ <span>{s.have}/{s.total} owned · {s.missing?s.missing+" missing":"Pair complete"}</span>
+ <div className={css.tools}>
+ <button aria-label={(s.missing?"See missing in ":"See owned in ")+s.name+" "+s.code} onClick={()=>jump(s.code,s.missing?"Missing":"Owned")}>{s.missing?"See missing":"See owned"}</button>
+ {s.wanted>0&&<button aria-label={"See wants in "+s.name+" "+s.code} onClick={()=>jump(s.code,"Wanted")}>{s.wanted} wanted</button>}
+ </div>
+ </div>)}
+ {size<visible.length&&<button onClick={()=>resize(size+5)}>Show more sets</button>}
+ <button onClick={()=>{setView("All sets");setQuery("");resize(5)}}>Reset set view</button>
+ </details>
+ <details ref={checklist} className={css.checklist}>
+
  <summary>Pair checklist · {dex[left-1].name} + {dex[right-1].name}</summary>
  <p>English prints for either Pokémon. Shared prints count once. {guest?"Demo changes reset when you close the preview.":"Wants also appear in My card hunt."}</p>
  <input type="search" aria-label="Search pair checklist" placeholder="Card, number or artist" value={term} onChange={e=>{search(e.target.value);show(8)}}/>
@@ -105,5 +145,5 @@ function Checklist({left,right,owned,wants,want,busy,guest}:{left:number;right:n
  {owned.has(p.id)?<strong>Owned</strong>:<button disabled={busy} aria-label={(marked.has(p.id)?"Remove want ":"Want ")+p.name+" "+p.set+" "+p.number} aria-pressed={marked.has(p.id)} onClick={()=>want(p.id)}>{marked.has(p.id)?"✓ Wanted":"+ Want"}</button>}
  </div>)}
  {rows.length>limit&&<button onClick={()=>show(limit+8)}>Show more prints</button>}
- </details>
+ </details></>
 }

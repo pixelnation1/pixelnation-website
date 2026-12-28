@@ -57,3 +57,22 @@ export function pairCsv(rows:CatalogPrint[]){
  const quote=(v:string)=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
  return "\uFEFFName,Set,Number,Artist,Language\r\n"+rows.map(p=>[p.name,p.set,p.number,p.artist,"English"].map(quote).join(",")).join("\r\n");
 }
+
+export function pairSets(catalog:CatalogPrint[], pair:Pair, owned:Set<string>, wants:string[]){
+ const wanted=new Set(wants);
+ const groups=new Map<string,{code:string;name:string;total:number;have:number;missing:number;wanted:number}>();
+ for(const print of catalog){
+  if(!print.ids.some(id=>pair.includes(id)))continue;
+  const group=groups.get(print.setId)??{code:print.setId,name:print.set,total:0,have:0,missing:0,wanted:0};
+  group.total++;
+  if(owned.has(print.id))group.have++;
+  else{
+   group.missing++;
+   if(wanted.has(print.id))group.wanted++;
+  }
+  groups.set(group.code,group);
+ }
+ return Array.from(groups.values()).sort((a,b)=>
+  Number(!a.missing)-Number(!b.missing)||a.missing-b.missing||
+  b.have-a.have||b.wanted-a.wanted||a.name.localeCompare(b.name)||a.code.localeCompare(b.code));
+}
