@@ -8,9 +8,10 @@ import { getSafeInternalPath } from "@/lib/communities/redirect";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-function loginErrorRedirect(origin: string, code: string) {
+function loginErrorRedirect(origin: string, code: string, next: string) {
   const url = new URL("/login", origin);
   url.searchParams.set("error", code);
+  if (next === "/collector-hub") url.searchParams.set("next", next);
   return NextResponse.redirect(url);
 }
 
@@ -26,11 +27,11 @@ export async function GET(request: Request) {
   const next = getSafeInternalPath(searchParams.get("next"), "/account");
 
   if (!code && !(tokenHash && type)) {
-    return loginErrorRedirect(origin, "missing");
+    return loginErrorRedirect(origin, "missing", next);
   }
 
   if (!isSupabaseBrowserConfigured()) {
-    return loginErrorRedirect(origin, "session");
+    return loginErrorRedirect(origin, "session", next);
   }
 
   const supabase = await createSupabaseServerClient();
@@ -50,12 +51,12 @@ export async function GET(request: Request) {
 
   if (exchangeError) {
     // Do not expose raw Supabase errors or tokens to the browser.
-    return loginErrorRedirect(origin, "invalid");
+    return loginErrorRedirect(origin, "invalid", next);
   }
 
   const ctx = await getAuthContext();
   if (!ctx) {
-    return loginErrorRedirect(origin, "session");
+    return loginErrorRedirect(origin, "session", next);
   }
 
   const destination = resolvePostAuthPath(ctx, next);

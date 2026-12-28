@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E · Email login and retry · 2026-12-28
+
+Verified production signup, confirmation, profile setup, reload and logout at 1440px, plus returning email link at 390px touch with a dedicated customer account. Private goal, card and wishlist persisted. Field guide, CSV and checklist passed. Incomplete callback dropped the Hub destination. Keep the validated Hub path on retries. Six local callback cases passed. Deployment pending. Next retest live callback and cross-session persistence. No public listings or account privileges changed.
+
 ### CH2E · Production verification · 2026-12-28
 
 Vercel deployed af742820. Live Chromium at 390px touch and 1440px passed sample visual binder, artwork loading, adding a card, target setting, missing filter, switching to French, field guide and login URL with Hub return path. Additional local UI smoke tests passed at 320, 768 and 1440px. Signed-in checks used isolated PostgreSQL and simulated auth identities as described below. No production sign-in, user edits or test listings. Next verify email authentication and save after reload with a dedicated test account.
