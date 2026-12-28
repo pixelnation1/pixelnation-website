@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2M · Production verification · 2026-12-28
+
+Release c76dd93f ready. Live navigation, OG metadata, canonical and layout passed in Chromium at 320, 390, 1024, 1280 (rerun) and 1440. Guest binder, PixelDex, hunt, mocked feedback request and registration passed on phone and desktop. Real QA link and one session at 390 and 1440 passed home-to-Hub, feedback form, saved hunt reload, visit correction and historical binder add. Removed QA search, receipt and card, verified empty binder and signed out. No feedback sent. Sitemap includes Hub. PDF, QR PNG and share image matched live. QR decoded correctly. Pending GoDaddy DNS CNAME collect to ec6e2f97b20da1d6.vercel-dns-017.com. Verify HTTPS redirect once live.
+
 ### CH2M · Public launch · 2026-12-28
 
 Header and homepage placement, TCG entry, guest preview, account CTAs, social artwork, sitemap, feedback via existing contact workflow for both roles and downloadable QR sign. Vercel accepted collect.pixelnation.co. Host redirect targets the canonical www Hub to share account cookies. External DNS not yet connected. Printed PDF decoded to canonical URL. Production build and desktop/mobile verification pending. Next verify public navigation, metadata, account access and DNS.
