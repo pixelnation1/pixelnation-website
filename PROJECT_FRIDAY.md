@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2L · Production checks · 2026-12-28
+
+Vercel release 9fa169da ready. Live guest Chromium passed at 390, 768 and 1440 and an individual 320 rerun after a parallel budget timeout. Verified a 4.49 ceiling excludes a 4.50 card, a 5.00 ceiling includes it, saved criteria restore, deletion and demo reset work. Private reload and seen counts passed with isolated member sessions at 390 and 1440. Live sign-in was blocked by Supabase email quota HTTP 429, surfaced as 503. No live private saves. Next check private saved search across both layouts after email recovery and clear QA search.
+
 ### CH2L · Saved hunts · 2026-12-28
 
 Interpreted the open phase as up to 20 private saved searches in My card hunt, with optional In store price ceiling, matching target counts and channel-specific new counts. Refresh or reopen to check availability. No outgoing alerts. Guest searches reset on exit. Uses the existing versioned library. Scoped TypeScript, 39 automated tests and simulated account tests with isolated PostgreSQL and Chromium at 390 and 1440 passed, including price boundary, reload, seen status, removal, visits, historical filing and trade regression. Production pending. Next verify guest and live QA account, subject to email quota.
