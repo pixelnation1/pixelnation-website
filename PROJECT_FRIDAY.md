@@ -140,6 +140,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [9fa169da37](https://github.com/pixelnation1/pixelnation-website/commit/9fa169da3705bda39a5606239758d0f2e9777e40) · <code>CH2L: Save private hunt searches and filter store prices</code>
+- 2026-12-28 · [a4d732483f](https://github.com/pixelnation1/pixelnation-website/commit/a4d732483f3f25d96e6782c16b7c56e451ef86a6) · <code>CH2K: Record production checks [skip ci]</code>
 - 2026-12-28 · [f5847eb8c0](https://github.com/pixelnation1/pixelnation-website/commit/f5847eb8c0a6f57edae342ffc9341c45007dbe4d) · <code>CH2K: Correct past visits and file missed finds privately</code>
 - 2026-12-28 · [b3103b9476](https://github.com/pixelnation1/pixelnation-website/commit/b3103b9476fad0f36f86acd94235720ef6672cc0) · <code>CH2J: Record production checks [skip ci]</code>
 - 2026-12-28 · [207dccc1d8](https://github.com/pixelnation1/pixelnation-website/commit/207dccc1d8a9065ce303a67a0796b234e74e0481) · <code>CH2J: Show visit insights and handle sign-in email outages</code>
@@ -148,6 +150,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [b6c37aaca1](https://github.com/pixelnation1/pixelnation-website/commit/b6c37aaca11c6e85273c68fe23ebd5a29d9b18cd) · <code>CH2H: Record binder verification [skip ci]</code>
 - 2026-12-28 · [256a82d87d](https://github.com/pixelnation1/pixelnation-website/commit/256a82d87d2725ffc645a9c730ad6201469d6cf1) · <code>CH2H: Review store finds and save to private binders</code>
 - 2026-12-28 · [a5effa40d8](https://github.com/pixelnation1/pixelnation-website/commit/a5effa40d8220107f4f53ddbc1984734ba3f6fba) · <code>CH2G: Record store visit verification [skip ci]</code>
-- 2026-12-28 · [a6088b8d11](https://github.com/pixelnation1/pixelnation-website/commit/a6088b8d115d08265912b70884c16a9684eb66d5) · <code>CH2G: Add private store visit checklist, budget, priorities and CSV</code>
-- 2026-12-28 · [bfb59b8f7d](https://github.com/pixelnation1/pixelnation-website/commit/bfb59b8f7ddd8f3c2968de554378476218da1cdb) · <code>CH2F: Record dashboard verification [skip ci]</code>
 <!-- friday:end -->
