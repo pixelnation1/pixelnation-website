@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2O · Production checks · 2026-12-28
+
+Vercel release bbe99734 ready. Live guest Chrome at 320, 390, 768 and 1440 passed save, reopen, missing-checklist jump, swap, clipboard, separate browser without saved pairs, removal, picker and invalid-link fallback. Isolated PostgreSQL checks verified account separation, board exclusion and stale-write rejection. Real QA login blocked by Supabase email quota HTTP 429. Site showed unavailable and no private production writes occurred. Next verify pair save at 390, reload at 1440 and remove the test pair once delivery recovers.
+
 ### CH2O · Saved PixelDex comparisons · 2026-12-28
 
 Open phase interpreted as private saved pairs, English print progress and navigation to each species’ missing checklist. Up to 20 pairs per account, reversed duplicates excluded. Guest saves reset with the preview. Existing public links still carry only species IDs. No schema changes. Scoped TypeScript and 45 tests passed. Isolated PostgreSQL and Chromium member checks passed on 390 and 1440 including save, reload, missing prints, removal and prior binder, hunt, history and trade workflows. Production pending. Next verify live guests and attempt QA login within sender limits.
