@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import type {FieldPrefs as Preferences} from "@/lib/discovery/field";
 import type {Target} from "./catalog";
+const Hunt=dynamic(()=>import("./Hunt"),{loading:()=> <p>Opening card hunt…</p>});
 const Album=dynamic(()=>import("./album"),{loading:()=> <p>Opening binder…</p>});
 const Checklist=dynamic(()=>import("./checklist"),{loading:()=> <p>Loading sets…</p>});
 const Explorer=dynamic(()=>import("@/components/discovery/Explorer"),{loading:()=> <p>Opening field guide…</p>});
@@ -15,12 +16,13 @@ import {excel,workbook} from "@/lib/imports/excel";
 import {MAX_CSV_BYTES} from "@/lib/imports/tcgplayer";
 import styles from "./hub.module.css";
 
-type Library={goal?:Target;guide?:Preferences;cards:Card[];history:{date:string;value:number;priced:number}[];files:string[]};
+type Library={seenMatches?:string[];goal?:Target;guide?:Preferences;cards:Card[];history:{date:string;value:number;priced:number}[];files:string[]};
 const count=(cards:Card[])=>cards.reduce((n,c)=>n+c.qty,0);
 function value(cards:Card[]){
  return cards.reduce((n,c)=>n+Math.round(Number(c.price)*100)*c.qty,0)/100;
 }
 export default function Hub({admin,revision,initial,username}:{admin:boolean;username:string;revision:number;initial:Library}){
+ const [hunt,setHunt]=useState(false);
  const [board,refresh]=useState<Board|null>(null),[social,switchTab]=useState(false);
  async function boardView(){await run(async()=>{refresh(await rpc("board"));switchTab(true);say("")})}
  async function addWishlistItem(w:{game:string;card_name:string;set_name:string;card_number:string|null;notification_enabled:boolean;max_price?:number|null}){
@@ -79,6 +81,11 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  if(v("intent")==="want"){void run(async()=>{refresh(await rpc("post",{kind:"want",card:row,price:row.price?+row.price:null}));say("Added to your private wishlist.");form.reset()});return}
  void run(async()=>{row.dex=(await import("@/lib/imports/hub")).dex(row.name,row.game);await save(merge(lib.cards,[row]));form.reset()});
  }
+ if(hunt&&board)return <Hunt lib={lib} board={board} controls={{
+ close:()=>setHunt(false),refresh:async()=>refresh(await rpc("board")),
+ board:()=>{setHunt(false);switchTab(true)},album:()=>{setHunt(false);open(true)},
+ mark:async seenMatches=>persist({...lib,seenMatches})
+ }}/>;
  if(album)return <Album cards={lib.cards} goal={lib.goal} exit={()=>open(false)}
  save={goal=>persist({...lib,goal})}
  add={card=>save(merge(lib.cards,[card]),"",true)}
@@ -112,7 +119,8 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  </div>
  <p>{count(cards.filter(c=>!c.price))} copies without prices · Extras counted within each binder · PixelDex loads species images from GitHub</p>
  {!stage&&<div className={styles.nav}>
- <button className={styles.primary} disabled={busy} onClick={()=>{say("");open(true)}}>Visual binder & goals</button>
+ <button className={styles.primary} disabled={busy} onClick={()=>run(async()=>{refresh(await rpc("board"));setHunt(true)})}>My card hunt</button>
+ <button disabled={busy} onClick={()=>{say("");open(true)}}>Visual binder & goals</button>
  <button disabled={busy} onClick={()=>{say("");explore(true)}}>Explore the PixelDex →</button>
  <button disabled={busy} onClick={boardView}>Wishlist · Local trades · Store{admin?" · Admin":""}</button>
  </div>}

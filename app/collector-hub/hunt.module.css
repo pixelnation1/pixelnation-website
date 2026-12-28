@@ -1,0 +1,20 @@
+.hunt{max-width:1060px;margin:20px auto;padding:clamp(14px,3vw,32px);border-radius:22px;background:linear-gradient(150deg,#102b3c,#0a1220 55%);color:#fff;line-height:1.5;overflow-wrap:anywhere;border:1px solid #264b61}
+.hunt header,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hunt header{justify-content:space-between}
+.hunt strong,.hunt small{color:#ffd479;font-size:12px;letter-spacing:.08em;font-weight:bold}
+.hunt h2{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.04em}
+.hunt h3{font-size:21px;font-weight:700}
+.hunt p{margin:6px 0 12px;color:#bed0df}
+.hunt fieldset{min-width:0;padding:0;border:0}
+.hunt :is(input,button){max-width:100%;padding:9px 13px;min-height:44px;background:#152537;border:1px solid #49657c;color:white;border-radius:10px;font-size:16px}
+.hunt input{width:100%}
+.hunt button{cursor:pointer}
+.hunt button:hover,.hunt button[aria-pressed=true]{background:#85eaff;color:#071d27}
+.hunt :focus-visible{outline:3px solid #7ae9ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px;margin:18px 0}
+.grid article,.goal{padding:18px;border-radius:16px;background:#142136;border:1px solid #334e66}
+.goal{background:linear-gradient(125deg,#193c44,#132637)}
+.goal progress{width:100%;accent-color:#71ebca}
+.hunt a,.hunt b,.hunt [role=status]{color:#84ecd5}
+.hunt a{text-decoration:underline;display:block;padding:12px 0}
+.grid b{display:block;margin-top:14px}

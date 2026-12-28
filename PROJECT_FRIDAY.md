@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2F · My card hunt · 2026-12-28
+
+Combined private wishlist, wanted English prints and active visual binder goal gaps into a filterable hunt with on-open and manual matches, persistent seen status and an isolated guest demo. Existing library revisions and board permissions apply. No schema, email or SMTP changes. Scoped types, 23 tests, and isolated authenticated Chromium tests at 390 and 1440 passed including inventory, listing visibility, reload and trade workflow. Deployment pending. Next verify public production dashboard and authenticated views if email quota permits.
+
 ### CH2E.1–2E.6 · PixelDex live verification · 2026-12-28
 
 Release 3252b646 succeeded. Public Chromium checks passed at 390px touch and 1440px, including portraits, filters, sample collection and mobile swipe. Evolution, French editions, gallery, Kanto and full screen checks passed at 320, 768 and 1366px. Downloaded and decoded all 1,025 standard and 1,025 shiny small sprites. Larger portraits checked by manifest with live samples. Signed-in PixelDex passed using isolated database identities at 390 and 1440px. Real sign-in was throttled by the built-in email sender. User deferred that retest. No additional messages scheduled. Next verify production authentication when delivery is available.
