@@ -2,8 +2,9 @@ import {fold,gameKey,dex,merge,type Card} from "@/lib/imports/hub";
 import type {Face} from "./data";
 import type {buildHunt} from "./hunts";
 
-export type Stop={filed?:string;card:Face;found:boolean;priority:boolean;paid:number|null};
-export type Trip={budget:number|null;items:Stop[]};
+export type Stop={print?:Face;filed?:string;card:Face;found:boolean;priority:boolean;paid:number|null};
+export type Receipt={date:string;budget:number|null;finds:Stop[];pending:number};
+export type Trip={receipts?:Receipt[];budget:number|null;items:Stop[]};
 export const emptyTrip:Trip={budget:null,items:[]};
 export function cardId(c:Face){
  return JSON.stringify([gameKey(c.game),c.name,c.set,c.number,c.language,c.finish,c.condition].map(fold));
@@ -46,5 +47,16 @@ export function fileFind(trip:Trip,cards:Card[],id:string,copy:Card){
  const item=trip.items.find(i=>cardId(i.card)===id);
  if(!item?.found||item.filed)throw Error("This find is no longer available. Refresh your visit.");
  const added=binderCopy({...item.card,set:copy.set,number:copy.number,finish:copy.finish,language:copy.language,condition:copy.condition},copy.binder);
- return {cards:merge(cards,[added]),visit:{...trip,items:trip.items.map(i=>i===item?{...i,filed:added.binder}:i)}};
+ return {cards:merge(cards,[added]),visit:{...trip,items:trip.items.map(i=>i===item?{...i,filed:added.binder,print:{...item.card,set:added.set,number:added.number,finish:added.finish,condition:added.condition,language:added.language}}:i)}};
+}
+
+export function finishVisit(trip:Trip,date:string):Trip{
+ const finds=trip.items.filter(i=>i.found);
+ if(!finds.length)throw Error("Mark at least one card found first.");
+ const items=trip.items.filter(i=>!i.found).map(i=>({...i,paid:null}));
+ const receipt={date,budget:trip.budget,finds,pending:items.length};
+ return {budget:null,items,receipts:[receipt,...trip.receipts??[]]};
+}
+export function forgetVisit(trip:Trip,receipt:Receipt):Trip{
+ return {...trip,receipts:trip.receipts?.filter(r=>r!==receipt)};
 }

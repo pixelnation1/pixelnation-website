@@ -2,7 +2,7 @@
 import {useState} from "react";
 import type {Card} from "@/lib/imports/hub";
 import {describe,matches} from "./data";
-import {binderCopy,cardId,cents,plan,tripCsv,usd,type Trip,type Stop} from "./trip";
+import {finishVisit,forgetVisit,binderCopy,cardId,cents,plan,tripCsv,usd,type Trip,type Stop} from "./trip";
 import type {buildHunt} from "./hunts";
 import css from "./hunt.module.css";
 
@@ -25,6 +25,7 @@ export default function Visit({trip,rows,save,guest,cards,file}:{cards:Card[];fi
  return <div className={css.visit}>
  <h3>Store visit</h3>
  <p>{guest?"Sample only. ":"Private checklist. "}Pin one copy per card from your hunt. Checking it off won’t change your binder, wishlist or store inventory.</p>
+ <Journal trip={trip} save={save} guest={guest}/>
  <div className={css.goal}>
  <strong>{done} of {items.length} found</strong>
  <progress aria-label="Visit progress" value={done} max={items.length||1}/>
@@ -44,6 +45,7 @@ export default function Visit({trip,rows,save,guest,cards,file}:{cards:Card[];fi
  <button type="button" aria-pressed={pending} onClick={()=>only(!pending)}>Still needed</button>
  <button disabled={!items.length} onClick={download}>Export checklist CSV</button>
  </div>
+ {done>0&&<CloseVisit key={JSON.stringify(trip.items)} trip={trip} save={save}/>}
  <p>Exports exclude prices and your budget. Refresh matches before you visit. Nothing is reserved.</p>
  {!items.length?<p>Choose Browse hunt and pin a card to start your list.</p>:pending&&items.length===done?<p>All cards found!</p>:null}
  <datalist id="visit-binders">{Array.from(new Set(["Main",...cards.map(c=>c.binder)])).map(b=><option key={b} value={b}/>)}</datalist>
@@ -51,7 +53,7 @@ export default function Visit({trip,rows,save,guest,cards,file}:{cards:Card[];fi
  const id=cardId(item.card);
  return <article key={id}>
  <small>{item.priority?"★ PRIORITY · ":""}{item.found?"FOUND":"LOOKING"}</small>
- <h3>{item.card.name}</h3><p>{describe(item.card)}</p>
+ <h3>{item.card.name}</h3><p>{describe(item.print??item.card)}</p>
  {!item.found&&<b>{item.stock?"Store match"+(item.estimate!==null?" · "+usd(item.estimate):""):"No current store match"}{item.trades?" · "+item.trades+" trade offers":""}</b>}
  <div className={css.tools}>
  {!item.filed&&<button onClick={()=>change(item,{found:!item.found})}>{item.found?"Undo find":"Mark found"}</button>}
@@ -87,4 +89,53 @@ function Review({item,cards,guest,file}:{item:Stop;cards:Card[];guest:boolean;fi
  <button disabled={!binder.trim()}>{copies?"Add another copy":"Add one copy"}</button>
  <button type="button" onClick={()=>toggle(false)}>Cancel</button>
  </form>
+}
+
+type VisitProps={trip:Trip;save:(next:Trip)=>Promise<void>};
+function CloseVisit({trip,save}:VisitProps){
+ const [review,setReview]=useState(false);
+ const {done,spent,unknown}=plan(trip,[]);
+ const unfiled=trip.items.filter(i=>i.found&&!i.filed).length;
+ if(!review)return <button className={css.pin} onClick={()=>setReview(true)}>Finish visit</button>;
+ return <section className={css.journal}>
+ <h3>Finish this visit?</h3>
+ <p>{done} found · {usd(spent)} recorded · {unknown} missing costs</p>
+ <p>Save found cards in visit history, carry {trip.items.length-done} still needed into the next visit and reset the budget. Only saved amounts count.</p>
+ {unfiled>0&&<p><b>{unfiled} without a binder receipt.</b> To add these cards, cancel and review them first. Finishing won’t add them to your binder.</p>}
+ <div className={css.tools}>
+ <button onClick={()=>save(finishVisit(trip,new Date().toISOString()))}>Save to history</button>
+ <button onClick={()=>setReview(false)}>Cancel finish</button>
+ </div>
+ </section>
+}
+
+function Journal({trip,save,guest}:VisitProps&{guest:boolean}){
+ const [query,search]=useState("");
+ const receipts=trip.receipts??[];
+ if(!receipts.length)return null;
+ const matches=receipts.filter(r=>r.finds.some(i=>
+  (describe(i.print??i.card)+" "+(i.filed??"")).toLowerCase().includes(query.trim().toLowerCase())));
+ return <details className={css.journal}>
+ <summary>Visit history · {receipts.length}</summary>
+ <p>{guest?"Sample history resets on exit.":"Private to your account."} Recorded spending excludes missing costs.</p>
+ <input type="search" aria-label="Search visit history" placeholder="Card, set or binder" value={query} onChange={e=>search(e.target.value)}/>
+ {!matches.length&&<p>No matching visits.</p>}
+ {matches.map(r=>{
+ const {spent,unknown,remaining}=plan({items:r.finds,budget:r.budget},[]);
+ const date=new Date(r.date).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"});
+ return <details key={r.date}>
+ <summary>{date} · {r.finds.length} found · {usd(spent)} recorded</summary>
+ <p>{remaining===null?"No budget":usd(r.budget!)+" budget · "+usd(Math.abs(remaining))+(remaining<0?" over":" left")} · {unknown} missing costs · {r.pending} carried over</p>
+ <ul>{r.finds.map(i=><li key={cardId(i.card)}>
+ {describe(i.print??i.card)}
+ <b>{i.paid===null?"Cost unknown":usd(i.paid)} · {i.filed?"Added to "+i.filed:"No binder receipt"}</b>
+ </li>)}</ul>
+ <button className={css.remove} onClick={()=>{
+ if(confirm("Delete this visit from history? Binder cards and your current visit will stay unchanged.")){
+ search("");void save(forgetVisit(trip,r));
+ }
+ }}>Delete history entry</button>
+ </details>
+ })}
+ </details>
 }

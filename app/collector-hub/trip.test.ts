@@ -57,3 +57,28 @@ test("Review edits and duplicate merges preserve the existing card and cost",()=
  assert.equal(variant.cards.length,2);
  assert.equal(variant.cards[1].language,"Japanese");
 });
+
+import {finishVisit,forgetVisit} from "./trip";
+test("Closing carries priorities, drops undone costs and resets the budget",()=>{
+ const next=finishVisit({...find,items:[...find.items,{...item,card:{...card,name:"Raichu"},paid:300}]},"today");
+ assert.equal(next.items.length,1);
+ assert.equal(next.items[0].priority,true);
+ assert.equal(next.items[0].paid,null);
+ assert.equal(next.budget,null);
+ assert.equal(next.receipts?.[0].budget,500);
+ assert.equal(next.receipts?.[0].pending,1);
+ assert.equal(next.receipts?.[0].finds[0].paid,325);
+ assert.throws(()=>finishVisit(next,"again"));
+});
+test("History retains reviewed variants and never includes a previous visit in a new receipt",()=>{
+ const filed=fileFind(find,[],cardId(card),{...copy,finish:"Foil"});
+ const first=finishVisit(filed.visit,"first");
+ const second=finishVisit({...find,receipts:first.receipts},"second");
+ assert.equal(second.receipts?.[1].finds[0].print?.finish,"Foil");
+ assert.equal(second.receipts?.[1].finds[0].filed,"Kanto");
+ assert.equal(second.receipts?.[0].date,"second");
+ const clean=forgetVisit(second,second.receipts![0]);
+ assert.deepEqual(clean,first);
+ assert.equal(second.receipts?.length,2);
+ assert.ok(!tripCsv(second).includes("Pikachu"));
+});

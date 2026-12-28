@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2I · Private store visit history · 2026-12-28
+
+Interpreted open phase as finishing visits. Review and save found cards, recorded spending, missing costs, budget, binder destinations and reviewed print details. Carry outstanding priorities forward with a fresh budget. Search or remove individual visits independently of binder copies. Uses existing private revision checks. Guest history resets on exit. Scoped TypeScript and 32 tests passed. Chromium with simulated member identities and isolated PostgreSQL passed review, history reload, search, deletion, binder preservation and trade regression at 390 and 1440 px. Production pending. Next verify the guest demo and dedicated QA account on production. Previous sign-in emails were rate limited.
+
 ### CH2H · Production verification · 2026-12-28
 
 Production release 256a82d8 ready. Guest Chromium tests passed at 320, 390, 768 and 1440 px on www.pixelnation.co/collector-hub including visit budget, export, review cancellation, custom binder, duplicate warning after re-pinning, reset, filters and PixelDex navigation. Member tests passed in isolated PostgreSQL at 390 and 1440 only. Real customer login remains unverified. The production magic-link form accepted the request but Supabase logged an email rate limit (429). No fresh link or live account writes. Next verify saving one private QA find, desktop reload, removal and sign-out when email delivery resumes.

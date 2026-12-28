@@ -33,3 +33,9 @@
 .review strong,.review p{flex-basis:100%;margin:0}
 .review label{flex-basis:140px}
 .review strong{color:#84ecd5}
+.journal{margin:16px 0;padding:14px;border:1px solid #416479;border-radius:14px;background:#102539}
+.journal summary{padding:11px 0;min-height:46px;cursor:pointer;color:#89ebdb;font-weight:700}
+.journal details,.journal li{border-top:1px solid #355065;margin-top:10px}
+.journal li{padding:10px 0;list-style:none}
+.journal ul{padding:0}
+.journal li b{display:block;font-size:14px}
