@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E · Delivery follow-up · 2026-12-28
+
+Vercel confirmed a59f4b6a. No more production messages requested after the sender quota was reached. Both sessions logged out. The cross-layout persistence check used one resized signed-in browser after a fresh desktop email was throttled. Resend connector lacks domain read access. Production SMTP and a fresh external-address test remain outstanding.
+
 ### CH2E · Production customer verification · 2026-12-28
 
 Real dedicated nonstaff customer verified. Separate desktop signup and mobile returning email sign-in, profile setup, private saves, reload, mobile to desktop layout persistence, goal update, wishlist, guide, CSV download, checklist and sign-out passed. No public trade. Test card and wish removed. Retry fix e834ae73 verified on both layouts. Built-in auth email provider returned 429 on another desktop request even after the short cooldown. Public email delivery is a blocker. Clarified generic form response without exposing membership. Copy deployment pending. Next configure production SMTP and verify external customer delivery before CH2F.
