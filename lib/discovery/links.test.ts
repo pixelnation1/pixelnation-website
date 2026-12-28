@@ -30,3 +30,22 @@ test("Progress counts each English print once, excludes owned wants and handles 
  assert.equal(printProgress(rows,2,new Set(["a"]),[]).have,1);
  assert.equal(printProgress(rows,3,new Set(),[]).missing,0);
 });
+import {pairList,pairCsv} from "./links";
+const base={name:"Pikachu",set:"Base",setId:"base1",number:"58",artist:"A"};
+const catalog=[{...base,id:"x",ids:[25]},{...base,name:"Eevee",id:"y",ids:[133],set:"Jungle",setId:"ju"},{...base,id:"z",ids:[25,133]},{...base,id:"a",ids:[6]}];
+test("Combined checklist counts shared prints once and ignores other species",()=>{
+ const list=pairList(catalog,[25,133],new Set(["x"]),["x","y"],"","","Missing");
+ assert.deepEqual(list.counts,{Missing:2,Wanted:1,Owned:1,All:3});
+ assert.deepEqual(list.rows.map(p=>p.id),["y","z"]);
+});
+test("Name, set and want status combine regardless of comparison order",()=>{
+ const list=pairList(catalog,[133,25],new Set(),["y"],"ÉEVEE","ju","Wanted");
+ assert.deepEqual(list.rows.map(p=>p.id),["y"]);
+ assert.equal(list.sets.length,2);
+});
+test("Pair export quotes formulas and omits private fields",()=>{
+ const rows=[{...catalog[0],artist:'=X,"Y"',binder:"Private",price:"9.99"}];
+ const csv=pairCsv(rows);
+ assert.ok(csv.includes("'=X")&&csv.includes('""Y""'));
+ assert.ok(!csv.includes("Private")&&!csv.includes("9.99"));
+});

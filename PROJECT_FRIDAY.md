@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2P · Pair checklist · 2026-12-28
+
+Interpreted open phase as one combined English print checklist for a PixelDex comparison. Filter by set, search, missing, wanted or owned. Toggle private wants using the existing field guide, page through prints and export the full filtered list to CSV without binder or pricing fields. No new schema or outgoing messages. Scoped TypeScript and 48 tests passed. Isolated PostgreSQL and Chromium at 390 and 1440 passed want persistence, reload, filtered export, removal and prior comparison, binder, history and trade checks. Production pending. Next verify the public pair link, account saves and sender quota.
+
 ### CH2O · Production checks · 2026-12-28
 
 Vercel release bbe99734 ready. Live guest Chrome at 320, 390, 768 and 1440 passed save, reopen, missing-checklist jump, swap, clipboard, separate browser without saved pairs, removal, picker and invalid-link fallback. Isolated PostgreSQL checks verified account separation, board exclusion and stale-write rejection. Real QA login blocked by Supabase email quota HTTP 429. Site showed unavailable and no private production writes occurred. Next verify pair save at 390, reload at 1440 and remove the test pair once delivery recovers.

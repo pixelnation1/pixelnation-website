@@ -128,7 +128,7 @@ export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearb
  {tab==="Pokédex"&&<select aria-label="Region" value={region} onChange={e=>restrict(e.target.value)}>{["All regions",...new Set(dex.map(p=>p.region))].map(r=><option key={r}>{r}</option>)}</select>}
  </div>
  {tab==="Pokédex"&&<>
- <Compare owned={state.owned} wants={prefs.wants} saved={prefs.pairs} busy={busy||saving} guest={!exit}
+ <Compare want={id=>track({wants:toggle(prefs.wants,id)})} owned={state.owned} wants={prefs.wants} saved={prefs.pairs} busy={busy||saving} guest={!exit}
  save={pairs=>track({pairs})} missing={n=>{
  go("Pokédex");select(n);hide(true);
  requestAnimationFrame(()=>checklist.current?.scrollIntoView({block:"start"}));

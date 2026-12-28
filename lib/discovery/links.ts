@@ -39,3 +39,21 @@ export function printProgress(rows:{id:string;ids:number[]}[],species:number,own
  }
  return {total,have,missing:total-have,marked};
 }
+
+type CatalogPrint=Pick<import("./index").Print,"id"|"ids"|"name"|"set"|"number"|"artist"|"setId">;
+const normalize=(s:string)=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+export function pairList<T extends CatalogPrint>(catalog:T[],pair:Pair,owned:Set<string>,wants:string[],text:string,set:string,mode:string){
+ const wanted=new Set(wants),q=normalize(text);
+ const all=catalog.filter(p=>p.ids.includes(pair[0])||p.ids.includes(pair[1]));
+ const sets=Array.from(new Map(all.map(p=>[p.setId,p.set]))).sort((a,b)=>a[1].localeCompare(b[1]));
+ const scoped=all.filter(p=>(!set||p.setId===set)&&(!q||normalize([p.name,p.set,p.number,p.artist].join(" ")).includes(q)));
+ const missing=scoped.filter(p=>!owned.has(p.id));
+ const marked=missing.filter(p=>wanted.has(p.id));
+ const have=scoped.filter(p=>owned.has(p.id));
+ return {sets,rows:mode==="Wanted"?marked:mode==="Owned"?have:mode==="All"?scoped:missing,
+ counts:{Missing:missing.length,Wanted:marked.length,Owned:have.length,All:scoped.length}};
+}
+export function pairCsv(rows:CatalogPrint[]){
+ const quote=(v:string)=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
+ return "\uFEFFName,Set,Number,Artist,Language\r\n"+rows.map(p=>[p.name,p.set,p.number,p.artist,"English"].map(quote).join(",")).join("\r\n");
+}

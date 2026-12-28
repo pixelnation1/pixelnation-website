@@ -83,3 +83,10 @@
 .completion{display:block;width:90%;margin:8px auto;accent-color:var(--mint)}
 .pair>div+div .completion{accent-color:var(--gold)}
 .pair button{font-weight:650;font-size:14px;min-height:44px;padding:7px;margin-top:6px}
+.checklist{margin:16px 0;padding:0 12px;background:#0a1323;border:1px solid #385468;border-radius:14px}
+.checklist summary{padding:14px 0;font-weight:700;color:var(--mint)}
+.checklist[open]{padding-bottom:14px}
+.checklist :is(input,select){width:100%;min-width:0;margin-top:10px;font-size:16px}
+.printLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #32404f;padding:12px 0}
+.printLine>div{min-width:0;flex:1 1 130px}
+.printLine strong{color:var(--mint)}

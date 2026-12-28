@@ -1,12 +1,12 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {dex,label,prints} from "../../lib/discovery";
-import {savedPairs,pairKey,printProgress,type Pair,publicGuide} from "../../lib/discovery/links";
+import {pairList,pairCsv,savedPairs,pairKey,printProgress,type Pair,publicGuide} from "../../lib/discovery/links";
 import {story} from "../../lib/discovery/field";
 import {fold} from "../../lib/imports/hub";
 import css from "./explorer.module.css";
 
-export default function Compare({id,initial,open,linked,owned,wants,saved,save,busy,guest,missing}:{
+export default function Compare({id,initial,open,linked,owned,wants,saved,save,busy,guest,missing,want}:{want:(id:string)=>void;
  owned:Set<string>;wants:string[];saved?:Pair[];save:(pairs:Pair[])=>void;
  busy:boolean;guest:boolean;missing:(id:number)=>void;id:number;initial?:number;open:(id:number)=>void;linked:boolean}){
  const [second,setSecond]=useState(initial),[picker,pick]=useState(false),[term,search]=useState("");
@@ -63,6 +63,7 @@ export default function Compare({id,initial,open,linked,owned,wants,saved,save,b
  <button disabled={!progress.missing} aria-label={"View missing "+p.name+" prints"} onClick={()=>{setSecond(undefined);missing(n)}}>{!progress.total?"No prints":progress.missing?"View missing":"Complete"}</button>
  </div>
  })}</div>
+ <Checklist key={current} left={id} right={other} owned={owned} wants={wants} want={want} busy={busy} guest={guest}/>
  {first.labels.map((name,i)=><div className={css.duel} key={name}>
  <b>{first.values[i]}</b><span>{name}</span><b>{next.values[i]}</b>
  <progress aria-label={dex[id-1].name+" "+name} value={first.values[i]} max={255}/>
@@ -72,4 +73,37 @@ export default function Compare({id,initial,open,linked,owned,wants,saved,save,b
  <button onClick={()=>{setSecond(undefined);open(other)}}>Explore {dex[other-1].name}</button></div>
  </section>}
  </div>
+}
+
+function Checklist({left,right,owned,wants,want,busy,guest}:{left:number;right:number;owned:Set<string>;wants:string[];want:(id:string)=>void;busy:boolean;guest:boolean}){
+ const [term,search]=useState(""),[set,filter]=useState(""),[mode,choose]=useState("Missing"),[limit,show]=useState(8);
+ const {sets,rows,counts}=pairList(prints,[left,right],owned,wants,term,set,mode);
+ const marked=new Set(wants);
+ function download(){
+  const a=document.createElement("a");
+  a.download="PixelDex-"+left+"-"+right+"-"+mode+".csv";
+  a.href=URL.createObjectURL(new Blob([pairCsv(rows)],{type:"text/csv;charset=utf-8"}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ }
+ return <details className={css.checklist}>
+ <summary>Pair checklist · {dex[left-1].name} + {dex[right-1].name}</summary>
+ <p>English prints for either Pokémon. Shared prints count once. {guest?"Demo changes reset when you close the preview.":"Wants also appear in My card hunt."}</p>
+ <input type="search" aria-label="Search pair checklist" placeholder="Card, number or artist" value={term} onChange={e=>{search(e.target.value);show(8)}}/>
+ <select aria-label="Filter pair by set" value={set} onChange={e=>{filter(e.target.value);show(8)}}>
+ <option value="">All sets</option>
+ {sets.map(([code,name])=><option key={code} value={code}>{name} · {code}</option>)}
+ </select>
+ <div className={css.tools}>{Object.entries(counts).map(([name,count])=>
+ <button key={name} aria-pressed={mode===name} onClick={()=>{choose(name);show(8)}}>{name} · {count}</button>)}</div>
+ <div className={css.tools}>
+ <button disabled={!rows.length} onClick={download}>Export {mode.toLowerCase()} CSV</button>
+ <button onClick={()=>{search("");filter("");choose("Missing");show(8)}}>Reset checklist</button>
+ </div>
+ <p aria-live="polite">{rows.length?("Showing "+Math.min(limit,rows.length)+" of "+rows.length+". Export includes all filtered rows."):"No matching prints. Try another filter."}</p>
+ {rows.slice(0,limit).map(p=><div className={css.printLine} key={p.id}>
+ <div><b>{p.name}</b><p>{p.set} · #{p.number}</p><small>{p.artist||"Artist unknown"}</small></div>
+ {owned.has(p.id)?<strong>Owned</strong>:<button disabled={busy} aria-label={(marked.has(p.id)?"Remove want ":"Want ")+p.name+" "+p.set+" "+p.number} aria-pressed={marked.has(p.id)} onClick={()=>want(p.id)}>{marked.has(p.id)?"✓ Wanted":"+ Want"}</button>}
+ </div>)}
+ {rows.length>limit&&<button onClick={()=>show(limit+8)}>Show more prints</button>}
+ </details>
 }
