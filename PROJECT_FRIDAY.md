@@ -76,6 +76,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [a59f4b6a5f](https://github.com/pixelnation1/pixelnation-website/commit/a59f4b6a5fd0e13a498dd882e399e4b2ccdaa4a5) · <code>CH2E: Clarify sign-in instructions when email delivery is uncertain</code>
 - 2026-12-28 · [e834ae732c](https://github.com/pixelnation1/pixelnation-website/commit/e834ae732cba34c6a763883a5627122eee30f81e) · <code>CH2E: Preserve Collector Hub destination for email sign-in retries</code>
 - 2026-12-28 · [e1900ab3eb](https://github.com/pixelnation1/pixelnation-website/commit/e1900ab3ebc44aeda53e87d2f66ed998424a210d) · <code>CH2E: Record Collector Hub production verification [skip ci]</code>
 - 2026-12-28 · [af742820cf](https://github.com/pixelnation1/pixelnation-website/commit/af742820cfd58e682eeaa1d2eafb6cc6db3c9aaf) · <code>CH2E: Add multilingual visual binder, collection goals and trade recommendations</code>
@@ -85,5 +86,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [a1b15b2790](https://github.com/pixelnation1/pixelnation-website/commit/a1b15b27900666708d1dc6887a0f2e5136ab2b11) · <code>CH2C · Launch native PixelNation Collector Hub and local trades</code>
 - 2026-12-27 · [96d9ffc70b](https://github.com/pixelnation1/pixelnation-website/commit/96d9ffc70b8bcdf64d3587082134afd150a0f8af) · <code>Phase 1H.10 — payment and postage test readiness [skip ci]</code>
 - 2026-12-27 · [de20949746](https://github.com/pixelnation1/pixelnation-website/commit/de209497468558d6c42abf496e9acc1375502016) · <code>Phase 1H.1–1H.9 — PixelNation pilot verification [skip ci]</code>
-- 2026-12-27 · [442a5d312b](https://github.com/pixelnation1/pixelnation-website/commit/442a5d312b153685b0a710bf4fc9d16e16d9374a) · <code>Phase 1H.4, 1H.5 and 1H.9 — private timeline and payment records</code>
 <!-- friday:end -->
