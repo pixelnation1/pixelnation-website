@@ -63,6 +63,7 @@ export function story(id:number){
 }
 export type Hunt={title:string;ids:number[]};
 export type FieldPrefs=Preferences & {
+ pairs?:import("./links").Pair[];
  album?:{name:string;theme:string;order:string[]};
  hunts?:Hunt[];
  passport?:string[];

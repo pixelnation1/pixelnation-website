@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2O · Saved PixelDex comparisons · 2026-12-28
+
+Open phase interpreted as private saved pairs, English print progress and navigation to each species’ missing checklist. Up to 20 pairs per account, reversed duplicates excluded. Guest saves reset with the preview. Existing public links still carry only species IDs. No schema changes. Scoped TypeScript and 45 tests passed. Isolated PostgreSQL and Chromium member checks passed on 390 and 1440 including save, reload, missing prints, removal and prior binder, hunt, history and trade workflows. Production pending. Next verify live guests and attempt QA login within sender limits.
+
 ### CH2N · Production checks · 2026-12-28
 
 Vercel release c82c18ad ready. Live guest Chrome at 320, 390, 768 and 1440 passed direct pair, swap, clipboard, new guest context, species picker and invalid link fallback. Both comparison sprites verified at 390 and 1440. Real customer email login worked. One live QA session at 390 and 1440 passed comparison and switch, private hunt save, desktop reload and removal. No public listings. Prior email quotas remain a general release consideration. No external DNS changes. The previous inactive Vercel domain assignment is unused. Next gather beta feedback on comparisons.

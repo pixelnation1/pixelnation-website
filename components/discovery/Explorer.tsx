@@ -26,6 +26,7 @@ export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearb
  const [region,restrict]=useState("All regions");
  const [type,chooseType]=useState("All types"),[generation,chooseGen]=useState("All generations");
  const [expanded,expand]=useState(false),[notice,notify]=useState(""),[saving,lock]=useState(false);
+ const checklist=useRef<HTMLDivElement>(null);
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   if(!expanded)return;
@@ -127,7 +128,11 @@ export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearb
  {tab==="Pokédex"&&<select aria-label="Region" value={region} onChange={e=>restrict(e.target.value)}>{["All regions",...new Set(dex.map(p=>p.region))].map(r=><option key={r}>{r}</option>)}</select>}
  </div>
  {tab==="Pokédex"&&<>
- <Compare id={id} initial={start?.compare} linked={!!start?.species} open={n=>{go("Pokédex");select(n)}}/>
+ <Compare owned={state.owned} wants={prefs.wants} saved={prefs.pairs} busy={busy||saving} guest={!exit}
+ save={pairs=>track({pairs})} missing={n=>{
+ go("Pokédex");select(n);hide(true);
+ requestAnimationFrame(()=>checklist.current?.scrollIntoView({block:"start"}));
+ }} id={id} initial={start?.compare} linked={!!start?.species} open={n=>{go("Pokédex");select(n)}}/>
  <PixelDex state={state} results={results} id={id} select={n=>{select(n);turn(0)}} region={region} hunt={hunt} nearby={nearby} reset={JSON.stringify([query,type,generation,region,filter])}/>
  <section className={css.hero}>
  <div><small>FIELD DATA · {profile.name}</small><p className={css.types}>{profile.types.join(" / ")} · {profile.height} m · {profile.weight} kg</p>
@@ -148,7 +153,8 @@ export default function Explorer({cards,prefs,update,exit,watch,busy=false,nearb
  <div className={css.panel}><small>ILLUSTRATOR</small><h3>{artist}</h3>
  <p>{new Set(target.map(p=>p.setId)).size} sets · {target.at(-1)?.date.slice(0,4)} – {target[0]?.date.slice(0,4)} in this catalog</p>
  <button disabled={busy||saving} aria-pressed={prefs.artists.includes(artist)} onClick={()=>track({artists:toggle(prefs.artists,artist)})}>{prefs.artists.includes(artist)?"✓ Following":"+ Follow artist"}</button></div></>}
- <div className={css.tools}>
+ <div ref={checklist} style={{scrollMarginTop:95}} className={css.tools}>
+ {tab==="Pokédex"&&missing&&<small>Missing prints · {profile.name}</small>}
  <strong>{count} / {target.length} English prints owned</strong>
  {tab!=="My binder"&&<button aria-pressed={missing} onClick={()=>{hide(!missing);turn(0)}}>Missing only</button>}
  <button aria-pressed={art} onClick={()=>display(!art)}>{art?"Hide artwork":"Load online artwork"}</button>

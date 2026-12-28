@@ -76,3 +76,10 @@
 .duel b:first-child{text-align:left}.duel b:nth-child(3){text-align:right}
 .duel progress{grid-column:1;width:100%;height:8px;accent-color:var(--mint);direction:rtl}
 .duel progress:last-child{grid-column:3;accent-color:var(--gold);direction:ltr}
+.bookmarks{margin:12px 0;background:#0c182a;padding:0 12px;border-radius:12px}
+.bookmarks summary{padding:13px 0;color:var(--mint);font-weight:700}
+.bookmarks>div{display:flex;align-items:center;gap:8px;padding:6px 0}
+.bookmarks button:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.completion{display:block;width:90%;margin:8px auto;accent-color:var(--mint)}
+.pair>div+div .completion{accent-color:var(--gold)}
+.pair button{font-weight:650;font-size:14px;min-height:44px;padding:7px;margin-top:6px}

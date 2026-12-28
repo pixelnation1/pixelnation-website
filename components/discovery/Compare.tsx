@@ -1,17 +1,22 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {dex,label,prints} from "../../lib/discovery";
-import {publicGuide} from "../../lib/discovery/links";
+import {savedPairs,pairKey,printProgress,type Pair,publicGuide} from "../../lib/discovery/links";
 import {story} from "../../lib/discovery/field";
 import {fold} from "../../lib/imports/hub";
 import css from "./explorer.module.css";
 
-export default function Compare({id,initial,open,linked}:{id:number;initial?:number;open:(id:number)=>void;linked:boolean}){
+export default function Compare({id,initial,open,linked,owned,wants,saved,save,busy,guest,missing}:{
+ owned:Set<string>;wants:string[];saved?:Pair[];save:(pairs:Pair[])=>void;
+ busy:boolean;guest:boolean;missing:(id:number)=>void;id:number;initial?:number;open:(id:number)=>void;linked:boolean}){
  const [second,setSecond]=useState(initial),[picker,pick]=useState(false),[term,search]=useState("");
  const [copied,report]=useState("");
  const panel=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(linked)panel.current?.scrollIntoView({block:"start"})},[linked]);
  const other=second===id?undefined:second;
+ const pairs=savedPairs(saved);
+ const current=other?pairKey([id,other]):"";
+ const exists=pairs.some(pair=>pairKey(pair)===current);
  const url=publicGuide(id,other);
  const q=fold(term).replace(/^#/,"");
  const results=dex.filter(p=>p.id!==id&&(!q||p.id===Number(q)||p.search.some(n=>n.includes(q)))).slice(0,8);
@@ -21,21 +26,41 @@ export default function Compare({id,initial,open,linked}:{id:number;initial?:num
  <div className={css.tools}>
  <button aria-expanded={picker} onClick={()=>{pick(!picker);search("")}}>{other?"Change comparison":"Compare Pokémon"}</button>
  <button onClick={async()=>{try{await navigator.clipboard.writeText(url);report(url)}catch{report("manual"+url)}}}>Copy {other?"comparison":"profile"} link</button>
+ {other&&<button disabled={busy||(!exists&&pairs.length>=20)} aria-pressed={exists} onClick={()=>{
+ if(exists)save(pairs.filter(pair=>pairKey(pair)!==current));
+ else save([[id,other],...pairs]);
+ }}>{exists?"Unsave pair":pairs.length>=20?"20 pairs saved":"Save pair"}</button>}
  {other&&<button onClick={()=>{setSecond(undefined);pick(false)}}>Clear comparison</button>}
  </div>
  <p aria-live="polite">{copied===url?"Link copied. ":""}Links share only Pokémon numbers. Your cards and saved preferences stay private.</p>
  {copied==="manual"+url&&<input readOnly aria-label="Public link" value={url} onFocus={e=>e.target.select()}/>}
+ {pairs.length>0&&<details className={css.bookmarks}>
+ <summary>Saved pairs · {pairs.length}</summary>
+ <p>{guest?"Demo saves reset when you close the preview.":"Private to your account."}</p>
+ {pairs.map(([a,b])=>{
+ const title=dex[a-1].name+" vs "+dex[b-1].name;
+ const key=pairKey([a,b]);
+ return <div key={key}>
+ <button aria-pressed={key===current} onClick={()=>{open(a);setSecond(b);pick(false);panel.current?.querySelector("details")?.removeAttribute("open")}}>{title}</button>
+ <button disabled={busy} aria-label={"Remove "+title} onClick={()=>save(pairs.filter(pair=>pairKey(pair)!==key))}>Remove</button>
+ </div>
+ })}
+ </details>}
  {picker&&<div className={css.picker}>
  <input type="search" aria-label="Find comparison" placeholder="Search by name or number" maxLength={64} value={term} onChange={e=>search(e.target.value)}/>
  <div className={css.tools}>{results.map(p=><button key={p.id} onClick={()=>{setSecond(p.id);pick(false)}}>{label(p.id)} {p.name}</button>)}
  {!results.length&&<p>No other Pokémon found.</p>}</div></div>}
  {other&&next&&<section aria-label="Species comparison">
+ <p className={css.note}>{guest?"Preview binder":"Your private binder"} · Progress counts matching English prints in PixelDex.</p>
  <div className={css.pair}>{[id,other].map(n=>{
- const p=dex[n-1];
+ const p=dex[n-1],progress=printProgress(prints,n,owned,wants);
  return <div key={n}>
  <img width="96" height="96" referrerPolicy="no-referrer" alt="" src={"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"+n+".png"}/>
  <small>{label(n)}</small><h4>{p.name}</h4><p>{p.region} · {p.types.join(" / ")}</p><p>{p.height} m · {p.weight} kg</p>
- <b>{prints.filter(c=>c.ids.includes(n)).length} English prints</b>
+ <b>{progress.have} / {progress.total} owned</b>
+ <progress className={css.completion} aria-label={p.name+" English prints owned"} value={progress.have} max={progress.total||1}/>
+ <p>{progress.missing} missing · {progress.marked} wanted</p>
+ <button disabled={!progress.missing} aria-label={"View missing "+p.name+" prints"} onClick={()=>{setSecond(undefined);missing(n)}}>{!progress.total?"No prints":progress.missing?"View missing":"Complete"}</button>
  </div>
  })}</div>
  {first.labels.map((name,i)=><div className={css.duel} key={name}>
