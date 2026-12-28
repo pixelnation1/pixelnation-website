@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-27 • Phase 1H.10 — payment and postage test readiness [skip ci]
+
+- No storefront, credential or database edits. The signed PS5 intake passed again against an isolated database with a simulated shop relay. Nine mail-in tests passed locally. RepairForge [offline provider checks](https://github.com/pixelnation1/repairforge/actions/runs/52192536657) passed. Real provider sandbox checks have not run. Production checkout and automatic labels remain unchanged. Next configure RepairForge's mail-sandbox environment and validate provider results before any live change. Documentation rebuild pending.
+
 ### 2026-12-27 • Phase 1H.1–1H.9 — PixelNation pilot verification [skip ci]
 
 - Live application 442a5d31 on pixelnation.co and www.pixelnation.co. Vercel READY, Friday Actions 52189559466 successful, automatic documentation refresh 7d33f1b4 READY. No separate site regression workflow ran. Checked mail page, PS5 selection, home, repair start and method restrictions. Partner route initially returned 404 during the rollout, then 200 on both production aliases.
