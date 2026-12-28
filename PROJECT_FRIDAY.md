@@ -164,6 +164,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [bbe9973433](https://github.com/pixelnation1/pixelnation-website/commit/bbe9973433e20e732fbc0b0876e243964b6c2a55) · <code>CH2O: Save PixelDex pairs and explore missing prints privately</code>
+- 2026-12-28 · [0f33e1a11e](https://github.com/pixelnation1/pixelnation-website/commit/0f33e1a11e4b3b4c07816402b722c1b35b8f5277) · <code>CH2N: Record production checks [skip ci]</code>
 - 2026-12-28 · [c82c18adad](https://github.com/pixelnation1/pixelnation-website/commit/c82c18adadb81c4750e4b0ab8cbf2b19edf76723) · <code>CH2N: Share PixelDex profiles and compare species on the main site</code>
 - 2026-12-28 · [f93e4e9ad5](https://github.com/pixelnation1/pixelnation-website/commit/f93e4e9ad5f80a0fdb509180c7d17b9faf7d58e8) · <code>CH2M: Record production checks [skip ci]</code>
 - 2026-12-28 · [c76dd93f9b](https://github.com/pixelnation1/pixelnation-website/commit/c76dd93f9b0e50bbda80f735d831929e6f18f565) · <code>CH2M: Launch public Collector Hub navigation, feedback, sharing and store QR</code>
@@ -172,6 +174,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [a4d732483f](https://github.com/pixelnation1/pixelnation-website/commit/a4d732483f3f25d96e6782c16b7c56e451ef86a6) · <code>CH2K: Record production checks [skip ci]</code>
 - 2026-12-28 · [f5847eb8c0](https://github.com/pixelnation1/pixelnation-website/commit/f5847eb8c0a6f57edae342ffc9341c45007dbe4d) · <code>CH2K: Correct past visits and file missed finds privately</code>
 - 2026-12-28 · [b3103b9476](https://github.com/pixelnation1/pixelnation-website/commit/b3103b9476fad0f36f86acd94235720ef6672cc0) · <code>CH2J: Record production checks [skip ci]</code>
-- 2026-12-28 · [207dccc1d8](https://github.com/pixelnation1/pixelnation-website/commit/207dccc1d8a9065ce303a67a0796b234e74e0481) · <code>CH2J: Show visit insights and handle sign-in email outages</code>
-- 2026-12-28 · [cd980da837](https://github.com/pixelnation1/pixelnation-website/commit/cd980da8370367b1f0201f0a7821174bc1c586e7) · <code>CH2I: Record history verification [skip ci]</code>
 <!-- friday:end -->
