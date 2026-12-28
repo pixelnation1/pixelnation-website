@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2P · Production checks · 2026-12-28
+
+Vercel release ce8cf09d ready. Live guest browser checks passed at 320, 390, 768 and 1440px for pair filters, owned and wanted states, CSV, pagination, sharing, swap and invalid links. All 48 automated tests passed. Isolated signed-in browser tests at 390 and 1440px passed for saves, reload, export and removal. Separate account isolation and stale write checks passed. Production login returned 503 at 22:28 UTC. Supabase logged 429 over_email_send_rate_limit and no new QA link arrived. Next verify a live private want across mobile and desktop and remove the test change after email delivery resumes.
+
 ### CH2P · Pair checklist · 2026-12-28
 
 Interpreted open phase as one combined English print checklist for a PixelDex comparison. Filter by set, search, missing, wanted or owned. Toggle private wants using the existing field guide, page through prints and export the full filtered list to CSV without binder or pricing fields. No new schema or outgoing messages. Scoped TypeScript and 48 tests passed. Isolated PostgreSQL and Chromium at 390 and 1440 passed want persistence, reload, filtered export, removal and prior comparison, binder, history and trade checks. Production pending. Next verify the public pair link, account saves and sender quota.
