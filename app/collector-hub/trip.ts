@@ -83,3 +83,15 @@ export function visitStats(receipts:Receipt[]){
  }
  return {found,filed,spent,missing,over,within,binders:[...binders].sort((a,b)=>b[1]-a[1])};
 }
+
+export function updateReceipt(trip:Trip,receipt:Receipt,patch:Pick<Receipt,"finds"|"budget">):Trip{
+ if(!trip.receipts?.includes(receipt))throw Error("Visit changed. Reload to try again.");
+ return {...trip,receipts:trip.receipts.map(r=>r===receipt?{...r,...patch}:r)};
+}
+export function filePastFind(trip:Trip,cards:Card[],receipt:Receipt,id:string,copy:Card){
+ const next=fileFind({items:receipt.finds,budget:receipt.budget},cards,id,copy);
+ return {cards:next.cards,visit:updateReceipt(trip,receipt,{finds:next.visit.items,budget:receipt.budget})};
+}
+export function needsReview(r:Receipt){
+ return r.finds.some(i=>i.paid===null||!i.filed);
+}

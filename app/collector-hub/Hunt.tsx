@@ -5,7 +5,7 @@ import {describe} from "./data";
 import {buildHunt,type LibraryHunt,type Listings} from "./hunts";
 import {languages} from "./catalog";
 import Visit from "./Visit";
-import {fileFind,cardId,emptyTrip,type Trip} from "./trip";
+import {filePastFind,fileFind,cardId,emptyTrip,type Trip} from "./trip";
 import css from "./hunt.module.css";
 
 type Controls={file:(cards:Card[],visit:Trip)=>Promise<void>;trip:Trip;save:(next:Trip)=>Promise<void>;close:()=>void;refresh?:()=>Promise<void>;board?:()=>void;album?:()=>void;mark:(keys:string[])=>Promise<void>};
@@ -44,8 +44,8 @@ export default function Hunt({lib,board,controls}:{lib:LibraryHunt;board:Listing
  </div>
  {controls.refresh&&<p>{board.stockDate?"Store update · "+new Date(board.stockDate).toLocaleDateString():"No store inventory published yet."} {!board.visible&&"Trade matches require joining the adult trade board."} Matches update when you open or refresh this page.</p>}
  <p role="status">{busy?"Updating…":message}</p>
- {visit?<Visit cards={lib.cards} file={(id,copy)=>run(async()=>{
- const next=fileFind(trip,lib.cards,id,copy);
+ {visit?<Visit cards={lib.cards} file={(id,copy,receipt)=>run(async()=>{
+ const next=receipt?filePastFind(trip,lib.cards,receipt,id,copy):fileFind(trip,lib.cards,id,copy);
  await controls.file(next.cards,next.visit);
  },copy.name+" added to "+copy.binder+".")} trip={trip} rows={rows} guest={!controls.refresh} save={next=>run(()=>controls.save(next),"Visit updated.")}/>:<>
  <input aria-label="Search hunt" placeholder="Search name, game, set or number" type="search" value={query} onChange={e=>{search(e.target.value);show(12)}}/>

@@ -43,3 +43,5 @@
 .insights progress{width:100%;accent-color:#71ebca}
 .insights .numbers b{font-size:21px}
 .destination{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+.visit .amounts{display:grid;grid-template-columns:minmax(0,1fr);padding:14px;margin:12px 0;border:1px solid #558d93;border-radius:12px;background:#0b1c2d}
+.amounts .tools{margin:0}

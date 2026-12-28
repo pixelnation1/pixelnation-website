@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2K · Visit review and corrections · 2026-12-28
+
+Open phase interpreted as reviewing unfinished visit records. Filter missing costs or unfiled finds, correct budgets and costs, and review a historical card for addition to a binder. The receipt and binder save together with the current library revision. Existing pins, wishlist and listings remain unchanged. Guest edits are temporary. Scoped TypeScript, 36 automated tests and isolated member Chromium/PostgreSQL checks at 390 and 1440 passed, including negative cost validation, historical filing, reloading and deletion. Production pending. Next verify guests and live QA login. Sender quota still a risk.
+
 ### CH2J · Production verification · 2026-12-28
 
 Vercel release 207dccc1 ready. Guest Chromium passed at 320, 390, 768 and 1440 px. Mocked 503 on deployed login led to the demo at 390 and 1440. Real QA email arrived and the link opened a live account. One Chromium session at 390 saved a visit and binder copy. At 1440 after reload, budget, receipt, CSV and finishing a visit passed. Both layouts passed history reload, search, insights, 30-day filter and binder breakdown. Deleted QA receipt and card, confirmed empty binder after reload and signed out. No listings created. Isolated multi-date checks also passed. Delivery capacity for general customers remains unresolved. Next verify the sender domain and configure production email delivery once provider access is available.

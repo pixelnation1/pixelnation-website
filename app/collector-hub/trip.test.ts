@@ -99,3 +99,27 @@ test("No matches or deleted history produces zero totals",()=>{
  const visit=finishVisit(find,"today");
  assert.equal(visitStats(visit.receipts!).filed,0);
 });
+
+import {filePastFind,needsReview,updateReceipt} from "./trip";
+test("Filing a historical card keeps an identical active pin separate and rejects repeats",()=>{
+ const past={...finishVisit(find,"earlier"),items:[item]};
+ const receipt=past.receipts![0];
+ assert.equal(needsReview(receipt),true);
+ const next=filePastFind(past,[],receipt,cardId(card),copy);
+ assert.equal(next.cards.length,1);
+ assert.equal(next.visit.items[0].filed,undefined);
+ assert.equal(needsReview(next.visit.receipts![0]),false);
+ assert.throws(()=>filePastFind(next.visit,next.cards,next.visit.receipts![0],cardId(card),copy));
+ assert.throws(()=>filePastFind(next.visit,next.cards,receipt,cardId(card),copy));
+});
+test("Corrections recalculate totals while retaining the original binder and unrelated visits",()=>{
+ const a=finishVisit(find,"first");
+ const b=finishVisit({...find,receipts:a.receipts},"second");
+ const r=b.receipts![0];
+ const next=updateReceipt(b,r,{budget:0,finds:r.finds.map(i=>({...i,paid:0,filed:"Main"}))});
+ assert.equal(next.receipts![1],a.receipts![0]);
+ assert.equal(visitStats(next.receipts!).spent,325);
+ assert.equal(visitStats(next.receipts!).within,2);
+ assert.equal(needsReview(next.receipts![0]),false);
+ assert.equal(needsReview({...r,finds:[{...r.finds[0],paid:null,filed:"Main"}]}),true);
+});
