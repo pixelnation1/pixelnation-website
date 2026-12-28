@@ -1,0 +1,35 @@
+.album{max-width:850px;margin:22px auto;color:#eff9ff;overflow-wrap:anywhere;line-height:1.5}
+.album h2{font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;margin:16px 0 0}
+.album p,.album small{color:#c2d0df;margin:6px 0}
+.album fieldset{border:0;min-width:0;margin:0;padding:0}
+.album :is(header,footer,form),.badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.album :is(header,footer){padding:12px 0}
+.album :is(button,select,input:not([type=checkbox])){min-width:0;max-width:100%;background:#15263a;color:white;font-size:16px;border:1px solid #45647c;border-radius:10px;padding:8px 12px;min-height:44px}
+.album :is(button,select){cursor:pointer}
+.album button:hover{background:#17465c}
+.album :disabled{opacity:.55}
+.album :focus-visible{outline:3px solid #87eeff;outline-offset:2px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.controls label,.album form label{display:grid;gap:5px;font-size:14px;min-width:0}
+.controls :is(select,input){width:100%}
+.panel{border-radius:18px;background:linear-gradient(125deg,#103546,#12192e);padding:18px;border:1px solid #22556a}
+.panel h3{font-size:21px;font-weight:700}
+.panel progress{accent-color:#70e7ff;width:100%;margin:10px 0}
+.badges,.album form{justify-content:flex-start}
+.badges span{font-size:13px;color:#afbfce;border:1px solid #44617a;border-radius:20px;padding:4px 10px}
+.badges [data-earned=true]{color:#ffe193;border-color:#bd9853;background:#372d1c}
+.album form{align-items:flex-end;margin-top:14px}
+.album form input{width:105px}
+.art{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:44px}
+.art input{width:20px;height:20px;accent-color:#83ebff}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid article{border:1px solid #40536d;border-radius:15px;background:#131c2a;padding:10px;display:flex;flex-direction:column;gap:6px}
+.grid [data-owned=true]{border-color:#47cfcb;background:#0c2c36}
+.grid img,.placeholder{width:100%;aspect-ratio:245/337;object-fit:contain;border-radius:10px}
+.grid [data-owned=false] :is(img,.placeholder){filter:grayscale(1);opacity:.67}
+.placeholder{display:grid;align-content:center;text-align:center;background:radial-gradient(circle,#256574,#0a1728);border:1px dashed #7797af}
+.placeholder strong{font-size:24px}
+.grid article>small{margin:0 0 auto}
+.grid article>button:first-of-type,.album form button{color:#072334;background:#87eaff;font-weight:700}
+.album [role=status]:not(:empty){position:sticky;top:80px;background:#163445;padding:10px;z-index:1;border-radius:8px}
+@media(max-width:580px){.controls{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid article{padding:7px}.album .grid button{padding:6px;font-size:14px}.panel{padding:12px}}

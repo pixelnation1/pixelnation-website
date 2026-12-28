@@ -1,19 +1,21 @@
 "use client";
 import dynamic from "next/dynamic";
 import type {FieldPrefs as Preferences} from "@/lib/discovery/field";
+import type {Target} from "./catalog";
+const Album=dynamic(()=>import("./album"),{loading:()=> <p>Opening binder…</p>});
 const Checklist=dynamic(()=>import("./checklist"),{loading:()=> <p>Loading sets…</p>});
 const Explorer=dynamic(()=>import("@/components/discovery/Explorer"),{loading:()=> <p>Opening field guide…</p>});
 import Community from "./community";
 import {useState} from "react";
 
-import {rpc,type Board} from "./data";
+import {rpc,face,matches,type Board} from "./data";
 import {type Card,parseHub,merge,sortCards,csv,fold,key} from "@/lib/imports/hub";
 import {excel,workbook} from "@/lib/imports/excel";
 
 import {MAX_CSV_BYTES} from "@/lib/imports/tcgplayer";
 import styles from "./hub.module.css";
 
-type Library={guide?:Preferences;cards:Card[];history:{date:string;value:number;priced:number}[];files:string[]};
+type Library={goal?:Target;guide?:Preferences;cards:Card[];history:{date:string;value:number;priced:number}[];files:string[]};
 const count=(cards:Card[])=>cards.reduce((n,c)=>n+c.qty,0);
 function value(cards:Card[]){
  return cards.reduce((n,c)=>n+Math.round(Number(c.price)*100)*c.qty,0)/100;
@@ -25,6 +27,7 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  const b=await rpc("post",{kind:"want",card:{game:w.game,name:w.card_name,set:w.set_name,number:w.card_number??""},price:w.max_price});
  refresh(b);return {ok:true as const,error:""};
  }
+ const [album,open]=useState(false);
  const [guide,explore]=useState(false);
  const [lib,setLib]=useState(initial),[rev,setRev]=useState(revision);
  const [stage,preview]=useState<Card[]|null>(null),[digest,hash]=useState("");
@@ -76,6 +79,14 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  if(v("intent")==="want"){void run(async()=>{refresh(await rpc("post",{kind:"want",card:row,price:row.price?+row.price:null}));say("Added to your private wishlist.");form.reset()});return}
  void run(async()=>{row.dex=(await import("@/lib/imports/hub")).dex(row.name,row.game);await save(merge(lib.cards,[row]));form.reset()});
  }
+ if(album)return <Album cards={lib.cards} goal={lib.goal} exit={()=>open(false)}
+ save={goal=>persist({...lib,goal})}
+ add={card=>save(merge(lib.cards,[card]),"",true)}
+ wish={async card=>{
+  const b=await rpc("board");
+  const existing=b.posts.some(p=>p.kind==="want"&&p.handle===b.me&&matches(p.card,card)&&p.card.language&&p.card.number&&p.card.set);
+  if(!existing)refresh(await rpc("post",{kind:"want",card:face(card)}));
+ }}/>;
  if(social&&board)return <div className={styles.hub}><button onClick={()=>switchTab(false)}>← My collection</button>
  <Community b={board} refresh={refresh} cards={lib.cards} username={username} admin={admin}/></div>;
   const prior=new Set(lib.cards.map(key));
@@ -99,7 +110,8 @@ export default function Hub({admin,revision,initial,username}:{admin:boolean;use
  </div>
  <p>{count(cards.filter(c=>!c.price))} copies without prices · Extras counted within each binder</p>
  {!stage&&<div className={styles.nav}>
- <button className={styles.primary} disabled={busy} onClick={()=>{say("");explore(true)}}>Explore the Pokédex →</button>
+ <button className={styles.primary} disabled={busy} onClick={()=>{say("");open(true)}}>Visual binder & goals</button>
+ <button disabled={busy} onClick={()=>{say("");explore(true)}}>Explore the Pokédex →</button>
  <button disabled={busy} onClick={boardView}>Wishlist · Local trades · Store{admin?" · Admin":""}</button>
  </div>}
  </section>

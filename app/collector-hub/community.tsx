@@ -13,6 +13,11 @@ export default function Community({b,refresh,cards,username,admin}:{b:Board;refr
  const other=b.posts.filter(p=>p.handle!==b.me&&p.listed&&(!member||member===p.handle)&&describe(p.card).toLowerCase().includes(search.toLowerCase()));
  const want=(h:string)=>b.posts.some(w=>w.kind==="want"&&w.handle===h&&offers.some(o=>matches(w.card,o.card)));
  const chosen=offers.find(o=>o.id===choice)?.id||offers[0]?.id;
+ const suggestions=b.visible&&!b.blocked?other.flatMap(post=>{
+  if(post.kind!=="offer"||!wants.some(w=>matches(w.card,post.card)))return [];
+  const counter=offers.find(o=>b.posts.some(w=>w.listed&&w.handle===post.handle&&w.kind==="want"&&matches(w.card,o.card)));
+  return [{post,counter}];
+ }).sort((a,b)=>Number(!!b.counter)-Number(!!a.counter)):[];
  async function act(action:string,payload:object={}){
  lock(true);say("");
  try{refresh(await rpc(action,payload));say("Updated.");}catch(e){say((e as Error).message)}finally{lock(false)}
@@ -58,6 +63,15 @@ export default function Community({b,refresh,cards,username,admin}:{b:Board;refr
  <div><select aria-label="Collector" value={member} onChange={e=>filter(e.target.value)}><option value="">All participants</option>{people.map(p=><option value={p.handle} key={p.handle}>{p.name} · {p.handle.slice(0,6)} · {p.completed} trades</option>)}</select>
  <input placeholder="Search trades" value={search} onChange={e=>find(e.target.value)}/></div>
  {people.filter(p=>p.handle===member).map(p=><div key={p.handle}>{p.cards.map((c,i)=><span key={i}>{describe(c)}</span>)}{p.handle!==b.me&&<button onClick={()=>{const reason=prompt("Reason for store staff");if(reason)void act("report",{handle:p.handle,reason})}}>Report collector</button>}</div>)}
+ {suggestions.length>0&&<>
+ <h3>Recommended for you</h3>
+ <p>Based on your wishlist and available listings. Your private wants stay private. Review both cards before proposing.</p>
+ {suggestions.slice(0,5).map(({post,counter})=><article key={post.id}>
+ <span><b>{counter?"Two-way match":"Wishlist pick"}</b> · {name(post.handle)} offers {describe(post.card)}
+ {counter&&<> · They want your {describe(counter.card)}</>}</span>
+ {counter&&<button onClick={()=>{choose(counter.id);filter(post.handle);find("");msg("Your matching card is selected. Review the listing below.")}}>Select matching offer</button>}
+ </article>)}
+ </>}
  {pick}
  <p>One card per side. A mutual match means each collector has a card the other wants. Check versions and condition before accepting.</p>
  {!other.length&&<p>No matching listings yet.</p>}

@@ -5,7 +5,7 @@ import Hub from "./hub";
 import Guest from "./guest";
 
 export const dynamic="force-dynamic";
-export const metadata={title:"Collector Hub | PixelNation",description:"Organize your cards, find missing prints and plan trades in Emporia.",alternates:{canonical:"/collector-hub"}};
+export const metadata={title:"Collector Hub",description:"Organize your cards, find missing prints and plan trades in Emporia.",alternates:{canonical:"/collector-hub"}};
 export default async function Collector(){
  const ctx=await getAuthContext();
  if(!ctx)return <Guest/>;

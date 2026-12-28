@@ -2,8 +2,10 @@
 import styles from "./hub.module.css";
 import dynamic from "next/dynamic";
 import {useState} from "react";
+const Demo=dynamic(()=>import("./album").then(m=>m.Demo),{ssr:false,loading:()=> <p>Opening binder…</p>});
 const Preview=dynamic(()=>import("@/components/discovery/Preview"),{ssr:false,loading:()=> <p>Opening field guide…</p>});
 export default function Guest(){
+ const [album,open]=useState(false);
  const [show,toggle]=useState(false);
  return <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-20">
  <div className={styles.hero}>
@@ -13,7 +15,8 @@ export default function Guest(){
  <p>Track your cards, spot the gaps in your binder and find local collectors to trade with.</p>
  <div className={styles.actions}>
  <a href="/login?next=%2Fcollector-hub">Sign in or create an account</a>
- <button aria-expanded={show} aria-controls="sample" onClick={()=>toggle(!show)}>{show?"Close preview":"Try a sample binder"}</button>
+ <button aria-expanded={album} aria-controls="sample" onClick={()=>{toggle(false);open(!album)}}>{album?"Close binder":"Try a sample binder"}</button>
+ <button aria-expanded={show} aria-controls="sample" onClick={()=>{open(false);toggle(!show)}}>{show?"Close preview":"Try the field guide"}</button>
  </div>
  <small>Sign in by email to save your collection. Try the sample without an account.</small>
  </div>
@@ -27,7 +30,7 @@ export default function Guest(){
  </div>
  </div>
  <div id="sample">
- {show?<Preview/>:<ol className="my-6 grid gap-4 md:grid-cols-3">{[
+ {album?<Demo exit={()=>open(false)}/>:show?<Preview/>:<ol className="my-6 grid gap-4 md:grid-cols-3">{[
  ["01 · Bring your collection","Import TCGplayer CSV or Excel, or add cards individually. Save private binders and track duplicates."],
  ["02 · Find the gaps","Browse the Pokédex and international checklists. Star your favorites and build custom hunts."],
  ["03 · Trade locally","Adults can opt in to a members-only board. Choose which cards to list and request a meeting in the store."]].map(([title,body])=><li key={title} className="rounded-2xl border border-accent/25 p-5"><h2 className="font-bold text-accent">{title}</h2><p className="mt-2 text-muted">{body}</p></li>)}</ol>}</div>

@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2E · Visual binder · 2026-12-28
+
+Private set goal in the versioned library, current milestones, optional external artwork, missing slots and opt-in board recommendations. No migration. 994 starter records replace or supplement partial sets from TCGdex /v2/{language}/sets/{id} (MIT, TCGDEX-LICENSE.txt). 100,111 catalog rows across 1,058 localized sets, not exhaustive. Scoped TypeScript, 19 tests, render checks and Chromium at 390/1440 passed with two simulated authenticated identities on isolated PostgreSQL, including goal persistence, private card exclusion, wishlist matching and trade acceptance. Production pending. Next verify public deployment and real email login when a test session is available.
+
 ### CH2D · Production verification · 2026-12-28
 
 Vercel reported success for e9ede3f6. Public /collector-hub returned 200 with the new checklist. Live desktop Chrome at 1363px displayed the email login return link and opened the sample field guide on Pikachu without horizontal overflow. Mobile and live signed-in edits still need verification. Next expand catalog coverage (base1 includes 69 entries).

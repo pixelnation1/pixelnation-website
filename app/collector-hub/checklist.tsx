@@ -1,13 +1,12 @@
 "use client";
 import {useMemo,useState} from "react";
-import {prints} from "@/lib/discovery";
+import {catalog} from "./catalog";
 import {checklist,fold,type Card,type Catalog} from "@/lib/imports/hub";
 import styles from "./hub.module.css";
 
 const groups=new Map<string,{name:string;code:string;rows:Catalog[]}>();
-for(const p of prints){
- if(!groups.has(p.setId))groups.set(p.setId,{name:p.set,code:p.code,rows:[]});
- groups.get(p.setId)!.rows.push({name:p.name,game:"Pokemon",setName:p.set,cardNumber:p.number});
+for(const set of catalog("en")){
+ groups.set(set.code,{name:set.name,code:set.code,rows:set.slots.map(p=>({name:p.name,game:"Pokemon",setName:set.name,cardNumber:p.number}))});
 }
 const sets=[...groups].sort((a,b)=>a[1].name.localeCompare(b[1].name));
 
