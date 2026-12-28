@@ -92,6 +92,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [699c199938](https://github.com/pixelnation1/pixelnation-website/commit/699c199938897d68a14798a07da85a7bb933a940) · <code>CH2F: Connect card hunts to wishlist, binder goals, store and trade matches</code>
+- 2026-12-28 · [459103dcf5](https://github.com/pixelnation1/pixelnation-website/commit/459103dcf52526a1c544ace3ab8f6cc2b4cfab08) · <code>CH2E.1–2E.6: Record PixelDex verification [skip ci]</code>
 - 2026-12-28 · [3252b646d7](https://github.com/pixelnation1/pixelnation-website/commit/3252b646d78372deb8bbcc4731ed56c55f2d2d59) · <code>CH2E.1–2E.6: PixelDex portraits, hunts, binder and local discovery</code>
 - 2026-12-28 · [e663ab0c7f](https://github.com/pixelnation1/pixelnation-website/commit/e663ab0c7fc1b246380aa128b232315c709c028a) · <code>CH2E: Record production login verification [skip ci]</code>
 - 2026-12-28 · [a59f4b6a5f](https://github.com/pixelnation1/pixelnation-website/commit/a59f4b6a5fd0e13a498dd882e399e4b2ccdaa4a5) · <code>CH2E: Clarify sign-in instructions when email delivery is uncertain</code>
@@ -100,6 +102,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [af742820cf](https://github.com/pixelnation1/pixelnation-website/commit/af742820cfd58e682eeaa1d2eafb6cc6db3c9aaf) · <code>CH2E: Add multilingual visual binder, collection goals and trade recommendations</code>
 - 2026-12-28 · [fb8154973d](https://github.com/pixelnation1/pixelnation-website/commit/fb8154973ded8d0ca79202747d87b2a4cdfdac6e) · <code>CH2D: Record Collector Hub production verification [skip ci]</code>
 - 2026-12-28 · [e9ede3f6aa](https://github.com/pixelnation1/pixelnation-website/commit/e9ede3f6aaef7c5025d20dc7478cdbb5c05b5171) · <code>CH2D: Refine Collector Hub onboarding, binder navigation and set progress</code>
-- 2026-12-28 · [0217ab7b10](https://github.com/pixelnation1/pixelnation-website/commit/0217ab7b10364e1a761ff61c97fac0ae255b912c) · <code>CH2C · Explicit auth errors for staff inventory refresh and verification notes</code>
-- 2026-12-28 · [a1b15b2790](https://github.com/pixelnation1/pixelnation-website/commit/a1b15b27900666708d1dc6887a0f2e5136ab2b11) · <code>CH2C · Launch native PixelNation Collector Hub and local trades</code>
 <!-- friday:end -->
