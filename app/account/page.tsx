@@ -57,6 +57,7 @@ export default async function AccountPage() {
           Your PixelNation profile.
         </p>
 
+        {!suspended&&<Link className="mt-5 inline-block rounded-xl bg-accent px-5 py-3 font-bold text-background" href="/collector-hub">Open Collector Hub →</Link>}
         {suspended ? (
           <div
             className="mt-6 rounded-xl border border-accent/40 bg-accent-muted p-4"
