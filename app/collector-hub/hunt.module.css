@@ -45,3 +45,9 @@
 .destination{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
 .visit .amounts{display:grid;grid-template-columns:minmax(0,1fr);padding:14px;margin:12px 0;border:1px solid #558d93;border-radius:12px;background:#0b1c2d}
 .amounts .tools{margin:0}
+.shortcuts{background:linear-gradient(135deg,#193c44,#132637);border:1px solid #355065;border-radius:14px;margin:14px 0;padding:14px}
+.shortcuts>div{display:flex;align-items:center;gap:8px;margin-top:8px}
+.shortcuts button:first-child{text-align:left;min-width:0;flex:1;overflow-wrap:anywhere}
+.shortcuts b{display:block;font-size:13px}
+.shortcuts button[aria-pressed=true] b{color:#0d394a}
+.shortcuts{max-height:320px;overflow-y:auto}

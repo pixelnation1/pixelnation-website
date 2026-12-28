@@ -15,7 +15,7 @@ export function cents(value:string){
  return Math.round(Number(value)*100);
 }
 export const usd=(amount:number)=>(amount/100).toLocaleString("en-US",{style:"currency",currency:"USD"});
-export function plan(trip:Trip,rows:ReturnType<typeof buildHunt>["rows"]){
+export function plan(trip:Trip,rows:Pick<ReturnType<typeof buildHunt>["rows"][number],"card"|"trades"|"store">[]){
  const byId=new Map(rows.map(row=>[cardId(row.card),row]));
  const items=trip.items.map(item=>{
   const row=byId.get(cardId(item.card));

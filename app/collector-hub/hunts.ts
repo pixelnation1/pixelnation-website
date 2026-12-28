@@ -2,9 +2,9 @@ import {fold,gameKey,type Card} from "@/lib/imports/hub";
 import {prints} from "@/lib/discovery";
 import type {FieldPrefs} from "@/lib/discovery/field";
 import {resolve,owned,asCard,type Target} from "./catalog";
-import {face,matches,type Board,type Face} from "./data";
+import {describe,face,matches,type Board,type Face} from "./data";
 
-export type LibraryHunt={cards:Card[];guide?:FieldPrefs;goal?:Target;seenMatches?:string[]};
+export type LibraryHunt={savedHunts?:SavedHunt[];cards:Card[];guide?:FieldPrefs;goal?:Target;seenMatches?:string[]};
 export type Listings=Pick<Board,"stock"|"stockDate"|"posts"|"visible"|"me"|"blocked">;
 type TargetCard={card:Face;source:string;price:number|null};
 const bucket=(card:Face)=>gameKey(card.game)+"|"+fold(card.name);
@@ -42,7 +42,24 @@ export function buildHunt(lib:LibraryHunt,b:Listings){
   const store=(stock.get(key)||[]).filter(c=>matches(t.card,c)&&(t.price==null||(!!c.price&&Number(c.price)<=t.price)));
   const trades=(offers.get(key)||[]).filter(p=>matches(t.card,p.card));
   const ids=[...store.map(c=>JSON.stringify(["stock",face(c),c.price])),...trades.map(p=>"trade:"+p.id)];
-  return {...t,store,trades,ids,fresh:ids.some(k=>!seen.has(k))};
+  return {...t,searchText:fold(describe(t.card)),unseen:ids.filter(k=>!seen.has(k)),store,trades,ids,fresh:ids.some(k=>!seen.has(k))};
  }).sort((a,b)=>Number(b.fresh)-Number(a.fresh)||Number(!!b.store.length)+Number(!!b.trades.length)-Number(!!a.store.length)-Number(!!a.trades.length)||a.card.name.localeCompare(b.card.name));
  return {rows,edition,have:have.size};
+}
+
+export type SavedHunt={query:string;tab:string;max:number|null};
+export function searchKey(s:SavedHunt){
+ return JSON.stringify([fold(s.query),s.tab,s.max]);
+}
+export function searchHunt(rows:ReturnType<typeof buildHunt>["rows"],s:SavedHunt){
+ const needle=fold(s.query);
+ const result=rows.filter(r=>r.searchText.includes(needle));
+ if(s.tab==="In store")return result.flatMap(r=>{
+  const store=r.store.filter(c=>s.max===null||(Number(c.price)>0&&Math.round(Number(c.price)*100)<=s.max));
+  if(!store.length)return [];
+  const fresh=store.some(c=>r.unseen.includes(JSON.stringify(["stock",face(c),c.price])));
+  return [{...r,store,fresh}];
+ });
+ if(s.tab==="For trade")return result.filter(r=>r.trades.length).map(r=>({...r,fresh:r.unseen.some(id=>id.startsWith("trade:"))}));
+ return result.filter(r=>s.tab==="New"?r.fresh:s.tab==="Still looking"?!r.ids.length:true);
 }

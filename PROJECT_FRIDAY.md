@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2L · Saved hunts · 2026-12-28
+
+Interpreted the open phase as up to 20 private saved searches in My card hunt, with optional In store price ceiling, matching target counts and channel-specific new counts. Refresh or reopen to check availability. No outgoing alerts. Guest searches reset on exit. Uses the existing versioned library. Scoped TypeScript, 39 automated tests and simulated account tests with isolated PostgreSQL and Chromium at 390 and 1440 passed, including price boundary, reload, seen status, removal, visits, historical filing and trade regression. Production pending. Next verify guest and live QA account, subject to email quota.
+
 ### CH2K · Production checks · 2026-12-28
 
 Vercel release f5847eb8 ready. Live guest Chromium passed review, correction, cancel, binder filing, insights, history deletion, duplicate warning and PixelDex at 320 (individual rerun following a budget timeout), 390, 768 and 1440 px. Isolated member tests verified corrections, private saves and reload on phone and desktop. Fresh production login remains unverified for this release. The sender returned HTTP 429, the app displayed the outage with HTTP 503 and no live QA writes occurred. Resend domain access still unavailable. Next confirm real history correction and filing after sender capacity is restored and remove QA entries.

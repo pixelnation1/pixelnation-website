@@ -30,3 +30,27 @@ test("Set goal and guide deduplicate a wishlist target",()=>{
  assert.equal(result.rows.length,102);
  assert.equal(result.rows.filter(r=>r.card.name==="Pikachu").length,1);
 });
+
+import {searchHunt,searchKey} from "./hunts";
+const saved={query:" PIKACHU ",tab:"In store",max:400};
+test("Saved searches match case and accents, including exact price ceilings",()=>{
+ const {rows}=buildHunt({cards:[]},board);
+ assert.equal(searchKey(saved),searchKey({...saved,query:"pikachú"}));
+ assert.equal(searchHunt(rows,saved).length,1);
+ assert.equal(searchHunt(rows,{...saved,max:399}).length,0);
+ assert.equal(searchHunt(rows,{...saved,query:"Raichu"}).length,0);
+});
+test("New trade offers do not light up a seen store search and vice versa",()=>{
+ const row=buildHunt({cards:[]},board).rows[0];
+ for(const storeSeen of [true,false]){
+ const {rows}=buildHunt({cards:[],seenMatches:row.ids.filter(k=>k.startsWith("trade:")!==storeSeen)},board);
+ assert.equal(searchHunt(rows,saved)[0].fresh,!storeSeen);
+ assert.equal(searchHunt(rows,{...saved,tab:"For trade",max:null})[0].fresh,storeSeen);
+ }
+});
+test("Saved searches recompute on restock without exposing unknown or higher prices",()=>{
+ const stock=["","4.50","3.50"].map(price=>({...board.stock[0],price}));
+ const {rows}=buildHunt({cards:[]},{...board,stock});
+ assert.deepEqual(searchHunt(rows,saved)[0].store.map(c=>c.price),["3.50"]);
+ assert.equal(searchHunt(buildHunt({cards:[]},{...board,stock:[]}).rows,saved).length,0);
+});
