@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### CH2D · Production verification · 2026-12-28
+
+Vercel reported success for e9ede3f6. Public /collector-hub returned 200 with the new checklist. Live desktop Chrome at 1363px displayed the email login return link and opened the sample field guide on Pikachu without horizontal overflow. Mobile and live signed-in edits still need verification. Next expand catalog coverage (base1 includes 69 entries).
+
 ### CH2D · Collector Hub polish · 2026-12-28
 
 Added sample checklist, binder totals, retained filters during edits and lazy searchable set progress with paged missing cards. Coverage limited to available catalog records. No schema or stock changes. Scoped TypeScript with service stubs, guest/binder/checklist render checks and 17 import and discovery tests passed. Local Chromium binary missing. Production unverified at commit time. Next verify live guest flow and signed-in edits.
