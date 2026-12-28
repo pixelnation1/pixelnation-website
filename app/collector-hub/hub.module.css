@@ -1,0 +1,28 @@
+.hub{color:#eee;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.hub fieldset{min-width:0}
+.hub section{padding:clamp(14px,3vw,25px);background:#141416;border:1px solid #343337;border-radius:18px;margin:15px 0}
+.hub>section{background:linear-gradient(115deg,#33291a,#181718)}
+.hub h2{font-size:36px;font-weight:700}
+.hub h3{font-size:20px;font-weight:650}
+.hub small,.hub a,.hub b,.hub [role=status]{color:#ffdc86}
+.hub p{color:#c4c3ca;margin:7px 0}
+.hub div,.hub article{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:8px 0}
+.hub article{justify-content:space-between;border-top:1px solid #343337}
+.hub :is(button,select,input){color:#fff;max-width:100%;background:#242427;border:1px solid #535158;padding:9px 12px;border-radius:9px;min-height:43px}
+.hub input{display:block;margin:5px 0}
+.hub :is(button,select,summary,input[type=file]){cursor:pointer}
+.hub button:hover,.hub button[aria-pressed=true],.hub input::file-selector-button{color:#18130b;background:#ffda81;border-radius:7px;padding:7px}
+.hub button:disabled{opacity:.45}
+.hub :is(fieldset,article,div,section,form,details,label){min-width:0;max-width:100%}
+.hub select{width:100%;max-width:310px}
+.hub article{gap:12px}
+.hub summary{color:#81e5fa;font-weight:650;padding:12px 0}
+.hub fieldset{width:100%}
+.hub article>div{min-width:0;overflow-wrap:anywhere}
+.hub button:hover{padding:9px 12px}
+.hub input[type=file]{width:100%}
+.hub label{text-transform:capitalize}
+.hub>section{background:linear-gradient(125deg,#143443,#151c29)}
+.hub button{white-space:normal}
+.hub :is(button,input,select):focus-visible{outline:2px solid #73e6fc}
+@media(max-width:600px){.hub label,.hub select,.hub input{width:100%}.hub article{display:block}.hub article button{margin-top:5px}.hub section{padding:12px}}

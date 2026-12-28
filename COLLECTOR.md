@@ -1,0 +1,9 @@
+# PixelNation Collector Hub · CH2C
+The native page uses PixelNation email authentication. A disposable preview is available before sign-in. Private binders and guide settings use optimistic revision checks. Never link accounts by email alone. Automatic TCG Kingdoms synchronization is deferred. Customers can export and import personal cards using CSV.
+
+## Operations
+Open My account → Collector Hub → Local trades. The store administrator can import up to 2,000 available single-card entries in CSV. Include Name, Game, Quantity, Set, Number, Language, Printing, Condition, Price and optionally Square Variation ID. Use a unique variation per tracked item. Imports replace the previous snapshot after confirmation. Square refresh reads linked quantities for the configured production location and does not mutate Square. Remove sold-out items from a manual file. The public catalog never includes private variation identifiers. A wishlist price limit is applied to store matches when the board loads. No external messages are sent.
+
+The board is an 18+ opt-in with self-attestation. Users may share a marked subset and separately list individual cards. Listings do not follow edits to private binders. Approved meeting times use America/Chicago. Review store hours before approval. Confirm an exchange in person before marking complete. Customers update their own collections. There is no custody, escrow or payment. Report moderation uses a dedicated staff table and site admin role. Anonymized demand counts require at least two collectors.
+
+The native migration and follow-up staff migration run in order. Run scripts/test-collector.sql only inside a rollback transaction. TCG Kingdoms tables, credentials and deployment are independent. To disable the UI, revert this release while keeping the private schema intact.
