@@ -194,6 +194,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-29 · [1b2243ad6e](https://github.com/pixelnation1/pixelnation-website/commit/1b2243ad6e0e8ab22419f30bc0f4171486fbd9ad) · <code>PixelNation 1A/1B – prevent caching of rejected private timeline requests and distinguish bridge outages</code>
 - 2026-12-29 · [93fedc4071](https://github.com/pixelnation1/pixelnation-website/commit/93fedc407167f2e784c65ee0b6763a1aea206fbe) · <code>PixelNation 1A/1B – unify mail-in routing, preserve requests and print RepairForge paperwork</code>
 - 2026-12-28 · [0fc8834307](https://github.com/pixelnation1/pixelnation-website/commit/0fc8834307724446891203a57fab11833dab58a3) · <code>CH2Q: Record production checks [skip ci]</code>
 - 2026-12-28 · [515a646071](https://github.com/pixelnation1/pixelnation-website/commit/515a6460711debcdcb925976d9635bbe07ab7214) · <code>CH2Q: Show set progress and shortcuts for PixelDex pairs</code>
@@ -203,5 +204,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [bbe9973433](https://github.com/pixelnation1/pixelnation-website/commit/bbe9973433e20e732fbc0b0876e243964b6c2a55) · <code>CH2O: Save PixelDex pairs and explore missing prints privately</code>
 - 2026-12-28 · [0f33e1a11e](https://github.com/pixelnation1/pixelnation-website/commit/0f33e1a11e4b3b4c07816402b722c1b35b8f5277) · <code>CH2N: Record production checks [skip ci]</code>
 - 2026-12-28 · [c82c18adad](https://github.com/pixelnation1/pixelnation-website/commit/c82c18adadb81c4750e4b0ab8cbf2b19edf76723) · <code>CH2N: Share PixelDex profiles and compare species on the main site</code>
-- 2026-12-28 · [f93e4e9ad5](https://github.com/pixelnation1/pixelnation-website/commit/f93e4e9ad5f80a0fdb509180c7d17b9faf7d58e8) · <code>CH2M: Record production checks [skip ci]</code>
 <!-- friday:end -->
