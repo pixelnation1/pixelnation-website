@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • RepairForge Phase 1H.11A and 1H.11B • Mail-in contact recovery
+
+Kept the shared printable paperwork flow from 1A/1B. Added syntax validation, safe private link copying, stale timeline clearing, correction guidance, duplicate credential rejection and signed confirmation outcomes. The Microsoft Graph relay reports acceptance, not inbox delivery. A failed status report leaves the original repair link available.
+
+Nine local tests, scoped types, ten simulated relay scenarios, small and large Chromium layouts and the cross-repository PS5 intake using offline Graph passed. No real customer submission, email, payment or postage. Deployment pending. Next verify the public flow and test the printed barcode at the counter.
+
 ### 2026-12-29 • PixelNation Conversion 1A and 1B • Live verification and private responses
 
 Production 93fedc40 served the new intake. Live Chromium checks passed for the repair wizard, contact and mobile software paths, legacy PS5 route and staff login at 320, 390, 768 and 1440px. The invalid timeline link returned 404 with the platform default cache directive. Added explicit private no-store on failures, origin validation and a distinct unavailable response when the bridge fails. Two targeted offline route tests passed with no network calls. Preview, redeploy and repeat live checks pending.

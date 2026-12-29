@@ -6,7 +6,7 @@ import { clearChoice } from "./RepairExtras";
 import { MailPaperwork } from "./MailPaperwork";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { BATTERY_CONDITIONS, MAIL_IN_SENDERS, MAIL_IN_SERVICES, PARTNER_INTERESTS, PARTNER_VOLUME } from "@/lib/nationwide-repair";
+import { BATTERY_CONDITIONS, MAIL_IN_SENDERS, MAIL_IN_SERVICES, PARTNER_INTERESTS, PARTNER_VOLUME, validMailEmail } from "@/lib/nationwide-repair";
 import { SMS_CONSENT_DISCLOSURE } from "@/lib/legal/sms";
 import { SITE } from "@/lib/site";
 import { getRepairRequest } from "@/lib/repair-request";
@@ -38,6 +38,8 @@ export function NationwideRequestForm({mode,preview,initialService,initialShop,i
   const [sender, setSender] = useState<string>(d?.sender === MAIL_IN_SENDERS[1] || initialShop ? MAIL_IN_SENDERS[1] : MAIL_IN_SENDERS[0]);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState(false);
+  const [copy, setCopy] = useState<"idle" | "done" | "manual">("idle");
   const attempt = useRef({ fields: "", id: "" });
   const sending = status === "submitting";
 
@@ -73,6 +75,11 @@ export function NationwideRequestForm({mode,preview,initialService,initialShop,i
     const form = new FormData(event.currentTarget);
     const get = (key: string) => String(form.get(key) ?? "").trim();
     const contact = { name: get("name"), email: get("email"), phone: get("phone"), preferredContact: "Email", smsConsent: false };
+    if (!partner && !validMailEmail(contact.email)) {
+      setEmailError(true);
+      event.currentTarget.querySelector<HTMLInputElement>("#email")?.focus();
+      return;
+    }
     const confirmed = form.get("confirmed") === "on";
     const payload = partner ? {
       ...contact, service: "General Question", description: "Repair shop partner application",
@@ -97,14 +104,60 @@ export function NationwideRequestForm({mode,preview,initialService,initialShop,i
     }finally{inFlight.current=false}
   }
 
-  if (status === "success") return <div role="status" className="rounded-xl border border-accent-secondary/40 bg-accent-secondary-muted p-6"><h3 className="text-xl font-bold">{partner ? "Partner application received" : "Mail-in request received"}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{partner ? "We’ll contact you about your shop’s needs, service eligibility and partner pricing. No account has been approved yet." : "We’ll review your device and respond with next steps. Please wait for our confirmation and shipping instructions before sending anything. No work or payment is authorized yet."}</p>
-    {!partner&&<div className="mt-4 space-y-3 break-words text-sm">
-    {receipt?.mail?.number?<strong className="text-lg">Repair {receipt.mail.number}</strong>:receipt?.mail?.duplicate?<p>A matching request is already on file. Use your original link or contact the shop.</p>:<p>Ticket creation has not been confirmed. Please wait for shop review.</p>}
-    {receipt?.reference&&!receipt.mail?.duplicate&&<p>Website reference {receipt.reference}</p>}
-    {receipt?.mail?.number&&receipt.mail.duplicate&&<p>This request is already on file. Use the original private link or contact us with your repair number.</p>}
-    {receipt?.mail?.token&&receipt.mail.number&&<MailPaperwork token={receipt.mail.token} number={receipt.mail.number}/>}
-    {receipt?.mail?.token&&<><a referrerPolicy="no-referrer" className="block rounded-xl bg-accent p-3 text-center font-bold text-background" href={"https://www.getrepairforge.com/portal/"+receipt.mail.token}>Open private repair timeline →</a><p>Bookmark your private link and keep it safe. Anyone with the link can view this repair.</p></>}
-    {receipt?.updates?.map(u=><p key={u}>{u}</p>)}</div>}</div>;
+  if (status === "success") {
+    const mail = receipt?.mail;
+    const number = mail?.number && /^RF-\d+$/.test(mail.number) ? mail.number : undefined;
+    const token = !mail?.duplicate && mail?.token && /^[a-f0-9]{48}$/.test(mail.token) ? mail.token : undefined;
+    const portal = "https://www.getrepairforge.com/portal/" + token;
+    async function copyLink() {
+      try {
+        await navigator.clipboard.writeText(portal);
+        setCopy("done");
+      } catch {
+        setCopy("manual");
+      }
+    }
+    return (
+      <div role="status" className="space-y-3 rounded-xl border border-accent-secondary/40 bg-accent-secondary-muted p-4 text-sm leading-relaxed sm:p-6">
+        <h3 className="text-xl font-bold">
+          {partner ? "Partner application received" : mail?.duplicate ? "Request already on file" : "Mail-in request received"}
+        </h3>
+        {partner ? (
+          <p className="text-muted">We’ll contact you about your shop’s needs, service eligibility and partner pricing. No account has been approved yet.</p>
+        ) : (
+          <>
+            {number && <strong className="block text-lg">Repair {number}</strong>}
+            <p>Wait for our shipping instructions before sending your device. No work or payment has been authorized.</p>
+            {number && token ? (
+              <>
+                <MailPaperwork token={token} number={number} />
+                <a href={portal} referrerPolicy="no-referrer" target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-accent-secondary px-3 py-2.5 text-center font-semibold text-accent-secondary">
+                  Open private repair portal
+                </a>
+                <p>Missing your confirmation email? Check spam or use the portal to review your contact details.</p>
+                <p>Save your private link before leaving. Anyone with it can view your repair.</p>
+                <button type="button" onClick={copyLink} className="min-h-11 font-semibold text-accent underline">
+                  Copy private link
+                </button>
+                {copy !== "idle" && (
+                  <p className="text-muted">{copy === "done" ? "Link copied. Save it somewhere private." : "Open the portal and bookmark it or copy the link from your address bar."}</p>
+                )}
+              </>
+            ) : (
+              <>
+                <p>{mail?.duplicate
+                  ? "We found a matching request. Use your original private link to reprint the repair form. No new ticket was created."
+                  : "Your form isn’t available yet. Please wait for our team to review the request."}</p>
+                <p>Need help? Call <a href={SITE.phoneHref} className="font-semibold text-accent underline">{SITE.phone}</a> instead of submitting again.</p>
+              </>
+            )}
+            {receipt?.updates?.map(update => <p key={update}>{update}</p>)}
+            {receipt?.reference && !mail?.duplicate && <p className="break-all text-xs text-muted">Website reference {receipt.reference}</p>}
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <form method="post" ref={formRef} onSubmit={submit} className="min-w-0 space-y-5">
@@ -140,7 +193,11 @@ export function NationwideRequestForm({mode,preview,initialService,initialShop,i
         </>}
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label htmlFor="name" className={label}>Contact name</label><input id="name" name="name" defaultValue={d?.name} autoComplete="name" required maxLength={120} className={field}/></div>
-          <div><label htmlFor="email" className={label}>{partner ? "Business email" : "Email address"}</label><input id="email" name="email" defaultValue={d?.email} autoComplete="email" type="email" required maxLength={254} className={field}/></div>
+          <div><label htmlFor="email" className={label}>{partner ? "Business email" : "Email address"}</label><input id="email" name="email" defaultValue={d?.email} autoComplete="email" type="email" required maxLength={254} className={field}
+            aria-invalid={emailError || undefined} aria-describedby={emailError ? "mail-email-error" : undefined}
+            onChange={() => setEmailError(false)}/>
+            {emailError && <p id="mail-email-error" role="alert" className="mt-2 text-sm text-red-300">Check your email address, including the part after @. We’ll send repair updates here.</p>}
+          </div>
         </div>
         <div><label htmlFor="phone" className={label}>{partner ? "Business phone" : "Phone (optional)"}</label><input id="phone" name="phone" defaultValue={d?.phone} type="tel" autoComplete="tel" required={partner} maxLength={30} className={field}/></div>
         {!partner&&<label className="block text-sm">Repair discount code (optional)<input name="offerCode" defaultValue={d?.offerCode} autoComplete="off" maxLength={15} className={field}/><span className="text-xs text-muted">Use the email that received your code. Eligibility is confirmed at checkout.</span></label>}
