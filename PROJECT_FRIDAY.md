@@ -184,6 +184,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-28 · [0fc8834307](https://github.com/pixelnation1/pixelnation-website/commit/0fc8834307724446891203a57fab11833dab58a3) · <code>CH2Q: Record production checks [skip ci]</code>
 - 2026-12-28 · [515a646071](https://github.com/pixelnation1/pixelnation-website/commit/515a6460711debcdcb925976d9635bbe07ab7214) · <code>CH2Q: Show set progress and shortcuts for PixelDex pairs</code>
 - 2026-12-28 · [d2501eb806](https://github.com/pixelnation1/pixelnation-website/commit/d2501eb806437ed3abdfa3dcd4b49e841496c86c) · <code>CH2P: Record production checks [skip ci]</code>
 - 2026-12-28 · [ce8cf09d83](https://github.com/pixelnation1/pixelnation-website/commit/ce8cf09d837e44f10c6e793e86b9a8ea6aa7a311) · <code>CH2P: Combine PixelDex print checklists, private wants and CSV export</code>
@@ -193,5 +194,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [c82c18adad](https://github.com/pixelnation1/pixelnation-website/commit/c82c18adadb81c4750e4b0ab8cbf2b19edf76723) · <code>CH2N: Share PixelDex profiles and compare species on the main site</code>
 - 2026-12-28 · [f93e4e9ad5](https://github.com/pixelnation1/pixelnation-website/commit/f93e4e9ad5f80a0fdb509180c7d17b9faf7d58e8) · <code>CH2M: Record production checks [skip ci]</code>
 - 2026-12-28 · [c76dd93f9b](https://github.com/pixelnation1/pixelnation-website/commit/c76dd93f9b0e50bbda80f735d831929e6f18f565) · <code>CH2M: Launch public Collector Hub navigation, feedback, sharing and store QR</code>
-- 2026-12-28 · [0215a42c81](https://github.com/pixelnation1/pixelnation-website/commit/0215a42c81fcf49f79b72e2ece84c51fcbe2608b) · <code>CH2L: Record production checks [skip ci]</code>
 <!-- friday:end -->
