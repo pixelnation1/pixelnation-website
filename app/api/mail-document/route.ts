@@ -21,7 +21,8 @@ export async function POST(request: Request) {
     };
     if (typeof token !== "string" || !/^[a-f0-9]{48}$/.test(token))
       return deny();
-    const bytes = await mailDocument(token);
+    const bytes = await mailDocument(token).catch(() => undefined);
+    if (bytes === undefined) return new Response(null, {status:503,headers});
     if (!bytes) return deny();
     return new Response(new Uint8Array(bytes), {
       headers: {

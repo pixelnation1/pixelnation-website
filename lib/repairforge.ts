@@ -169,17 +169,19 @@ export async function syncMail(id:string,data:Repair,request:unknown,disclosure:
 
 export async function mailProgress(token:string){
  const response=await send({op:'mail_status',token})
- return response?.ok?response.json():null
+ if(response?.status===404) return null
+ if(!response?.ok) throw Error("Timeline unavailable")
+ return response.json()
 }
 
 export async function mailDocument(token:string,emailCopy=false):Promise<Buffer|null>{
   if(!/^[a-f0-9]{48}$/.test(token))return null
-  try {
-    const response=await send({op:"mail_document",token,emailCopy})
-    if(!response?.ok || !response.headers.get("content-type")?.startsWith("application/pdf") ||
-       Number(response.headers.get("content-length"))>262144)return null
-    const bytes=Buffer.from(await response.arrayBuffer())
-    return bytes.length<=262144 && bytes.subarray(0,5).toString()==="%PDF-" &&
-      bytes.subarray(-32).toString().trimEnd().endsWith("%%EOF") ? bytes : null
-  }catch{return null}
+  const response=await send({op:"mail_document",token,emailCopy})
+  if(response?.status===404) return null
+  if(!response?.ok || !response.headers.get("content-type")?.startsWith("application/pdf") ||
+     Number(response.headers.get("content-length"))>262144) throw Error("Form unavailable")
+  const bytes=Buffer.from(await response.arrayBuffer())
+  if(bytes.length>262144 || bytes.subarray(0,5).toString()!=="%PDF-" ||
+     !bytes.subarray(-32).toString().trimEnd().endsWith("%%EOF")) throw Error("Form unavailable")
+  return bytes
 }

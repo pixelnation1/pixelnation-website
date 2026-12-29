@@ -13,6 +13,7 @@ export function MailTimeline(){
  setBusy(true)
  try{
  const r=await fetch('/api/mail-timeline',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),cache:'no-store'})
+ if(r.status===503){setError("The mail-in timeline is temporarily unavailable. Try again or open your original private link.");return}
  if(!r.ok)throw Error()
  setResult(await r.json());setLink(url)
  }catch{setError("Could not verify this link. Open your original portal or contact the shop.")}finally{setBusy(false)}

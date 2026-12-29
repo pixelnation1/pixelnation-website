@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1A and 1B • Live verification and private responses
+
+Production 93fedc40 served the new intake. Live Chromium checks passed for the repair wizard, contact and mobile software paths, legacy PS5 route and staff login at 320, 390, 768 and 1440px. The invalid timeline link returned 404 with the platform default cache directive. Added explicit private no-store on failures, origin validation and a distinct unavailable response when the bridge fails. Two targeted offline route tests passed with no network calls. Preview, redeploy and repeat live checks pending.
+
 ### 2026-12-29 • PixelNation Conversion 1A and 1B • Shared intake and mail-in paperwork
 
 Mail-in routes use one shipping intake with server-checked pricing, a single submission, safe retries, preserved form state and separate drop-off, appliance and partner paths. Customers can print a prefilled PDF, download it or reprint from their private timeline. The authenticated receipt relay can attach a reduced copy. Shipping approval, label purchase and paid repair authorization remain separate.

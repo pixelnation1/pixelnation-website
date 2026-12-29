@@ -1,12 +1,21 @@
-import {mailProgress} from '@/lib/repairforge'
-import {readBoundedJson} from '@/lib/contact-guard'
-export async function POST(req:Request){
- try{
- if(req.headers.get('sec-fetch-site')==='cross-site'||!req.headers.get('content-type')?.startsWith('application/json'))throw Error()
- const {token}=await readBoundedJson(req,512) as {token:string}
- if(typeof token!=='string'||!/^[a-f0-9]{48}$/.test(token))throw Error()
- const data=await mailProgress(token)
- if(data)return Response.json(data,{headers:{'Cache-Control':'private, no-store'}})
- }catch{}
- return new Response(null,{status:404})
+import { mailProgress } from "@/lib/repairforge";
+import { crossSite, readBoundedJson } from "@/lib/contact-guard";
+
+export async function POST(request: Request) {
+  const headers = {
+    "Cache-Control": "private, no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow",
+  };
+  const deny = () => new Response(null, { status: 404, headers });
+  if (crossSite(request) || !request.headers.get("content-type")?.startsWith("application/json")) return deny();
+  const body = await readBoundedJson(request,512).catch(() => null) as {token?:unknown}|null;
+  if (typeof body?.token !== "string" || !/^[a-f0-9]{48}$/.test(body.token)) return deny();
+  try {
+    const data = await mailProgress(body.token);
+    return data ? Response.json(data,{headers}) : deny();
+  } catch {
+    return new Response(null, {status:503, headers});
+  }
 }
