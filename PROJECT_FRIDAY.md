@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • RepairForge Phase 1H.11A and 1H.11B • Production verification
+
+Production 001700d3 READY with application 31228117 and RepairForge d93cc5f5. [Chrome on the live sites](https://github.com/pixelnation1/pixelnation-website/actions/runs/52640569400) passed at 320, 390, 768 and 1440 pixels, including validation, private link, PDF download with intercepted synthetic responses, reprint entry and protected queue. Invalid document and timeline tokens were rejected without caching. No live intake or customer messages were sent during verification.
+
+Next, test a physical printout with the store scanner and a signed-in test repair. The existing Graph relay reports acceptance only. Contact customers manually about shipping approval until RepairForge automated delivery is configured and tested. Shippo and payments remain deferred.
+
 ### 2026-12-29 • RepairForge Phase 1H.11A and 1H.11B • Mail-in contact recovery
 
 Kept the shared printable paperwork flow from 1A/1B. Added syntax validation, safe private link copying, stale timeline clearing, correction guidance, duplicate credential rejection and signed confirmation outcomes. The Microsoft Graph relay reports acceptance, not inbox delivery. A failed status report leaves the original repair link available.
