@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1A and 1B • Production verification
+
+Production 1b2243ad and the original 93fedc40 READY. [Live browser run](https://github.com/pixelnation1/pixelnation-website/actions/runs/52639876715) passed the price finder, legacy mail-in redirects, direct form, contact, mobile software, staff login and uncached invalid token checks. Chrome at 320, 390, 768 and 1440px checked the deployed UI using intercepted submissions and fixture PDF downloads. No real repairs were submitted. Both signed reads returned private 404s for a dummy token. The isolated signed PostgreSQL round trip verified the real PDF, confirmation relay and outages. Hardware and inbox delivery remain unverified. Shippo and automated stage notices stay paused. Stop before 1C.
+
 ### 2026-12-29 • PixelNation Conversion 1A and 1B • Live verification and private responses
 
 Production 93fedc40 served the new intake. Live Chromium checks passed for the repair wizard, contact and mobile software paths, legacy PS5 route and staff login at 320, 390, 768 and 1440px. The invalid timeline link returned 404 with the platform default cache directive. Added explicit private no-store on failures, origin validation and a distinct unavailable response when the bridge fails. Two targeted offline route tests passed with no network calls. Preview, redeploy and repeat live checks pending.
