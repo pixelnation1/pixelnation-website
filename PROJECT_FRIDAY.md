@@ -200,10 +200,12 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-27 · [96d9ffc70b](https://github.com/pixelnation1/pixelnation-website/commit/96d9ffc70b8bcdf64d3587082134afd150a0f8af) · <code>Phase 1H.10 — payment and postage test readiness [skip ci]</code>
+- 2026-12-29 · [3122811790](https://github.com/pixelnation1/pixelnation-website/commit/3122811790b407b2584f2ea204afd717743f9fcb) · <code>Phase 1H.11A and 1H.11B – private mail-in paperwork and delivery recovery</code>
 
 ### Recent changes, newest first
 
+- 2026-12-29 · [3122811790](https://github.com/pixelnation1/pixelnation-website/commit/3122811790b407b2584f2ea204afd717743f9fcb) · <code>Phase 1H.11A and 1H.11B – private mail-in paperwork and delivery recovery</code>
+- 2026-12-29 · [ac905d1678](https://github.com/pixelnation1/pixelnation-website/commit/ac905d16782db4eccf0acc560fb5bb28cad02484) · <code>PixelNation 1A/1B – record deployed mobile, desktop and privacy checks [skip ci]</code>
 - 2026-12-29 · [1b2243ad6e](https://github.com/pixelnation1/pixelnation-website/commit/1b2243ad6e0e8ab22419f30bc0f4171486fbd9ad) · <code>PixelNation 1A/1B – prevent caching of rejected private timeline requests and distinguish bridge outages</code>
 - 2026-12-29 · [93fedc4071](https://github.com/pixelnation1/pixelnation-website/commit/93fedc407167f2e784c65ee0b6763a1aea206fbe) · <code>PixelNation 1A/1B – unify mail-in routing, preserve requests and print RepairForge paperwork</code>
 - 2026-12-28 · [0fc8834307](https://github.com/pixelnation1/pixelnation-website/commit/0fc8834307724446891203a57fab11833dab58a3) · <code>CH2Q: Record production checks [skip ci]</code>
@@ -212,6 +214,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [ce8cf09d83](https://github.com/pixelnation1/pixelnation-website/commit/ce8cf09d837e44f10c6e793e86b9a8ea6aa7a311) · <code>CH2P: Combine PixelDex print checklists, private wants and CSV export</code>
 - 2026-12-28 · [1cecae139a](https://github.com/pixelnation1/pixelnation-website/commit/1cecae139ad8b4a9c463ef6fd6848c03ae6ae9e9) · <code>CH2O: Record production checks [skip ci]</code>
 - 2026-12-28 · [bbe9973433](https://github.com/pixelnation1/pixelnation-website/commit/bbe9973433e20e732fbc0b0876e243964b6c2a55) · <code>CH2O: Save PixelDex pairs and explore missing prints privately</code>
-- 2026-12-28 · [0f33e1a11e](https://github.com/pixelnation1/pixelnation-website/commit/0f33e1a11e4b3b4c07816402b722c1b35b8f5277) · <code>CH2N: Record production checks [skip ci]</code>
-- 2026-12-28 · [c82c18adad](https://github.com/pixelnation1/pixelnation-website/commit/c82c18adadb81c4750e4b0ab8cbf2b19edf76723) · <code>CH2N: Share PixelDex profiles and compare species on the main site</code>
 <!-- friday:end -->
