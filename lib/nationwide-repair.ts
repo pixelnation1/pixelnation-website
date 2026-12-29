@@ -86,3 +86,18 @@ export function validMailAddress(v:unknown){
  const state=field(r?.state,2)?.toUpperCase()
  return !!(field(r?.street,140,4)&&field(r?.city,80)&&state&&"AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP AE AA AP".split(" ").includes(state))
 }
+
+// Syntax check only. Provider acceptance and delivery are tracked separately.
+export function validMailEmail(input: string) {
+  const email = input.trim();
+  const [local, domain, extra] = email.split("@");
+  return (
+    email.length <= 254 &&
+    !!local && local.length <= 64 &&
+    extra === undefined &&
+    /^[a-z0-9!#$%&'*+/=?^_`{|}~.-]+$/i.test(local) &&
+    !local.startsWith(".") && !local.endsWith(".") && !local.includes("..") &&
+    !!domain && /\.[a-z]{2,63}$/i.test(domain) &&
+    domain.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))
+  );
+}

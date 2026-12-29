@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • RepairForge Phase 1H.11A and 1H.11B • Mail-in contact recovery
+
+Kept the shared printable paperwork flow from 1A/1B. Added syntax validation, safe private link copying, stale timeline clearing, correction guidance, duplicate credential rejection and signed confirmation outcomes. The Microsoft Graph relay reports acceptance, not inbox delivery. A failed status report leaves the original repair link available.
+
+Seven local tests, scoped types, ten simulated relay scenarios, small and large Chromium layouts and the cross-repository PS5 intake using offline Graph passed. No real customer submission, email, payment or postage. Deployment pending. Next verify the public flow and test the printed barcode at the counter.
+
 ### 2026-12-29 • PixelNation Conversion 1A and 1B • Shared intake and mail-in paperwork
 
 Mail-in routes use one shipping intake with server-checked pricing, a single submission, safe retries, preserved form state and separate drop-off, appliance and partner paths. Customers can print a prefilled PDF, download it or reprint from their private timeline. The authenticated receipt relay can attach a reduced copy. Shipping approval, label purchase and paid repair authorization remain separate.

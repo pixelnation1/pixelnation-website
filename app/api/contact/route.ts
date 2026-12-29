@@ -4,10 +4,10 @@ import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permi
 import { techlabInterestSummary } from "@/lib/techlab";
 import { encodeMesh, readBinary, maxEncoded } from "@/lib/print-mesh";
 import { normalizeDevicePhoto } from "@/lib/device-photo";
-import { checkRepairOffer, syncRepair, syncMail, mailDocument, type MailResult } from "@/lib/repairforge";
+import { checkRepairOffer, syncRepair, syncMail, mailDocument, reportMailReceipt, type MailResult } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
-import { partnerSummary, mailInSummary, validMailAddress } from "@/lib/nationwide-repair";
+import { partnerSummary, mailInSummary, validMailAddress, validMailEmail } from "@/lib/nationwide-repair";
 import { enrollmentSummary, REGISTRATION_VERSION } from "@/lib/training-program";
 import { captureAcademyInquiry, getPublicSeats } from "@/lib/academy/store";
 import { investigatorEnrollmentSummary, type InvestigatorRequest } from "@/lib/investigator-training";
@@ -220,6 +220,7 @@ export async function POST(request: Request) {
       body.description = summary;
       body.deviceType = "";
     } else {
+      if (!validMailEmail(body.email)) return Response.json({ error: "Check your email address so we can send repair updates." }, { status: 400 });
       const summary = mailInSummary(body.mailInRequest);
       if (!summary) return Response.json({ error: "Please complete the device, shipping ZIP, symptoms and authorization details." }, { status: 400 });
       if (!validMailAddress(body.mailInRequest)) return Response.json({error:"Enter your street, city and two-letter US state. Refresh the page if you do not see these fields."},{status:400});
@@ -435,15 +436,28 @@ export async function POST(request: Request) {
   const secret = process.env.MICROSOFT_CLIENT_SECRET;
   let savedMailRequest = false;
   const deliveryReady = !!(webhook || relayKey || (tenant && client && secret));
-  const deliveryError = () => savedMailRequest ? Response.json({
-    ok:true, ...(mail ? {mail} : {}), reference:ref.slice(1,-1),
-    updates:[...updates,mail?.number
-      ? "Ticket saved. Email delivery is unconfirmed. Save your private link and contact the shop before shipping."
-      : "Request saved for review. Save your website reference and call the shop. Please don’t submit again or ship yet."],
-  },{headers:{"Cache-Control":"private, no-store"}}) : Response.json(
-    { error: `Unable to send your message right now. Please call ${SITE.phone} or email ${SITE.email}.` },
-    { status: 503 },
-  );
+  // A relay acknowledgment is not proof of delivery. A failed status report
+  // must never discard the customer's only copy of an issued private link.
+  async function recordReceipt(headers?: Headers) {
+    if (!mail?.number || !mail.token || mail.duplicate || !body.receiptRequested) return;
+    try {
+      await reportMailReceipt(inquiryId, headers);
+    } catch {
+      console.error("[contact form] Mail-in receipt status unconfirmed.");
+    }
+  }
+  const deliveryError = async () => {
+    await recordReceipt();
+    return savedMailRequest ? Response.json({
+      ok: true, ...(mail ? {mail} : {}), reference: ref.slice(1,-1),
+      updates: [...updates,mail?.number
+        ? "Ticket saved. Email delivery is unconfirmed. Save your private link and contact the shop before shipping."
+        : "Request saved for review. Save your website reference and call the shop. Please don’t submit again or ship yet."],
+    },{headers:{"Cache-Control":"private, no-store"}}) : Response.json(
+      { error: `Unable to send your message right now. Please call ${SITE.phone} or email ${SITE.email}.` },
+      { status: 503 },
+    );
+  };
 
   // Use one delivery route. A webhook is authoritative when configured, so a
   // second provider cannot duplicate an accepted inquiry or mask its failure.
@@ -539,6 +553,7 @@ export async function POST(request: Request) {
       console.error("[contact form] Delivery rejected", { status: response.status });
       return deliveryError();
     }
+    await recordReceipt(response.headers);
     if (body.trainingEnrollment && academySynced === true && typeof body.trainingEnrollment.sessionId === "string") {
       studentEmail = await sendStudentNotice({
         stage: body.trainingEnrollment.waitlist ? "waitlisted" : "inquiry",
