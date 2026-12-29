@@ -6,7 +6,7 @@ const repair="https://www.getrepairforge.com"
 const token="0".repeat(48)
 const log=(...args)=>console.log("MAILQA",...args)
 async function run(){
- const browser=await chromium.launch({headless:true})
+ const browser=await chromium.launch({headless:true,channel:'chrome'})
  try{
  for (const width of [390,1440,320,768]){
    const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
@@ -72,7 +72,7 @@ async function run(){
    log(width,"PASS generic and mobile software intake")
    await go(repair+'/tickets/mail-in')
    await page.waitForURL(/\/(login|sign-in)/)
-   await layout('input[type=email],input[type=password]')
+   await layout('input[type=email],input[type=password],input[name=email]')
    assert.equal(jsErrors.length,0,JSON.stringify(jsErrors))
    log(width,"PASS protected RepairForge queue, zero uncaught JS errors")
    await ctx.close()

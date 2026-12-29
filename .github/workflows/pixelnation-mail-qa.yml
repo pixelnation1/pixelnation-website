@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   public-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -22,6 +22,6 @@ jobs:
           cp scripts/mail-browser-check.cjs "$RUNNER_TEMP/mailqa"
           cd "$RUNNER_TEMP/mailqa"
           npm install --ignore-scripts --no-audit --no-fund --no-save playwright@1.55.1
-          ./node_modules/.bin/playwright install chromium
+          google-chrome --version
       - name: Verify mobile and desktop without submitting a ticket
         run: node "$RUNNER_TEMP/mailqa/mail-browser-check.cjs"
