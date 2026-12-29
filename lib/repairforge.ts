@@ -1,4 +1,5 @@
 import "server-only";
+import { mailSelection } from "@/lib/mail-selection";
 import { createHmac } from "node:crypto";
 import { mobileSoftwareQuoteFields, type MobileSoftwareQuoteDetails } from "@/lib/mobile-software-intake";
 import type { ApplianceQuoteDetails } from "@/lib/appliance-intake";
@@ -20,7 +21,8 @@ async function send(payload: object) {
       redirect: "error",
       cache: "no-store",
       signal: AbortSignal.timeout(
-        "op" in payload && payload.op === "offer" ? 14000 : 4500,
+        "op" in payload && payload.op === "offer" ? 14000 :
+        "op" in payload && (payload.op === "mail" || payload.op === "mail_document") ? 9500 : 4500,
       ),
       headers: {
         "Content-Type": "application/json",
@@ -153,8 +155,13 @@ export type MailResult={number?:string;token?:string;duplicate?:boolean}
 export async function syncMail(id:string,data:Repair,request:unknown,disclosure:string,photo?:string):Promise<MailResult|null>{
  const r=request as Record<string,unknown>
  const [first_name,...last]=data.name.split(/\s+/)
- const result=await send({op:'mail',id,quote:{first_name,last_name:last.join(' '),email:data.email,phone:data.phone,device_type:data.service.replace(/ Repair$/,''),model:data.deviceType,issue:data.description,brand:/^(ps5|playstation)/i.test(data.deviceType)?'Sony':''},
- address:{street:r.street,city:r.city,state:r.state,zip:r.zip},battery:r.battery,requestCode:r.requestCode,sms:data.sms_consent,disclosure,photo})
+ const selection=mailSelection(r,data.service,data.deviceType)
+ const payload={op:'mail',id,quote:{first_name,last_name:last.join(' '),email:data.email,phone:data.phone,device_type:data.service.replace(/ Repair$/,''),model:data.deviceType,issue:data.description,brand:/^(ps5|playstation)/i.test(data.deviceType)?'Sony':''},
+ address:{street:r.street,city:r.city,state:r.state,zip:r.zip},battery:r.battery,requestCode:selection || r.software ? undefined : r.requestCode,catalogPrice:selection?.price,sms:data.sms_consent,disclosure,photo}
+ let result=await send(payload)
+ // A lost response may have committed. Reuse the same intake ID and never
+ // reconstruct a private token from a replay or from the repair number.
+ if (!result || result.status>=500) result=await send(payload)
  if(!result?.ok)return null
  const value=await result.json()
  return value?.received===id&&(value.duplicate||/^RF-[0-9]+$/.test(value.number))?{number:value.number,duplicate:value.duplicate,token:/^[a-f0-9]{48}$/.test(value.token)?value.token:undefined}:null
@@ -163,4 +170,16 @@ export async function syncMail(id:string,data:Repair,request:unknown,disclosure:
 export async function mailProgress(token:string){
  const response=await send({op:'mail_status',token})
  return response?.ok?response.json():null
+}
+
+export async function mailDocument(token:string,emailCopy=false):Promise<Buffer|null>{
+  if(!/^[a-f0-9]{48}$/.test(token))return null
+  try {
+    const response=await send({op:"mail_document",token,emailCopy})
+    if(!response?.ok || !response.headers.get("content-type")?.startsWith("application/pdf") ||
+       Number(response.headers.get("content-length"))>262144)return null
+    const bytes=Buffer.from(await response.arrayBuffer())
+    return bytes.length<=262144 && bytes.subarray(0,5).toString()==="%PDF-" &&
+      bytes.subarray(-32).toString().trimEnd().endsWith("%%EOF") ? bytes : null
+  }catch{return null}
 }

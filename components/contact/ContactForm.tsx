@@ -1,6 +1,7 @@
 "use client";
 
 import { PhotoField, clearChoice } from "./RepairExtras";
+import { NationwideRequestForm, type MailDraft } from "./NationwideRequestForm";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
 import Link from "next/link";
@@ -50,9 +51,10 @@ const initialState: FormState = {
   smsConsent: false,
 };
 
-export function ContactForm({ repairRequest, mailIn = false, booking = false, selection, preview = false }: {
+export function ContactForm({ repairRequest, requestCode, mailIn = false, booking = false, selection, preview = false }: {
   preview?: boolean;
-  selection?: { label: string; needsDetails: boolean };
+  selection?: { label: string; needsDetails: boolean; category: string; issue: string };
+  requestCode?: string;
   repairRequest?: ReturnType<typeof getRepairRequest>;
   mailIn?: boolean;
   booking?: boolean;
@@ -70,6 +72,9 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
     "idle",
   );
   const [photo, setPhoto] = useState("");
+  const [mailDraft, setMailDraft] = useState<MailDraft>();
+  const intakeField = useRef<HTMLSelectElement>(null);
+  const mailHeading = useRef<HTMLHeadingElement>(null);
   const [preparing, setPreparing] = useState(false);
   const [code, setCode] = useState("");
   const [receipt, setReceipt] = useState(false);
@@ -84,6 +89,26 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
   const isRepair = booking || isRepairInquiry(form.service);
   const optionalNotes = selection && !selection.needsDetails;
   const prefersDropOff = booking && form.intake === "Walk-in";
+  const mailSelected = isRepair && form.intake === "Mail-in";
+  const showExtras = !!selection || (isRepair && !!mailDraft);
+
+  // Keep both drafts in this tab's component state. Never place contact data,
+  // photos, addresses, consent or offer codes in URLs or browser storage.
+  function returnToDropOff(draft: MailDraft) {
+    setMailDraft(draft);
+    setPhoto(draft.photo);
+    setCode(draft.offerCode);
+    setForm(prev => ({
+      ...prev, intake: "Walk-in",
+      service: !selection && draft.service && isRepairInquiry(draft.service) ? draft.service : prev.service,
+      name: draft.name, email: draft.email, phone: draft.phone,
+      deviceType: selection && repairRequest?.device ? repairRequest.device : draft.model,
+      description: draft.symptoms, smsConsent: draft.smsConsent,
+    }));
+    setStatus("idle");
+    setFieldErrors({});
+    requestAnimationFrame(() => intakeField.current?.focus());
+  }
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -109,7 +134,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (preview || preparing || status === "submitting") return;
+    if (preview || preparing || mailSelected || status === "submitting") return;
     const contactWebsite = String(new FormData(e.currentTarget).get("contactWebsite") ?? "");
     setErrorMessage("");
 
@@ -134,7 +159,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
       isRepair && form.intake ? `Intake preference: ${form.intake}` : "",
     ].filter(Boolean);
     const payload = {
-      ...(selection ? { offerCode: code.trim().toUpperCase(), devicePhoto: photo || undefined, receiptRequested: receipt } : {}),
+      ...(showExtras ? { offerCode: code.trim().toUpperCase(), devicePhoto: photo || undefined, receiptRequested: receipt } : {}),
       name: form.name,
       email: form.email,
       phone: form.phone,
@@ -153,7 +178,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(selection && photo ? { "x-pn-photo": "1" } : {}) },
+        headers: { "Content-Type": "application/json", ...(showExtras && photo ? { "x-pn-photo": "1" } : {}) },
         body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }),
       });
       const data = (await res.json()) as { ok?: boolean; updates?: string[]; reference?: string; message?: string; error?: string };
@@ -167,10 +192,9 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
       attempt.current = { fields: "", id: "" };
       setReference(data.reference ?? "");
       setUpdates(data.updates ?? []);
-      if (selection) {
-        setPhoto(""); setReceipt(false); setCode("");
-        clearChoice();
-      }
+      setPhoto(""); setReceipt(false); setCode("");
+      if (selection) clearChoice();
+      setMailDraft(undefined);
       setStatus("success");
       setForm(startingForm);
       setFieldErrors({});
@@ -217,8 +241,40 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
     );
   }
 
+  if (mailSelected) {
+    return (
+      <section aria-labelledby="mail-intake-heading" className="min-w-0 space-y-4">
+        <h2 ref={mailHeading} tabIndex={-1} id="mail-intake-heading" className="scroll-mt-24 text-xl font-semibold">
+          Nationwide mail-in repair
+        </h2>
+        <p className="text-sm leading-relaxed text-muted">
+          Shipping is quoted separately. Wait for our confirmation before sending your device.
+          Do not ship damaged or swollen batteries.
+        </p>
+        <NationwideRequestForm
+          mode="mail-in"
+          preview={preview}
+          initialService={form.service}
+          initialRequestCode={repairRequest?.inquiry === form.service ? requestCode : undefined}
+          initialDraft={{
+            ...mailDraft,
+            service: form.service, model: form.deviceType, symptoms: form.description,
+            name: form.name, email: form.email, phone: form.phone,
+            photo, smsConsent: form.smsConsent, offerCode: code,
+            selectionLabel: selection?.label ?? "",
+            selectionCategory: selection?.category,
+            selectionIssue: selection?.issue,
+            // Customer-entered models stay editable in both forms.
+            lockModel: !!selection && !!repairRequest?.device,
+          }}
+          onReturnToDropOff={returnToDropOff}
+        />
+      </section>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form method="post" onSubmit={handleSubmit} className="space-y-5">
       <ContactHoneypot />
       {!selection && <div>
         <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
@@ -227,6 +283,7 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         <select
           id="contact-service"
           name="service"
+          disabled={preparing || status === "submitting"}
           required
           value={form.service}
           onChange={(e) => {
@@ -251,6 +308,35 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         </select>
       </div>}
 
+      {isRepair && (
+        <div>
+          <label htmlFor="contact-intake" className="mb-1.5 block text-sm font-semibold text-foreground">
+            How will you get it to us?
+          </label>
+          <select
+            ref={intakeField}
+            id="contact-intake"
+            name="intake"
+            value={form.intake}
+            disabled={preparing || status === "submitting"}
+            onChange={e => {
+              updateField("intake", e.target.value);
+              if (e.target.value === "Mail-in") {
+                requestAnimationFrame(() => {
+                  mailHeading.current?.focus({ preventScroll: true });
+                  mailHeading.current?.scrollIntoView({ block: "start" });
+                });
+              }
+            }}
+            className={fieldClass + " scroll-mt-24"}
+          >
+            <option value="">Choose an option</option>
+            <option value="Walk-in">Drop off in Emporia</option>
+            <option value="Mail-in">Mail it in</option>
+            <option value="Not sure">I’m not sure yet</option>
+          </select>
+        </div>
+      )}
       <div>
         <label htmlFor="contact-description" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
           {form.service === "Data Recovery" ? "What happened and what files do you need recovered?" : optionalNotes ? "Additional notes (optional)" : isRepair ? "Description of the problem" : "Your message"} {!optionalNotes && <span className="text-accent">*</span>}
@@ -306,9 +392,8 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
       </div>
 
       <details key={isRepair ? "repair" : "general"} open={!!selection || !isRepair || !!fieldErrors.phone || !!fieldErrors.smsConsent || undefined} className="space-y-4">
-        <summary className="cursor-pointer font-medium">{selection ? "Drop-off, mail-in and phone details" : isRepair ? "Add model, drop-off, or phone details (optional)" : "Phone and text updates"}</summary>
+        <summary className="cursor-pointer font-medium">{selection ? "Device, drop-off and phone details" : isRepair ? "Add model, drop-off, or phone details (optional)" : "Phone and text updates"}</summary>
         {isRepair && (
-          <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="contact-device" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
                 {selection && repairRequest?.device ? "Selected device" : "Device model (optional)"}
@@ -325,24 +410,6 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
                 className={fieldClass}
               />
             </div>
-            <div>
-              <label htmlFor="contact-intake" className="mb-1.5 block text-xs font-semibold uppercase text-foreground">
-                How will you get it to us?
-              </label>
-              <select
-                id="contact-intake"
-                name="intake"
-                value={form.intake}
-                onChange={(e) => updateField("intake", e.target.value)}
-                className={fieldClass}
-              >
-                <option value="">Choose an option</option>
-                <option value="Walk-in">Drop off in Emporia</option>
-                <option value="Mail-in">Mail it in</option>
-                <option value="Not sure">I’m not sure yet</option>
-              </select>
-            </div>
-          </div>
         )}
 
         {prefersDropOff && (
@@ -466,9 +533,9 @@ export function ContactForm({ repairRequest, mailIn = false, booking = false, se
         </div>
       </fieldset>}
 
-      {selection && <fieldset disabled={status === "submitting"} className="min-w-0 space-y-4 rounded-xl border border-white/15 p-4">
+      {showExtras && <fieldset disabled={status === "submitting"} className="min-w-0 space-y-4 rounded-xl border border-white/15 p-4">
         <legend className="px-2 font-semibold">Optional repair details</legend>
-        <PhotoField onPhoto={(value, busy) => { setPhoto(value); setPreparing(busy); }} />
+        <PhotoField initialPhoto={!!photo} onPhoto={(value, busy) => { setPhoto(value); setPreparing(busy); }} />
         <div>
           <label className="block font-semibold" htmlFor="offer-code">Repair discount code</label>
           <input id="offer-code" value={code} onChange={e => setCode(e.target.value.toUpperCase())}

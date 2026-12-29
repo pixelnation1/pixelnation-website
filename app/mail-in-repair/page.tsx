@@ -19,7 +19,8 @@ export const metadata = createPageMetadata({
 const repairs = [
   { title: "Phones & tablets", detail: "Charging issues, no power, liquid damage and more.", slug: "phone-repair", image: "phone-disassembly" },
   { title: "Game consoles", detail: "HDMI, power and board-level faults.", slug: "console-repair", image: "ps5-console" },
-  { title: "Computers & boards", detail: "Laptop issues, damaged connectors and circuit faults.", slug: "board-repair", image: "circuit-board-microsoldering" },
+  { title: "Computers", detail: "Laptop issues, display faults or no power.", slug: "computer-repair", image: "circuit-board-microsoldering" },
+  { title: "Board repair", detail: "Damaged connectors, traces and circuit faults.", slug: "board-repair", image: "circuit-board-microsoldering" },
   { title: "Data recovery", detail: "Important files on damaged devices or storage media.", slug: "data-recovery", image: "hard-drive-components" },
 ];
 
@@ -48,10 +49,10 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
         <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
           <aside className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-card-border bg-background p-5">
             <div><p className="text-xs font-semibold uppercase tracking-widest text-accent">Console repair</p><h2 className="mt-1 text-xl font-bold">PS5 HDMI port replacement · estimated $149.99 plus tax</h2><p className="mt-1 text-sm text-muted">Shipping is quoted separately. Additional work requires your approval.</p></div>
-            <Link className="rounded-lg bg-accent px-4 py-3 font-bold text-background" href="/mail-in-repair?repair=ps5-hdmi-repair#mail-in-request">Request PS5 repair →</Link>
+            <Link className="rounded-lg bg-accent px-4 py-3 font-bold text-background" href={"/mail-in-repair?repair=ps5-hdmi-repair"+(initialShop?"&sender=shop":"")+"#mail-in-request"}>Request PS5 repair →</Link>
           </aside>
           <h2 id="mail-services" className="text-2xl font-bold tracking-tight sm:text-3xl">What can I send in?</h2>
-          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">{repairs.map(repair => <Link key={repair.slug} href={"/mail-in-repair?repair=" + repair.slug + (initialShop ? "&sender=shop" : "") + "#mail-in-request"} className="group overflow-hidden rounded-xl border border-card-border bg-card hover:border-accent-secondary">
+          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">{repairs.map(repair => <Link key={repair.slug} href={"/mail-in-repair?repair=" + repair.slug + (initialShop ? "&sender=shop" : "") + "#mail-in-request"} className="group overflow-hidden rounded-xl border border-card-border bg-card hover:border-accent-secondary">
             <Image src={"/images/repair-photos/" + repair.image + ".webp"} alt="" width={400} height={240} sizes="(min-width: 1024px) 270px, 48vw" className="aspect-[1.65] w-full object-cover"/>
             <div className="p-3 sm:p-4"><h3 className="font-bold">{repair.title}</h3><p className="mt-1 text-sm text-muted">{repair.detail}</p><span className="mt-3 inline-block text-sm font-semibold text-accent group-hover:underline">Request a quote →</span></div>
           </Link>)}</div>
@@ -63,9 +64,9 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           <div>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How mail-in repair works</h2>
             <ol className="mt-6 space-y-5">{[
-              ["Request a repair", "Tell us the make, model, symptoms and what you need fixed or recovered."],
-              ["Wait for confirmation", "We review eligibility and send device-specific packing instructions, shipping details and any applicable initial fees."],
-              ["Ship the approved device", "Use a suitable tracked shipping service and include the reference we provide. We’ll inspect the device when it arrives."],
+              ["Request a repair", "Tell us what happened. When your ticket opens, save your repair number, private link and prefilled PDF."],
+              ["Wait for confirmation", "Wait for our approval before shipping. We’ll confirm eligibility, packing instructions, shipping costs and any initial fees."],
+              ["Ship the approved device", "Print the latest packing slip from your private timeline and put it inside the box. Buy postage separately and save your tracking receipt."],
               ["Review the quote", "We’ll explain findings, estimated costs, turnaround and applicable warranty. Approve the work before we proceed."],
               ["Get your device back", "We confirm the outcome, arrange payment and coordinate return shipment. Shipping charges are confirmed with your quote."],
             ].map(([title, body], i) => <li key={title} className="flex gap-4"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent-secondary/40 bg-accent-secondary-muted font-bold text-accent-secondary">{i+1}</span><div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-muted">{body}</p></div></li>)}</ol>
@@ -92,6 +93,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           <div>
             <h2 className="text-2xl font-bold">Mail-in questions</h2>
             {[
+              ["What if I don’t have a printer?", "Once approved, put a note with your RF repair number and device model inside the box. Leave off passwords and passcodes."],
               ["How much does it cost?", "Pricing depends on the model, fault and required work. We confirm any diagnostic fees, repair cost, shipping and applicable warranty before you commit."],
               ["How long will it take?", "Shipping time and repair complexity vary. We’ll provide an estimated turnaround after we inspect your device."],
               ["What if my device cannot be repaired?", "We explain the findings and discuss your options. Diagnostic charges, return shipping and any other fees are confirmed before service; repair and recovery outcomes are not guaranteed."],
@@ -99,8 +101,8 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
             ].map(([question, answer]) => <details key={question} className="border-b border-card-border py-4"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 text-sm leading-relaxed text-muted">{answer}</p></details>)}
           </div>
           <div id="track-mail-in" className="scroll-mt-24 rounded-2xl border border-card-border bg-background p-5 sm:p-7">
-            <h2 className="text-xl font-bold">Track your repair</h2>
-            <p className="mt-2 text-sm text-muted">Once your repair has been accepted and tracking is enabled, use your ticket code and contact details. Carrier tracking is separate.</p>
+            <h2 className="text-xl font-bold">Track your repair or reprint your form</h2>
+            <p className="mt-2 text-sm text-muted">Use your private mail-in link for the timeline and latest paperwork. The barcode identifies your repair at our shop. Carrier tracking is separate.</p>
             <MailTimeline/>
             <RepairStatusActions/>
             <p className="mt-5 border-t border-card-border pt-4 text-sm text-muted">Need help before shipping? Call <a href={SITE.phoneHref} className="text-accent underline">{SITE.phone}</a>.</p>

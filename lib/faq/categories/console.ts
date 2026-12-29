@@ -39,8 +39,8 @@ export const CONSOLE_REPAIR_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "Is mail-in console repair available?",
     answer:
-      "Yes. Ship your PS5, Xbox, or other console with secure padding and your repair reference. We update you after intake and diagnostics at our Kansas bench.",
-    links: [{ label: "Console repair overview", href: "/console-repair" }],
+      "Yes. Once approved, pack your console securely with your printed packing slip or handwritten repair number. We update you after intake and diagnostics at our Kansas bench.",
+    links: [{ label: "Start mail-in repair", href: "/mail-in-repair?repair=console-repair#mail-in-request" }],
   },
   {
     question: "HDMI port vs encoder failure—how do you tell?",

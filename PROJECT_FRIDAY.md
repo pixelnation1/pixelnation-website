@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1A and 1B • Shared intake and mail-in paperwork
+
+Mail-in routes use one shipping intake with server-checked pricing, a single submission, safe retries, preserved form state and separate drop-off, appliance and partner paths. Customers can print a prefilled PDF, download it or reprint from their private timeline. The authenticated receipt relay can attach a reduced copy. Shipping approval, label purchase and paid repair authorization remain separate.
+
+Five routing tests and scoped type checks passed. Isolated Chromium passed 12 submission simulations and 12 layout checks across 320, 390, 768 and 1440px. Download and blocked/no-viewer fallback passed, the viewer was simulated. Offline RepairForge and relay integration passed. Preview and production checks pending. No live customer records, provider messages or Shippo changes. Next verify deployment and public routes before 1C. See docs/mail-in.md.
+
 ### CH2Q · Production checks · 2026-12-28
 
 Vercel production 515a6460 ready. Live Chromium guest checks passed at 320, 390, 768 and 1440px for set search and pagination, one-away, owned, missing and wanted jumps, CSV, comparison sharing and reset. Isolated member and cross-account tests passed including stale writes and public board exclusion. Live QA login at 22:33 UTC returned 503 from the site with Supabase 429 over_email_send_rate_limit. No new sign-in email. Next verify a temporary private want from the set view across both layouts and remove it once mail service permits.

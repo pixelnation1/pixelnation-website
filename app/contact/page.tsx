@@ -12,7 +12,7 @@ import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_METADATA, GOOGLE_MAPS_LINK, MAP_EMBED_URL } from "@/lib/contact-page";
 import { getRepairPageFaqBundle } from "@/lib/faq/page-helpers";
-import { getRepairRequest } from "@/lib/repair-request";
+import { getRepairRequest, repairRequestHref } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 
 export const metadata = createPageMetadataFromLegacy(CONTACT_METADATA);
@@ -23,20 +23,17 @@ export default async function ContactPage({ searchParams }: {
 }) {
   const { repair, intake, book } = await searchParams;
   if (repair === "appliance-repair") redirect(applianceRequestHref());
+  // Older bookmarks used the general contact form for mail-in repairs.
+  if (intake === "mail-in") redirect(repairRequestHref(typeof repair === "string" ? repair : undefined, true));
   const request = getRepairRequest(repair);
-  const mailIn = intake === "mail-in";
-  const booking = book === "repair" || Boolean(request) || mailIn;
+  const requestCode = request && typeof repair === "string" ? repair : undefined;
+  const booking = book === "repair" || Boolean(request);
   const liveQuery = new URLSearchParams();
-  if (request && typeof repair === "string") liveQuery.set("repair", repair);
-  if (mailIn) liveQuery.set("intake", "mail-in");
+  if (requestCode) liveQuery.set("repair", requestCode);
   if (book === "repair") liveQuery.set("book", "repair");
   const requestTitle = request
     ? `Request ${request.label}`
-    : mailIn
-      ? "Request a mail-in repair"
-      : booking
-        ? "Request a repair"
-        : undefined;
+    : booking ? "Request a repair" : undefined;
 
   return (
     <article>
@@ -52,7 +49,7 @@ export default async function ContactPage({ searchParams }: {
             <span className="text-foreground">Contact</span>
           </nav>
           <h1 id="contact-heading" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            {mailIn ? "Request a mail-in repair" : booking ? "Request a repair in Emporia" : "Contact PixelNation"}
+            {booking ? "Request a repair" : "Contact PixelNation"}
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             {booking
@@ -72,15 +69,11 @@ export default async function ContactPage({ searchParams }: {
       <section className="py-8 sm:py-12" aria-label="Contact form and store information">
         <div className="mx-auto grid max-w-6xl min-w-0 items-start gap-6 px-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-8">
           <div id="contact-form" className="min-w-0 scroll-mt-24 rounded-2xl border border-card-border bg-card p-5 sm:p-8">
-            <h2 className="text-2xl font-semibold tracking-tight">{booking && !request && !mailIn ? "Request a repair" : requestTitle ?? "Send us a message"}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{requestTitle ?? "Send us a message"}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {booking
                 ? "Tell us what needs fixing. We’ll follow up to confirm drop-off details or send packing instructions. "
-                : mailIn
-                ? "Tell us what needs fixing and wait for packing instructions before shipping. "
-                : request
-                  ? "Tell us your device model and what happened so we can help with the next step. "
-                  : "Choose your inquiry type and tell us how we can help. "}
+                : "Choose your inquiry type and tell us how we can help. "}
               For urgent questions,
               call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
             </p>
@@ -89,7 +82,7 @@ export default async function ContactPage({ searchParams }: {
               {process.env.VERCEL_ENV === "preview" ? (
                 <PreviewNotice path={`/contact?${liveQuery}#contact-form`} />
               ) : (
-                <ContactForm key={`${request?.label ?? ""}:${mailIn}:${booking}`} repairRequest={request} mailIn={mailIn} booking={booking} />
+                <ContactForm key={`${requestCode ?? ""}:${booking}`} repairRequest={request} requestCode={requestCode} booking={booking} />
               )}
             </div>
             <details className="mt-6 border-t border-card-border pt-4">

@@ -4,7 +4,7 @@ import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permi
 import { techlabInterestSummary } from "@/lib/techlab";
 import { encodeMesh, readBinary, maxEncoded } from "@/lib/print-mesh";
 import { normalizeDevicePhoto } from "@/lib/device-photo";
-import { checkRepairOffer, syncRepair, syncMail, type MailResult } from "@/lib/repairforge";
+import { checkRepairOffer, syncRepair, syncMail, mailDocument, type MailResult } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary, validMailAddress } from "@/lib/nationwide-repair";
@@ -171,6 +171,14 @@ export async function POST(request: Request) {
   const specialized = [body.mobileSoftwareRequest, body.applianceRequest, body.techlabInterest, body.investigatorEnrollment, body.trainingEnrollment, body.partnerApplication, body.mailInRequest].filter(value => value !== undefined);
   if (specialized.length > 1) return Response.json({ error: "Select only one request type." }, { status: 400 });
 
+  // An already open copy of the old form must not turn shipping intent into a drop-off quote.
+  if (body.mailInRequest === undefined && isRepairInquiry(body.service) &&
+      ((typeof body.description === "string" && /(?:^|\n)Intake preference: Mail-in\s*$/i.test(body.description)) ||
+       (typeof body.mobileSoftwareRequest === "object" && body.mobileSoftwareRequest &&
+        String((body.mobileSoftwareRequest as Record<string,unknown>).method).startsWith("Mail-in")))) {
+    return Response.json({error:"Please refresh and select mail-in again, or open www.pixelnation.co/mail-in-repair to include your shipping details."},{status:400});
+  }
+
   const mobileSoftware = body.mobileSoftwareRequest !== undefined ? validateMobileSoftwareIntake(body.mobileSoftwareRequest) : null;
   if (body.mobileSoftwareRequest !== undefined) {
     if (!mobileSoftware || body.service !== "Phone Repair") return Response.json({ error: "Please select a valid software service, device, data preference and confirm authorization." }, { status: 400 });
@@ -292,7 +300,7 @@ export async function POST(request: Request) {
     }
   }
   const extras = body.devicePhoto !== undefined || body.offerCode !== undefined || body.receiptRequested !== undefined;
-  if (extras && (!isRepair || (specialized.length && (body.mailInRequest===undefined || body.offerCode!==undefined)) || (body.receiptRequested !== undefined && typeof body.receiptRequested !== "boolean") ||
+  if (extras && (!isRepair || (specialized.length && body.mailInRequest===undefined) || (body.receiptRequested !== undefined && typeof body.receiptRequested !== "boolean") ||
       (body.offerCode !== undefined && (typeof body.offerCode !== "string" || (body.offerCode !== "" && !/^PN-[A-F0-9]{12}$/.test(body.offerCode)))))) {
     return Response.json({ error: "Check your repair details and discount code." }, { status: 400 });
   }
@@ -419,20 +427,27 @@ export async function POST(request: Request) {
   const ref = "[PN-" + inquiryId.toUpperCase() + "]";
   const { subject: defaultSubject, text: notification } = formatNotification(payload, ref, body.partnerApplication !== undefined);
   const offerNote = body.offerCode ? "\n\nCustomer supplied offer for checkout verification: " + body.offerCode : "";
-  const subject = body.trainingEnrollment?.waitlist ? "Academy waitlist " + ref : body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
+  let subject = body.trainingEnrollment?.waitlist ? "Academy waitlist " + ref : body.techlabInterest !== undefined ? "TechLab early-access interest | " + payload.name.replace(/\s+/g, " ").slice(0, 60) : defaultSubject;
   const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   const relayKey = process.env.PIXELNATION_CONTACT_KEY?.trim();
   const tenant = process.env.MICROSOFT_TENANT_ID?.trim();
   const client = process.env.MICROSOFT_CLIENT_ID?.trim();
   const secret = process.env.MICROSOFT_CLIENT_SECRET;
-  const deliveryError = () => mail?.number?Response.json({ok:true,mail,reference:ref.slice(1,-1),updates:["Ticket saved. Email delivery is unconfirmed. Save your private link and contact the shop before shipping."]},{headers:{"Cache-Control":"private, no-store"}}):Response.json(
+  let savedMailRequest = false;
+  const deliveryReady = !!(webhook || relayKey || (tenant && client && secret));
+  const deliveryError = () => savedMailRequest ? Response.json({
+    ok:true, ...(mail ? {mail} : {}), reference:ref.slice(1,-1),
+    updates:[...updates,mail?.number
+      ? "Ticket saved. Email delivery is unconfirmed. Save your private link and contact the shop before shipping."
+      : "Request saved for review. Save your website reference and call the shop. Please don’t submit again or ship yet."],
+  },{headers:{"Cache-Control":"private, no-store"}}) : Response.json(
     { error: `Unable to send your message right now. Please call ${SITE.phone} or email ${SITE.email}.` },
     { status: 503 },
   );
 
   // Use one delivery route. A webhook is authoritative when configured, so a
   // second provider cannot duplicate an accepted inquiry or mask its failure.
-  if (!webhook && !relayKey && (!tenant || !client || !secret)) {
+  if (!deliveryReady && body.mailInRequest === undefined) {
     console.error("[contact form] Delivery is not configured.");
     return deliveryError();
   }
@@ -443,11 +458,17 @@ export async function POST(request: Request) {
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
       body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
         service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.mobileSoftwareRequest !== undefined || body.applianceRequest !== undefined || body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
-    });
-    if (!stored.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
-      console.error("[contact form] HQX intake rejected", { status:stored.status });
+    }).catch(()=>null);
+    // A transport outage in the secondary queue must not discard a validated
+    // mail-in. Explicit denials and mismatched acknowledgements stay closed.
+    const queueOutage = !stored || stored.status >= 500;
+    if (queueOutage && body.mailInRequest !== undefined) {
+      console.error("[contact form] HQX unavailable for mail-in", ref);
+    } else if (!stored?.ok || (await stored.json()).id !== "pn-"+inquiryId.toLowerCase()) {
+      console.error("[contact form] HQX intake rejected", { status:stored?.status });
       return deliveryError();
     }
+    savedMailRequest = !queueOutage && body.mailInRequest !== undefined;
     printSynced = service !== PRINT_INQUIRY || await capturePrint({
       id: inquiryId, customer: payload.name, email: payload.email, details: payload.description, model: !!model, pickup:process.env.NEXT_PUBLIC_PRINT_PICKUP_EMAIL==="enabled" && body.pickupEmail===true,
     });
@@ -458,12 +479,20 @@ export async function POST(request: Request) {
     // Keep email delivery independent of the quote center and Academy roster.
     if(body.mailInRequest!==undefined && isRepair){
       mail=await syncMail(inquiryId,payload,body.mailInRequest,SMS_CONSENT_DISCLOSURE,photo).catch(()=>null)
+      if(queueOutage && !mail) return deliveryError();
+      if(mail?.number) savedMailRequest = true;
+      if(!mail) {
+        subject="Mail-in needs manual review | "+subject;
+        console.error("[contact form] Mail-in ticket unconfirmed. Review HQX reference", ref);
+        updates.push("Save your website reference. Please don’t resubmit or ship until you hear from us.");
+      }
       if(mail?.duplicate)return Response.json({ok:true,mail,reference:ref.slice(1,-1)},{headers:{"Cache-Control":"no-store"}})
     }
     const synced = body.mailInRequest!==undefined ? !!mail : isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
     const text = !isRepair ? notification + (printSynced ? "" : "\n\nPrint queue sync unconfirmed. Check HQX and the print queue before manual entry.") + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + offerNote + (synced
-      ? mail ? "\n\nRepairForge · Mail-in " + mail.number : "\n\nRepairForge · Quote Center · Website"
+      ? mail ? "\n\nRepairForge · Mail-in " + mail.number + (queueOutage ? "\nHQX queue unavailable. Work from the existing RepairForge ticket." : "") : "\n\nRepairForge · Quote Center · Website"
       : "\n\nRepairForge sync unconfirmed. Check Mail-In Repairs and the Quote Center before manual entry.");
+    if (!deliveryReady) return deliveryError();
     let response: Response;
     if (webhook) {
       response = await fetch(webhook, {
@@ -476,11 +505,13 @@ export async function POST(request: Request) {
         }),
       });
     } else if (relayKey) {
+      const repairFormPdf = body.receiptRequested && mail?.token
+        ? (await mailDocument(mail.token,true).catch(()=>null))?.toString("base64") : undefined;
       response = await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact", {
         method: "POST", redirect: "error", signal: AbortSignal.timeout(22000),
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${relayKey}` },
         body: JSON.stringify({ subject,
-          replyTo: payload.email, text, photo, model,
+          replyTo: payload.email, text, photo, model, repairFormPdf,
           confirmation: body.receiptRequested ? ref.slice(1, -1) : undefined }),
       });
     } else {
@@ -517,6 +548,9 @@ export async function POST(request: Request) {
     }
     if (model) modelAccepted = response.headers.get("x-pn-model") === "accepted";
     if (photo) updates.push(response.headers.get("x-pn-photo") === "accepted" ? "Your photo was included in the shop email." : "Your request arrived, but photo delivery was not confirmed. Contact the shop with your reference.");
+    if (body.receiptRequested && mail?.token) updates.push(response.headers.get("x-pn-repair-form")==="accepted"
+      ? "A privacy-limited copy of the form was included in your confirmation."
+      : "The email attachment wasn’t confirmed. Save the PDF here or in your private timeline.");
     if (body.receiptRequested) updates.push(response.headers.get("x-pn-receipt") === "accepted" ? "Your confirmation email was accepted for delivery." : "Email confirmation was not confirmed. Save your reference here. No need to submit again.");
   } catch {
     // Never log the customer's message, credentials, or provider response body.

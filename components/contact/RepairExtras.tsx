@@ -70,8 +70,8 @@ export async function preparePhoto(file: File) {
   } finally { bitmap.close(); }
 }
 
-export function PhotoField({ onPhoto }: { onPhoto: (photo: string, busy: boolean) => void }) {
-  const [message, setMessage] = useState("");
+export function PhotoField({ onPhoto, initialPhoto = false }: { onPhoto: (photo: string, busy: boolean) => void; initialPhoto?: boolean }) {
+  const [message, setMessage] = useState(initialPhoto ? "Photo attached. Choose a new file to replace it." : "");
   const revision = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   return <div>

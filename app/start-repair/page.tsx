@@ -6,7 +6,7 @@ import { applianceRequestHref } from "@/lib/appliance-services";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { repairGroups } from "@/components/services/RepairFinder";
 import { galaxies, iphones } from "@/lib/phone-prices";
-import { getRepairRequest, BOOK_REPAIR_HREF } from "@/lib/repair-request";
+import { getRepairRequest, repairRequestHref, BOOK_REPAIR_HREF } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
 import { options, amount, consoles, other } from "@/lib/repair-options";
 import { Models } from "./Models";
@@ -47,10 +47,12 @@ export default async function StartRepair({
   const model = models.find((m) => m === query.model);
   const manual = models.length > 0 && query.model === "other";
   const device = model || (mobile && !models.length ? brand : "") || "";
+  // A device family can label a request, but it is not a priced model.
+  const catalogModel = model === "Xbox (other model)" ? "" : model || "";
   const items = [
     ...options(
       category,
-      device,
+      catalogModel,
       phones.find((p) => prefix + p.model === model),
     ),
     other,
@@ -64,7 +66,11 @@ export default async function StartRepair({
         : 3;
   const choice =
     step === 3 ? items.find((item) => item.id === query.issue) : undefined;
-  const details: { available?: boolean; timing?: string } = choice && model && choice !== other ? await repairDetails(model + "|" + choice.id) : {};
+  const mailIn = query.intake === "mail-in";
+  if (mailIn && !choice && !model) redirect(repairRequestHref(category, true));
+  const requestCode = category === "console-repair" && model === "PlayStation 5" && choice?.id === "hdmi"
+    ? "ps5-hdmi-repair" : category;
+  const details: { available?: boolean; timing?: string } = choice && catalogModel && choice !== other ? await repairDetails(catalogModel + "|" + choice.id) : {};
   const preview = process.env.VERCEL_ENV === "preview";
   const stages = [
     "Device",
@@ -85,9 +91,10 @@ export default async function StartRepair({
   const brandUrl =
     categoryUrl + (brand ? "&brand=" + encodeURIComponent(brand) : "");
   const modelBase = brandUrl + "&model=";
-  const issueUrl = models.length
+  const issueBase = models.length
     ? modelBase + encodeURIComponent(model || "other")
     : brandUrl;
+  const issueUrl = issueBase + (mailIn ? "&intake=mail-in" : "");
   const back = choice
     ? issueUrl
     : step === 3 && models.length
@@ -183,12 +190,16 @@ export default async function StartRepair({
               </p>
             </div>
           </aside>
-          <div>
+          <div className="min-w-0">
             <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
               {heading}
             </h1>
             {step === 0 && (
               <div className="grid gap-3">
+                <a href={repairRequestHref(undefined, true)} className={card + " border-accent-secondary/60"}>
+                  <span className="font-semibold">Mail in a device from anywhere in the U.S.</span>
+                  <span aria-hidden="true" className="text-accent">→</span>
+                </a>
                 {repairGroups.map((g) => (
                   <a
                     className={card}
@@ -276,8 +287,12 @@ export default async function StartRepair({
                 <ContactForm
                   booking
                   preview={preview}
-                  repairRequest={{ ...request, device: model === "Xbox (other model)" ? "" : model || "" }}
+                  mailIn={mailIn}
+                  requestCode={requestCode}
+                  repairRequest={{ ...request, device: catalogModel }}
                   selection={{
+                    category,
+                    issue: choice.id,
                     label: [
                       device || brand || group?.title,
                       choice.label,

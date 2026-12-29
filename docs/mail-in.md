@@ -7,3 +7,11 @@ The existing form protections, HQX intake, signed RepairForge bridge and shop re
 The customer can bookmark their private RepairForge link and paste it into the PixelNation mail-in timeline. The lookup uses POST and the signed shop bridge. Never expose this link in a public URL, screenshots or logs. Revoke access from the RepairForge ticket. The regular tracker remains available separately.
 
 Keep label buying, shipping fees, automated dispatch and Square mail-in payments disabled until sandbox tests, package presets, fees, insurance, signature and return rules are approved. No local schema changes are needed. RepairForge holds the authoritative address and custody records.
+
+## PixelNation Conversion 1A and 1B
+
+All mail-in choices use the shipping intake, including the price finder, contact form, regional pages and mobile software service. Use the returned RF number and private link to open the timeline, print or download the current PDF. The initial request record says “Do not ship.” Once the owner has confirmed eligibility, destination and costs and selected Awaiting Customer Shipment, the latest PDF contains the packing slip. Include it inside the package. A handwritten RF number and model work if the customer cannot print. Postage is separate.
+
+The optional receipt attachment through the existing authenticated relay omits contact details, home address, symptom text and the portal URL. Use the private timeline to reprint the full copy. If the portal link is lost or exposed, verify identity before helping the customer recover access through RepairForge. The barcode contains only the RF number. Check-in remains a separate staff action.
+
+If HQX is temporarily unavailable, check Mail-In Repairs for the ticket. If the bridge is unavailable, use the PN reference in HQX to follow up, verify the shipping address directly and confirm no ticket exists before manual entry. If neither system acknowledges the request, the site returns an error. A receipt failure never erases a saved ticket. Never submit production test tickets from this page. Use the offline RepairForge round-trip fixture and the browser routing tests.

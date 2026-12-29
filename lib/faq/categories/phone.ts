@@ -43,8 +43,8 @@ export const PHONE_REPAIR_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "Do you offer mail-in phone repair?",
     answer:
-      "Yes. Mail-in repair is available nationwide. Pack securely, include your contact details, and start a repair request online for intake instructions.",
-    links: [{ label: "Contact / mail-in intake", href: "/contact" }],
+      "Yes. Mail-in repair is available nationwide. Start a request and wait for shipping approval. Include your printed packing slip or handwritten repair number in the box.",
+    links: [{ label: "Start mail-in repair", href: "/mail-in-repair?repair=phone-repair#mail-in-request" }],
   },
   {
     question: "Is board-level phone repair available in Emporia?",

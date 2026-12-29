@@ -1,3 +1,6 @@
+import { mailSelection } from "@/lib/mail-selection";
+import { validateMobileSoftwareIntake } from "@/lib/mobile-software-intake";
+import { INTAKE_METHODS, getMobileSoftwareService } from "@/lib/mobile-software";
 import { REPAIR_SERVICE_OPTIONS } from "@/lib/contact-page";
 import { getRepairRequest } from "@/lib/repair-request";
 
@@ -53,6 +56,13 @@ export function mailInSummary(input: unknown) {
   const reference = field(data.reference, 100, 0);
   const requested = typeof data.requestCode === "string" ? getRepairRequest(data.requestCode) : undefined;
   if (!service || !sender || shop === null || (sender === "Repair shop / business" && !shop) || !model || !zip || !/^\d{5}$/.test(zip) || !battery || !symptoms || reference === null) return null;
+  const software = record(data.software);
+  const mobile = software && validateMobileSoftwareIntake({...software, details:symptoms});
+  if (data.software !== undefined && (!mobile || service !== "Phone Repair" || mobile.device !== model ||
+      software?.method !== INTAKE_METHODS[1] || data.selectionCategory || data.selectionIssue)) return null;
+  const selection=mailSelection(data,service,model);
+  const label = mobile ? getMobileSoftwareService(software?.service)?.name :
+    selection?.label || (requested?.inquiry===service && (!requested.device || /\b(ps\s*5|playstation\s*5)\b/i.test(model)) ? requested.label : undefined);
   return {
     service, model,
     description: [
@@ -61,9 +71,10 @@ export function mailInSummary(input: unknown) {
       ...(sender === "Repair shop / business" ? ["Business: " + shop, ...(reference ? ["Shop job reference: " + reference] : [])] : []),
       "Shipping origin ZIP: " + zip,
       "Battery condition: " + battery,
+      ...(mobile ? [mobile.description.split("\nCustomer-reported symptoms: ")[0]] : []),
       "Symptoms / requested outcome: " + symptoms,
       "Sender confirmed authority to request service and will wait for shipping instructions.",
-      ...(requested && requested.inquiry === service ? ["Requested repair: " + requested.label] : []),
+      ...(label ? ["Requested repair: " + label] : []),
       "Intake preference: Mail-in",
     ].join("\n"),
   };
@@ -71,6 +82,7 @@ export function mailInSummary(input: unknown) {
 
 export function validMailAddress(v:unknown){
  const r=record(v)
+ if ([r?.street,r?.city,r?.state,r?.zip].some(x=>typeof x!=="string"||/[\x00-\x1f]/.test(x))) return false
  const state=field(r?.state,2)?.toUpperCase()
  return !!(field(r?.street,140,4)&&field(r?.city,80)&&state&&"AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP AE AA AP".split(" ").includes(state))
 }

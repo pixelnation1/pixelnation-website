@@ -39,6 +39,6 @@ export const COMPUTER_REPAIR_FAQS: readonly EnrichedFaqItem[] = [
     question: "Is mail-in laptop repair available?",
     answer:
       "Yes. Mail-in computer repair ships to our Emporia, KS bench with tracking and status updates through diagnostics and repair.",
-    links: [{ label: "Start mail-in repair", href: "/contact" }],
+    links: [{ label: "Start mail-in repair", href: "/mail-in-repair?repair=computer-repair#mail-in-request" }],
   },
 ];

@@ -11,6 +11,7 @@ import { HOME_FAQS, KNOWLEDGE_HUB_FAQS, LOCATIONS_HUB_FAQS, SERVICES_HUB_FAQS } 
 import { TRAINING_FAQS } from "@/lib/faq/categories/training";
 import { MAIL_IN_REPAIR_FAQS } from "@/lib/faq/categories/mail-in";
 import { SITE } from "@/lib/site";
+import { repairRequestHref } from "@/lib/repair-request";
 
 export {
   HOME_FAQS,
@@ -55,7 +56,7 @@ export function resolveCityFaqs(city: CityData, limit = 8): FaqItem[] {
     {
       question: `Do you offer mail-in repair from ${city.name}?`,
       answer: mailIn,
-      links: [{ label: "Mail-in intake", href: "/contact" }],
+      links: [{ label: "Mail-in intake", href: repairRequestHref(undefined, true) }],
     },
     {
       question: `How long do repairs take for ${city.name} customers?`,
@@ -94,7 +95,7 @@ export function resolveServicePageFaqs(service: ServiceData, limit = 8): FaqItem
       answer: service.mailInFriendly
         ? `Yes. Mail-in ${service.name.toLowerCase()} is available across Kansas and surrounding states with secure packing and online intake.`
         : `Contact us to confirm mail-in options for this service.`,
-      links: [{ label: "Start mail-in repair", href: "/contact" }],
+      links: [{ label: "Start mail-in repair", href: repairRequestHref(service.slug, true) }],
     },
   ];
 
@@ -120,7 +121,7 @@ export function resolveCityServiceFaqs(
       answer: city.isPrimaryLocation
         ? `Yes. Visit our shop at ${SITE.address.singleLine} or start mail-in ${serviceLower} with secure packing.`
         : `Yes. ${city.name} customers can mail devices for ${serviceLower} with intake instructions and status updates.`,
-      links: [{ label: "Contact", href: "/contact" }],
+      links: [{ label: "Start mail-in repair", href: repairRequestHref(service.slug, true) }],
     },
     {
       question: `Why choose PixelNation for ${serviceLower} near ${city.name}?`,

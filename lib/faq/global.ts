@@ -32,8 +32,8 @@ export const HOME_FAQS: readonly EnrichedFaqItem[] = [
   {
     question: "Do you accept mail-in repairs?",
     answer:
-      "Yes. Mail-in repair is available nationwide—start online, ship your device, and receive updates through diagnostics and return shipping.",
-    links: [{ label: "Start mail-in repair", href: "/contact" }],
+      "Yes. Request a repair online and wait for approval and packing instructions before shipping your device to Emporia.",
+    links: [{ label: "Start mail-in repair", href: "/mail-in-repair#mail-in-request" }],
   },
   {
     question: "Do you offer repair training?",

@@ -6,12 +6,12 @@ export const MAIL_IN_REPAIR_FAQS: readonly EnrichedFaqItem[] = [
     question: "Do you accept mail-in repairs nationwide?",
     answer:
       "Yes. Customers across the U.S. ship devices to our Emporia, Kansas repair bench with tracking and status updates through diagnostics and return shipping.",
-    links: [{ label: "Start mail-in repair", href: "/mail-in-repair" }],
+    links: [{ label: "Start mail-in repair", href: "/mail-in-repair#mail-in-request" }],
   },
   {
     question: "How do I pack a device for mail-in repair?",
     answer:
-      "Use rigid padding, remove loose accessories, and include your name, phone, and issue description. We provide intake steps when you start a repair online.",
+      "Wait for approval and follow the packing instructions we provide. Cushion the device in a sturdy box and include your printed packing slip or handwritten repair number. Leave out passwords and unrequested accessories.",
   },
   {
     question: "How long does mail-in repair take?",

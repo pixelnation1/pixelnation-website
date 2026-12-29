@@ -1,4 +1,5 @@
 "use client"
+import { MailPaperwork } from "./MailPaperwork"
 import {useState} from "react"
 type Progress={number:string;stage:number;status:string;inbound?:string;outbound?:string;events:{status:string;date:string}[]}
 export function MailTimeline(){
@@ -22,6 +23,7 @@ export function MailTimeline(){
  {result&&<div role="status" className="space-y-3"><strong>{result.number} · {result.status}</strong><progress className="w-full" aria-label="Repair stage" value={result.stage} max={19}/>
  {result.inbound&&<p className="break-all">Inbound · {result.inbound}</p>}{result.outbound&&<p className="break-all">Return · {result.outbound}</p>}
  <ol className="space-y-2 border-l border-accent pl-3">{result.events.map((e,i)=><li key={i} className="text-sm">{e.date} · {e.status}</li>)}</ol>
+ <MailPaperwork token={link.replace(/\/$/,"").split("/").pop()!} number={result.number}/>
  <a href={link} referrerPolicy="no-referrer" className="block underline">Open full repair portal</a></div>}
  </form>
 }

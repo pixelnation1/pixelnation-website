@@ -28,8 +28,8 @@ export function MailInSection({ city, serviceName, requestHref }: MailInSectionP
         <div className="rounded-xl border border-card-border bg-card p-6">
           <h3 className="font-semibold text-foreground">Packaging tips</h3>
           <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li>Use rigid box and padding — no loose devices in envelopes.</li>
-            <li>Include your name, phone, email, and symptom notes inside.</li>
+            <li>Wait for approval and our shipping instructions.</li>
+            <li>Use a sturdy box with padding. Put your packing slip or handwritten repair number inside.</li>
             <li>Remove cases and ask us about any testing requirements.</li>
             <li>Use tracked shipping both ways.</li>
           </ul>
