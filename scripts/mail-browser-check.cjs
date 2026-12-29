@@ -76,7 +76,9 @@ async function run(){
    assert.equal(intakes[0].mailInRequest.model,'PlayStation 5')
    assert.equal(intakes[0].mailInRequest.city,'Sample City')
    assert.equal(intakes[0].receiptRequested,true)
-   assert.equal(await page.getByText(/Open private repair timeline/).getAttribute('href'),repair+'/portal/'+token)
+   assert.equal(await page.getByText(/Open private repair (?:timeline|portal)/).getAttribute('href'),repair+'/portal/'+token)
+   await page.getByRole('button',{name:'Copy private link'}).waitFor()
+   assert.equal(page.url().includes(token),false)
    const waiting=page.waitForEvent('download')
    await page.getByRole('button',{name:'Download PDF'}).click()
    const pdf=await waiting
@@ -107,9 +109,15 @@ async function run(){
    await page.waitForURL(/\/(login|sign-in)/)
    await layout('input[type=email],input[type=password],input[name=email]')
    assert.equal(jsErrors.length,0,JSON.stringify(jsErrors))
-   log(width,"PASS protected RepairForge queue, zero uncaught JS errors")
+   await go(repair+'/portal/'+token)
+   await page.getByText('Invalid or expired portal link.',{exact:true}).waitFor()
+   assert.equal(await page.locator('form[action="/api/mail/document"]').count(),0)
+   log(width,"PASS protected RepairForge queue, invalid portal and zero uncaught JS errors")
    await ctx.close()
  }
+ const scan=await fetch(repair+'/api/mail/scan?number=RF-000000',{redirect:'manual'})
+ assert.ok([303,307,302,401,403,404].includes(scan.status), 'signed-out scanner response '+scan.status)
+ log('PASS signed-out scanner denied', scan.status)
  // Exercise the deployed read endpoints without a customer's link.
  for(const url of [website+"/api/mail-document",website+"/api/mail-timeline",repair+"/api/mail/document"]){
     const rf=url.startsWith(repair)
