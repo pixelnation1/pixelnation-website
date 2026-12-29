@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • RepairForge Phase 1H.11A and 1H.11B • Mail-in contact recovery
+
+Kept the shared printable paperwork flow from 1A/1B. Added syntax validation, safe private link copying, stale timeline clearing, correction guidance, duplicate credential rejection and signed confirmation outcomes. The Microsoft Graph relay reports acceptance, not inbox delivery. A failed status report leaves the original repair link available.
+
+Nine local tests, scoped types, ten simulated relay scenarios, small and large Chromium layouts and the cross-repository PS5 intake using offline Graph passed. No real customer submission, email, payment or postage. Preview 366818ab ready. Production pending. Next verify the public flow and test the printed barcode at the counter.
+
 ### 2026-12-29 • PixelNation Conversion 1A and 1B • Production verification
 
 Production 1b2243ad and the original 93fedc40 READY. [Live browser run](https://github.com/pixelnation1/pixelnation-website/actions/runs/52639876715) passed the price finder, legacy mail-in redirects, direct form, contact, mobile software, staff login and uncached invalid token checks. Chrome at 320, 390, 768 and 1440px checked the deployed UI using intercepted submissions and fixture PDF downloads. No real repairs were submitted. Both signed reads returned private 404s for a dummy token. The isolated signed PostgreSQL round trip verified the real PDF, confirmation relay and outages. Hardware and inbox delivery remain unverified. Shippo and automated stage notices stay paused. Stop before 1C.

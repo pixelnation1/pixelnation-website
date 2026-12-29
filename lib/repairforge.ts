@@ -22,6 +22,7 @@ async function send(payload: object) {
       cache: "no-store",
       signal: AbortSignal.timeout(
         "op" in payload && payload.op === "offer" ? 14000 :
+        "op" in payload && payload.op === "mail_receipt" ? 2000 :
         "op" in payload && (payload.op === "mail" || payload.op === "mail_document") ? 9500 : 4500,
       ),
       headers: {
@@ -163,8 +164,14 @@ export async function syncMail(id:string,data:Repair,request:unknown,disclosure:
  // reconstruct a private token from a replay or from the repair number.
  if (!result || result.status>=500) result=await send(payload)
  if(!result?.ok)return null
- const value=await result.json()
- return value?.received===id&&(value.duplicate||/^RF-[0-9]+$/.test(value.number))?{number:value.number,duplicate:value.duplicate,token:/^[a-f0-9]{48}$/.test(value.token)?value.token:undefined}:null
+ const value = await result.json()
+ if (value?.received !== id) return null
+ const number = typeof value.number === "string" && /^RF-\d+$/.test(value.number) ? value.number : undefined
+ // Never return a portal credential on a replay, even if an upstream response includes it.
+ if (value.duplicate === true) return { number, duplicate: true }
+ if (!number) return null
+ const token = typeof value.token === "string" && /^[a-f0-9]{48}$/.test(value.token) ? value.token : undefined
+ return { number, token }
 }
 
 export async function mailProgress(token:string){
@@ -184,4 +191,17 @@ export async function mailDocument(token:string,emailCopy=false):Promise<Buffer|
   if(bytes.length>262144 || bytes.subarray(0,5).toString()!=="%PDF-" ||
      !bytes.subarray(-32).toString().trimEnd().endsWith("%%EOF")) throw Error("Form unavailable")
   return bytes
+}
+
+export async function reportMailReceipt(id: string, headers?: Headers) {
+  const accepted = headers?.get("x-pn-receipt") === "accepted";
+  const receipt = headers?.get("x-pn-receipt-id");
+  const response = await send({
+    op: "mail_receipt",
+    id,
+    state: accepted ? "accepted" : "unknown",
+    receipt: accepted && receipt && /^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(receipt)
+      ? receipt : undefined,
+  });
+  if (!response?.ok) throw Error("Receipt status unavailable");
 }
