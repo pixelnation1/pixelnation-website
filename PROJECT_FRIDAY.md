@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1C • Mobile tracking follow-up
+
+Preview and production 65d008d4 reached READY. 35 public URLs loaded successfully. [Six-width live browser checks](https://github.com/pixelnation1/pixelnation-website/actions/runs/52650863444) passed using synthetic intake and tracker responses after waiting for the page to settle. Signed PS5 round trip, duplicates, custody, documents, denied access and outages passed with isolated SQL and offline delivery.
+
+Extra short-screen checks found that the fixed actions could reappear between pointer down and release when a field lost focus. Direct taps failed on 320×635, 360×640 and 390×600. With the bar hidden through form interaction and a brief delay before it returns, those exact taps each delivered one lookup and reset successfully. Tracking links jump directly to their forms. Next verify this CSS revision and the bottom-edge tap on the live site. No changes to the backend, contact providers or shipment approvals.
+
 ### 2026-12-29 • PixelNation Conversion 1C • Navigation and homepage
 
 Replaced the crowded header with Repair, Mail-In Repair, Shop, Academy, Community and Contact. Kept account, Collector Hub, the Print Lab, partner and educational destinations. Added a permanent tracking shortcut and routed the legacy tracking URL to the tracker. Separated RF check-in code lookup from private mail-in status and reprinting. The Emporia drop-off path leads with devices. Nationwide repair has a dedicated call to action and four shortcuts. The home page keeps price search, resume, warranty terms, reviews, repair photos and visit information. The offer dialog respects open menus.

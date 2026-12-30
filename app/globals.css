@@ -186,7 +186,14 @@ html:has(.pn-offer[open]) {overflow:hidden}
   .repair-actions { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
   body:has(.repair-actions) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   html:has(.repair-actions) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
-  body:has(input:focus, textarea:focus, select:focus, dialog[open]) .repair-actions { display: none; }
+  /* A tap blurs the last input before the button receives click. Keep the
+     bar out of the way even on browsers that don't focus tapped buttons. */
+  .repair-actions { transition: visibility 0s 200ms; }
+  body:has(input:focus, textarea:focus, select:focus, form:focus-within, form:active, dialog[open]) .repair-actions {
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s;
+  }
 }
 
 /* The header sticks to the viewport even on pages with wide tables. */
@@ -214,6 +221,8 @@ html:has(.pn-offer[open]) {overflow:hidden}
       linear-gradient(90deg, #041427ed, #04142744);
   }
 }
+/* Jump directly to the form without moving the controls under a tap. */
+html:has(#track-repair:target, #track-mail-in:target) { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
