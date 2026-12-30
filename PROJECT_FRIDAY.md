@@ -6,6 +6,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ### 2026-12-30 • Card Arcade 1A
 
+Production 034050db77c70f26a1a860736716c0708c2ecbe8 READY. Chromium 320, 390, 768, 1440 passed full game, restart, mismatch, replay, scores (blocked storage at 320), no fixed repair bar, corrected arrow, guest Hub round trip, Community menu and TCG entry. Active member Hub rendered with stubbed auth and empty pn_collector load, entry into production arcade passed at all widths. No production member session tested. TypeScript clean, arcade lint clean. Header ESLint flags two pre-existing /#visit anchors. 22 Hub tests passed. Next verify real member session and publisher use rights before card integration. Phase 1B not started.
+
+### 2026-12-30 • Card Arcade 1A
+
 Release 3e00690d live. TypeScript, arcade ESLint, 22 Hub tests passed. Chromium production at 320, 390, 768 and 1440 passed full rounds, restart, mismatch, replay, guest Hub round trips and score retention (storage blocked at 320). Sitemap includes arcade. Follow-up removes fixed repair bar on /arcade only and replaces missing arrow glyph. Follow-up deployment and member verification pending. Do not start 1B yet.
 
 ### 2026-12-30 • Card Arcade 1A
