@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1F • Closed at owner-approved scope
+
+Nathan explicitly elected to skip the remaining four items altogether: live Google review synchronization, dedicated photo upload/redaction/approval management, automated review-request delivery, and authenticated owner publication/withdrawal end-to-end testing. These are intentionally excluded from the roadmap, not implemented or verified; they are no longer release gates. Preserve the already-deployed direct Google links, existing approved repair gallery, manual review candidate workflow, and private case-study management. Continue to require documented customer permission and accurate, redacted evidence before publication; no automated outreach or new provider activation. The production verification recorded below stands. Phase 1F is closed at the revised scope and Phase 1G may begin when requested. No application or database changes were made by this scope decision.
+
+
 ### 2026-12-29 • PixelNation Conversion 1F • Trust release verified; phase still open
 
 PixelNation application 92b192db / documentation refresh 2c8b861c and RepairForge application 1192fc10 / refresh 42092dbf are on production. Vercel READY, live HTML verified both deployment IDs (PixelNation dpl_AEM7Cm3bEHCVDAAATGGYuAREgCt8 and RepairForge dpl_Hp2gdzXnT2NTe7DKiWNAD5T3Zhtc). [Live browser QA](https://github.com/pixelnation1/pixelnation-website/actions/runs/52664739065) passed 79 checks at 320/390/412/768/1024/1440px, both gallery images, links, homepage, width, and signed-out protection. Nine post-release URLs answered 200 after redirects, including both RF domains redirecting the private route to login. Unsigned trust bridge request returned 401, private no-store. The RF service-role aggregate pn_trust_public invocation count increased 1 → 2 after one privacy-signaled public trust page read, confirming the live signed read reached production RF; the approved case list is empty. No customer ticket, case, email, review, label, payment, or analytics event was created by these checks. Both release error/fatal aggregate scans returned no groups in the observed ten-minute window.
