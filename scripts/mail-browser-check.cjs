@@ -225,6 +225,19 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
  const issue="Restarts after a system update."
  const field=(form,name)=>form.locator('[name="'+name+'"]')
  const find=selector=>page.locator("main form").filter({has:page.locator(selector)})
+ // Native invalid-field focus can start a compositor scroll on touch screens.
+ // Verify it reveals the right field and wait for that motion to finish.
+ const settled=async locator=>{
+   await page.waitForFunction(el=>{
+     const r=el.getBoundingClientRect(),v=window.visualViewport
+     const x=r.left+r.width/2,y=r.top+r.height/2
+     const seen=y>(v?.offsetTop||0) && y<(v?.height||innerHeight)+(v?.offsetTop||0) && el.contains(document.elementFromPoint(x,y))
+     const key=[x,y,scrollY,v?.offsetTop,v?.scale].join(',')
+     el.qaFrames=seen && el.qaPosition===key ? (el.qaFrames||0)+1:0
+     el.qaPosition=key
+     return el.qaFrames>=6
+   },await locator.elementHandle())
+ }
  const use=async locator=>{
    // Finish scrolling before the touch, including on very tall intake forms.
    await locator.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}))
@@ -323,8 +336,13 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
  await field(service,'zip').fill('66')
  await submit(service)
  await service.locator('[name=zip]:invalid:focus').waitFor()
+ await settled(field(service,'zip'))
  assert.equal(intakes.length,beforeZip)
  await field(service,'zip').fill(address.zip)
+ await field(service,'zip').blur()
+ assert.equal(await field(service,'zip').evaluate(el=>el.validity.valid),true)
+ await service.locator('button[type=submit]').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+ await settled(service.locator('button[type=submit]'))
  log(width,'PASS native appliance ZIP validation blocks the request and lets the customer correct it')
  const onSite=await send(service,/Appliance request received/i)
  assert.equal(onSite.service,"Appliance Repair")
@@ -344,6 +362,7 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
      const initial=intakes.length
      await submit(mobile)
      await mobile.locator('[name=ownership]:invalid:focus').waitFor()
+     await settled(field(mobile,'ownership'))
      assert.equal(intakes.length,initial)
      log(width,'PASS native validation focuses missing Android ownership and blocks the request')
    }
