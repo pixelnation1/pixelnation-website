@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SaveRepair } from "@/components/contact/RepairExtras";
 import { repairDetails } from "@/lib/repairforge";
 import Image from "next/image";
@@ -86,8 +87,10 @@ export default async function StartRepair({
       : step === 2
         ? stages.length - 3
         : step;
-  const root = "/start-repair";
-  const categoryUrl = root + "?category=" + category;
+  const fromPixel = query.via === "pixel";
+  const root = fromPixel ? "/start-repair?via=pixel" : "/start-repair";
+  const categoryBase = root + (fromPixel ? "&" : "?") + "category=";
+  const categoryUrl = categoryBase + category;
   const brandUrl =
     categoryUrl + (brand ? "&brand=" + encodeURIComponent(brand) : "");
   const modelBase = brandUrl + "&model=";
@@ -203,13 +206,13 @@ export default async function StartRepair({
               <div className="grid gap-3">
                 <p className="mb-1 text-sm leading-relaxed text-muted">
                   Choose your device for drop-off at our Emporia shop. Appliance visits are on-site.
-                  {" "}<a className="font-semibold text-accent-secondary underline underline-offset-4" href="/mail-in-repair">Need mail-in repair?</a>
+                  {" "}<Link className="font-semibold text-accent-secondary underline underline-offset-4" href="/mail-in-repair">Need mail-in repair?</Link>
                 </p>
                 {repairGroups.map((g) => (
                   <a
                     className={card}
                     key={g.service}
-                    href={root + "?category=" + g.service}
+                    href={categoryBase + g.service}
                   >
                     <Image
                       alt=""
@@ -291,6 +294,7 @@ export default async function StartRepair({
                 {preview && <p className="mb-4 rounded-lg bg-card p-3 text-accent">Preview only. Try the form with sample details. Sending is disabled.</p>}
                 <ContactForm
                   booking
+                  fromPixel={fromPixel}
                   preview={preview}
                   mailIn={mailIn}
                   requestCode={requestCode}

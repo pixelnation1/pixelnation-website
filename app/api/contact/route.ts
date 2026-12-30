@@ -25,6 +25,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  pixelRepair?: unknown;
   attribution?: unknown;
   pickupEmail?: boolean;
   model?: unknown;
@@ -508,6 +509,9 @@ export async function POST(request: Request) {
     const synced = body.mailInRequest!==undefined ? !!mail : isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
     // Only a successful signed sync can attach first-touch context. This runs
     // independently of customer delivery and never forwards the intake body.
+    if (body.pixelRepair === true && isRepair && body.mailInRequest === undefined) {
+      updates.push(synced ? "RepairForge received your quote request. This does not reserve an appointment." : "The shop received your request but automatic transfer is unconfirmed. Keep your reference and do not resubmit.");
+    }
     if (synced && body.attribution && !privacySignal(request.headers)) {
       const tag = attributionOf(body.attribution);
       if (tag) {

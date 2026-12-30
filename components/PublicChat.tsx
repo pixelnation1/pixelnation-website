@@ -18,7 +18,7 @@ declare global {
   }
 }
 
-const privateRoute = /^\/(admin|account|auth|login|wholesale\/portal|3d-printing\/confirmation)(\/|$)/;
+const privateRoute = /^\/(chat|admin|account|auth|login|wholesale\/portal|3d-printing\/confirmation)(\/|$)/;
 let active = false;
 
 function stop() {

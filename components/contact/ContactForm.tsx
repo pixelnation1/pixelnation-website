@@ -49,6 +49,8 @@ const initialState: FormState = {
 };
 
 export function ContactForm({
+  pixelInquiry,
+  fromPixel = false,
   repairRequest,
   requestCode,
   mailIn = false,
@@ -56,6 +58,8 @@ export function ContactForm({
   selection,
   preview = false,
 }: {
+  pixelInquiry?: "wanted" | "callback";
+  fromPixel?: boolean;
   preview?: boolean;
   selection?: { label: string; needsDetails: boolean; category: string; issue: string };
   requestCode?: string;
@@ -65,10 +69,10 @@ export function ContactForm({
 }) {
   const startingForm = {
     ...initialState,
-    service: repairRequest?.inquiry ?? "",
+    service: pixelInquiry ? "General Question" : repairRequest?.inquiry ?? "",
     deviceType: repairRequest?.device ?? "",
     intake: mailIn ? "Mail-in" : selection ? "Walk-in" : "",
-    preferredContact: booking ? "Email" : "",
+    preferredContact: pixelInquiry === "callback" ? "Phone" : booking || pixelInquiry ? "Email" : "",
   };
   const inFlight = useRef(false);
   const validation = useBookingValidation("contact");
@@ -129,6 +133,7 @@ export function ContactForm({
 
     const smsConsent = form.smsConsent === true;
     const requestDetails = [
+      fromPixel ? "Source: Pixel chat link" : "",
       selection
         ? `Requested repair: ${selection.label}`
         : isRepair && repairRequest?.inquiry === form.service
@@ -148,7 +153,7 @@ export function ContactForm({
       phone: form.phone.trim(),
       service: form.service,
       deviceType: isRepair ? form.deviceType : "",
-      description: [form.description.trim(), ...requestDetails].filter(Boolean).join("\n"),
+      description: [pixelInquiry === "wanted" ? "Most Wanted card request via Pixel" : pixelInquiry === "callback" ? "Callback request via Pixel" : "", form.description.trim(), ...requestDetails].filter(Boolean).join("\n"),
       preferredContact: isRepair ? (form.phone.trim() ? "Either" : "Email") : form.preferredContact,
       smsConsent,
       smsConsentText: smsConsent ? SMS_CONSENT_DISCLOSURE : "",
@@ -165,7 +170,7 @@ export function ContactForm({
           "Content-Type": "application/json",
           ...(showExtras && photo ? { "x-pn-photo": "1" } : {}),
         },
-        body: JSON.stringify({ ...payload, contactWebsite, attribution: isRepair ? measure("start") : undefined, inquiryId: attempt.current.id }),
+        body: JSON.stringify({ ...payload, ...(fromPixel ? { pixelRepair: true } : {}), contactWebsite, attribution: isRepair ? measure("start") : undefined, inquiryId: attempt.current.id }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
@@ -303,7 +308,7 @@ export function ContactForm({
     >
       <fieldset className="min-w-0 space-y-4" disabled={status === "submitting"}>
         <ContactHoneypot />
-        {!selection && (
+        {!selection && !pixelInquiry && (
           <div>
             <label
               htmlFor="contact-service"
@@ -399,7 +404,7 @@ export function ContactForm({
             required={!optionalNotes}
             minLength={optionalNotes ? undefined : 10}
             rows={optionalNotes ? 2 : 4}
-            maxLength={isRepair ? 3500 : 4000}
+            maxLength={isRepair ? 3500 : pixelInquiry ? 3900 : 4000}
             placeholder={
               form.service === "Data Recovery"
                 ? "Which files matter most? Do you have a backup?"
