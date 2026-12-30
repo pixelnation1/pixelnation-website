@@ -136,6 +136,7 @@ export default async function StartRepair({
                 alt=""
                 width={540}
                 height={330}
+                style={{ maxWidth: "100%" }}
                 src={`/images/repair-photos/${group.image}.webp`}
                 className="hidden aspect-video w-full object-cover md:block"
               />

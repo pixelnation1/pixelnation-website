@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1D • Small-screen follow-up
+
+Production c0ffb0e2 with e553397e passed 40 URL checks and [85 browser checks](https://github.com/pixelnation1/pixelnation-website/actions/runs/52654887005). An earlier 320px check caught a 228px overrun, reproduced before styling while the desktop device photo used its intrinsic width. With styles loaded, the same page had no horizontal overflow across seven widths. The updated browser run waits for document and fonts and checks both before and after input.
+
+Added an intrinsic image width cap for loading and shortened phone hints to fit the fields. Seven routing tests and scoped TypeScript passed again. Preview and production check of these refinements pending. No changes to submissions, permissions, integrations or fees. Keep Phase 1E on hold.
+
 ### 2026-12-29 • PixelNation Conversion 1D • Booking on mobile and desktop
 
 Shortened the path to the request on mobile. Kept quotes, repair method, fee and approval guidance visible. Grouped shipping and contact fields, kept optional details collapsible, added larger touch targets and keyboard hints, and moved fixed shortcuts out of the way of booking. Improved first-error focus, retry feedback, photo preparation and confirmation visibility. Guarded repeat submissions and preserved entries when switching intake methods, including Android ownership and data choices. No new browser persistence, shipping activation or provider changes.

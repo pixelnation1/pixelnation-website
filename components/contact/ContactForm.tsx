@@ -397,13 +397,13 @@ export function ContactForm({
             name="description"
             required={!optionalNotes}
             minLength={optionalNotes ? undefined : 10}
-            rows={selection ? 2 : 4}
+            rows={optionalNotes ? 2 : 4}
             maxLength={isRepair ? 3500 : 4000}
             placeholder={
               form.service === "Data Recovery"
-                ? "Describe the device model, symptoms, previous repairs, whether a backup exists, and file types you need."
+                ? "Which files matter most? Do you have a backup?"
                 : isRepair
-                  ? "Describe symptoms, damage, and what you need recovered or repaired."
+                  ? "What happened to the device?"
                   : "Tell us what you need help with."
             }
             value={form.description}

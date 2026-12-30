@@ -528,8 +528,8 @@ export function NationwideRequestForm({
                 rows={4}
                 placeholder={
                   recovery
-                    ? "Describe the model, symptoms, any backup and file types you need. Do not include passwords or private files."
-                    : "Describe symptoms, damage, previous repair attempts and whether recovering data is the priority."
+                    ? "What happened? Which files matter most? Do you have a backup?"
+                    : "What happened? Mention any previous repairs or data you need saved."
                 }
                 className={field}
               />
@@ -725,7 +725,7 @@ export function NationwideRequestForm({
               name="notes"
               rows={3}
               maxLength={1200}
-              placeholder="Specialty jobs, expected volume, white-label arrangements or questions about pricing."
+              placeholder="Tell us about your jobs or ask about pricing."
               className={field}
             />
             {validation.error("notes")}
