@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1C • Production verified
+
+Production served 419eac55 with the 2e511d5e tap fix. All 35 public URLs returned 200 after redirects and carried this release. [Production Chrome run](https://github.com/pixelnation1/pixelnation-website/actions/runs/52651493107) passed 66 checks at 320, 390, 412, 768, 1024 and 1440 pixels. Direct taps near the bottom at 320×635, 390×600 and 412×610 each triggered one status request. Verified the primary menu, focus and Escape, both repair choices, four mail shortcuts, price lookup, service links, tracking, print tracking, reprinting, PDF control requests and the legacy tracking redirect. Signed-out staff access was denied and invalid tokens received uncached 404s. Scoped type checks, nine site tests and the isolated signed RepairForge round trip also passed.
+
+Browser intake, ticket status and PDF responses were synthetic. No production customer, ticket, email, payment or label created. Hardware, inbox delivery and a real signed-in repair remain unverified. Shippo and automated dispatch stay paused. Phase 1C complete. Phase 1D mobile usability is next and has not started.
+
 ### 2026-12-29 • PixelNation Conversion 1C • Mobile tracking follow-up
 
 Preview and production 65d008d4 reached READY. 35 public URLs loaded successfully. [Six-width live browser checks](https://github.com/pixelnation1/pixelnation-website/actions/runs/52650863444) passed using synthetic intake and tracker responses after waiting for the page to settle. Signed PS5 round trip, duplicates, custody, documents, denied access and outages passed with isolated SQL and offline delivery.
