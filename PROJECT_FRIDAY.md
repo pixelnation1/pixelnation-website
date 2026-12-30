@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • PixelNation 1G Search Console — sitemap accepted and answer center queued
+
+Follow-up in the verified pixelnation.co domain property: Google now reports sitemap Success, last read Dec 30, with 200 discovered pages. URL inspection for https://www.pixelnation.co/repair-answers reported Discovered – currently not indexed; the live indexing request was accepted and Google confirmed addition to the priority crawl queue. This is not confirmation of index inclusion or ranking. The native Jarvis GSC connector remains deployed but uncredentialed because the browser received HTTP 403 from Google Cloud Console; no OpenSEO or paid external calls. Next securely configure the read-only service account and verify a real scheduled aggregate read.
+
 ### 2026-12-30 • PixelNation 1G AEO/GEO — Search Console follow-up
 
 Verified existing pixelnation.co domain property and actual Google generative AI performance report through owner Google session. Previously absent canonical sitemap https://www.pixelnation.co/sitemap.xml submitted successfully; Google initially reported Couldn't fetch. Live XML returned HTTP 200 with 200 URLs including repair-answers; Googlebot allowed by robots. Recheck processing rather than claiming indexing. Jarvis native Google web and generative AI read integration deployed f2f5a9ed on both targets. Actual API read awaits Google Cloud service-account credential provisioning (Cloud Console HTTP 403 in browser). No PixelNation application change, no OpenSEO, no paid queries. Preserve subsequent RepairForge mail-in releases.
