@@ -1,6 +1,7 @@
 import "server-only";
 import { createSupabaseAdminClient as db } from "@/lib/supabase/admin";
-import { sessions, when, type Booking } from "./catalog";
+import { due, low, recommend, type Stock } from "./outreach";
+import { slug, type Session, sessions, when, type Booking } from "./catalog";
 import { square, links, makeLink } from "./square";
 export const live = () => process.env.VERCEL_ENV === "production";
 export const payments = () =>
@@ -32,6 +33,7 @@ export async function inventory() {
     return {
       id: String(x.id),
       paused: Boolean(x.paused),
+      alerts: (x.alerts || {}) as Record<string, string>,
       costs: Number(x.costs),
       left: group.some((y) => y.state === "wait")
         ? 0
@@ -243,83 +245,131 @@ export async function reconcile(b: Booking, release = false) {
     ? b
     : change(b, { state, refund });
 }
-export async function notices(b: Booking) {
+
+async function dispatch(academy: object) {
   const key = process.env.PIXELNATION_CONTACT_KEY;
   if (!key) throw Error("Mailer missing");
+  const r = await fetch(
+    "https://systemarc-assistant.vercel.app/api/pixelnation-contact",
+    {
+      method: "POST",
+      signal: AbortSignal.timeout(18000),
+      redirect: "error",
+      headers: {
+        Authorization: "Bearer " + key,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ academy }),
+    },
+  );
+  return r.status === 202 && r.headers.get("x-pn-academy") === "accepted";
+}
+export async function notices(
+  b: Booking,
+  list: Booking[] = [],
+  stock: Stock[] = [],
+) {
   const s = session(b),
-    delta = Date.parse(s.start) - Date.now();
-  if (delta <= 0) return;
-  const types =
-    b.state === "paid"
-      ? [
-          "confirmed",
-          ...(delta <= 48 * 3600000 &&
-          !(!b.notices.confirmed && delta < 3600000)
-            ? ["reminder"]
-            : []),
-        ]
-      : b.state === "wait"
-        ? ["waitlisted"]
-        : b.state === "hold" && b.notices.offer
-          ? ["offer"]
-          : [];
-  for (const kind of types) {
-    if (b.notices[kind] && b.notices[kind] !== "due") continue;
-    const mark = { ...b.notices, [kind]: "sending" };
-    const lock = await table()
-      .update({ notices: mark })
+    kind = due(b, s);
+  if (!kind) return;
+  const optional = kind === "next" || kind === "review";
+  const next =
+    kind === "next" ? recommend(b, list, stock, sessions) : undefined;
+  if (kind === "next" && !next) return;
+  const mark = { ...b.notices, [kind]: "sending" };
+  let q = table()
+    .update({ notices: mark })
+    .eq("id", b.id)
+    .eq("state", b.state)
+    .eq("notices", JSON.stringify(b.notices));
+  if (optional) q = q.eq("followups", true).eq("attendance", "present");
+  const claim = await q.select("id");
+  if (claim.error) throw claim.error;
+  if (!claim.data?.length) return;
+  let sent = false;
+  try {
+    const extra =
+      kind === "offer"
+        ? " · Pay by " +
+          new Date(b.expires).toLocaleString("en-US", {
+            timeZone: "America/Chicago",
+          }) +
+          " CT"
+        : "";
+    sent = await dispatch({
+      stage: kind === "waitlisted" ? "waitlisted" : "confirmed",
+      workshop: kind,
+      address: b.email,
+      reference: "PN-" + b.id.toUpperCase(),
+      course: "Workshop | " + s.name,
+      dates: when(s) + extra,
+      due: s.date,
+      balance: 0,
+      slug: slug(s),
+      stop: optional ? b.stop_key : undefined,
+      nextName: next ? next.name + " · " + when(next) : undefined,
+      nextSlug: next ? slug(next) : undefined,
+    });
+  } finally {
+    b.notices[kind] = sent ? "accepted" : "check delivery";
+    const { error } = await table()
+      .update({ notices: b.notices })
       .eq("id", b.id)
-      .eq("state", b.state)
-      .eq("notices", JSON.stringify(b.notices))
-      .select("id");
-    if (lock.error) throw lock.error;
-    if (!lock.data?.length) return;
-    let sent = false;
-    try {
-      const expires =
-        kind === "offer"
-          ? " • Pay by " +
-            new Date(b.expires).toLocaleString("en-US", {
-              timeZone: "America/Chicago",
-            }) +
-            " CT"
-          : "";
-      const res = await fetch(
-        "https://systemarc-assistant.vercel.app/api/pixelnation-contact",
-        {
-          method: "POST",
-          signal: AbortSignal.timeout(15000),
-          redirect: "error",
-          headers: {
-            Authorization: "Bearer " + key,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            academy: {
-              stage: kind === "waitlisted" ? "waitlisted" : "confirmed",
-              workshop: kind,
-              address: b.email,
-              reference: "PN-" + b.id.toUpperCase(),
-              course: "Workshop | " + s.name,
-              dates: when(s) + expires,
-              due: s.date,
-              balance: 0,
-            },
-          }),
-        },
-      );
-      sent =
-        res.status === 202 && res.headers.get("x-pn-academy") === "accepted";
-    } finally {
-      b.notices[kind] = sent ? "accepted" : "check delivery";
-      const { error } = await table()
-        .update({ notices: b.notices })
-        .eq("id", b.id)
-        .eq("notices", JSON.stringify(mark));
-      if (error) throw error;
-    }
-    break;
+      .eq("notices", JSON.stringify(mark))
+      .select("id")
+      .single();
+    if (error) throw error;
   }
+  if (!sent) throw Error("Verify delivery");
+}
+export async function staffAlert(
+  s: Session,
+  list: Booking[],
+  x: Stock & { alerts: Record<string, string> },
+) {
+  const left = low(s, list, x);
+  if (!left || x.alerts[left]) return;
+  const mark = { ...x.alerts, [left]: "sending" };
+  const target = () => db().from("workshop_sessions");
+  const lock = await target()
+    .update({ alerts: mark })
+    .eq("id", s.id)
+    .eq("paused", false)
+    .eq("alerts", JSON.stringify(x.alerts))
+    .select("id");
+  if (lock.error) throw lock.error;
+  if (!lock.data?.length) return;
+  let sent = false;
+  try {
+    sent = await dispatch({
+      stage: "confirmed",
+      workshop: "low",
+      address: "support@pixelnation.co",
+      reference: "PN-" + crypto.randomUUID().toUpperCase(),
+      course: "Workshop | " + s.name,
+      dates:
+        when(s) +
+        " · " +
+        left +
+        " " +
+        (s.capacity === 3 ? "pair" : "seat") +
+        (left === 1 ? "" : "s") +
+        " left",
+      due: s.date,
+      balance: 0,
+    });
+  } finally {
+    const { error } = await target()
+      .update({
+        alerts: { ...mark, [left]: sent ? "accepted" : "check delivery" },
+      })
+      .eq("id", s.id)
+      .eq("alerts", JSON.stringify(mark))
+      .select("id")
+      .single();
+    if (error) throw error;
+  }
+  if (!sent) throw Error("Verify staff alert");
 }
 export async function promote(w: string) {
   const { error } = await db().rpc("workshop_promote", { w });

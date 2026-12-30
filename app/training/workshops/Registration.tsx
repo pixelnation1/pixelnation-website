@@ -1,4 +1,5 @@
 "use client";
+import { capture } from "@/lib/workshops/outreach";
 import { useState } from "react";
 import {
   waiver,
@@ -104,6 +105,8 @@ export function Signup({ s, busy, act, full }: { full: boolean } & Props) {
             signature: f.get("signature"),
             accepted: f.has("accepted"),
             consent: f.has("consent"),
+            source: capture(),
+            followups: f.has("followups"),
             wait: full,
             code,
             gift,
@@ -209,6 +212,11 @@ export function Signup({ s, busy, act, full }: { full: boolean } & Props) {
             workshop terms
           </a>
           .
+        </label>
+        <label>
+          <input name="followups" type="checkbox" /> Optional · After I attend,
+          email me a review invitation and a related workshop suggestion. I can
+          unsubscribe anytime.
         </label>
         {error && <p aria-live="polite">{error}</p>}
         <p>

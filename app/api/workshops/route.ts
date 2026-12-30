@@ -1,3 +1,4 @@
+import { due, channel, recommend } from "@/lib/workshops/outreach";
 import { access, guest } from "@/lib/workshops/guest";
 import { waiver } from "@/lib/workshops/catalog";
 async function visitor() {
@@ -17,6 +18,7 @@ import {
   reconcile,
   checkout,
   notices,
+  staffAlert,
   promote,
   session,
 } from "@/lib/workshops/server";
@@ -37,32 +39,60 @@ export async function GET(req: Request) {
         req.headers.get("authorization") !== "Bearer " + process.env.CRON_SECRET
       )
         return fail("Unauthorized", 401);
-      const list = await rows(),
-        queue = new Set<string>();
+      const list = await rows();
+      const initialStock = await inventory();
+      const queue = new Set<string>();
       let failed = 0;
-      for (const b of list) {
-        if (Date.now() - Date.parse(session(b).start) > 86400000 * 7) continue;
+      const pool = async <T>(items: T[], run: (item: T) => Promise<void>) => {
+        let index = 0;
+        await Promise.all(
+          Array.from({ length: 4 }, async () => {
+            while (index < items.length) {
+              const item = items[index++];
+              try {
+                await run(item);
+              } catch {
+                failed++;
+              }
+            }
+          }),
+        );
+      };
+      const skip = new Set<string>();
+      await pool(list, async (b) => {
         if (b.state === "wait") queue.add(b.workshop);
-        try {
-          const check =
-            (b.state === "hold" && b.order_id) ||
-            (b.state === "paid" &&
-              (!b.notices.confirmed ||
-                Math.floor(Date.now() / 600000) % 144 ===
-                  parseInt(b.id.slice(0, 4), 16) % 144 ||
-                (Date.parse(session(b).start) - Date.now() < 49 * 3600000 &&
-                  !b.notices.reminder)));
-          const current = b.state === "hold" || check ? await reconcile(b) : b;
-          if (current.state !== "wait" || !b.notices.waitlisted)
-            await notices(current);
-        } catch {
-          failed++;
+        if (Date.now() - Date.parse(session(b).start) > 7 * 86400000) return;
+        if (
+          due(b, session(b)) === "next" &&
+          !recommend(b, list, initialStock, sessions)
+        ) {
+          skip.add(b.id);
+          return;
         }
-      }
-      for (const w of queue) await promote(w);
-      if (queue.size)
-        for (const b of await rows())
-          if (b.notices.offer === "due") await notices(b);
+        if (
+          b.state === "hold" ||
+          (b.state === "paid" &&
+            (due(b, session(b)) ||
+              Math.floor(Date.now() / 600000) % 144 ===
+                parseInt(b.id.slice(0, 4), 16) % 144))
+        ) {
+          try {
+            await reconcile(b);
+          } catch {
+            skip.add(b.id);
+            throw Error("Payment check failed");
+          }
+        }
+      });
+      await pool(Array.from(queue), promote);
+      const [current, stock] = await Promise.all([rows(), inventory()]);
+      await pool(current, async (b) => {
+        if (!skip.has(b.id)) await notices(b, current, stock);
+      });
+      await pool(stock, async (x) => {
+        const s = sessions.find((s) => s.id === x.id);
+        if (s) await staffAlert(s, current, x);
+      });
       return reply({ failed }, failed ? 503 : 200);
     }
     if (mode === "admin") {
@@ -72,7 +102,11 @@ export async function GET(req: Request) {
         .from("workshop_promos")
         .select("*");
       if (error) throw error;
-      return reply({ list: await rows(), stock: await inventory(), promos });
+      return reply({
+        list: (await rows()).map((b) => ({ ...b, stop_key: undefined })),
+        stock: await inventory(),
+        promos,
+      });
     }
     const account = await visitor();
     const mine = account
@@ -165,14 +199,12 @@ export async function POST(req: Request) {
         return fail("Choose a 3–24 character code and 1–90 percent.");
       const { error } =
         data.create === true
-          ? await client
-              .from("workshop_promos")
-              .insert({
-                code,
-                workshop: s.id,
-                enabled: true,
-                percent: data.percent,
-              })
+          ? await client.from("workshop_promos").insert({
+              code,
+              workshop: s.id,
+              enabled: true,
+              percent: data.percent,
+            })
           : await client
               .from("workshop_promos")
               .update({ enabled: data.enabled })
@@ -234,7 +266,9 @@ export async function POST(req: Request) {
         return fail("Check the names and consent box.");
       if (!(await permitContact(clientIp(req))))
         return fail("Please wait before trying again.", 429);
-      const { data: result, error } = await client.rpc("workshop_register", {
+      const { data: result, error } = await client.rpc("workshop_signup", {
+        channel: channel(data.source),
+        opt_in: data.followups === true,
         sig: name,
         terms:
           waiver +

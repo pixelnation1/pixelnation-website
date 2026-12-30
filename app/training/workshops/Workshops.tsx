@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import {
   sessions,
@@ -9,10 +10,19 @@ import {
 } from "@/lib/workshops/catalog";
 import { Guest, Signup, Codes } from "./Registration";
 import { pathFor, google, type Promo } from "@/lib/workshops/catalog";
+import { capture } from "@/lib/workshops/outreach";
+import { urlFor } from "@/lib/workshops/catalog";
+import { Performance } from "./Performance";
 import styles from "./work.module.css";
 type Data = {
   list?: Booking[];
-  stock: { id: string; left: number; paused: boolean; costs: number }[];
+  stock: {
+    id: string;
+    left: number;
+    paused: boolean;
+    costs: number;
+    alerts?: Record<string, string>;
+  }[];
   mine?: Booking[];
   enabled?: boolean;
   signed?: boolean;
@@ -31,7 +41,6 @@ export default function Workshops({
   const selected = sessions.find((s) => s.id === focus);
   const [now, tick] = useState(0);
   useEffect(() => {
-    tick(Date.now());
     const timer = setInterval(() => tick(Date.now()), 15000);
     return () => clearInterval(timer);
   }, []);
@@ -50,6 +59,7 @@ export default function Workshops({
         "Live availability unavailable. Refresh or call 620-779-7158.",
       );
     const info: Data = await res.json();
+    tick(Date.now());
     set(info);
     return info;
   }, [admin]);
@@ -76,6 +86,7 @@ export default function Workshops({
         }
       }
     };
+    if (!admin) capture();
     void refresh();
     const timer = setInterval(() => {
       if (!document.hidden && !admin) void refresh();
@@ -119,7 +130,7 @@ export default function Workshops({
     <div className={styles.wrap} style={focus ? { maxWidth: 780 } : undefined}>
       <div className={styles.screen}>
         {focus ? (
-          <a href="/training/workshops">← All community workshops</a>
+          <Link href="/training/workshops">← All community workshops</Link>
         ) : (
           <a href={admin ? "/admin/academy" : "/training"}>← Repair Academy</a>
         )}
@@ -147,6 +158,9 @@ export default function Workshops({
             {!admin &&
               "Equipment provided • Six people per class • Full payment through Square"}
           </p>
+        )}
+        {admin && data && (
+          <Performance list={list} stock={data.stock} now={now} />
         )}
         {data?.guest && (
           <button onClick={() => act(sessions[0], "leave")}>
@@ -226,6 +240,18 @@ export default function Workshops({
                       )}
                       <div className={styles.links}>
                         {!focus && <a href={pathFor(s)}>Workshop details</a>}
+                        <a
+                          href={
+                            "https://www.facebook.com/sharer/sharer.php?u=" +
+                            encodeURIComponent(
+                              urlFor(s) + "?utm_source=facebook",
+                            )
+                          }
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Share on Facebook
+                        </a>
                         <a href={google(s)} target="_blank" rel="noreferrer">
                           Google Calendar
                         </a>
@@ -304,6 +330,8 @@ export default function Workshops({
                           · {b.state} · {b.attendance}{" "}
                           {b.completed && "· completed"}
                           <p>
+                            {b.source || "direct"} ·{" "}
+                            {b.followups ? "Opted in" : "Registration only"} ·{" "}
                             {b.email} · {b.order_id || "No order"} · Refunded{" "}
                             {money(b.refund)}
                           </p>

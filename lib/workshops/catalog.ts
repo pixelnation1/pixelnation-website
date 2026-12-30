@@ -199,6 +199,9 @@ export type Booking = {
   link_id: string | null;
   checkout_url: string | null;
   created_at: string;
+  source?: string;
+  followups?: boolean;
+  stop_key?: string;
   notices: Record<string, string>;
   attendance: string;
   completed: boolean;

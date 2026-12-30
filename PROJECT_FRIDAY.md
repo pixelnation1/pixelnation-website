@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • Community Workshop Phase 2B
+- Existing ten-minute job now handles seven-day, 48-hour and two-hour windows, offers, support alerts with one or two paid places remaining, and optional post-attendance email. Review invitation at +2h, next relevant opening at +72h. No late reminder backlog. Follow-ups require a separate opt-in. Unsubscribe uses a confirmation POST and applies to the address across current bookings.
+- Added Facebook sharing, channel-only tab attribution, and staff metrics in /admin/academy/workshops. Use utm_source=facebook, instagram, tiktok, youtube, google, email, qr or workshop_email. Email acceptance is not evidence of reading. No auto-posts.
+- Relay c45917fe0cbfb44579c0d7bc4c87572ed8baafd1 deployed. 11 relay tests, six outreach tests, TypeScript, 320/390/768/1440 fixture checks and transactional SQL tests passed. Production website deployment pending. No customer sends or live payments in tests. Verify public pages and staff gate after deployment. Hold Phase 2C.
+
 ### 2026-12-30 • Chat 2B
 - Added /chat and 24 fixed destinations for Pixel. Device selections use existing intake and the signed RepairForge quote bridge. Show transfer confirmation only on successful sync. No automatic bookings, transcript export, payment, or credentials in links.
 - Status uses the existing tracker. Callback and Most Wanted requests go to shop inquiries. No connection to offline card files. Specialized requests use their own forms.
