@@ -433,13 +433,141 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
  log(width,"PASS shop mail-in email validation, simulated outage, retry identity and saved details")
 }
 
+// Every analytics request is fulfilled locally. Each context starts signed out
+// with a fresh storage partition. No real intake, sign-in or provider request.
+const eventEndpoint=website+'/api/repair-events'
+const marketing='/?utm_source=youtube_shorts&utm_campaign=console_test&utm_medium=social'
+const estimate='/start-repair?category=console-repair&model=PlayStation%205&issue=hdmi'
+const opts=width=>({viewport:{width,height:width<800?844:960},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
+function optOut(mode){
+ if(mode==='dnt')Object.defineProperty(navigator,'doNotTrack',{configurable:true,get:()=> '1'})
+ if(mode==='gpc')Object.defineProperty(navigator,'globalPrivacyControl',{configurable:true,get:()=>true})
+ if(mode==='storage' && location.hostname==='www.pixelnation.co')localStorage.setItem('pn-measurement-off','1')
+}
+async function analyticsCheck(browser,width,mode='campaign'){
+ const optedOut=mode!=='campaign'
+ const ctx=await browser.newContext({...opts(width),...(mode==='dnt'?{extraHTTPHeaders:{DNT:'1'}}:{})})
+ try{
+   const events=[],requests=[],errors=[],unexpected=[]
+   if(optedOut)await ctx.addInitScript(optOut,mode)
+   else await ctx.addCookies([{name:'pn_measurement_fixture',value:'private',url:website+'/',secure:true}])
+   await ctx.route('**/*',async route=>{
+     const req=route.request(), url=new URL(req.url())
+     if(url.pathname==='/api/repair-events'){
+       const headers=await req.allHeaders()
+       if(req.method()!=='POST'||req.url()!==eventEndpoint)unexpected.push("unexpected event route")
+       if(headers.referer!==website+'/'||headers.origin!==website)unexpected.push('event origin or referrer')
+       if(headers.cookie)unexpected.push('cookie sent with event')
+       try{events.push({body:JSON.parse(req.postData()||'')})}
+       catch{unexpected.push("invalid event json")}
+       return route.fulfill({status:204,body:''})
+     }
+     if(req.method()==='POST'&&req.url()===website+'/api/contact'){
+       requests.push(req.postDataJSON())
+       return route.fulfill({json:{ok:true,reference:'PN-SAMPLE'}})
+     }
+     if(!['GET','HEAD'].includes(req.method())||![website,repair].includes(url.origin)){
+       if(req.method()==='POST')unexpected.push('non-allowlisted POST')
+       return route.abort()
+     }
+     return route.continue()
+   })
+   const page=await ctx.newPage()
+   page.setDefaultTimeout(18000)
+   page.on('pageerror',err=>errors.push(err.message.slice(0,120)))
+   async function load(url){
+     const response=await page.goto(url,{waitUntil:'load'})
+     assert.equal(response.status(),200)
+     await page.evaluate(()=>document.fonts.ready.then(()=>null))
+   }
+   async function activate(locator){
+     await locator.waitFor()
+     await locator.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+     if(width<800)await locator.tap()
+     else await locator.click()
+   }
+   const occurred=event=>events.some(item=>item.body?.event===event)
+   async function expectEvent(event){
+     for(let i=0;i<80&&!occurred(event);i++)await page.waitForTimeout(100)
+     assert.ok(occurred(event),width+'px missing '+event+' event')
+   }
+   if(mode==='storage'){
+     await load(website+'/privacy-policy#repair-privacy')
+     const choice=page.locator('#repair-privacy')
+     await activate(choice.getByRole('button',{name:/Turn on repair analytics/i}))
+     assert.equal(await page.evaluate(()=>localStorage.getItem('pn-measurement-off')),null)
+     await activate(choice.getByRole('button',{name:/Turn off repair analytics/i}))
+     assert.equal(await page.evaluate(()=>localStorage.getItem('pn-measurement-off')),'1')
+     assert.equal(events.length,0)
+     log(width,'PASS browser privacy choice persists and sends no event from the policy page')
+   }
+   if(!optedOut){
+     await load(repair+'/reports/pixelnation')
+     await page.waitForURL(url=>url.origin===repair && /^\/(login|sign-in)(\/|$)/.test(url.pathname))
+     await page.locator('input[type=email],input[type=password],input[name=email]').filter({visible:true}).first().waitFor()
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),true)
+     assert.equal(events.length,0)
+     log(width,'PASS signed-out RepairForge conversion report redirects to sign-in')
+     await load(website+marketing)
+     await page.locator('#hero-heading').waitFor()
+     await expectEvent('visit')
+     await activate(page.locator('main').getByRole('link',{name:/^Start Local Repair/i}).first())
+     await page.waitForURL(website+'/start-repair',{waitUntil:'load'})
+     await expectEvent('local_click')
+     await page.locator('main a[href="/start-repair?category=console-repair"]').first().waitFor()
+   }
+   // A full page transition must retain attribution in this tab only.
+   await load(website+estimate+(optedOut?'&'+marketing.split('?')[1]:''))
+   const form=page.locator('main form').filter({has:page.locator('#contact-intake')})
+   await form.waitFor()
+   const notes=form.locator('#contact-description')
+   await notes.fill('Fixture connector damage. Test only.')
+   await form.locator('#contact-name').fill('Fixture Customer')
+   await form.locator('#contact-email').fill('fixture@example.invalid')
+   await form.locator('#contact-email').blur()
+   if(!optedOut)await expectEvent('start')
+   await activate(form.locator('button[type=submit]'))
+   await page.locator('main').getByText(/PN-SAMPLE/).first().waitFor()
+   assert.equal(requests.length,1)
+   assert.match(requests[0].inquiryId,/^[0-9a-f-]{36}$/i)
+   assert.equal(requests[0].email,'fixture@example.invalid')
+   await page.waitForTimeout(350)
+   assert.deepEqual(unexpected,[])
+   assert.deepEqual(errors,[])
+   if(optedOut){
+     assert.equal(events.length,0)
+     assert.ok(requests[0].attribution==null)
+     log(width,'PASS',mode,'opt-out suppresses all events and repair attribution, submission still works')
+     return
+   }
+   const visit=events.find(item=>item.body.event==='visit').body.visit
+   assert.match(visit,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i)
+   const expected={visit,source:'YouTube Shorts',campaign:'console_test',entry:'Home',device:width<800?'Phone':'Desktop'}
+   for(const {body} of events){
+     assert.ok(['visit','local_click','start'].includes(body.event),'Unexpected analytics event')
+     assert.deepEqual(body,{...expected,event:body.event})
+   }
+   assert.equal(events.filter(item=>item.body.event==='visit').length,1)
+   assert.equal(events.filter(item=>item.body.event==='local_click').length,1)
+   assert.deepEqual(requests[0].attribution,expected)
+   assert.equal(JSON.stringify(events.map(r=>r.body)).includes(requests[0].inquiryId),false)
+   assert.equal(page.url().includes(visit),false)
+   log(width,'PASS YouTube Shorts visit, repair CTA, form start and first-touch attribution on intercepted intake')
+   log(width,'PASS events exclude personal data, form text, URLs and inquiry IDs, with origin-only referrer and no cookies')
+ }finally{await ctx.close()}
+}
+
 async function run(){
  const browser=await chromium.launch({headless:true,channel:'chrome'})
  try{
+ for(const mode of ['campaign','dnt','storage','gpc']){
+   await Promise.all([320,1440].map(width=>analyticsCheck(browser,width,mode)))
+ }
  async function checkWidth(width){
    const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
+   await ctx.addInitScript(optOut,'storage')
    const page=await ctx.newPage()
-   page.setDefaultTimeout(12000)
+   page.setDefaultTimeout(18000)
    const jsErrors=[], intakes=[], lookups=[], replies=[]
    const simulatedNumber="RF-000000"
    let documents=0
@@ -448,6 +576,7 @@ async function run(){
    // No outbound mutation of any kind from the browser.
    await ctx.route('**/*',async route=>{
      const req=route.request()
+     if(new URL(req.url()).pathname==='/api/repair-events')return route.fulfill({status:204,body:''})
      if(req.method()==='POST' && req.url()===website+'/api/repair-status') {
        lookups.push(req.postDataJSON())
        return route.fulfill({json:{status:'Waiting on Parts',model:'PlayStation 5'}})
@@ -601,6 +730,10 @@ async function run(){
  // Isolate each viewport in its own browser context and cap concurrency.
  for(const pair of [[320,1440],[390,768],[1024,412]])await Promise.all(pair.map(checkWidth))
  const legacy=await fetch(website+'/track-repair',{redirect:'manual'})
+ const intake=await fetch(website+'/api/repair-events',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','Origin':website},body:JSON.stringify({event:'confirmed'})})
+ assert.equal(intake.status,400)
+ assert.match(intake.headers.get('cache-control')||'',/no-store/)
+ log('PASS public measurement endpoint rejects conversion declarations')
  assert.ok([301,302,307,308].includes(legacy.status))
  assert.equal(new URL(legacy.headers.get('location'),website).href,website+'/#track-repair')
  log('PASS legacy tracking redirects to the tracker',legacy.status)

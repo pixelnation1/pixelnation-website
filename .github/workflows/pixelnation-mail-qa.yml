@@ -1,8 +1,8 @@
-name: PixelNation 1D production browser checks
+name: PixelNation 1E production browser checks
 on:
   push:
     branches:
-      - codex/phase-1d-browser-checks
+      - codex/phase-1e-browser-checks
     paths:
       - scripts/mail-browser-check.cjs
       - .github/workflows/pixelnation-mail-qa.yml
