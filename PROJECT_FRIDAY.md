@@ -323,10 +323,11 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-30 · [5334094945](https://github.com/pixelnation1/pixelnation-website/commit/53340949459898cf096f3dca0840c515300b84dd) · <code>RepairForge Phase 1H.12 – show verified private mail-in balances</code>
+- 2026-12-30 · [40d971c08a](https://github.com/pixelnation1/pixelnation-website/commit/40d971c08af7eee3e6419dd3ee8d69d62a011566) · <code>Phase 1H.12 – record production payment verification [skip ci]</code>
 
 ### Recent changes, newest first
 
+- 2026-12-30 · [40d971c08a](https://github.com/pixelnation1/pixelnation-website/commit/40d971c08af7eee3e6419dd3ee8d69d62a011566) · <code>Phase 1H.12 – record production payment verification [skip ci]</code>
 - 2026-12-30 · [5334094945](https://github.com/pixelnation1/pixelnation-website/commit/53340949459898cf096f3dca0840c515300b84dd) · <code>RepairForge Phase 1H.12 – show verified private mail-in balances</code>
 - 2026-12-30 · [6b97cdee56](https://github.com/pixelnation1/pixelnation-website/commit/6b97cdee56509c561616f670aa9f5934adf90dde) · <code>docs: PixelNation Phase 1G follow-up verification and search baseline [skip ci]</code>
 - 2026-12-30 · [6f99834f9b](https://github.com/pixelnation1/pixelnation-website/commit/6f99834f9b18a39d9fd19f88128d90afb75cff8b) · <code>docs: record PixelNation 1G AEO GEO live verification [skip ci]</code>
@@ -336,5 +337,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-29 · [ec0cca3026](https://github.com/pixelnation1/pixelnation-website/commit/ec0cca3026465f2622f8023bf7f52f62252f3bb5) · <code>PixelNation Conversion 1G – local and nationwide search optimization</code>
 - 2026-12-29 · [eaec9e6db7](https://github.com/pixelnation1/pixelnation-website/commit/eaec9e6db766894a7c373e005be1bd612350859c) · <code>PixelNation Phase 1F – close at owner-approved scope [skip ci]</code>
 - 2026-12-29 · [d23db740b9](https://github.com/pixelnation1/pixelnation-website/commit/d23db740b9757474d23314f2e9187489f5fd2974) · <code>PixelNation Conversion 1F – record production verification and remaining release gates [skip ci]</code>
-- 2026-12-29 · [92b192dba3](https://github.com/pixelnation1/pixelnation-website/commit/92b192dba3572311913f6087e6a7ce1b9b73788b) · <code>PixelNation Conversion 1F – explicitly type public trust feed</code>
 <!-- friday:end -->
