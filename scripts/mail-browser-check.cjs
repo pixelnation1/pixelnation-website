@@ -156,13 +156,35 @@ async function homepage({page,width,go,layout,lookups}) {
  const checkStatus=tracker.getByRole('button',{name:/Check repair status/i})
  assert.equal(await lookup.inputValue(),'RF-00000')
  assert.equal(await tracker.locator('input[name=contact]').inputValue(),'demo@example.invalid')
- await activate(checkStatus)
+ // Exercise the actual overlap zone instead of allowing automatic centering.
+ const short = {320:635,390:600,412:610}[width]
+ const initial=page.viewportSize()
+ if(short){
+   await page.setViewportSize({width,height:short})
+   await quick.waitFor({state:"hidden"})
+   await checkStatus.evaluate(button=>{
+      const rect=button.getBoundingClientRect()
+      window.scrollBy({top:rect.top+rect.height/2-(innerHeight-38),behavior:"instant"})
+   })
+   await page.waitForFunction(()=>{
+     const rect=document.querySelector('#track-repair button[type=submit]').getBoundingClientRect()
+     return Math.abs(rect.top+rect.height/2-(innerHeight-38))<3
+   })
+   const rect=await checkStatus.boundingBox()
+   await clearTarget(checkStatus)
+   await page.touchscreen.tap(Math.floor(rect.x+rect.width/2),Math.floor(rect.y+rect.height/2))
+ }else await activate(checkStatus)
  try { await tracker.getByText('Waiting for parts',{exact:true}).waitFor() }
  catch(e) {
    log(width,'tracker diagnostic',lookups.length,await page.evaluate(()=>[window.qaEvents,location.pathname,document.querySelector('#track-repair')?.getBoundingClientRect().top,document.querySelector('[role="alert"]')?.textContent?.slice(0,100)]))
    throw e
  }
  assert.deepEqual(lookups,[{code:'RF-00000',contact:'demo@example.invalid'}])
+ if(short){
+    log(width,short,'PASS bottom-edge tracker tap reached the intended form exactly once')
+    await page.setViewportSize(initial)
+    await quick.waitFor({state:"visible"})
+ }
  await tracker.getByRole('button',{name:/check another repair/i}).click()
  assert.equal(await lookup.inputValue(),'')
  await layout('#track-repair input,#track-repair button')
