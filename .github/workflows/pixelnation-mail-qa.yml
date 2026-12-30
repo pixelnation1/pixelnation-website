@@ -1,8 +1,8 @@
-name: PixelNation 1E production browser checks
+name: PixelNation 1E isolated measurement check
 on:
   push:
     branches:
-      - codex/phase-1e-browser-checks
+      - codex/pn-1e-measurement-smoke
     paths:
       - scripts/mail-browser-check.cjs
       - .github/workflows/pixelnation-mail-qa.yml
@@ -23,5 +23,5 @@ jobs:
           cd "$RUNNER_TEMP/mailqa"
           npm install --ignore-scripts --no-audit --no-fund --no-save playwright@1.55.1
           google-chrome --version
-      - name: Verify mobile and desktop without submitting a ticket
+      - name: Verify only an anonymous mobile visit and tap
         run: node "$RUNNER_TEMP/mailqa/mail-browser-check.cjs"
