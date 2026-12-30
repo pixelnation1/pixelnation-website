@@ -1,0 +1,4 @@
+import {notFound} from "next/navigation";
+export const dynamic="force-dynamic";
+export const metadata={robots:{index:false,follow:false},title:"Media production layout QA — synthetic data"};
+export default function QA(){if(process.env.VERCEL_ENV!=="preview")notFound();return <main className="p-4"><h1>Media production preview QA — synthetic data only</h1><p>No live workspace is read or written. Do not merge this branch.</p>{[320,390,768,1440].map(width=><section key={width} className="my-6"><h2>{width}px viewport</h2><div className="overflow-auto"><iframe title={width+"px synthetic dashboard"} src="/media-production-check-fixture" width={width} height={850} style={{display:"block",border:"1px solid #777",maxWidth:"none"}}/></div></section>)}</main>}
