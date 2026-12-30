@@ -39,7 +39,7 @@ async function run(){
      log(width,new URL(page.url()).pathname,await page.locator('html').getAttribute("data-dpl-id"))
    }
    async function layout(target){
-     await page.locator(target).first().waitFor()
+     await page.locator(target).filter({visible:true}).first().waitFor()
      const info=await page.evaluate(sel=>{
        const w=document.documentElement.clientWidth
        const bad=Array.from(document.querySelectorAll(sel)).filter(n=>n.offsetWidth>0 && n.getBoundingClientRect().right>w+3).map(n=>n.name||n.id||n.tagName)
@@ -82,7 +82,7 @@ async function run(){
    await page.getByText(/Wait for our shipping instructions before sending your device/).waitFor()
    await page.getByText(/After shipping approval, put the latest packing slip inside the box/).waitFor()
    await page.getByText(/No printer.+RF-000000/).waitFor()
-   await layout('button')
+   await layout('main button')
    const waiting=page.waitForEvent('download')
    await page.getByRole('button',{name:'Download PDF'}).click()
    const pdf=await waiting
