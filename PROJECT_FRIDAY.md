@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • RepairForge Phase 1H.12 • Private payment summary
+
+Added validated payment status and amounts to the private mail-in timeline. Pending or disputed balances show no amount or checkout prompt. Eligible links use the existing RepairForge portal. Provider data, identifiers and unknown fields are discarded. The website handles no cards.
+
+Scoped TypeScript and six route/render tests passed, plus isolated Chromium with seven simulated states at 320, 390, 768 and 1440 pixels. No live charge or message. Deployment unverified. Next verify the public page and signed bridge with the new RepairForge release. Online checkout stays off until a controlled Stripe test. Resend and Shippo remain deferred.
+
 ### 2026-12-30 • PixelNation 1G AEO/GEO — closure follow-up
 
 Verified latest docs release 6f99834f READY (dpl_2VK5WTzSpBnK6KxCSbkaugHThQCD). Ran all eight unbranded prompts independently using ChatGPT web retrieval, up to five returned results each. PixelNation found in 4/8: local repair, local PS5 price, board repair, training. Not in five sampled results for national PS5, Xbox, dead-phone recovery and local appliance repair. Not Google rank, independent ChatGPT answers or external provider citation measurement. A weekly private PixelNation AI Search Watch was created for Monday mornings Central, beginning Jan 4; distinct from Jarvis native monitoring. OpenSEO connection proposed for actual engine-specific citations and Search Console, not connected or activated, no paid runs. Owner content approval is pending; published answer copy intentionally not personally attributed. Phase 1H remains on hold.

@@ -1,4 +1,5 @@
 import { mailProgress } from "@/lib/repairforge";
+import { mailProgressView } from "@/lib/mail-progress";
 import { crossSite, readBoundedJson } from "@/lib/contact-guard";
 
 export async function POST(request: Request) {
@@ -14,7 +15,9 @@ export async function POST(request: Request) {
   if (typeof body?.token !== "string" || !/^[a-f0-9]{48}$/.test(body.token)) return deny();
   try {
     const data = await mailProgress(body.token);
-    return data ? Response.json(data,{headers}) : deny();
+    if (!data) return deny();
+    const result = mailProgressView(data);
+    return result ? Response.json(result,{headers}) : new Response(null, {status:503, headers});
   } catch {
     return new Response(null, {status:503, headers});
   }

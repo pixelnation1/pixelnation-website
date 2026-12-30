@@ -15,3 +15,9 @@ All mail-in choices use the shipping intake, including the price finder, contact
 The optional receipt attachment through the existing authenticated relay omits contact details, home address, symptom text and the portal URL. Use the private timeline to reprint the full copy. If the portal link is lost or exposed, verify identity before helping the customer recover access through RepairForge. The barcode contains only the RF number. Check-in remains a separate staff action.
 
 If HQX is temporarily unavailable, check Mail-In Repairs for the ticket. If the bridge is unavailable, use the PN reference in HQX to follow up, verify the shipping address directly and confirm no ticket exists before manual entry. If neither system acknowledges the request, the site returns an error. A receipt failure never erases a saved ticket. Never submit production test tickets from this page. Use the offline RepairForge round-trip fixture and the browser routing tests.
+
+## RepairForge Phase 1H.12 • Private repair balances
+
+The private mail-in timeline can show an issued invoice total, net recorded payments and the remaining balance. A pending payment or shop review hides the amounts. Only an eligible repair awaiting payment offers a checkout shortcut. The shortcut opens the original RepairForge portal, which checks eligibility again. The website never handles card details or chooses a price. Continue to use the shop for payment arrangements while online checkout is off.
+
+Run the mail read and balance tests with a TypeScript test runner. Verify the signed bridge with synthetic data only. No payment provider, Supabase change, Shippo or messaging integration is required on this site.

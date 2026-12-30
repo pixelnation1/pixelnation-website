@@ -1,16 +1,59 @@
 "use client";
 
 import { useState } from "react";
+import { mailProgressView, type MailBalance } from "@/lib/mail-progress";
 import { MailPaperwork } from "./MailPaperwork";
 
-type Progress = {
-  number: string;
-  stage: number;
-  status: string;
-  inbound?: string;
-  outbound?: string;
-  events: { status: string; date: string }[];
-};
+type Progress = NonNullable<ReturnType<typeof mailProgressView>>;
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+export function MailPortal({ payment, token }: { payment?: MailBalance; token: string }) {
+  const checkout = payment?.state === "due" && payment.canPay;
+  const link = (
+    <a
+      href={"https://www.getrepairforge.com/portal/" + token}
+      referrerPolicy="no-referrer"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={checkout
+        ? "block rounded-lg bg-accent px-4 py-3 text-center font-bold text-background hover:bg-accent-hover"
+        : "inline-block min-h-11 py-2.5 font-semibold text-accent-secondary underline underline-offset-4"}
+    >
+      {checkout ? "Review and pay in RepairForge" : "Open full repair portal"}
+    </a>
+  );
+  if (!payment) return link;
+  const paid = payment.state === "paid";
+  return (
+    <section aria-label="Repair payment" className="space-y-3 rounded-xl border border-card-border bg-card p-4">
+      <h3 className="font-bold">
+        {paid ? "Paid in full" : payment.state === "due" ? "Repair balance" :
+          payment.state === "pending" ? "Payment pending" : "Payment under review"}
+      </h3>
+      {"totalCents" in payment && (
+        <dl className="space-y-2 text-sm tabular-nums">
+          <div className="flex flex-wrap justify-between gap-x-2">
+            <dt>Invoice total</dt><dd>{usd.format(payment.totalCents / 100)}</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-x-2">
+            <dt>Paid</dt><dd>{usd.format(payment.paidCents / 100)}</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-x-2 border-t border-muted/30 pt-2 text-base font-bold">
+            <dt>Balance due</dt><dd>{usd.format(payment.dueCents / 100)}</dd>
+          </div>
+        </dl>
+      )}
+      <p className="text-sm leading-relaxed text-muted">
+        {paid ? "Your receipt is available in the repair portal." :
+          payment.state === "pending" ? "We’re checking your payment. Wait for confirmation before trying again." :
+          payment.state === "review" ? "Contact PixelNation to confirm your balance before making a payment." :
+          checkout ? "RepairForge will confirm the latest balance before checkout." :
+          "Online payment is unavailable. Contact PixelNation about this invoice."}
+      </p>
+      {link}
+    </section>
+  );
+}
 
 export function MailTimeline() {
   const [verified, setVerified] = useState<{ result: Progress; token: string }>();
@@ -35,14 +78,15 @@ export function MailTimeline() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
         cache: "no-store",
+        redirect: "error",
       });
       if (response.status === 503) {
         setError("The mail-in timeline is temporarily unavailable. Try again or open your original private link.");
         return;
       }
       if (!response.ok) throw Error();
-      const result: Progress = await response.json();
-      if (!/^RF-\d+$/.test(result?.number) || !Array.isArray(result.events)) throw Error();
+      const result = mailProgressView(await response.json());
+      if (!result) throw Error();
       setVerified({ result, token });
     } catch {
       setError("Could not verify this link. Open your original portal or contact the shop.");
@@ -69,7 +113,7 @@ export function MailTimeline() {
           />
         </label>
         <button disabled={busy} className="rounded-lg bg-accent px-4 py-3 font-bold text-background">
-          {busy ? "Checking…" : "View mail-in timeline"}
+          {busy ? "Checking…" : verified ? "Refresh timeline" : "View mail-in timeline"}
         </button>
         {error && <p role="alert">{error}</p>}
       </form>
@@ -79,13 +123,14 @@ export function MailTimeline() {
           <progress className="w-full" aria-label="Repair stage" value={result.stage} max={19} />
           {result.inbound && <p className="break-all">Inbound · {result.inbound}</p>}
           {result.outbound && <p className="break-all">Return · {result.outbound}</p>}
+          {result.payment && <MailPortal payment={result.payment} token={verified.token} />}
           <ol className="space-y-2 border-l border-accent pl-3">
             {result.events.map((item, index) => (
               <li key={index} className="text-sm">{item.date} · {item.status}</li>
             ))}
           </ol>
           <MailPaperwork token={verified.token} number={result.number} />
-          <a href={"https://www.getrepairforge.com/portal/" + verified.token} referrerPolicy="no-referrer" target="_blank" rel="noopener noreferrer" className="block underline">Open full repair portal</a>
+          {!result.payment && <MailPortal token={verified.token} />}
           <p className="text-sm text-muted">Missing repair updates? Open the portal to review your contact details.</p>
         </div>
       )}
