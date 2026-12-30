@@ -14,7 +14,13 @@ export async function POST(req: Request) {
   const id = "91e650de-6035-4c18-9ede-e4ee449a5001";
   const result: Record<string, unknown> = {};
   try {
-    const s = sessions[0],
+    if(req.headers.get("x-test-mode")==="mail"){
+const m=await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+process.env.PIXELNATION_CONTACT_KEY,"Content-Type":"application/json"},body:JSON.stringify({academy:{stage:"confirmed",workshop:"confirmed",course:"Workshop | INTERNAL TEST ONLY - no registration or payment - Introduction to Soldering",dates:"TEST ONLY - Jan 14, 2027, 1 PM to 3 PM Central",reference:"PN-"+id.toUpperCase(),address:"support@pixelnation.co",due:"2027-01-14",balance:0}})})
+return Response.json({mail:m.status,accepted:m.headers.get("x-pn-academy")})}
+const {locations}=await square("locations")
+result.configured=locations.some((x:{id:string,status:string})=>x.id===process.env.SQUARE_LOCATION_ID&&x.status==="ACTIVE")
+result.active=locations.filter((x:{status:string})=>x.status==="ACTIVE").length
+const s = sessions[0],
       l = await makeLink(
         { id, cents: s.cents },
         { ...s, name: "INTERNAL TEST - DO NOT PAY" },
