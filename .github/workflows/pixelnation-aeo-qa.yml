@@ -1,0 +1,22 @@
+name: PixelNation AEO GEO live browser QA
+on:
+  push:
+    branches: [codex/phase-1g-aeo-browser]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install isolated browser driver
+        run: |
+          mkdir -p "$RUNNER_TEMP/aeo"
+          cp scripts/aeo-browser-check.cjs "$RUNNER_TEMP/aeo"
+          cd "$RUNNER_TEMP/aeo"
+          npm install --ignore-scripts --no-audit --no-fund --no-save playwright@1.55.1
+      - name: Verify three production systems
+        run: node "$RUNNER_TEMP/aeo/aeo-browser-check.cjs"
