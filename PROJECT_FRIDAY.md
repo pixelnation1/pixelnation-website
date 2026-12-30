@@ -6,6 +6,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ### 2026-12-30 • Card Arcade 1A
 
+Release 3e00690d live. TypeScript, arcade ESLint, 22 Hub tests passed. Chromium production at 320, 390, 768 and 1440 passed full rounds, restart, mismatch, replay, guest Hub round trips and score retention (storage blocked at 320). Sitemap includes arcade. Follow-up removes fixed repair bar on /arcade only and replaces missing arrow glyph. Follow-up deployment and member verification pending. Do not start 1B yet.
+
+### 2026-12-30 • Card Arcade 1A
+
 Added /arcade, original Pixel Pairs warm-up, guest and active member Hub links, Community navigation, TCG and sitemap. Local arcade lint rerun clean. Deployment and cross-device smoke tests pending. Best move count stays browser-local. No binder writes. TCGKingdoms catalog has image references, no game-use authorization verified. Keep publisher artwork out pending clearance. Verify before 1B.
 
 ### 2026-12-30 • PixelNation 1G Search Console — sitemap accepted and answer center queued

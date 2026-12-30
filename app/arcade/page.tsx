@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function Arcade() {
   return <section className={s.arcade} aria-labelledby="arcade-title">
-    <nav><Link href="/collector-hub">← Collector Hub</Link><Link href="/tcg">Trading cards ↗</Link></nav>
+    <nav><Link href="/collector-hub">← Collector Hub</Link><Link href="/tcg">Trading cards →</Link></nav>
     <header className={s.hero}>
       <div><p className={s.tag}>PixelNation • Free play</p>
         <h1 id="arcade-title">Card <span>Arcade</span></h1>
