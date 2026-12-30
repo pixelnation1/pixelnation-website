@@ -6,7 +6,7 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ### 2026-12-30 • Chat 1A
 
-Production-only Tawk widget across public pages, guest-only Collector Hub, no initial load on private routes. Mobile offset for quick actions. TypeScript passed, chat and layout lint clean. Existing Hub Retry anchor lint warning remains. Deployment unverified. Next verify production desktop and mobile.
+Production-only Tawk widget across public pages, guest-only Collector Hub, no initial load on private routes. Mobile offset for quick actions. TypeScript passed, chat and layout lint clean. Existing Hub Retry anchor lint warning remains. Production 282a6295e47ae703505ee1f1ab44337b74cae2b5 READY. Chromium with standard Chrome user agent verified one widget on home at 390px (47px above shortcuts) and phone repair at 1440px. Login at 375px made zero Tawk requests. Headless default user agent blocked by provider. Next verify AI response with an authorized chat message.
 
 ### 2026-12-30 • Card Arcade 1A
 
