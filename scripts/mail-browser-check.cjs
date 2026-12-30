@@ -292,8 +292,12 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
 
  await go('/start-repair?category=console-repair')
  await use(page.locator('main').getByRole('link',{name:'PlayStation 5',exact:true}).first())
+ await page.waitForURL(url=>url.searchParams.get('model')==='PlayStation 5',{waitUntil:'load'})
  await use(page.locator('main a[href*="issue=hdmi"]').first())
+ await page.waitForURL(url=>url.searchParams.get('issue')==='hdmi',{waitUntil:'load'})
  await page.locator('#contact-intake').waitFor()
+ await page.evaluate(()=>document.fonts.ready.then(()=>null))
+ await fit()
  assert.equal(await field(local,'intake').inputValue(),'Walk-in')
  await fill(local,{...contact,description:"HDMI connector is loose."})
  const priced=await send(local,ref)
@@ -305,7 +309,7 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
 
  await go('/contact?book=repair')
  await choose(local,'service','Appliance Repair')
- await page.waitForURL(url=>url.pathname==='/appliance-repair/request')
+ await page.waitForURL(url=>url.pathname==='/appliance-repair/request',{waitUntil:'load'})
  const service=find('#appliance')
  await choose(service,'appliance','washer')
  await choose(service,'symptom',{index:1})
@@ -438,8 +442,11 @@ async function run(){
          const r=n.getBoundingClientRect()
          return r.width>0 && (r.left < -3 || r.right > w+3)
        }).map(n=>n.name||n.id||n.tagName)
-       return {width:w,delta:document.documentElement.scrollWidth-w,bad}
+       const delta=document.documentElement.scrollWidth-w
+       const wide=delta<=3?[]:[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>w+3).slice(0,6).map(el=>[el.tagName,el.id,el.className?.toString().slice(0,32),Math.round(el.getBoundingClientRect().right)])
+       return {width:w,delta,bad,ready:document.readyState,margin:getComputedStyle(document.body).margin,wide}
      },target)
+     if(info.delta>3||info.bad.length)log('layout details',JSON.stringify(info))
      assert.ok(info.delta<=3&&!info.bad.length,JSON.stringify(info))
    }
    await homepage({page,width,go,layout,lookups})
