@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • PixelNation 1G AEO/GEO — Search Console follow-up
+
+Verified existing pixelnation.co domain property and actual Google generative AI performance report through owner Google session. Previously absent canonical sitemap https://www.pixelnation.co/sitemap.xml submitted successfully; Google initially reported Couldn't fetch. Live XML returned HTTP 200 with 200 URLs including repair-answers; Googlebot allowed by robots. Recheck processing rather than claiming indexing. Jarvis native Google web and generative AI read integration deployed f2f5a9ed on both targets. Actual API read awaits Google Cloud service-account credential provisioning (Cloud Console HTTP 403 in browser). No PixelNation application change, no OpenSEO, no paid queries. Preserve subsequent RepairForge mail-in releases.
+
+
 ### 2026-12-30 • RepairForge Phase 1H.12 • Production verification
 
 Application 53340949 and documentation refresh 9c4eaa83 READY. [Production Chrome verification](https://github.com/pixelnation1/pixelnation-website/actions/runs/52752673630) passed five simulated balance states at 320, 390, 768 and 1440 pixels, including link destination, stale input clearing and layout. Thirteen read-only and rejection checks passed across both production sites. The isolated signed bridge exercised real site handlers with a synthetic ledger from deposit through settlement and refund hold. The signed-in RepairForge dashboard confirmed new switches off.
