@@ -317,10 +317,13 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-29 · [eaec9e6db7](https://github.com/pixelnation1/pixelnation-website/commit/eaec9e6db766894a7c373e005be1bd612350859c) · <code>PixelNation Phase 1F – close at owner-approved scope [skip ci]</code>
+- 2026-12-30 · [5334094945](https://github.com/pixelnation1/pixelnation-website/commit/53340949459898cf096f3dca0840c515300b84dd) · <code>RepairForge Phase 1H.12 – show verified private mail-in balances</code>
 
 ### Recent changes, newest first
 
+- 2026-12-30 · [5334094945](https://github.com/pixelnation1/pixelnation-website/commit/53340949459898cf096f3dca0840c515300b84dd) · <code>RepairForge Phase 1H.12 – show verified private mail-in balances</code>
+- 2026-12-30 · [6b97cdee56](https://github.com/pixelnation1/pixelnation-website/commit/6b97cdee56509c561616f670aa9f5934adf90dde) · <code>docs: PixelNation Phase 1G follow-up verification and search baseline [skip ci]</code>
+- 2026-12-30 · [6f99834f9b](https://github.com/pixelnation1/pixelnation-website/commit/6f99834f9b18a39d9fd19f88128d90afb75cff8b) · <code>docs: record PixelNation 1G AEO GEO live verification [skip ci]</code>
 - 2026-12-30 · [debd7cf72d](https://github.com/pixelnation1/pixelnation-website/commit/debd7cf72d9e7494f9ef426f55bc91dc5793b016) · <code>PixelNation 1G AEO GEO – correct answer section JSX</code>
 - 2026-12-30 · [b156f90c14](https://github.com/pixelnation1/pixelnation-website/commit/b156f90c140751568407b0399102520bc41456d6) · <code>PixelNation 1G AEO GEO – answer authority and AI referrals</code>
 - 2026-12-29 · [a94bd372db](https://github.com/pixelnation1/pixelnation-website/commit/a94bd372db5a399ed4749bcc46569df401e40353) · <code>PixelNation Conversion 1G – record production SEO verification [skip ci]</code>
@@ -328,7 +331,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-29 · [eaec9e6db7](https://github.com/pixelnation1/pixelnation-website/commit/eaec9e6db766894a7c373e005be1bd612350859c) · <code>PixelNation Phase 1F – close at owner-approved scope [skip ci]</code>
 - 2026-12-29 · [d23db740b9](https://github.com/pixelnation1/pixelnation-website/commit/d23db740b9757474d23314f2e9187489f5fd2974) · <code>PixelNation Conversion 1F – record production verification and remaining release gates [skip ci]</code>
 - 2026-12-29 · [92b192dba3](https://github.com/pixelnation1/pixelnation-website/commit/92b192dba3572311913f6087e6a7ce1b9b73788b) · <code>PixelNation Conversion 1F – explicitly type public trust feed</code>
-- 2026-12-29 · [8c152d8d7e](https://github.com/pixelnation1/pixelnation-website/commit/8c152d8d7eec068045797e79b16d016bf1352768) · <code>PixelNation Conversion 1F – trust evidence and owner-approved showcases</code>
-- 2026-12-29 · [751b0f54b9](https://github.com/pixelnation1/pixelnation-website/commit/751b0f54b9c2bcb9ff9b9604ac0b0d359e29d6a2) · <code>PixelNation Conversion 1E – record production verification [skip ci]</code>
-- 2026-12-29 · [ff4b2fb208](https://github.com/pixelnation1/pixelnation-website/commit/ff4b2fb20807663b1e7fcd2a3a450919787dd378) · <code>PixelNation Conversion 1E – measure website repair requests and connect campaigns to verified quotes</code>
 <!-- friday:end -->
