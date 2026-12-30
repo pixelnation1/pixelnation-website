@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — PixelNation Media Phase 1B verification update
+
+- Owner confirmed live mobile dashboard read; isolated synthetic Vercel preview passed all six tabs at four viewport widths, edit/collision UI, campaign link, and unauthenticated save denial. Model/type/lint tests passed again, production DB unchanged and public API denied access. QA preview share revoked; branch not merged. Pending: authenticated production no-change save/refresh to confirm persistence. No advance to Phase 1C until recorded. See media Phase 1B guide.
+
 ### 2026-12-30 • Community Workshop Phase 2C
 4d623ab35a5e93d47003539aef64d76d12280713 READY. Public guest access, email button actionability and sign-in route passed on the deployed site at 320/390/768/1440. The fixed mobile repair bar is absent from this portal. Deployed client with sample records passed history, certificate download and skills checks at all widths. Local handler tests with simulated guest, member, both and neither verified buyer scope and excluded other records. No live authenticated student or new email tested. Next use an authorized test booking for end-to-end acceptance. Phase 2D not started.
 
