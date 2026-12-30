@@ -137,10 +137,31 @@ async function homepage({page,width,go,layout,lookups}) {
    const r=document.querySelector('#track-repair').getBoundingClientRect()
    return r.top>=0 && r.top<window.innerHeight/2
  })
+ // Wait for the native anchor scroll and images above the tracker to settle.
+ await page.waitForFunction(()=>{
+   const el=document.querySelector('#track-repair')
+   const r=el.getBoundingClientRect()
+   window.qaStable=window.qaTop===r.top?(window.qaStable||0)+1:0
+   window.qaTop=r.top
+   return window.qaStable>=5 && r.top>=0 && r.top<window.innerHeight/2
+ })
+ await page.evaluate(()=>{
+   window.qaEvents=[]
+   for(const type of ['click','pointerdown','submit','invalid'])document.addEventListener(type,e=>{
+     window.qaEvents.push([type,e.target.tagName,Math.round(e.target.getBoundingClientRect().y)])
+   },true)
+ })
  await lookup.fill('RF-00000')
  await tracker.locator('input[name=contact]').fill('demo@example.invalid')
- await tracker.getByRole('button',{name:/Check repair status/i}).click()
- await tracker.getByText('Waiting for parts',{exact:true}).waitFor()
+ const checkStatus=tracker.getByRole('button',{name:/Check repair status/i})
+ assert.equal(await lookup.inputValue(),'RF-00000')
+ assert.equal(await tracker.locator('input[name=contact]').inputValue(),'demo@example.invalid')
+ await activate(checkStatus)
+ try { await tracker.getByText('Waiting for parts',{exact:true}).waitFor() }
+ catch(e) {
+   log(width,'tracker diagnostic',lookups.length,await page.evaluate(()=>[window.qaEvents,location.pathname,document.querySelector('#track-repair')?.getBoundingClientRect().top,document.querySelector('[role="alert"]')?.textContent?.slice(0,100)]))
+   throw e
+ }
  assert.deepEqual(lookups,[{code:'RF-00000',contact:'demo@example.invalid'}])
  await tracker.getByRole('button',{name:/check another repair/i}).click()
  assert.equal(await lookup.inputValue(),'')
@@ -177,7 +198,7 @@ async function homepage({page,width,go,layout,lookups}) {
 async function run(){
  const browser=await chromium.launch({headless:true,channel:'chrome'})
  try{
- for (const width of [390,1440,320,768,1024,412]){
+ for (const width of [320,390,1440,768,1024,412]){
    const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
    const page=await ctx.newPage()
    page.setDefaultTimeout(12000)
