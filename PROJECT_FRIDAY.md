@@ -240,6 +240,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-29 · [8a498b2eb9](https://github.com/pixelnation1/pixelnation-website/commit/8a498b2eb9edb997044019fcdda52159caf59dfb) · <code>PixelNation Conversion 1D – fit booking hints and bound the repair photo while loading</code>
 - 2026-12-29 · [e553397e24](https://github.com/pixelnation1/pixelnation-website/commit/e553397e24fd1424a310463093fbccc633a81388) · <code>PixelNation Conversion 1D – streamline repair booking and keep corrections and confirmations in view</code>
 - 2026-12-29 · [3690dceeea](https://github.com/pixelnation1/pixelnation-website/commit/3690dceeeab65128a9c6cd05c0979703141e9cde) · <code>PixelNation Conversion 1C – record final production checks [skip ci]</code>
 - 2026-12-29 · [2e511d5e63](https://github.com/pixelnation1/pixelnation-website/commit/2e511d5e63a28cec9dcbcae4fd1d6e195b241591) · <code>PixelNation Conversion 1C – keep mobile repair actions clear of form taps</code>
@@ -249,5 +250,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-29 · [ac905d1678](https://github.com/pixelnation1/pixelnation-website/commit/ac905d16782db4eccf0acc560fb5bb28cad02484) · <code>PixelNation 1A/1B – record deployed mobile, desktop and privacy checks [skip ci]</code>
 - 2026-12-29 · [1b2243ad6e](https://github.com/pixelnation1/pixelnation-website/commit/1b2243ad6e0e8ab22419f30bc0f4171486fbd9ad) · <code>PixelNation 1A/1B – prevent caching of rejected private timeline requests and distinguish bridge outages</code>
 - 2026-12-29 · [93fedc4071](https://github.com/pixelnation1/pixelnation-website/commit/93fedc407167f2e784c65ee0b6763a1aea206fbe) · <code>PixelNation 1A/1B – unify mail-in routing, preserve requests and print RepairForge paperwork</code>
-- 2026-12-28 · [0fc8834307](https://github.com/pixelnation1/pixelnation-website/commit/0fc8834307724446891203a57fab11833dab58a3) · <code>CH2Q: Record production checks [skip ci]</code>
 <!-- friday:end -->
