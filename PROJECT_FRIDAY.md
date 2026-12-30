@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1D • Production verified
+
+Production 8523127e READY with application 8a498b2e. All 40 public URLs returned 200 after redirects. [Chrome on the live sites](https://github.com/pixelnation1/pixelnation-website/actions/runs/52656117794) passed 91 checks across 320, 390, 412, 768, 1024 and 1440px. Covered navigation, touch targets, repair search, tracking, form switching, PDF download and print request, access controls and uncached rejection of invalid private links. The expanded 320 and 1440 runs also covered native ZIP and ownership checks, Android, appliances, partner and shop flows, corrected contact details and retry identity. The small-screen photo and hint fit at seven tested widths.
+
+Scoped TypeScript, 11 website tests and 56 RepairForge mail tests passed. Isolated signed tests exercised local quote routing, status contact matching, retries and mail-in ticket creation through the relay, PDF contents and approval handling. Browser submissions, ticket status and valid PDF responses used fixtures. No live ticket, customer message, postage or payment created. Physical phones, a paper print and scan, live inbox delivery and a signed-in customer case remain unverified. Shippo and automated dispatch unchanged. Phase 1E has not started.
+
 ### 2026-12-29 • PixelNation Conversion 1D • Small-screen follow-up
 
 Production c0ffb0e2 with e553397e passed 40 URL checks and [85 browser checks](https://github.com/pixelnation1/pixelnation-website/actions/runs/52654887005). An earlier 320px check caught a 228px overrun, reproduced before styling while the desktop device photo used its intrinsic width. With styles loaded, the same page had no horizontal overflow across seven widths. The updated browser run waits for document and fonts and checks both before and after input.
