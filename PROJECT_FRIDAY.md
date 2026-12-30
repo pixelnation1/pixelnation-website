@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — PixelNation Media Phase 1C responsive and live deployment verification
+
+- 68f654c6378eacc4729e318280d2c0991ed95774 READY. Real browser with synthetic preview fixture passed Production editor, batch board and handoff at 320/390/768/1440, generated faceless scripts, Jarvis brief, locked unapproved and conditionally unlocked approved test handoff, adaptation modal and signed-out save denial. Production signed-out API denied; DB revision and counts unchanged; preview link revoked. Owner production kit save/readback is remaining gate. No Buffer or RepairForge writes, no new subscriptions. Hold Phase 1D.
+
 ### 2026-12-30 — PixelNation Media Phase 1C · Content Production Studio
 
 - Integrated script/shot/caption templates for all ten series, faceless workflow, batch groups, asset reference tracking, channel adaptations as separate draft ideas, copyable Jarvis brief and approval-locked Buffer handoff into the existing owner workspace. Versioned optional item metadata; no schema changes or seed writes. Server checks production completeness for new kits and invalidates changed approvals. Native integrations remain snapshots/manual handoff; no provider token, publication or paid service.
