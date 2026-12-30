@@ -5,7 +5,7 @@ import type { PageMetadataInput } from "@/lib/seo/types";
 export function createPageMetadata(input: PageMetadataInput): Metadata {
   const canonical = buildCanonical(input.path);
   const ogImage = input.ogImage ?? DEFAULT_OG_IMAGE;
-  const title = input.titleAbsolute ? { absolute: input.title } : input.title;
+  const title = (input.titleAbsolute || /\|\s*PixelNation$/i.test(input.title)) ? { absolute: input.title } : input.title;
 
   return {
     title,
@@ -13,7 +13,7 @@ export function createPageMetadata(input: PageMetadataInput): Metadata {
     keywords: input.keywords,
     alternates: { canonical },
     robots: input.noIndex
-      ? { index: false, follow: false }
+      ? { index: false, follow: input.followWhenNoIndex ?? false }
       : {
           index: true,
           follow: true,

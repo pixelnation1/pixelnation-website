@@ -23,6 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { service: serviceSlug } = await params;
+  if (!getService(serviceSlug)) notFound();
   const content = buildServicePageContent(serviceSlug);
   return createPageMetadata({
     title: content.title,

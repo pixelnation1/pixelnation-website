@@ -34,7 +34,7 @@ export function NearbyAreas({ city, serviceSlug }: NearbyAreasProps) {
               >
                 <span className="font-medium text-foreground">{near.regionLabel}</span>
                 <span className="mt-1 text-sm text-muted">
-                  {serviceSlug ? "View local service page" : "Repair services"}
+                  {serviceSlug ? "View repair options" : "Repair services"}
                 </span>
               </Link>
             </li>
@@ -43,7 +43,7 @@ export function NearbyAreas({ city, serviceSlug }: NearbyAreasProps) {
       </ul>
       <p className="mt-6 text-sm text-muted">
         PixelNation is based in {CITIES.emporia.regionLabel} and serves customers
-        across Kansas through mail-in repair and regional support.
+        across Kansas through approved mail-in repair.
       </p>
     </Section>
   );

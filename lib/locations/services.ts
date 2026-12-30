@@ -254,7 +254,7 @@ export const SERVICES: Record<ServiceSlug, ServiceData> = {
 export const SERVICE_SLUGS = Object.keys(SERVICES) as ServiceSlug[];
 
 export function getService(slug: string): ServiceData | undefined {
-  return SERVICES[slug as ServiceSlug];
+  return Object.hasOwn(SERVICES, slug) ? SERVICES[slug as ServiceSlug] : undefined;
 }
 
 export function getServiceOrThrow(slug: string): ServiceData {

@@ -18,6 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: citySlug } = await params;
+  if (!getCity(citySlug)) notFound();
   const content = buildCityPageContent(citySlug);
   return createPageMetadata({
     title: content.title,

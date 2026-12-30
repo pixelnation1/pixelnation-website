@@ -83,9 +83,9 @@ export function buildCityPageContent(citySlug: string): CityPageContent {
   const content: CityPageContent = {
     city,
     path,
-    title: `Repair Services in ${city.name}, ${city.stateAbbr} | PixelNation`,
+    title: city.isPrimaryLocation ? `Repair Services in ${city.name}, ${city.stateAbbr} | PixelNation` : `Mail-In Electronics Repair for ${city.name}, KS | PixelNation`,
     description: `Professional phone, computer, console, data recovery, and board repair serving ${city.regionLabel}. Mail-in and local options from PixelNation in Kansas.`,
-    h1: pick(seed, h1Variants),
+    h1: city.isPrimaryLocation ? pick(seed, h1Variants) : `Mail-in electronics repair for ${city.name}, KS`,
     eyebrow: `${city.geoKeywords[0]} · Kansas repair specialists`,
     intro: pick(seed, introVariants),
     heroBullets: [
@@ -94,13 +94,13 @@ export function buildCityPageContent(citySlug: string): CityPageContent {
       "PS5, Xbox, and console HDMI repair",
       "Data recovery and liquid damage",
       "Microsoldering and board-level work",
-      city.isPrimaryLocation ? "Walk-in service in Emporia, KS" : "Insured mail-in from your city",
+      city.isPrimaryLocation ? "Walk-in service in Emporia, KS" : "Nationwide mail-in by approval",
     ],
     faqs: buildCityFaqs(city),
     quickAnswers: [
       {
         question: `Where is PixelNation located for ${city.name} customers?`,
-        answer: `Our repair bench is at ${SITE.address.singleLine}. ${city.isPrimaryLocation ? "You can visit in person during business hours." : `${city.name} customers use mail-in repair with tracking and updates.`}`,
+        answer: `Our repair bench is at ${SITE.address.singleLine}. ${city.isPrimaryLocation ? "You can visit in person during business hours." : `We have no shop in ${city.name}; request mail-in service or visit Emporia.`}`,
       },
       {
         question: `What repair services are available in ${city.name}?`,
@@ -108,7 +108,7 @@ export function buildCityPageContent(citySlug: string): CityPageContent {
       },
     ],
     sections: {
-      whyTitle: `Why ${city.name} customers choose PixelNation`,
+      whyTitle: `Repair options for ${city.name} customers`,
       whyBody: pick(seed, [
         `We combine bench-level diagnostics with honest timelines—so ${city.name} customers know what to expect before approving work.`,
         `Our team handles faults many shops pass on: board-level charging, HDMI ports, corrosion, and storage recovery across ${city.geoKeywords[1] ?? "the region"}.`,
@@ -124,7 +124,7 @@ export function buildCityPageContent(citySlug: string): CityPageContent {
           ]
         : [
             "Start a repair online or call our shop",
-            "Ship your device with secure packaging",
+            "Wait for approval and packing instructions before shipping",
             "We diagnose, quote, and repair in Emporia",
             "Device ships back with tracking",
           ],
@@ -176,12 +176,12 @@ export function buildServicePageContent(serviceSlug: string): ServicePageContent
       whyBody: pick(seed, [
         `We quote after inspection, explain feasibility clearly, and perform ${service.serviceType.toLowerCase()} with bench verification—not guesswork.`,
         `Our technicians handle ${service.shortName} faults at the component and port level when standard replacements fail.`,
-        `From ${service.keywords[0]} to complex board work, PixelNation is the Kansas shop customers trust for accurate repair.`,
+        `From ${service.keywords[0]} to complex board work, PixelNation is a Kansas shop focused on accurate repair.`,
       ]),
       processTitle: `${service.name} process`,
       processSteps: [
         "Submit a repair request with your device details",
-        "Drop off in Emporia or ship with tracking",
+        "Drop off in Emporia or wait for mail-in shipping approval",
         "Diagnostics and quote before work begins",
         "Repair, test, and return with warranty where applicable",
       ],
@@ -236,11 +236,11 @@ export function buildCityServicePageContent(
     city,
     service,
     path,
-    title: consoleContent ? `${consoleContent.h1} | PixelNation` : `${service.name} in ${city.name}, ${city.stateAbbr} | PixelNation`,
+    title: consoleContent ? `${consoleContent.h1} | PixelNation` : `${service.name} ${city.isPrimaryLocation ? "in" : "by mail from"} ${city.name}, ${city.stateAbbr} | PixelNation`,
     description: consoleContent
       ? `${consoleContent.name} in downtown Emporia at PixelNation. Get no-signal diagnostics, HDMI port replacement, and board-level repair. Call ${SITE.phone}.`
       : `${service.name} serving ${city.regionLabel}. ${service.capabilities[0]}. Mail-in and expert repair from PixelNation in Kansas. ${SITE.phone}.`,
-    h1: consoleContent?.h1 ?? pick(seed, h1Variants),
+    h1: consoleContent?.h1 ?? (city.isPrimaryLocation ? pick(seed, h1Variants) : `Mail-in ${service.name} for ${city.name}, KS`),
     eyebrow: `${service.serviceType} · ${city.geoKeywords[0]}`,
     intro: consoleContent?.intro ?? pick(seed, introVariants),
     heroBullets: service.capabilities.slice(0, 5).concat(
@@ -264,13 +264,13 @@ export function buildCityServicePageContent(
         question: `Do you offer mail-in ${service.name.toLowerCase()} from ${city.name}?`,
         answer: city.isPrimaryLocation
           ? `Yes — visit ${SITE.address.singleLine} or use mail-in with tracking.`
-          : `Yes. Ship from ${city.name} to our Emporia bench; we guide you through secure packaging.`,
+          : `Yes. Request approval before shipping from ${city.name} to our Emporia bench.`,
       },
     ],
     sections: {
-      whyTitle: `${service.name} near ${city.name}`,
+      whyTitle: `${service.name} for ${city.name} customers`,
       whyBody: pick(seed, [
-        `${city.name} customers choose PixelNation when ${service.keywords[0]} requires real diagnostics—not a generic flat rate. We explain options before any work starts.`,
+        `PixelNation offers ${city.name} customers ${service.keywords[0]} with real diagnostics—not a generic flat rate. We explain options before any work starts.`,
         `Serving ${city.regionLabel}, we handle ${service.shortName} issues with the same bench standards as our Emporia shop: test, repair, verify.`,
         `Whether you are near ${city.geoKeywords[1] ?? city.name} or mailing from ${city.stateAbbr}, you get transparent status and skilled ${service.serviceType.toLowerCase()}.`,
       ]),
@@ -284,7 +284,7 @@ export function buildCityServicePageContent(
           ]
         : [
             `Start online from ${city.name}`,
-            "Ship with padding and your contact info",
+            "Wait for approval and packing instructions before shipping",
             `${service.name} at our Emporia bench`,
             "Return shipping with tracking",
           ],

@@ -2,7 +2,6 @@ import type { BreadcrumbItem, FaqItem } from "@/lib/seo/types";
 import {
   breadcrumbListSchema,
   faqPageSchema,
-  localBusinessForArea,
   repairServiceSchema,
 } from "@/lib/seo/schema";
 import type { AreaServedInput } from "@/lib/seo/types";
@@ -27,12 +26,10 @@ export function LocalStructuredData({
   faqs,
   service,
   areaServed,
-  keywords,
 }: LocalStructuredDataProps) {
   const graphs: object[] = [
-    localBusinessForArea(areaServed, keywords),
     breadcrumbListSchema(breadcrumbs),
-    faqPageSchema(faqs),
+    ...(faqs.length ? [faqPageSchema(faqs)] : []),
   ];
 
   if (service) {
@@ -55,7 +52,7 @@ export function LocalStructuredData({
         __html: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": graphs,
-        }),
+        }).replace(/</g, '\\u003c'),
       }}
     />
   );

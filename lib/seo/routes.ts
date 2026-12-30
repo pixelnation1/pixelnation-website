@@ -15,6 +15,7 @@ import { CITY_SLUGS } from "@/lib/locations/cities";
 import { SERVICE_SLUGS } from "@/lib/locations/services";
 import { getAllCityServiceParams } from "@/lib/locations/content";
 import { LOCAL_LANDING_SLUGS } from "@/lib/seo/local-landings";
+import { MAIL_IN_SPECIALTIES } from "@/lib/seo/mail-in-specialties";
 import { buildCanonical } from "@/lib/seo/site-seo";
 
 export type SitemapEntry = {
@@ -38,6 +39,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   ...RECOVERY_CATEGORIES.map(item => ({ path: "/data-recovery/" + item.slug, changeFrequency: "monthly" as const, priority: 0.85 })),
   { path: "/board-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/mail-in-repair", changeFrequency: "monthly", priority: 0.9 },
+  ...MAIL_IN_SPECIALTIES.map(item => ({ path: "/mail-in-repair/" + item.slug, changeFrequency: "monthly" as const, priority: 0.85 })),
   { path: "/repair-partners", changeFrequency: "monthly", priority: 0.9 },
   { path: "/repair-bench", changeFrequency: "weekly", priority: 0.85 },
   ...BENCH_BREAKDOWNS.map(item => ({ path: "/repair-bench/" + item.slug, changeFrequency: "monthly" as const, priority: 0.75 })),
@@ -95,7 +97,7 @@ function locationSitemapEntries(): SitemapEntry[] {
     priority: 0.8,
   }));
 
-  const cityServicePages: SitemapEntry[] = getAllCityServiceParams().map(
+  const cityServicePages: SitemapEntry[] = getAllCityServiceParams().filter(({ city }) => city === "emporia").map(
     ({ city, service }) => ({
       path: `/locations/${city}/${service}`,
       changeFrequency: "monthly" as const,

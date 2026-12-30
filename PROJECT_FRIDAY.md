@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1G • SEO implementation (verification pending)
+
+One actual Emporia storefront; nationwide approved mail-in for eligible electronics. Added four specialty guides for PS5 HDMI, Xbox, board repair and data recovery, with existing preselected RepairForge intake links. Preserved 70 city/service URLs but intentionally noindex/follow the 60 non-Emporia duplicate combinations and exclude those from sitemap; city hubs, Emporia specialty pages and main service pages remain indexable. Unknown city/service slugs return notFound; corrected duplicate business JSON-LD, title suffixes, displayed FAQ schema and shipping instructions. Existing private form routes, payment, shipping, consent and prior phases unchanged. Search Console indexing, rankings and conversion uplift are not yet measured. Deployment and browser QA must be recorded before Phase 1H.
+
 ### 2026-12-29 • PixelNation Conversion 1F • Closed at owner-approved scope
 
 Nathan explicitly elected to skip the remaining four items altogether: live Google review synchronization, dedicated photo upload/redaction/approval management, automated review-request delivery, and authenticated owner publication/withdrawal end-to-end testing. These are intentionally excluded from the roadmap, not implemented or verified; they are no longer release gates. Preserve the already-deployed direct Google links, existing approved repair gallery, manual review candidate workflow, and private case-study management. Continue to require documented customer permission and accurate, redacted evidence before publication; no automated outreach or new provider activation. The production verification recorded below stands. Phase 1F is closed at the revised scope and Phase 1G may begin when requested. No application or database changes were made by this scope decision.

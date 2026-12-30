@@ -8,6 +8,8 @@ import { MAIL_IN_SERVICES } from "@/lib/nationwide-repair";
 import { getRepairRequest } from "@/lib/repair-request";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { SITE } from "@/lib/site";
+import { MAIL_IN_SPECIALTIES } from "@/lib/seo/mail-in-specialties";
+import { PageStructuredData } from "@/components/seo/PageStructuredData";
 
 export const metadata = createPageMetadata({
   title: "Nationwide Mail-In Electronics Repair & Data Recovery | PixelNation",
@@ -32,6 +34,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
   const initialShop = query.sender === "shop";
   return (
     <article>
+      <PageStructuredData breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Mail-in repair', path: '/mail-in-repair' }]} service={{ name: 'Nationwide mail-in electronics repair', description: 'Mail-in electronics repair for eligible devices from across the United States.', serviceType: 'Mail-in electronics repair', path: '/mail-in-repair', nationwide: true }} />
       <header className="border-b border-card-border bg-gradient-to-br from-accent-secondary-muted via-background to-card">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-9 sm:py-14 lg:grid-cols-[1.15fr_1fr]">
           <div>
@@ -59,6 +62,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           <p className="mt-4 text-sm text-muted">Not sure if your device is eligible? Select “Not sure which repair” in the form. If recovering files is the priority, visit our <Link href="/data-recovery" className="text-accent underline">data recovery center</Link> for specific options. Contact us before sending loose boards, oversized equipment or battery-damaged devices.</p>
         </div>
       </section>
+      <section className="mx-auto max-w-6xl px-4 py-8"><h2 className="text-2xl font-bold">Specialized nationwide repair guides</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{MAIL_IN_SPECIALTIES.map(item => <li key={item.slug}><Link href={"/mail-in-repair/"+item.slug} className="flex min-h-11 h-full items-center rounded-xl border border-card-border bg-card p-4 font-semibold hover:text-accent">{item.title}</Link></li>)}</ul></section>
       <section aria-labelledby="mail-in-heading" className="scroll-mt-24">
         <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-9 sm:py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div id="mail-in-request" className="min-w-0 scroll-mt-28 rounded-2xl border border-white/20 bg-card p-4 sm:p-7 lg:col-start-2 lg:row-start-1">

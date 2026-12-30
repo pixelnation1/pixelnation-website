@@ -42,13 +42,13 @@ export function getCityServiceLinks(citySlug: CitySlug): HubLink[] {
   return Object.values(SERVICES).map((s) => ({
     label: s.name,
     href: `/locations/${citySlug}/${s.slug}`,
-    description: `${s.shortName} in ${CITIES[citySlug].name}`,
+    description: `${s.shortName} for ${CITIES[citySlug].name} customers`,
   }));
 }
 
 export function getCityLinksForService(serviceSlug: ServiceSlug): HubLink[] {
   return Object.values(CITIES).map((c) => ({
-    label: `${SERVICES[serviceSlug].shortName} in ${c.name}`,
+    label: `${SERVICES[serviceSlug].shortName} for ${c.name} customers`,
     href: `/locations/${c.slug}/${serviceSlug}`,
   }));
 }
@@ -58,7 +58,7 @@ export function getNearbyCityLinks(citySlug: CitySlug): HubLink[] {
   return city.nearbySlugs.map((slug) => ({
     label: CITIES[slug].regionLabel,
     href: `/locations/${slug}`,
-    description: "Local repair services",
+    description: "Repair options from Emporia",
   }));
 }
 

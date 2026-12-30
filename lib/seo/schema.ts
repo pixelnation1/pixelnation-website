@@ -57,7 +57,7 @@ export function localBusinessSchema(overrides?: Record<string, unknown>) {
       name: SITE.address.city,
       containedInPlace: { "@type": "State", name: "Kansas" },
     },
-    openingHoursSpecification: SITE.businessHours.map(({ dayOfWeek, opens, closes }) => ({
+    openingHoursSpecification: SITE.businessHours.filter(({ opens, closes }) => String(opens) !== String(closes)).map(({ dayOfWeek, opens, closes }) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek,
       opens,
@@ -109,7 +109,9 @@ export function webSiteSchema() {
 /** RepairService — Service schema tuned for repair offerings (AEO-friendly). */
 export function repairServiceSchema(input: RepairServiceSchemaInput) {
   const pageUrl = buildCanonical(input.path);
-  const areaServed = input.areaServed
+  const areaServed = input.nationwide
+    ? { "@type": "Country", name: "United States" }
+    : input.areaServed
     ? schemaAreaServedList(input.areaServed)
     : schemaCityArea({ cityName: SITE.address.city });
 

@@ -151,6 +151,7 @@ export function entryPage(path: string, query: URLSearchParams) {
     return "PS5 HDMI";
   if (/^\/blog(?:\/|$)/.test(path)) return "Blog";
   if (/^\/locations(?:\/|$)/.test(path)) return "Local service";
+  if (path.startsWith("/mail-in-repair/")) return "Mail-in";
   if (path.startsWith("/appliance-repair/")) return "Appliances";
   if (path.startsWith("/data-recovery/")) return "Data recovery";
   if (path.startsWith("/mobile-software-repair/")) return "Android software";

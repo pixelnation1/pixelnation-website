@@ -41,7 +41,7 @@ export const CITIES: Record<CitySlug, CityData> = {
     nearbySlugs: ["emporia", "salina", "kansas-city"],
     geoKeywords: ["Wichita KS", "Sedgwick County", "south-central Kansas"],
     isPrimaryLocation: false,
-    driveTimeNote: "Mail-in repair and regional drop-off coordination from Wichita.",
+    driveTimeNote: "Request mail-in repair from Wichita, or visit our Emporia shop.",
   },
   topeka: {
     slug: "topeka",
@@ -63,7 +63,7 @@ export const CITIES: Record<CitySlug, CityData> = {
     nearbySlugs: ["topeka", "salina", "lawrence", "emporia"],
     geoKeywords: ["Manhattan KS", "Riley County", "K-State area"],
     isPrimaryLocation: false,
-    driveTimeNote: "Students and professionals in Manhattan can ship devices to our Emporia bench.",
+    driveTimeNote: "Request approved mail-in repair from Manhattan to our Emporia bench.",
   },
   lawrence: {
     slug: "lawrence",
@@ -74,7 +74,7 @@ export const CITIES: Record<CitySlug, CityData> = {
     nearbySlugs: ["topeka", "kansas-city", "manhattan", "emporia"],
     geoKeywords: ["Lawrence KS", "Douglas County", "KU area"],
     isPrimaryLocation: false,
-    driveTimeNote: "Lawrence customers rely on our mail-in program for board-level and data recovery work.",
+    driveTimeNote: "Board-level repair and data recovery are available by approved mail-in from Lawrence.",
   },
   salina: {
     slug: "salina",
@@ -96,14 +96,14 @@ export const CITIES: Record<CitySlug, CityData> = {
     nearbySlugs: ["lawrence", "topeka", "wichita"],
     geoKeywords: ["Kansas City KS", "Wyandotte County", "KC metro"],
     isPrimaryLocation: false,
-    driveTimeNote: "Metro KC customers use insured mail-in repair to our Kansas shop.",
+    driveTimeNote: "Request approved mail-in repair from the Kansas City area to our Emporia shop.",
   },
 };
 
 export const CITY_SLUGS = Object.keys(CITIES) as CitySlug[];
 
 export function getCity(slug: string): CityData | undefined {
-  return CITIES[slug as CitySlug];
+  return Object.hasOwn(CITIES, slug) ? CITIES[slug as CitySlug] : undefined;
 }
 
 export function getCityOrThrow(slug: string): CityData {

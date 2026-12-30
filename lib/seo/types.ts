@@ -26,6 +26,7 @@ export type RepairServiceSchemaInput = {
   path: string;
   /** Optional catalog of sub-services for rich results */
   offers?: { name: string; description: string }[];
+  nationwide?: boolean;
   /** Override default Emporia areaServed for local landing pages */
   areaServed?: AreaServedInput | readonly AreaServedInput[];
 };
@@ -50,5 +51,6 @@ export type PageMetadataInput = {
   /** Use when title should not use the layout template suffix */
   titleAbsolute?: boolean;
   noIndex?: boolean;
+  followWhenNoIndex?: boolean;
   keywords?: string[];
 };

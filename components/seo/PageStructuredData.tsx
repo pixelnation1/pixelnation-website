@@ -4,7 +4,6 @@ import {
   breadcrumbListSchema,
   courseSchema,
   faqPageSchema,
-  localBusinessSchema,
   repairServiceSchema,
 } from "@/lib/seo/schema";
 import type {
@@ -30,13 +29,9 @@ export function PageStructuredData({
   service,
   article,
   courses,
-  includeLocalBusiness = true,
 }: PageStructuredDataProps) {
   const graphs: object[] = [breadcrumbListSchema(breadcrumbs)];
 
-  if (includeLocalBusiness) {
-    graphs.push(localBusinessSchema());
-  }
   if (service) {
     graphs.push(repairServiceSchema(service));
   }

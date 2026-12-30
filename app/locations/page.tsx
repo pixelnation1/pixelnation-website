@@ -17,7 +17,7 @@ import { toSchemaFaqs } from "@/lib/faq/utils";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Repair Locations Across Kansas | PixelNation",
+  title: "Kansas Repair Service Areas | PixelNation",
   description:
     "PixelNation serves Emporia, Wichita, Topeka, Manhattan, Lawrence, Salina, Kansas City, and surrounding areas with phone, computer, console, and board-level repair.",
   path: "/locations",
@@ -42,16 +42,16 @@ export default function LocationsHubPage() {
         <div className="mx-auto max-w-6xl px-4">
           <SeoBreadcrumbs items={breadcrumbs} />
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-            Kansas repair locations we serve
+            Kansas repair service areas
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">
             PixelNation provides phone, computer, console, data recovery, and board-level
-            repair from Emporia, KS—with mail-in service across Kansas and the region.
+            repair from our only physical shop at 22 E. 5th Ave, Emporia, KS—with approved mail-in service nationwide.
           </p>
           <div className="cta-group mt-8">
             <Button href="/contact">Start a Repair</Button>
-            <Button href="/repairs" variant="secondary">
-              View all repairs
+            <Button href="/mail-in-repair" variant="secondary">
+              Start mail-in repair
             </Button>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function LocationsHubPage() {
                     {city.regionLabel}
                   </span>
                   <span className="mt-2 text-sm text-muted">
-                    {city.isPrimaryLocation ? "Our home shop" : "Mail-in & regional service"}
+                    {city.isPrimaryLocation ? "Our home shop" : "Mail-in to Emporia"}
                   </span>
                 </Link>
               </li>

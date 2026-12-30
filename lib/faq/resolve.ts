@@ -45,7 +45,7 @@ export function resolveCityFaqs(city: CityData, limit = 8): FaqItem[] {
   const label = `${city.name}, ${city.stateAbbr}`;
   const mailIn = city.isPrimaryLocation
     ? `Yes. Our shop is at ${SITE.address.singleLine}. Walk in during business hours or start a repair online.`
-    : `Yes. Customers in ${label} ship devices to our Emporia, KS bench with tracking and clear intake notes.`;
+    : `Yes. Request approval before shipping to our only shop in Emporia, KS; we have no branch in ${city.name}.`;
 
   const localized: FaqItem[] = [
     {
@@ -93,7 +93,7 @@ export function resolveServicePageFaqs(service: ServiceData, limit = 8): FaqItem
     {
       question: `Do you offer mail-in ${service.name.toLowerCase()}?`,
       answer: service.mailInFriendly
-        ? `Yes. Mail-in ${service.name.toLowerCase()} is available across Kansas and surrounding states with secure packing and online intake.`
+        ? `Yes. Mail-in ${service.name.toLowerCase()} is available nationwide for eligible devices. Request approval and packing instructions before shipping.`
         : `Contact us to confirm mail-in options for this service.`,
       links: [{ label: "Start mail-in repair", href: repairRequestHref(service.slug, true) }],
     },
@@ -120,7 +120,7 @@ export function resolveCityServiceFaqs(
       question: `Do you offer mail-in ${serviceLower} from ${city.name}?`,
       answer: city.isPrimaryLocation
         ? `Yes. Visit our shop at ${SITE.address.singleLine} or start mail-in ${serviceLower} with secure packing.`
-        : `Yes. ${city.name} customers can mail devices for ${serviceLower} with intake instructions and status updates.`,
+        : `Yes. ${city.name} customers can request ${serviceLower} by mail; wait for approval and shipping instructions before sending anything.`,
       links: [{ label: "Start mail-in repair", href: repairRequestHref(service.slug, true) }],
     },
     {

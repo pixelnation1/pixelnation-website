@@ -28,6 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city, service } = await params;
+  if (!getCity(city) || !getService(service)) notFound();
   const content = buildCityServicePageContent(city, service);
   return createPageMetadata({
     title: content.title,
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ogImageAlt: PS5_HDMI_PHOTOS[1].alt,
     }),
     keywords: [...content.city.geoKeywords, ...content.service.keywords],
+    ...(content.city.isPrimaryLocation ? {} : { noIndex: true, followWhenNoIndex: true }),
   });
 }
 

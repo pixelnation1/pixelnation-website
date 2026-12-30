@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FaqSection } from "@/components/faq/FaqSection";
-import { getServiceFaqs, toSchemaFaqs } from "@/lib/faq";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/Button";
 import {
@@ -30,6 +29,7 @@ import type { LocalizedPageContent } from "@/lib/locations/content";
 import type { BreadcrumbItem } from "@/lib/seo/types";
 import { repairRequestHref } from "@/lib/repair-request";
 import { SITE } from "@/lib/site";
+import { getMailInSpecialty } from "@/lib/seo/mail-in-specialties";
 
 type LocalSeoPageProps = {
   content: LocalizedPageContent;
@@ -80,9 +80,9 @@ export function LocalSeoPage({
       }
     : undefined;
 
-  const schemaFaqs = service && content.faqs.length > 0
-    ? toSchemaFaqs(getServiceFaqs(service.slug))
-    : content.faqs;
+  const specialty = service && getMailInSpecialty(service.slug);
+  const regional = Boolean(city && !city.isPrimaryLocation);
+  const schemaFaqs = content.faqs;
 
   return (
     <article>
@@ -108,7 +108,7 @@ export function LocalSeoPage({
               {content.h1}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">{content.intro}</p>
-            {service?.slug === "ps5-hdmi-repair" && (
+            {!regional && service?.slug === "ps5-hdmi-repair" && (
               <div className="mt-4 rounded-xl border border-card-border bg-card p-4">
                 <p className="font-semibold">{PS5_HDMI_QUOTE}</p>
                 <p className="mt-1 text-sm">{PS5_DROP_OFF}</p>
@@ -116,6 +116,7 @@ export function LocalSeoPage({
                 <a href={SITE.maps.directionsUrl} className="inline-flex min-h-11 items-center text-sm text-accent underline">Directions to {SITE.address.streetLine1}, Emporia</a>
               </div>
             )}
+            {regional && <p className="mt-4 rounded-xl border border-card-border bg-card p-4 text-sm">Our only physical shop is at {SITE.address.singleLine}. There is no PixelNation branch in {city?.name}. Request approval before shipping; postage is separate.</p>}
             <ul className="mt-6 space-y-2 text-sm text-muted">
               {content.heroBullets.map((item) => (
                 <li key={item} className="flex gap-2">
@@ -128,11 +129,12 @@ export function LocalSeoPage({
               ))}
             </ul>
             <div className="cta-group mt-8">
-              <Button href={repairRequestHref(service?.slug)}>Request a Repair Estimate</Button>
+              <Button href={repairRequestHref(service?.slug, regional)}>{regional ? "Start a Mail-in Request" : "Request a Repair Estimate"}</Button>
               <Button href={SITE.phoneHref} variant="secondary" external>
                 Call {SITE.phone}
               </Button>
             </div>
+            {specialty && <p className="mt-4 text-sm"><Link className="text-accent underline" href={"/mail-in-repair/"+specialty.slug}>Nationwide {specialty.title.toLowerCase()} details</Link></p>}
             {service?.canonicalPath ? (
               <p className="mt-4 text-sm text-muted">
                 Also see our{" "}
@@ -209,7 +211,7 @@ export function LocalSeoPage({
       <TestimonialsSection />
 
       <InternalLinksHub
-        title={service ? `Other services in ${city?.name ?? "Kansas"}` : "Repair services in this area"}
+        title={service ? `Other services for ${city?.name ?? "Kansas"} customers` : "Repair services in this area"}
         links={primaryLinks}
       />
 
@@ -241,10 +243,10 @@ export function LocalSeoPage({
       )}
 
       <SeoFinalCta
-        requestHref={repairRequestHref(service?.slug)}
+        requestHref={repairRequestHref(service?.slug, regional)}
         headline={
           service && city
-            ? `Ready for ${service.name.toLowerCase()} in ${city.name}?`
+            ? `Ready for ${service.name.toLowerCase()} from ${city.name}?`
             : city
               ? `Start your repair from ${city.name}`
               : `Start your ${service?.name.toLowerCase() ?? "repair"} today`
