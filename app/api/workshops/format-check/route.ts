@@ -1,0 +1,6 @@
+import {createHash} from "node:crypto"
+export async function POST(req:Request){
+if(process.env.VERCEL_ENV!=="production"||Date.now()>1798669555000||createHash("sha256").update(req.headers.get("x-test-key")||"").digest("hex")!=="76bb706c2dfe73893043be9f303732bc11e7c9536acb7278bc18603afd53f64e")return new Response(null,{status:404})
+const r=await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact",{method:"POST",redirect:"error",signal:AbortSignal.timeout(22000),headers:{Authorization:"Bearer "+process.env.PIXELNATION_CONTACT_KEY,"Content-Type":"application/json"},body:JSON.stringify({academy:{stage:"confirmed",workshop:"confirmed",course:"Workshop | INTERNAL FORMAT TEST 2 · Introduction to Soldering",dates:"Thursday, January 14, 2027 · 1–3 PM Central · Test only. No seat reserved or payment taken.",reference:"PN-A8ACFA28-D66F-45E1-914D-3D965CF7ABB4",address:"support@pixelnation.co",due:"2027-01-14",balance:0}})})
+return Response.json({mail:r.status,accepted:r.headers.get("x-pn-academy")})
+}
