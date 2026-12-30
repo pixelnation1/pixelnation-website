@@ -9,7 +9,7 @@ export async function square(path: string, method = "GET", body?: object) {
     signal: AbortSignal.timeout(7500),
     headers: {
       Authorization: "Bearer " + process.env.SQUARE_ACCESS_TOKEN,
-      "Square-Version": "2025-10-16",
+      "Square-Version": "2026-12-16",
       "Content-Type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,
@@ -22,7 +22,7 @@ export async function square(path: string, method = "GET", body?: object) {
         " " +
         (err.errors?.[0]?.code || "") +
         " " +
-        (err.errors?.[0]?.field || "")+" "+String(err.errors?.[0]?.detail||"").replaceAll(process.env.SQUARE_ACCESS_TOKEN||"unused","[redacted]").replaceAll(process.env.SQUARE_LOCATION_ID||"unused","[location]").slice(0,170),
+        (err.errors?.[0]?.field || "")+" "+String(err.errors?.[0]?.detail||"").replaceAll(process.env.SQUARE_ACCESS_TOKEN||"unused","[redacted]").replaceAll(process.env.WORKSHOP_SQUARE_LOCATION_ID||"unused","[location]").slice(0,170),
     );
   }
   return r.status === 204 ? {} : r.json();
@@ -33,7 +33,7 @@ export async function makeLink(b: Pick<Booking, "id" | "cents">, s: Session) {
   const { payment_link: l } = await square(links, "POST", {
     idempotency_key: b.id,
     order: {
-      location_id: process.env.SQUARE_LOCATION_ID,
+      location_id: process.env.WORKSHOP_SQUARE_LOCATION_ID,
       reference_id: b.id,
       line_items: [
         {

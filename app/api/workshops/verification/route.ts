@@ -14,11 +14,11 @@ export async function POST(req: Request) {
   const id = "91e650de-6035-4c18-9ede-e4ee449a5001";
   const result: Record<string, unknown> = {};
   try {
-    if(req.headers.get("x-test-mode")==="mail"){
-const m=await fetch("https://systemarc-assistant.vercel.app/api/pixelnation-contact",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+process.env.PIXELNATION_CONTACT_KEY,"Content-Type":"application/json"},body:JSON.stringify({academy:{stage:"confirmed",workshop:"confirmed",course:"Workshop | INTERNAL TEST ONLY - no registration or payment - Introduction to Soldering",dates:"TEST ONLY - Jan 14, 2027, 1 PM to 3 PM Central",reference:"PN-"+id.toUpperCase(),address:"support@pixelnation.co",due:"2027-01-14",balance:0}})})
-return Response.json({mail:m.status,accepted:m.headers.get("x-pn-academy")})}
-const {locations}=await square("locations")
-result.configured=locations.some((x:{id:string,status:string})=>x.id===process.env.SQUARE_LOCATION_ID&&x.status==="ACTIVE")
+    const {locations}=await square("locations")
+result.locations=locations.filter((x:{status:string})=>x.status==="ACTIVE").map((x:{name:string,id:string,address?:{locality:string,address_line_1:string}})=>({name:x.name,id:x.id,city:x.address?.locality,address:x.address?.address_line_1}))
+if(!Array.isArray(result.locations)||result.locations.length!==1||!(/pixel\s*nation/i.test(result.locations[0].name)||(/Emporia/i.test(result.locations[0].city)&&/22 E/i.test(result.locations[0].address))))return Response.json(result)
+process.env.WORKSHOP_SQUARE_LOCATION_ID=result.locations[0].id
+result.configured=locations.some((x:{id:string,status:string})=>x.id===process.env.WORKSHOP_SQUARE_LOCATION_ID&&x.status==="ACTIVE")
 result.active=locations.filter((x:{status:string})=>x.status==="ACTIVE").length
 const s = sessions[0],
       l = await makeLink(
@@ -30,7 +30,7 @@ const s = sessions[0],
       const { order } = await square("orders/" + l.order_id);
       result.match =
         order.reference_id === id &&
-        order.location_id === process.env.SQUARE_LOCATION_ID &&
+        order.location_id === process.env.WORKSHOP_SQUARE_LOCATION_ID &&
         order.total_money.amount === s.cents &&
         order.total_money.currency === "USD";
       result.noPayment = !order.tenders?.length;
@@ -40,7 +40,7 @@ const s = sessions[0],
         (d.cancelled_order_id || d.canceled_order_id) === l.order_id;
     }
     result.invoiceAccess = !!(await square(
-      "invoices?limit=1&location_id=" + process.env.SQUARE_LOCATION_ID,
+      "invoices?limit=1&location_id=" + process.env.WORKSHOP_SQUARE_LOCATION_ID,
     ));
   } catch (e) {
     result.error = (e as Error).message;
