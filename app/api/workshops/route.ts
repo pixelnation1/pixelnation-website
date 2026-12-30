@@ -42,6 +42,8 @@ export async function GET(req: Request) {
             (b.state === "hold" && b.order_id) ||
             (b.state === "paid" &&
               (!b.notices.confirmed ||
+                Math.floor(Date.now() / 600000) % 144 ===
+                  parseInt(b.id.slice(0, 4), 16) % 144 ||
                 (Date.parse(session(b).start) - Date.now() < 49 * 3600000 &&
                   !b.notices.reminder)));
           const current = b.state === "hold" || check ? await reconcile(b) : b;

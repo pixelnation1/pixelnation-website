@@ -130,6 +130,14 @@
   display: none;
 }
 @media print {
+  body:has(.cert) > :not(main) {
+    display: none !important;
+  }
+  body:has(.cert),
+  .wrap:has(.cert) {
+    background: white !important;
+    color: black !important;
+  }
   .screen,
   .wrap nav {
     display: none !important;

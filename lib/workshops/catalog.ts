@@ -8,7 +8,7 @@ export const sessions = [
     cents: 4999,
     capacity: 6,
     lesson:
-      "Demonstrate a joint. Practice on spare pads, then inspect three joints together.",
+      "Watch a soldering demo, practice on spare pads, then inspect three joints together.",
     outcome: "A labeled practice board and a joint inspection checklist.",
     kit: "Practice boards, irons, solder, extraction and eye protection.",
   },
@@ -49,7 +49,7 @@ export const sessions = [
     lesson:
       "Measure a deck, customize a template and test lid clearance on samples.",
     outcome:
-      "A personalized STL. Queue full prints for later pickup only if priced in.",
+      "A personalized STL file ready to print. Ask us about printing and pickup options.",
     kit: "CAD workstations, sleeved cards, sample boxes and test-fit pieces.",
   },
   {
@@ -88,9 +88,8 @@ export const sessions = [
     cents: 3999,
     capacity: 6,
     lesson:
-      "Record a baseline test, inspect contacts, clean and retest. Show a battery example.",
-    outcome:
-      "A written condition report. Use practice cartridges without valued saves.",
+      "Record a baseline test, inspect contacts, clean and retest. See how a cartridge battery works.",
+    outcome: "A written condition report. We’ll work on practice cartridges.",
     kit: "Shop cartridges, game bits, test console and cleaning supplies.",
   },
   {
