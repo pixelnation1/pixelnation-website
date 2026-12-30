@@ -36,6 +36,14 @@ try{
    await page.getByRole("button",{name:tab,exact:true}).click();await fit();
   }
   await page.getByLabel("Campaign URL").waitFor();assert.match(await page.getByLabel("Campaign URL").inputValue(),/utm_source=youtube_shorts/);
+  await page.getByRole("button",{name:"Production",exact:true}).click();await fit();
+  await page.getByRole("button",{name:"Fill empty draft fields"}).click();
+  assert.match(await page.getByLabel("Script / storyboard").inputValue(),/verified|observed/);
+  await page.getByRole("button",{name:"Jarvis brief",exact:true}).click();
+  assert.match(await page.getByLabel("Jarvis production brief").inputValue(),/Do not publish/);
+  await page.getByRole("button",{name:"Buffer handoff",exact:true}).click();await fit();
+  assert.ok(await page.getByText("Not eligible for distribution").isVisible());
+  await page.getByRole("button",{name:"Batch board",exact:true}).click();await fit();
   await page.getByRole("button",{name:"Calendar",exact:true}).click();await fit();
   await page.unroute("**/api/admin/media");
   const result=await page.request.get(base+"/api/admin/media");

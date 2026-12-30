@@ -16,7 +16,7 @@ export async function POST(request:Request){
   const origin=request.headers.get("origin"), host=request.headers.get("host");
   if(!origin||!host||new URL(origin).host!==host||request.headers.get("sec-fetch-site")==="cross-site")return response({error:"Request origin not allowed."},403);
   if(!request.headers.get("content-type")?.includes("application/json"))return response({error:"Invalid content type."},415);
-  const raw=await request.text();if(raw.length>20000)return response({error:"Request too large."},413);
+  const raw=await request.text();if(raw.length>50000)return response({error:"Request too large."},413);
   const {item,revision}=JSON.parse(raw);
   if(!Number.isSafeInteger(revision)||revision<1)return response({error:"Invalid revision."},400);
   return response({workspace:await saveMediaItem(item,revision)});

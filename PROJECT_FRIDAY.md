@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — PixelNation Media Phase 1C · Content Production Studio
+
+- Integrated script/shot/caption templates for all ten series, faceless workflow, batch groups, asset reference tracking, channel adaptations as separate draft ideas, copyable Jarvis brief and approval-locked Buffer handoff into the existing owner workspace. Versioned optional item metadata; no schema changes or seed writes. Server checks production completeness for new kits and invalidates changed approvals. Native integrations remain snapshots/manual handoff; no provider token, publication or paid service.
+- 18 legacy and 31 production assertions passed, TypeScript and scoped lint passed. Production deploy and synthetic responsive preview verification pending; real owner save to be verified before Phase 1D. See docs/pixelnation-media-phase-1c.md. No production items modified by release.
+
 ### 2026-12-30 • Community Workshop Phase 2D
 a615381e8ccbf8fa0a914789606ee551cc179d0b READY. 12 public pages and calendars, 69 booking units, public listing and guest controls passed. Portal sample passes decoded at 320/390/768/1440 with certificate and badges. Signed-out staff mutations returned 403, student data 401. Live admin redirected to sign-in. Staff tests used fixtures. Need authenticated walkthrough before 2E. No charges or remaining test rows.
 

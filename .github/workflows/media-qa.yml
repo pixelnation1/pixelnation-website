@@ -1,10 +1,10 @@
 name: PixelNation Media QA
 on:
   push:
-    branches: [main, 'media-phase-1b-*']
+    branches: [main, 'media-phase-1b-*', 'media-phase-1c-*']
     paths:
       - 'lib/media/**'
-      - 'components/media/MediaDashboard.tsx'
+      - 'components/media/**'
       - 'app/admin/media/**'
       - 'app/api/admin/media/**'
       - 'scripts/test-media-*.mjs'
@@ -26,8 +26,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --experimental-strip-types scripts/test-media-model.mjs
+      - run: node --experimental-strip-types scripts/test-media-production.mjs
       - run: npx tsc --noEmit --incremental false
-      - run: npx eslint lib/media app/admin/media app/api/admin/media components/media/MediaDashboard.tsx app/account/page.tsx
+      - run: npx eslint lib/media app/admin/media app/api/admin/media components/media app/account/page.tsx
       - run: npm install --no-save --package-lock=false playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node scripts/test-media-browser.mjs
