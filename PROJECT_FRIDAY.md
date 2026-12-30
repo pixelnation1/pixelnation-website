@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1D • Booking on mobile and desktop
+
+Shortened the path to the request on mobile. Kept quotes, repair method, fee and approval guidance visible. Grouped shipping and contact fields, kept optional details collapsible, added larger touch targets and keyboard hints, and moved fixed shortcuts out of the way of booking. Improved first-error focus, retry feedback, photo preparation and confirmation visibility. Guarded repeat submissions and preserved entries when switching intake methods, including Android ownership and data choices. No new browser persistence, shipping activation or provider changes.
+
+Scoped TypeScript, seven routing and four mail/read tests passed. Local Chromium exercised general, partner, local, mail-in, Android and appliance forms with simulated replies. The signed PixelNation → relay → RepairForge round trip passed with isolated SQL and offline delivery, including deduplication, PDF, access control and outages. No production test data. Preview and live browser checks pending. Next, check the build, publish after verification, retest production on mobile and desktop, then stop before Phase 1E. Physical devices, print hardware, inbox delivery and real account processing remain unverified.
+
 ### 2026-12-29 • PixelNation Conversion 1C • Production verified
 
 Production served 419eac55 with the 2e511d5e tap fix. All 35 public URLs returned 200 after redirects and carried this release. [Production Chrome run](https://github.com/pixelnation1/pixelnation-website/actions/runs/52651493107) passed 66 checks at 320, 390, 412, 768, 1024 and 1440 pixels. Direct taps near the bottom at 320×635, 390×600 and 412×610 each triggered one status request. Verified the primary menu, focus and Escape, both repair choices, four mail shortcuts, price lookup, service links, tracking, print tracking, reprinting, PDF control requests and the legacy tracking redirect. Signed-out staff access was denied and invalid tokens received uncached 404s. Scoped type checks, nine site tests and the isolated signed RepairForge round trip also passed.

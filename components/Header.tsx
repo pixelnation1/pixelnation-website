@@ -136,6 +136,33 @@ export function Header() {
     };
   }, [menu, expanded, close]);
 
+  // Keep fixed shortcuts for browsing. Once the request is on screen its
+  // own submit action takes priority, including after the keyboard closes.
+  const [bookingVisible, setBookingVisible] = useState(false);
+  useEffect(() => {
+    const target = ({
+      "/contact": "contact-form",
+      "/mail-in-repair": "mail-in-request",
+      "/repair-partners": "partner-application",
+    } as Record<string, string>)[pathname];
+    if (!target || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setBookingVisible(entry.isIntersecting));
+    const watch = () => {
+      const card = document.getElementById(target);
+      if (!card) return false;
+      observer.observe(card);
+      return true;
+    };
+    // A streamed page can mount after the shared header.
+    const pending = new MutationObserver(() => { if (watch()) pending.disconnect(); });
+    if (!watch()) pending.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      pending.disconnect();
+      observer.disconnect();
+      setBookingVisible(false);
+    };
+  }, [pathname]);
+
   const community = groups.find((g) => g.label === "Community");
   const inCommunity =
     community && "links" in community && community.links.some((l) => isNavLinkActive(pathname, l.href));
@@ -342,6 +369,7 @@ export function Header() {
       {quick && (
         <nav
           aria-label={printing ? "Quick print actions" : "Quick repair actions"}
+          hidden={bookingVisible}
           className="repair-actions fixed inset-x-0 bottom-0 z-40 grid grid-cols-[0.8fr_1.3fr_1.2fr] items-center gap-1 border-t border-white/15 bg-background px-2 pt-2 text-center text-[13px] font-semibold shadow-2xl min-[365px]:text-sm md:hidden print:hidden"
         >
           <a

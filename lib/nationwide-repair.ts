@@ -83,8 +83,12 @@ export function mailInSummary(input: unknown) {
 export function validMailAddress(v:unknown){
  const r=record(v)
  if ([r?.street,r?.city,r?.state,r?.zip].some(x=>typeof x!=="string"||/[\x00-\x1f]/.test(x))) return false
- const state=field(r?.state,2)?.toUpperCase()
- return !!(field(r?.street,140,4)&&field(r?.city,80)&&state&&"AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP AE AA AP".split(" ").includes(state))
+ return !!(field(r?.street,140,4)&&field(r?.city,80)&&validMailState(r?.state))
+}
+
+export function validMailState(input: unknown) {
+ const state = field(input,2)?.toUpperCase();
+ return Boolean(state && "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP AE AA AP".split(" ").includes(state));
 }
 
 // Syntax check only. Provider acceptance and delivery are tracked separately.

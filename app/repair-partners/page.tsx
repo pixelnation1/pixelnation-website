@@ -52,20 +52,20 @@ export default function RepairPartnersPage() {
           </div>
         </div>
       </section>
-      <section id="partner-application" aria-labelledby="application-heading" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-9 sm:py-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-          <div>
+      <section aria-labelledby="application-heading" className="scroll-mt-24">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-9 sm:py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div id="partner-application" className="min-w-0 scroll-mt-28 rounded-2xl border border-white/20 bg-card p-4 sm:p-7 lg:col-start-2 lg:row-start-1">
+            <h2 id="application-heading" className="text-2xl font-bold">Partner application</h2>
+            <p className="mb-6 mt-2 text-sm leading-relaxed text-muted">Tell us about your shop. We’ll follow up to review eligibility, pricing and the workflow. There is no payment or commitment on this form.</p>
+            <NationwideRequestForm mode="partner" preview={process.env.VERCEL_ENV !== "production"}/>
+          </div>
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How the partnership works</h2>
             <ol className="mt-6 space-y-5">{steps.map((step, i) => <li key={step.title} className="flex gap-4"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent-secondary/40 bg-accent-secondary-muted font-bold text-accent-secondary">{i+1}</span><div><h3 className="font-semibold">{step.title}</h3><p className="mt-1 text-sm leading-relaxed text-muted">{step.description}</p></div></li>)}</ol>
             <div className="mt-7 rounded-xl border border-card-border bg-card p-5">
               <h3 className="font-bold">Already have a job to send?</h3><p className="mt-2 text-sm text-muted">No partnership approval is required to request an individual quote. Select the business option so we can contact your shop directly.</p>
               <Link className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline" href="/mail-in-repair?sender=shop#mail-in-request">Start a shop mail-in request →</Link>
             </div>
-          </div>
-          <div className="min-w-0 rounded-2xl border border-card-border bg-card p-5 sm:p-7">
-            <h2 id="application-heading" className="text-2xl font-bold">Partner application</h2>
-            <p className="mb-6 mt-2 text-sm leading-relaxed text-muted">Tell us about your shop. We’ll follow up to review eligibility, pricing and the workflow. There is no payment or commitment on this form.</p>
-            <NationwideRequestForm mode="partner" preview={process.env.VERCEL_ENV !== "production"}/>
           </div>
         </div>
       </section>

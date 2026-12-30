@@ -117,10 +117,10 @@ export default async function StartRepair({
     : "We’ll confirm parts availability and any additional work with you.";
   return (
     <section className="min-h-[75vh] bg-gradient-to-b from-accent-secondary-muted to-background">
-      <div className="mx-auto max-w-5xl px-4 py-6 sm:py-12">
-        <div className="mb-5 flex items-center justify-between text-sm font-semibold">
+      <div className="mx-auto max-w-5xl px-4 py-3 sm:py-8">
+        <div className="mb-2 flex items-center sm:mb-5 justify-between text-sm font-semibold">
           <a
-            className="py-2 text-accent hover:underline"
+            className="inline-flex min-h-11 items-center text-accent hover:underline"
             href={step ? back : "/"}
           >
             ← {step ? "Back" : "Home"}
@@ -129,7 +129,7 @@ export default async function StartRepair({
             PixelNation · Emporia, KS
           </span>
         </div>
-        <div className="grid items-start gap-6 md:grid-cols-[16rem_1fr] lg:gap-12">
+        <div className="grid items-start gap-4 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-6 lg:gap-12">
           <aside className="overflow-hidden rounded-2xl border border-white/15 bg-card">
             {group && (
               <Image
@@ -140,7 +140,7 @@ export default async function StartRepair({
                 className="hidden aspect-video w-full object-cover md:block"
               />
             )}
-            <div className="p-4 sm:p-5">
+            <div className="px-4 pb-3 pt-4 sm:p-5">
               <div className="flex gap-1" aria-hidden>
                 {stages.map((s, i) => (
                   <span
@@ -149,32 +149,36 @@ export default async function StartRepair({
                   />
                 ))}
               </div>
-              <div className="mt-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
-                <span>Step {index + 1} of {stages.length} · {stages[index]}</span>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                <span className="inline-flex min-h-9 items-center">{step ? `Step ${index + 1} of ${stages.length} · ${stages[index]}` : "Choose a device"}</span>
                 {group && (
-                  <a className="text-accent underline" href={root}>
+                  <a className="inline-flex min-h-11 items-center text-accent underline" href={root}>
                     Start over
                   </a>
                 )}
               </div>
               {group && (
-                <p className="mt-2 text-xl font-bold">
+                <p className="text-lg font-bold sm:text-xl">
                   {model || (manual ? brand : "") || brand || group.title}
                 </p>
               )}
               {choice && (
                 <>
-                  <p className="mt-2">{choice.label}</p>
+                  <p className="text-sm text-muted sm:text-base">{choice.label}</p>
                   <p className="text-2xl font-bold text-accent">
                     {choice.price ? amount(choice) + " + tax" : "Custom quote"}
                   </p>
-                  <p className="mt-1 text-sm text-muted">
-                    {choice.note && <span className="mb-2 block font-medium text-foreground">{choice.note}</span>}{note}
-                  </p>
-                  <dl className="mt-4 space-y-2 text-sm">
-                    <div><dt className="font-semibold">Estimated turnaround</dt><dd className="text-muted">{details.timing || "We’ll estimate timing after inspection."}</dd></div>
-                    <div><dt className="font-semibold">Parts</dt><dd className="text-muted">{details.available === undefined ? "We’ll check availability before confirming." : details.available ? "In stock at last check. No part is reserved." : "No unreserved stock. We’ll check ordering options."}</dd></div>
-                  </dl>
+                  {choice.note && <p className="mt-1 text-sm font-medium text-foreground">{choice.note}</p>}
+                  <details className="mt-2 border-t border-white/15">
+                    <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-accent-secondary">
+                      Parts &amp; estimated turnaround
+                    </summary>
+                    <p className="text-sm text-muted">{note}</p>
+                    <dl className="mt-3 space-y-2 text-sm">
+                      <div><dt className="font-semibold">Timing</dt><dd className="text-muted">{details.timing || "We’ll estimate timing after inspection."}</dd></div>
+                      <div><dt className="font-semibold">Parts</dt><dd className="text-muted">{details.available === undefined ? "We’ll check availability before confirming." : details.available ? "In stock at last check. No part is reserved." : "No unreserved stock. We’ll check ordering options."}</dd></div>
+                    </dl>
+                  </details>
                   <SaveRepair path={issueUrl + "&issue=" + choice.id} />
                 </>
               )}
@@ -191,7 +195,7 @@ export default async function StartRepair({
             </div>
           </aside>
           <div className="min-w-0">
-            <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="mb-3 text-2xl font-bold tracking-tight sm:text-4xl">
               {heading}
             </h1>
             {step === 0 && (
@@ -241,7 +245,7 @@ export default async function StartRepair({
               <>
                 <a
                   href={modelBase + "other"}
-                  className="mb-4 inline-block text-accent underline"
+                  className="mb-2 inline-flex min-h-11 items-center text-accent underline"
                 >
                   My model isn’t listed
                 </a>
@@ -260,7 +264,7 @@ export default async function StartRepair({
                       href={issueUrl + "&issue=" + item.id}
                       className={card}
                     >
-                      <span className="font-semibold">
+                      <span className="min-w-0 break-words font-semibold">
                         {item.label}
                         {item.note && (
                           <span className="mt-1 block text-xs font-normal text-muted">
@@ -268,7 +272,7 @@ export default async function StartRepair({
                           </span>
                         )}
                       </span>
-                      <span className="shrink-0 font-bold text-accent">
+                      <span className="max-w-[47%] shrink-0 text-right font-bold text-accent">
                         {amount(item)} →
                       </span>
                     </a>
@@ -278,16 +282,12 @@ export default async function StartRepair({
             )}
             {choice && request && (
               <p className="mb-4 rounded-lg border-l-2 border-accent-secondary bg-card px-4 py-3 text-sm leading-relaxed">
-                Sending this request doesn’t authorize work. We’ll confirm timing, costs and any warranty coverage before you decide.
+                We’ll confirm costs, timing and warranty coverage. You approve any work first.
               </p>
             )}
             {choice && request && (
               <>
                 {preview && <p className="mb-4 rounded-lg bg-card p-3 text-accent">Preview only. Try the form with sample details. Sending is disabled.</p>}
-                <p className="mb-5 text-muted">
-                  Choose a preferred drop-off time or mail your device. We’ll
-                  contact you to confirm before you visit or ship.
-                </p>
                 <ContactForm
                   booking
                   preview={preview}

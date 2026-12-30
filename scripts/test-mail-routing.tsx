@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { MobileSoftwareRequestForm } from "@/components/services/MobileSoftwareRequestForm";
 import { applianceRequestHref } from "@/lib/appliance-services";
+import { validMailAddress, validMailState } from "@/lib/nationwide-repair";
 import { getRepairRequest, repairRequestHref } from "@/lib/repair-request";
 
 const wizard = {
@@ -88,4 +89,32 @@ test("Drop-off, general contact and mobile software keep separate non-shipping f
   assert.match(software, /name="ownership"/);
   assert.match(software, /name="dataPreference"/);
   assert.match(software, /Mail-in — confirm before shipping/);
+});
+
+test("Mobile keyboards and autofill match the booking fields on both routes", () => {
+  for (const mailIn of [false, true]) {
+    const html = renderToStaticMarkup(<ContactForm {...wizard} mailIn={mailIn} />);
+    const control = (key: string) => html.match(new RegExp('<input[^>]*name="' + key + '"[^>]*>', 'i'))?.[0] ?? "";
+    assert.match(control("phone"), /inputmode="tel"/i);
+    assert.match(control("phone"), /autocomplete="tel"/i);
+    assert.match(control("email"), /inputmode="email"/i);
+    assert.match(control("email"), /autocapitalize="none"/i);
+    if (mailIn) {
+      assert.match(control("zip"), /inputmode="numeric"/i);
+      assert.match(control("zip"), /autocomplete="postal-code"/i);
+      assert.match(control("state"), /autocomplete="address-level1"/i);
+      assert.match(control("street"), /autocomplete="street-address"/i);
+      assert.match(html, /<legend[^>]*>Return address<\/legend>/);
+    } else {
+      assert.equal(control("zip"), "");
+    }
+  }
+});
+
+test("The booking form accepts the same state codes as the shipping validator", () => {
+  for (const state of ["ks", "CA", "DC", "PR", "AE", "ZZ", "Kansas", ""]) {
+    const expected = ["ks", "CA", "DC", "PR", "AE"].includes(state);
+    assert.equal(validMailState(state), expected);
+    assert.equal(validMailAddress({ street: "123 Example St", city: "Sample", state, zip: "00000" }), expected);
+  }
 });

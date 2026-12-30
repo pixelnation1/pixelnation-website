@@ -226,3 +226,50 @@ html:has(#track-repair:target, #track-mail-in:target) { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Keep the label, correction and confirmation visible below the sticky header.
+   Reserve space for phone actions even while the keyboard is closing. */
+main :is(form input, form textarea, form select, form button, .pn-feedback, #price-search, #model-search) {
+  scroll-margin-block: 8.75rem 1.25rem;
+}
+main :is(.pn-feedback, #mail-intake-heading, #mail-in-request, #track-mail-in, #contact-form, #partner-application, #shipping-guide) {
+  scroll-margin-top: 7rem;
+}
+main form [aria-invalid="true"] {
+  outline: 2px solid #ffcc72;
+  outline-offset: 2px;
+}
+.pn-booking :is(input, textarea, select, fieldset, label) { min-width: 0; max-width: 100%; }
+.pn-booking :is(input, textarea)::placeholder { color: #9eb8cc; opacity: 1; }
+.pn-booking :is(summary, button, label:has(input[type="checkbox"])) { cursor: pointer; }
+.pn-booking :is(label:has(input[type="checkbox"]), summary) { min-height: 44px; }
+.pn-feedback, .pn-booking { overflow-wrap: anywhere; }
+.pn-step {
+  float: left;
+  width: 100%;
+  margin: 0 0 .75rem;
+  padding-top: .5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+.pn-step + * { clear: both; }
+.pn-booking fieldset + fieldset { padding-top: .5rem; border-top: 1px solid #ffffff24; }
+@media (max-width: 63.999rem) {
+  main :is(form input, form textarea, form select, form button, #price-search, #model-search) {
+    scroll-margin-top: 7rem;
+  }
+  main :is(.pn-feedback, #mail-intake-heading, #mail-in-request, #track-mail-in, #contact-form, #partner-application, #shipping-guide) {
+    scroll-margin-top: 5rem;
+  }
+}
+@media (pointer: coarse), (max-width: 63.999rem) {
+  main :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) { font-size: max(1rem, 16px); }
+  main :is(form button, form select, summary) { min-height: 44px; }
+  main summary { padding-block: .7rem; }
+  main :is(form button, summary, a) { touch-action: manipulation; }
+}
+@media (max-height: 28rem) {
+  .pn-header:not(:has([aria-expanded="true"])) { position: relative; }
+  .repair-actions { display: none; }
+}

@@ -68,17 +68,14 @@ export default async function ContactPage({ searchParams }: {
 
       <section className="py-8 sm:py-12" aria-label="Contact form and store information">
         <div className="mx-auto grid max-w-6xl min-w-0 items-start gap-6 px-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-8">
-          <div id="contact-form" className="min-w-0 scroll-mt-24 rounded-2xl border border-card-border bg-card p-5 sm:p-8">
+          <div id="contact-form" className="min-w-0 scroll-mt-28 rounded-2xl border border-white/20 bg-card p-4 sm:p-7">
             <h2 className="text-2xl font-semibold tracking-tight">{requestTitle ?? "Send us a message"}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              {booking
-                ? "Tell us what needs fixing. We’ll follow up to confirm drop-off details or send packing instructions. "
-                : "Choose your inquiry type and tell us how we can help. "}
-              For urgent questions,
-              call <a href={SITE.phoneHref} className="font-medium text-accent-secondary hover:underline">{SITE.phone}</a> during business hours.
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {booking ? "We’ll confirm the next step before you visit or ship." : "Tell us how we can help."}
+              {" "}Required fields are marked with a star.
             </p>
-            <p className="mt-4 text-sm">Need an on-site appliance service call? <Link href={applianceRequestHref()} className="font-semibold text-accent underline">Use the appliance request form</Link>.</p>
-            <div className="mt-6">
+            <Link href={applianceRequestHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-secondary underline">Request on-site appliance service →</Link>
+            <div className="mt-2">
               {process.env.VERCEL_ENV === "preview" ? (
                 <PreviewNotice path={`/contact?${liveQuery}#contact-form`} />
               ) : (

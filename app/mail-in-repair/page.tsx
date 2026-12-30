@@ -59,9 +59,15 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           <p className="mt-4 text-sm text-muted">Not sure if your device is eligible? Select “Not sure which repair” in the form. If recovering files is the priority, visit our <Link href="/data-recovery" className="text-accent underline">data recovery center</Link> for specific options. Contact us before sending loose boards, oversized equipment or battery-damaged devices.</p>
         </div>
       </section>
-      <section id="mail-in-request" aria-labelledby="mail-in-heading" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-9 sm:py-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-          <div>
+      <section aria-labelledby="mail-in-heading" className="scroll-mt-24">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-9 sm:py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div id="mail-in-request" className="min-w-0 scroll-mt-28 rounded-2xl border border-white/20 bg-card p-4 sm:p-7 lg:col-start-2 lg:row-start-1">
+            <h2 id="mail-in-heading" className="text-2xl font-bold">Request a mail-in repair</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Wait for approval before shipping. Postage is separate. Do not ship a damaged, swollen, leaking or recalled battery.</p>
+            <a className="mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent-secondary underline" href="#shipping-guide">Shipping &amp; packing instructions</a>
+            <NationwideRequestForm key={String(initialService) + ":" + String(query.repair) + ":" + initialShop} mode="mail-in" initialService={initialService} initialRequestCode={request && typeof query.repair === "string" ? query.repair : undefined} initialShop={initialShop} preview={process.env.VERCEL_ENV !== "production"}/>
+          </div>
+          <div id="shipping-guide" className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How mail-in repair works</h2>
             <ol className="mt-6 space-y-5">{[
               ["Request a repair", "Tell us what happened. When your ticket opens, save your repair number, private link and prefilled PDF."],
@@ -75,16 +81,12 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
                 <li>Wait for our confirmation. We’ll provide the address and what to include.</li>
                 <li>Back up the device if possible, unless data recovery is the priority. Do not reset or format a device you need data from.</li>
-                <li>Use rigid packaging with cushioning; remove loose accessories unless we ask for them. Use tracking and ask your carrier about coverage.</li>
+                <li>Use rigid packaging with cushioning. Remove loose accessories unless we ask for them. Use tracking and ask your carrier about coverage.</li>
                 <li><strong className="text-foreground">Do not ship a swollen, damaged, leaking or recalled battery.</strong> Contact us first and follow your carrier’s lithium-battery requirements. <a href="https://pe.usps.com/text/pub52/welcome.htm" target="_blank" rel="noopener noreferrer" className="text-accent underline">USPS shipping restrictions</a>.</li>
                 <li>Do not send passwords or device passcodes in the request or package.</li>
               </ul>
             </div>
-          </div>
-          <div className="min-w-0 rounded-2xl border border-card-border bg-card p-5 sm:p-7">
-            <h2 id="mail-in-heading" className="text-2xl font-bold">Request a mail-in repair</h2>
-            <p className="mb-6 mt-2 text-sm leading-relaxed text-muted">You’re requesting an assessment, not purchasing a repair or a shipping label. We’ll review your request and respond during shop hours.</p>
-            <NationwideRequestForm key={String(initialService) + ":" + String(query.repair) + ":" + initialShop} mode="mail-in" initialService={initialService} initialRequestCode={request && typeof query.repair === "string" ? query.repair : undefined} initialShop={initialShop} preview={process.env.VERCEL_ENV !== "production"}/>
+            <a className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-secondary underline" href="#mail-in-request">Back to the request form</a>
           </div>
         </div>
       </section>
@@ -104,7 +106,10 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
             <h2 className="text-xl font-bold">Track your repair or reprint your form</h2>
             <p className="mt-2 text-sm text-muted">Use your private mail-in link for the timeline and latest paperwork. The barcode identifies your repair at our shop. Carrier tracking is separate.</p>
             <MailTimeline/>
-            <RepairStatusActions/>
+            <details>
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold text-accent-secondary">Have an in-store RF code instead?</summary>
+              <RepairStatusActions/>
+            </details>
             <p className="mt-5 border-t border-card-border pt-4 text-sm text-muted">Need help before shipping? Call <a href={SITE.phoneHref} className="text-accent underline">{SITE.phone}</a>.</p>
           </div>
         </div>
