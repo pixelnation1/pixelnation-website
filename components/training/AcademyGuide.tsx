@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 
 const pages = [
+  ["/training/workshops", "Community workshops"],
   ["/training/about", "About the Academy"],
   ["/training/why-us", "Why PixelNation"],
   ["/training/faq", "Student FAQs"],

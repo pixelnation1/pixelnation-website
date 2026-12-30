@@ -1,0 +1,199 @@
+export const sessions = [
+  {
+    id: "0114",
+    name: "Introduction to Soldering",
+    date: "2027-01-14",
+    start: "2027-01-14T13:00:00-06:00",
+    hours: 2,
+    cents: 4999,
+    capacity: 6,
+    lesson:
+      "Demonstrate a joint. Practice on spare pads, then inspect three joints together.",
+    outcome: "A labeled practice board and a joint inspection checklist.",
+    kit: "Practice boards, irons, solder, extraction and eye protection.",
+  },
+  {
+    id: "0121",
+    name: "Multimeter Fundamentals",
+    date: "2027-01-21",
+    start: "2027-01-21T13:00:00-06:00",
+    hours: 2,
+    cents: 3999,
+    capacity: 6,
+    lesson:
+      "Identify ports and settings. Compare known readings, then find an open connection.",
+    outcome: "A worksheet with three readings and a diagnosis.",
+    kit: "Meters, leads, loose components and low-voltage training kits.",
+  },
+  {
+    id: "0211",
+    name: "Introduction to 3D Printing",
+    date: "2027-02-11",
+    start: "2027-02-11T13:00:00-06:00",
+    hours: 2,
+    cents: 4999,
+    capacity: 6,
+    lesson:
+      "Compare failed prints, slice a tag and rotate through two live printer demos.",
+    outcome: "A saved slicer profile and a sample tag from the practice batch.",
+    kit: "Two printers, sample failures, filament, slicer and prepared files.",
+  },
+  {
+    id: "0225",
+    name: "Design & Print a Deck Box",
+    date: "2027-02-25",
+    start: "2027-02-25T12:00:00-06:00",
+    hours: 3,
+    cents: 5999,
+    capacity: 6,
+    lesson:
+      "Measure a deck, customize a template and test lid clearance on samples.",
+    outcome:
+      "A personalized STL. Queue full prints for later pickup only if priced in.",
+    kit: "CAD workstations, sleeved cards, sample boxes and test-fit pieces.",
+  },
+  {
+    id: "0304",
+    name: "Console Cleaning & Maintenance",
+    date: "2027-03-04",
+    start: "2027-03-04T13:00:00-06:00",
+    hours: 2,
+    cents: 4999,
+    capacity: 6,
+    lesson:
+      "Map fasteners, compare airflow paths and clean a demonstration fan assembly.",
+    outcome: "A maintenance checklist and a reassembled practice unit.",
+    kit: "Unplugged training shells, fans, brushes, drivers and screw trays.",
+  },
+  {
+    id: "0325",
+    name: "Controller Repair",
+    date: "2027-03-25",
+    start: "2027-03-25T12:00:00-05:00",
+    hours: 3,
+    cents: 7999,
+    capacity: 6,
+    lesson:
+      "Record inputs, inspect buttons and sticks, then compare results after reassembly.",
+    outcome:
+      "A before-and-after test log. Stick replacement is a demonstration.",
+    kit: "Training controllers, test computer, opening tools and spare parts.",
+  },
+  {
+    id: "0415",
+    name: "Retro Cartridge Restoration",
+    date: "2027-04-15",
+    start: "2027-04-15T13:00:00-05:00",
+    hours: 2,
+    cents: 3999,
+    capacity: 6,
+    lesson:
+      "Record a baseline test, inspect contacts, clean and retest. Show a battery example.",
+    outcome:
+      "A written condition report. Use practice cartridges without valued saves.",
+    kit: "Shop cartridges, game bits, test console and cleaning supplies.",
+  },
+  {
+    id: "0429",
+    name: "Introduction to Microsoldering",
+    date: "2027-04-29",
+    start: "2027-04-29T11:00:00-05:00",
+    hours: 4,
+    cents: 14999,
+    capacity: 6,
+    lesson:
+      "Practice focusing and positioning, then place and inspect components with coaching.",
+    outcome:
+      "A sample board and feedback. Prior basic soldering experience recommended.",
+    kit: "Microscopes, practice boards, tweezers, extraction and bench tools.",
+  },
+  {
+    id: "0513",
+    name: "Starting a Repair Business",
+    date: "2027-05-13",
+    start: "2027-05-13T12:00:00-05:00",
+    hours: 3,
+    cents: 9999,
+    capacity: 6,
+    lesson:
+      "Pick a service, calculate job cost, draft a quote and role-play customer intake.",
+    outcome: "A sample estimate and a first draft of a service menu.",
+    kit: "Sample tickets, calculators, parts quotes and intake templates.",
+  },
+  {
+    id: "0527",
+    name: "3D Printing for Profit",
+    date: "2027-05-27",
+    start: "2027-05-27T12:00:00-05:00",
+    hours: 3,
+    cents: 7999,
+    capacity: 6,
+    lesson:
+      "Cost two prints, include labor and failed jobs, then compare custom and batch pricing.",
+    outcome: "A reusable pricing sheet and one sample customer quote.",
+    kit: "Slicer estimates, sample prints, filament costs and pricing worksheets.",
+  },
+  {
+    id: "0617",
+    name: "Build Your Own Gaming PC",
+    date: "2027-06-17",
+    start: "2027-06-17T11:00:00-05:00",
+    hours: 4,
+    cents: 9999,
+    capacity: 6,
+    lesson:
+      "Match parts, build in pairs, verify startup and work through a staged fault.",
+    outcome:
+      "A compatible parts list and boot checklist. Shop hardware stays in class.",
+    kit: "Compatible shop PC kits, drivers, monitors, parts lists and ESD mats.",
+  },
+  {
+    id: "0624",
+    name: "Parent & Teen Electronics",
+    date: "2027-06-24",
+    start: "2027-06-24T13:00:00-05:00",
+    hours: 2,
+    cents: 6999,
+    capacity: 3,
+    lesson:
+      "Build a light together, swap roles, then troubleshoot a missing connection.",
+    outcome:
+      "A circuit diagram and a team challenge sheet. Adult and teen attend together.",
+    kit: "One battery-powered snap circuit kit per pair, switches and LED modules.",
+  },
+];
+export type Session = (typeof sessions)[number];
+export const money = (n: number) => "$" + (n / 100).toFixed(2);
+export function when(s: Session) {
+  return (
+    new Date(s.start).toLocaleDateString("en-US", {
+      timeZone: "America/Chicago",
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }) +
+    " · " +
+    { 2: "1 PM", 3: "Noon", 4: "11 AM" }[s.hours] +
+    "–3 PM Central"
+  );
+}
+export type Booking = {
+  id: string;
+  workshop: string;
+  buyer: string;
+  email: string;
+  student: string;
+  teen: string;
+  state: string;
+  expires: string;
+  cents: number;
+  order_id: string | null;
+  link_id: string | null;
+  checkout_url: string | null;
+  created_at: string;
+  notices: Record<string, string>;
+  attendance: string;
+  completed: boolean;
+  refund: number;
+};
