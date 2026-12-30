@@ -1,3 +1,5 @@
+import { RepairAnswerSection } from "@/components/seo/RepairAnswerCards";
+import { answersFor } from "@/lib/seo/repair-answers";
 import { MailTimeline } from "@/components/contact/MailTimeline";
 import Image from "next/image";
 import Link from "next/link";
@@ -118,6 +120,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           </div>
         </div>
       </section>
-    </article>
+    <RepairAnswerSection items={answersFor("Local and mail-in") .filter(item=>item.id==="nationwide-mail"||item.id==="mail-safety") mailIn/>
+</article>
   );
 }

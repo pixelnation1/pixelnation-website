@@ -1,3 +1,5 @@
+import { RepairAnswerSection } from "@/components/seo/RepairAnswerCards";
+import { answersFor } from "@/lib/seo/repair-answers";
 import { PS5_HDMI_QUOTE } from "@/lib/console-hdmi";
 import { RepairServiceDetails } from "@/components/services/RepairServiceDetails";
 import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
@@ -26,6 +28,7 @@ export default function BoardRepairPage() {
           <p className="mt-3 text-sm text-muted">{PS5_HDMI_QUOTE}</p>
         </details>
       </RepairServiceDetails>
-    </article>
+    <RepairAnswerSection items={answersFor("Board repair")/>
+</article>
   );
 }

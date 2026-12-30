@@ -70,6 +70,7 @@ export default function KnowledgeHubPage() {
         </div>
       </section>
 
+      <Section title="Quick repair answers"><p className="text-muted">Browse direct answers about repair costs, symptoms, recovery and mail-in service.</p><div className="cta-group mt-4"><Button href="/repair-answers">Explore repair answers</Button></div></Section>
       <Section title="Repair bench breakdowns" alt>
         <div className="rounded-2xl border border-card-border bg-card p-5 sm:p-7"><p className="max-w-3xl text-muted">Explore illustrated educational repair scenarios, including common board-level faults, no-picture consoles and data recovery challenges.</p><div className="cta-group mt-4"><Button href="/repair-bench">Explore repair breakdowns</Button></div></div>
       </Section>

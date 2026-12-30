@@ -98,6 +98,19 @@ export function eventOf(input: unknown) {
 export function privacySignal(headers: Headers) {
   return headers.get("sec-gpc") === "1" || headers.get("dnt") === "1";
 }
+const aiHosts = [["chatgpt.com","chatgpt"],["chat.openai.com","chatgpt"],["perplexity.ai","perplexity"],["gemini.google.com","gemini"],["copilot.microsoft.com","copilot"],["claude.ai","claude"]] as const;
+export function aiReferral(referrer:string) {
+  try { const host=new URL(referrer).hostname.toLowerCase(); return aiHosts.find(([domain])=>host===domain||host==="www."+domain)?.[1]; } catch{return undefined;}
+}
+export function sourceCampaign(params:URLSearchParams, referrer:string){
+  const engine=aiReferral(referrer);
+  if(engine)return {source:"Referral",campaign:"ai-ref-"+engine};
+  const tag=(params.get("utm_source")||"").trim().toLowerCase();
+  const tagged=aiHosts.find(([host,key])=>tag===host||tag===key)?.[1];
+  if(tagged)return {source:"Referral",campaign:"ai-tag-"+tagged};
+  const campaign=campaignSlug(params.get("utm_campaign")||"");
+  return {source:channel(params,referrer),campaign:/^ai-(ref|tag)-/.test(campaign)?"":campaign};
+}
 export function channel(params: URLSearchParams, referrer: string) {
   const source = (params.get("utm_source") || "").toLowerCase().trim().replace(/[- ]/g, "_");
   const medium = (params.get("utm_medium") || "").toLowerCase();
@@ -126,6 +139,7 @@ export function channel(params: URLSearchParams, referrer: string) {
 const publicPages = new Map([
   ["/", "Home"],
   ["/repairs", "Repair catalog"],
+  ["/repair-answers", "Other repair page"],
   ["/start-repair", "Start repair"],
   ["/mail-in-repair", "Mail-in"],
   ["/contact", "Contact"],

@@ -1,3 +1,5 @@
+import { RepairAnswerSection } from "@/components/seo/RepairAnswerCards";
+import { REPAIR_ANSWERS } from "@/lib/seo/repair-answers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,6 +44,7 @@ export default async function SpecialtyPage({ params }: Props) {
       <section className="rounded-2xl border border-card-border bg-card p-5 sm:p-7"><h2 className="text-xl font-bold">Before you send anything</h2><p className="mt-3 leading-relaxed text-muted">{item.prep}</p><p className="mt-3 text-sm text-muted">Do not ship a damaged, swollen, leaking or recalled battery. Follow our instructions and your carrier’s requirements.</p><Link href="/mail-in-repair#shipping-guide" className="mt-4 inline-flex min-h-11 items-center text-accent underline">Shipping and packing guide</Link></section>
     </div>
     <section className="mt-10"><h2 className="text-2xl font-bold">How the mail-in process works</h2><ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{["Submit a request and save your private repair number and link.", "Wait for confirmation of eligibility and packing instructions.", "After receipt and diagnosis, review the quote and approve the work.", "We coordinate payment, return shipment and status updates."].map((step,i) => <li key={step} className="rounded-xl border border-card-border p-4"><span className="font-bold text-accent">Step {i+1}</span><p className="mt-2 text-sm text-muted">{step}</p></li>)}</ol></section>
+    <RepairAnswerSection items={REPAIR_ANSWERS.filter(answer=>answer.repair===item.slug)} mailIn />
     <section className="mt-10"><h2 className="text-2xl font-bold">Other mail-in repair options</h2><ul className="mt-3 grid gap-3 sm:grid-cols-2">{MAIL_IN_SPECIALTIES.filter(other => other.slug !== item.slug).map(other => <li key={other.slug}><Link className="block rounded-xl border border-card-border p-4 hover:text-accent" href={"/mail-in-repair/"+other.slug}>{other.title}</Link></li>)}</ul></section>
     <section className="mt-10 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-2xl font-bold">Start your repair from anywhere in the U.S.</h2><p className="mt-2 text-muted">Our repair bench is at {SITE.address.singleLine}. For eligibility questions, call {SITE.phone}.</p><div className="cta-group mt-5"><Button href={href}>Request a mail-in repair</Button><Button href={SITE.phoneHref} external variant="secondary">Call PixelNation</Button></div></section>
   </article>;

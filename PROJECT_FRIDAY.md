@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • PixelNation 1G AEO/GEO expansion • candidate
+
+18 answer-center questions, direct-answer sections, knowledge and documented evidence links, entity founder connection, public crawler policy, existing private exclusions, reserved AI-referral attribution using current RepairForge contract. Prior 1G URLs preserved. See docs/ai-search-authority.md. Preview, production and cross-system tests pending. No claim of rankings or actual AI citation coverage.
+
 ### 2026-12-29 • PixelNation Conversion 1G • Production verified
 
 PixelNation application ec0cca3026465f2622f8023bf7f52f62252f3bb5 and documentation refresh aac9ce2a8f7e3390f111bc970fa799b819bd5148: Vercel production READY (dpl_2pqGtVTSoyfWixHC6kpXLCQki5LL and dpl_Dy7rdt1WfKLN1CZ1dN4fgsmJa7CJ; latter confirmed on www.pixelnation.co). The four new nationwide guides are live at /mail-in-repair/{ps5-hdmi-repair,xbox-repair,board-repair,data-recovery}; each points to the unchanged preselected intake. Sitemap 255 → 199 unique public URLs: 60 regional city-service duplicates removed from indexing with noindex/follow, 4 nationwide guides added; URLs remain available, seven city hubs and ten Emporia service combinations remain indexable. Sampled 18 valid routes returned 200 and five invalid slugs returned 404 rather than the prior 500s. One physical LocalBusiness node on sampled repair pages and national Service schema, truthful Emporia-only storefront, approval-before-shipping, canonical metadata and current displayed FAQ content.

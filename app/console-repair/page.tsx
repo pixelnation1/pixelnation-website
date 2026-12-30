@@ -1,3 +1,5 @@
+import { RepairAnswerSection } from "@/components/seo/RepairAnswerCards";
+import { answersFor } from "@/lib/seo/repair-answers";
 import { RepairServiceDetails } from "@/components/services/RepairServiceDetails";
 import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
 import { ConsoleRepairStructuredData } from "@/components/services/ConsoleRepairStructuredData";
@@ -14,6 +16,7 @@ export default function ConsoleRepairPage() {
       <ConsoleRepairStructuredData />
       <RepairServiceIntro category="console-repair" />
       <RepairServiceDetails category="console-repair" questions={questions} />
-    </article>
+    <RepairAnswerSection items={answersFor("Console repair")/>
+</article>
   );
 }

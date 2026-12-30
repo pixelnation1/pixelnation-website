@@ -61,6 +61,7 @@ export const XBOX_REPAIR_PATH = "/locations/emporia/xbox-repair";
 
 export const REPAIRS_DROPDOWN_LINKS = [
   { label: "All repair services", href: "/repairs" },
+  { label: "Repair Questions & Answers", href: "/repair-answers" },
   { label: "Nationwide Mail-In Repair", href: "/mail-in-repair" },
   { label: "For Repair Shops", href: "/repair-partners" },
   { label: "Repair Bench & Breakdowns", href: "/repair-bench" },

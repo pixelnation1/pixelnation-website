@@ -28,6 +28,7 @@ export type SitemapEntry = {
 export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/repairs", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/repair-answers", changeFrequency: "monthly", priority: 0.9 },
   { path: "/phone-repair", changeFrequency: "monthly", priority: 0.9 },
   { path: MOBILE_SOFTWARE_PATH, changeFrequency: "monthly", priority: 0.9 },
   ...MOBILE_SOFTWARE_SERVICES.map(item => ({ path: MOBILE_SOFTWARE_PATH+"/"+item.slug, changeFrequency: "monthly" as const, priority: 0.85 })),

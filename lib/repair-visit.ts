@@ -1,7 +1,6 @@
 import {
   attributionOf,
-  campaignSlug,
-  channel,
+  sourceCampaign,
   entryPage,
   type Attribution,
   type RepairAction,
@@ -56,8 +55,7 @@ function visit(): State | undefined {
   const tag = {
     visit: crypto.randomUUID(),
     entry,
-    source: channel(query, document.referrer),
-    campaign: campaignSlug(query.get("utm_campaign") || ""),
+    ...sourceCampaign(query, document.referrer),
     device: innerWidth < 768 ? "Phone" : innerWidth < 1024 ? "Tablet" : "Desktop",
   };
   return { tag, last, sent: [] };

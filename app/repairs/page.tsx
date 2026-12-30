@@ -46,6 +46,7 @@ export default function RepairsPage() {
           </div>
         </div>
       </section>
+      <section className="mx-auto max-w-6xl px-4 py-5"><Link href="/repair-answers" className="inline-flex min-h-11 items-center font-semibold text-accent underline">Repair questions, prices and diagnostic answers</Link></section>
       <RepairExpectations />
       <TestimonialsSection />
       <Section id="faq" title="Repair questions"><RepairPageFaq page="repairs" /></Section>

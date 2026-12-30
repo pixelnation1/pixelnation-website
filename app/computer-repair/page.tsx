@@ -1,3 +1,5 @@
+import { RepairAnswerSection } from "@/components/seo/RepairAnswerCards";
+import { answersFor } from "@/lib/seo/repair-answers";
 import { RepairServiceDetails } from "@/components/services/RepairServiceDetails";
 import { RepairServiceIntro } from "@/components/services/RepairServiceIntro";
 import { ComputerRepairStructuredData } from "@/components/services/ComputerRepairStructuredData";
@@ -14,6 +16,7 @@ export default function ComputerRepairPage() {
       <ComputerRepairStructuredData />
       <RepairServiceIntro category="computer-repair" />
       <RepairServiceDetails category="computer-repair" questions={questions} />
-    </article>
+    <RepairAnswerSection items={answersFor("Computer repair")/>
+</article>
   );
 }

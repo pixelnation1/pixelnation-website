@@ -1,3 +1,5 @@
+import { RepairAnswerSection } from "@/components/seo/RepairAnswerCards";
+import { answersFor } from "@/lib/seo/repair-answers";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -88,5 +90,6 @@ export default function DataRecoveryPage() {
         </div>
       </div>
     </section>
-  </article>;
+  <RepairAnswerSection items={answersFor("Data recovery")/>
+</article>;
 }

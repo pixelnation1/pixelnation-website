@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: "*",
+        userAgent: ["*", "OAI-SearchBot", "PerplexityBot", "Googlebot", "Bingbot"],
         allow: "/",
         disallow: [
           "/api/",
@@ -15,6 +15,8 @@ export default function robots(): MetadataRoute.Robots {
           "/auth/",
           "/communities/check-in",
           "/admin/",
+          "/wholesale/portal",
+          "/3d-printing/track",
         ],
       },
     ],

@@ -161,6 +161,7 @@ export function LocalSeoPage({
       </section>
 
       <QuickAnswers items={content.quickAnswers} />
+      <div className="mx-auto max-w-6xl px-4 py-3"><Link href="/repair-answers#local-and-mail-in" className="inline-flex min-h-11 items-center text-accent underline">Local and mail-in repair questions</Link></div>
       {children}
 
       <Section

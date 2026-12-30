@@ -88,7 +88,8 @@ export function organizationSchema() {
     email: SITE.email,
     telephone: SITE.phoneSchema,
     address: sitePostalAddressSchema(),
-    sameAs: [CANONICAL_ORIGIN],
+    founder: { "@id": buildCanonical("/about#founder") },
+    sameAs: ["https://www.google.com/maps/search/?api=1&query=PixelNation%20Emporia%20Kansas&query_place_id=ChIJv-pg9NL30kwRMtoUjwgJiQM"],
   };
 }
 
