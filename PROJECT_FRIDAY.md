@@ -406,18 +406,18 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-30 · [034050db77](https://github.com/pixelnation1/pixelnation-website/commit/034050db77c70f26a1a860736716c0708c2ecbe8) · <code>Card Arcade Phase 1A – clear mobile board space and fix navigation glyph</code>
+- 2026-12-30 · [90a0290cd3](https://github.com/pixelnation1/pixelnation-website/commit/90a0290cd3295e1d8c0426157e8984ce78d232e0) · <code>PixelNation Media Phase 1C — record deployed browser verification</code>
 
 ### Recent changes, newest first
 
-- 2026-12-30 · [034050db77](https://github.com/pixelnation1/pixelnation-website/commit/034050db77c70f26a1a860736716c0708c2ecbe8) · <code>Card Arcade Phase 1A – clear mobile board space and fix navigation glyph</code>
-- 2026-12-30 · [3e00690d7d](https://github.com/pixelnation1/pixelnation-website/commit/3e00690d7d90d2a0b588342e3fad0be060a0aef5) · <code>Card Arcade Phase 1A – launch Pixel Pairs and connect Collector Hub</code>
-- 2026-12-30 · [87cff5953b](https://github.com/pixelnation1/pixelnation-website/commit/87cff5953ba9a6f58f25683719247a49ffcac701) · <code>docs: verify Google sitemap acceptance and indexing request [skip ci]</code>
-- 2026-12-30 · [50563e5aa0](https://github.com/pixelnation1/pixelnation-website/commit/50563e5aa0c4e9280629547842f792a419a032dd) · <code>docs: PixelNation 1G native AEO GEO release verification [skip ci]</code>
-- 2026-12-30 · [40d971c08a](https://github.com/pixelnation1/pixelnation-website/commit/40d971c08af7eee3e6419dd3ee8d69d62a011566) · <code>Phase 1H.12 – record production payment verification [skip ci]</code>
-- 2026-12-30 · [5334094945](https://github.com/pixelnation1/pixelnation-website/commit/53340949459898cf096f3dca0840c515300b84dd) · <code>RepairForge Phase 1H.12 – show verified private mail-in balances</code>
-- 2026-12-30 · [6b97cdee56](https://github.com/pixelnation1/pixelnation-website/commit/6b97cdee56509c561616f670aa9f5934adf90dde) · <code>docs: PixelNation Phase 1G follow-up verification and search baseline [skip ci]</code>
-- 2026-12-30 · [6f99834f9b](https://github.com/pixelnation1/pixelnation-website/commit/6f99834f9b18a39d9fd19f88128d90afb75cff8b) · <code>docs: record PixelNation 1G AEO GEO live verification [skip ci]</code>
-- 2026-12-30 · [debd7cf72d](https://github.com/pixelnation1/pixelnation-website/commit/debd7cf72d9e7494f9ef426f55bc91dc5793b016) · <code>PixelNation 1G AEO GEO – correct answer section JSX</code>
-- 2026-12-30 · [b156f90c14](https://github.com/pixelnation1/pixelnation-website/commit/b156f90c140751568407b0399102520bc41456d6) · <code>PixelNation 1G AEO GEO – answer authority and AI referrals</code>
+- 2026-12-30 · [90a0290cd3](https://github.com/pixelnation1/pixelnation-website/commit/90a0290cd3295e1d8c0426157e8984ce78d232e0) · <code>PixelNation Media Phase 1C — record deployed browser verification</code>
+- 2026-12-30 · [68f654c637](https://github.com/pixelnation1/pixelnation-website/commit/68f654c6378eacc4729e318280d2c0991ed95774) · <code>PixelNation Media Phase 1C — private content production studio</code>
+- 2026-12-30 · [bff3523679](https://github.com/pixelnation1/pixelnation-website/commit/bff3523679f6b8f6727a1a4bada21f206d74479a) · <code>Workshop Phase 2D • Record production verification</code>
+- 2026-12-30 · [a615381e8c](https://github.com/pixelnation1/pixelnation-website/commit/a615381e8ccbf8fa0a914789606ee551cc179d0b) · <code>Workshop Phase 2D • Add workshop scheduling, preparation, attendance passes and financial reporting</code>
+- 2026-12-30 · [d1bbb334cf](https://github.com/pixelnation1/pixelnation-website/commit/d1bbb334cfe24852b57cf9f14b3fc3e0186e66d8) · <code>Close PixelNation Media Phase 1B after verified owner save</code>
+- 2026-12-30 · [e0ff2c4430](https://github.com/pixelnation1/pixelnation-website/commit/e0ff2c4430a0e3a2ed1b14ff4ccd162c8ebcc580) · <code>Document PixelNation Media Phase 1B responsive and security verification</code>
+- 2026-12-30 · [4ca3c46b11](https://github.com/pixelnation1/pixelnation-website/commit/4ca3c46b11502a44cd652cadbfe4e709e57380a9) · <code>Workshop Phase 2C • Document portal verification and mobile fix</code>
+- 2026-12-30 · [4d623ab35a](https://github.com/pixelnation1/pixelnation-website/commit/4d623ab35a5e93d47003539aef64d76d12280713) · <code>Workshop Phase 2C • Keep the student portal guest form clear on mobile</code>
+- 2026-12-30 · [6b3de94633](https://github.com/pixelnation1/pixelnation-website/commit/6b3de946333d8cb33974b27fdae5ecc076c6711c) · <code>Workshop Phase 2C • Launch student workshop portal, practice sheets and certificates</code>
+- 2026-12-30 · [b9db0be450](https://github.com/pixelnation1/pixelnation-website/commit/b9db0be45018a71a224b66af184cb688a099db94) · <code>Build private PixelNation Media Phase 1B command center</code>
 <!-- friday:end -->
