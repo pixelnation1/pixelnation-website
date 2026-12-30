@@ -5,6 +5,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 ## Phase notes
 
 ### 2026-12-30 • Community Workshop Phase 2D
+a615381e8ccbf8fa0a914789606ee551cc179d0b READY. 12 public pages and calendars, 69 booking units, public listing and guest controls passed. Portal sample passes decoded at 320/390/768/1440 with certificate and badges. Signed-out staff mutations returned 403, student data 401. Live admin redirected to sign-in. Staff tests used fixtures. Need authenticated walkthrough before 2E. No charges or remaining test rows.
+
+### 2026-12-30 • Community Workshop Phase 2D
 Applied 20261230232500_workshop_operations to PixelNation. Staff month calendar, 30s refresh, estimates after refunds and entered costs, supply counts and instructor, paid roster print, opt-in publication of private repeats with one date per day. Paid portal QR opens staff confirmation 30 min before start through class time. No live attendee changes. SQL rollback tests covered duplicates, draft isolation, paired booking and DST. 14 tests, tsc, targeted ESLint and synthetic Chromium 320/390/768/1440 including QR decode and PDF passed. Production verification pending. Hold 2E.
 
 ### 2026-12-30 — PixelNation Media Phase 1B verified and closed
