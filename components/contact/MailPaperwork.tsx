@@ -1,5 +1,6 @@
 "use client";
 
+import { measure } from "@/lib/repair-visit";
 import { useState } from "react";
 
 export function MailPaperwork({
@@ -13,6 +14,7 @@ export function MailPaperwork({
   const [failed, setFailed] = useState(false);
   async function open(inline: boolean) {
     if (busy) return;
+    measure(inline ? "print" : "download");
     setBusy(true);
     setFailed(false);
     // Open synchronously on the customer's click so phone browsers allow the viewer.

@@ -9,7 +9,7 @@ export const PRIVACY_POLICY_METADATA = {
   titleAbsolute: true,
 } as const;
 
-export const PRIVACY_POLICY_EFFECTIVE_DATE = "December 23, 2026";
+export const PRIVACY_POLICY_EFFECTIVE_DATE = "December 29, 2026";
 
 export type LegalSection = {
   id: string;
@@ -104,6 +104,9 @@ export const PRIVACY_POLICY_SECTIONS: readonly LegalSection[] = [
     title: "Cookies and analytics",
     paragraphs: [
       "Our website may use cookies and similar technologies to operate the site, remember preferences, understand traffic patterns, and improve performance. Analytics tools may collect aggregated or pseudonymous information about how visitors use the site.",
+      "On public repair and related pages, we use a random ID in your browser tab to count visits, searches, repair actions and form starts. It expires after 30 minutes of inactivity. We record a general source, public campaign label, entry page category and screen size category. We do not send form text, photos, full URLs or private tracking links to repair analytics.",
+      "When RepairForge confirms a website repair request, we can connect the visit to that request and report the payments recorded on its ticket, less refunds. The owner sees combined results. We remove visit links older than 100 days as new activity arrives. Repair and payment records have separate retention periods.",
+      "To opt out, use Repair analytics on this browser at the bottom of this page. We also honor Do Not Track and Global Privacy Control for these measurements. Turning them off does not affect repair requests or service.",
       "You can control cookies through your browser settings. Disabling certain cookies may affect site functionality.",
     ],
   },

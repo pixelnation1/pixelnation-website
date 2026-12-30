@@ -1,5 +1,6 @@
 "use client";
 
+import { measure } from "@/lib/repair-visit";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
 import { clearChoice, PhotoField } from "./RepairExtras";
@@ -219,7 +220,7 @@ export function NationwideRequestForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(photo ? { "x-pn-photo": "1" } : {}) },
-        body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }),
+        body: JSON.stringify({ ...payload, contactWebsite, attribution: !partner ? measure("start") : undefined, inquiryId: attempt.current.id }),
       });
       const result = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || result.ok !== true) {
@@ -339,7 +340,7 @@ export function NationwideRequestForm({
   }
 
   return (
-    <form
+    <form data-repair-intake={!partner}
       method="post"
       noValidate
       aria-busy={sending}

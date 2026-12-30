@@ -1,5 +1,6 @@
 "use client";
 
+import { measure } from "@/lib/repair-visit";
 import { PhotoField, clearChoice } from "./RepairExtras";
 import { NationwideRequestForm, type MailDraft } from "./NationwideRequestForm";
 import { focusBooking, useBookingValidation } from "./useBookingValidation";
@@ -164,7 +165,7 @@ export function ContactForm({
           "Content-Type": "application/json",
           ...(showExtras && photo ? { "x-pn-photo": "1" } : {}),
         },
-        body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }),
+        body: JSON.stringify({ ...payload, contactWebsite, attribution: isRepair ? measure("start") : undefined, inquiryId: attempt.current.id }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
@@ -292,7 +293,7 @@ export function ContactForm({
   }
 
   return (
-    <form
+    <form data-repair-intake={isRepair}
       method="post"
       noValidate
       onChange={validation.editing}

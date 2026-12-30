@@ -1,4 +1,5 @@
 import "server-only";
+import type { Attribution, RepairAction } from "./repair-attribution";
 import { mailSelection } from "@/lib/mail-selection";
 import { createHmac } from "node:crypto";
 import { mobileSoftwareQuoteFields, type MobileSoftwareQuoteDetails } from "@/lib/mobile-software-intake";
@@ -204,4 +205,15 @@ export async function reportMailReceipt(id: string, headers?: Headers) {
       ? receipt : undefined,
   });
   if (!response?.ok) throw Error("Receipt status unavailable");
+}
+
+// Separate signed operations keep statistical delivery out of the booking path.
+// Browser events cannot provide an intake reference or declare a conversion.
+export async function recordRepairMeasurement(
+  data: Attribution & { event: RepairAction | "confirmed" },
+  id?: string,
+) {
+  if ((data.event === "confirmed") !== Boolean(id)) return false;
+  const result = await send({ op: "pn_measure", data, id });
+  return result?.ok === true;
 }

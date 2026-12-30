@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1E • Website measurement
+
+Added first-party campaign and repair funnel tracking with a 30-minute idle limit in the current tab. Private pages, URLs, input values and raw referrers are excluded. No ad pixels. Browser GPC and DNT signals and the choice at /privacy-policy#repair-privacy suppress measurement. Events are deduplicated per visit. The server connects a source only after RepairForge acknowledges a repair. General inquiries, quarantined messages, replayed mail tickets and unconfirmed intake do not claim new conversions. Collection errors do not block submissions.
+
+Owner dashboard and link builder at https://www.getrepairforge.com/reports/pixelnation. Link sources facebook, youtube_shorts, tiktok and google_business_profile. Use public campaign names only. Scoped TypeScript, five measurement tests, eleven existing website tests and isolated signed mail round trip passed. RF release 5ad60b2e ready. Preview and production browser tests pending. Next verify privacy preferences, the signed-out report gate, campaign links and repair regressions. Leave 1F, customer follow-up, Shippo and automated messages on hold.
+
 ### 2026-12-29 • PixelNation Conversion 1D • Production verified
 
 Production 8523127e READY with application 8a498b2e. All 40 public URLs returned 200 after redirects. [Chrome on the live sites](https://github.com/pixelnation1/pixelnation-website/actions/runs/52656117794) passed 91 checks across 320, 390, 412, 768, 1024 and 1440px. Covered navigation, touch targets, repair search, tracking, form switching, PDF download and print request, access controls and uncached rejection of invalid private links. The expanded 320 and 1440 runs also covered native ZIP and ownership checks, Android, appliances, partner and shop flows, corrected contact details and retry identity. The small-screen photo and hint fit at seven tested widths.

@@ -1,3 +1,4 @@
+import { RepairMeasurement } from "@/components/RepairMeasurement";
 import { RepairOffer } from "@/components/RepairOffer";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -54,6 +55,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-screen overflow-x-hidden antialiased">
         <GlobalStructuredData />
+        {process.env.VERCEL_ENV === "production" && <RepairMeasurement />}
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

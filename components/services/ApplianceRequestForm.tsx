@@ -1,5 +1,6 @@
 "use client";
 
+import { measure } from "@/lib/repair-visit";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
 import Link from "next/link";
@@ -96,6 +97,7 @@ export function ApplianceRequestForm({
         body: JSON.stringify({
           ...payload,
           contactWebsite,
+          attribution: measure("start"),
           inquiryId: attempt.current.id,
           smsConsentTimestamp: smsConsent ? new Date().toISOString() : null,
         }),
@@ -142,7 +144,7 @@ export function ApplianceRequestForm({
     );
 
   return (
-    <form method="post" onSubmit={submit} aria-busy={status === "submitting"} className="min-w-0 space-y-5">
+    <form data-repair-intake={true} method="post" onSubmit={submit} aria-busy={status === "submitting"} className="min-w-0 space-y-5">
       <ContactHoneypot />
       {preview && (
         <p role="status" className="rounded-lg border border-accent-secondary/40 bg-card p-4 text-sm">

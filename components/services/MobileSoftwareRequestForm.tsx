@@ -1,5 +1,6 @@
 "use client";
 
+import { measure } from "@/lib/repair-visit";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 import Link from "next/link";
 import { NationwideRequestForm, type MailDraft } from "@/components/contact/NationwideRequestForm";
@@ -148,6 +149,7 @@ export function MobileSoftwareRequestForm({
         body: JSON.stringify({
           ...payload,
           contactWebsite,
+          attribution: measure("start"),
           inquiryId: attempt.current.id,
           smsConsentTimestamp: smsConsent ? new Date().toISOString() : null,
         }),
@@ -249,7 +251,7 @@ export function MobileSoftwareRequestForm({
       </section>
     );
   return (
-    <form
+    <form data-repair-intake={true}
       ref={originalForm}
       method="post"
       onSubmit={submit}

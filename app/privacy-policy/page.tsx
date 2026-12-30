@@ -1,3 +1,4 @@
+import { RepairPrivacyChoice } from "@/components/RepairMeasurement";
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 import {
@@ -11,12 +12,15 @@ export const metadata = createPageMetadataFromLegacy(PRIVACY_POLICY_METADATA);
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalDocument
-      title="Privacy Policy"
-      effectiveDate={PRIVACY_POLICY_EFFECTIVE_DATE}
-      intro={PRIVACY_POLICY_INTRO}
-      sections={PRIVACY_POLICY_SECTIONS}
-      breadcrumbLabel="Privacy Policy"
-    />
+    <>
+      <LegalDocument
+        title="Privacy Policy"
+        effectiveDate={PRIVACY_POLICY_EFFECTIVE_DATE}
+        intro={PRIVACY_POLICY_INTRO}
+        sections={PRIVACY_POLICY_SECTIONS}
+        breadcrumbLabel="Privacy Policy"
+      />
+      <RepairPrivacyChoice />
+    </>
   );
 }

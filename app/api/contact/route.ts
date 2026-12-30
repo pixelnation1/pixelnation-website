@@ -1,10 +1,12 @@
+import { after } from "next/server";
+import { attributionOf, privacySignal } from "../../../lib/repair-attribution";
 import { sendStudentNotice } from "@/lib/academy/mail";
 import { capturePrint } from "@/lib/print-lab/store";
 import { BodyTooLarge, clientIp, crossSite, readBoundedJson, reviewReason, permitContact, preserveContactReview } from "@/lib/contact-guard";
 import { techlabInterestSummary } from "@/lib/techlab";
 import { encodeMesh, readBinary, maxEncoded } from "@/lib/print-mesh";
 import { normalizeDevicePhoto } from "@/lib/device-photo";
-import { checkRepairOffer, syncRepair, syncMail, mailDocument, reportMailReceipt, type MailResult } from "@/lib/repairforge";
+import { recordRepairMeasurement, checkRepairOffer, syncRepair, syncMail, mailDocument, reportMailReceipt, type MailResult } from "@/lib/repairforge";
 import { validateMobileSoftwareIntake, mobileSoftwareQuoteFields } from "@/lib/mobile-software-intake";
 import { validateApplianceIntake } from "@/lib/appliance-intake";
 import { partnerSummary, mailInSummary, validMailAddress, validMailEmail } from "@/lib/nationwide-repair";
@@ -23,6 +25,7 @@ import { SITE } from "@/lib/site";
 
 type ContactPayload = {
   inquiryId?: string;
+  attribution?: unknown;
   pickupEmail?: boolean;
   model?: unknown;
   modelRights?: unknown;
@@ -503,6 +506,19 @@ export async function POST(request: Request) {
       if(mail?.duplicate)return Response.json({ok:true,mail,reference:ref.slice(1,-1)},{headers:{"Cache-Control":"no-store"}})
     }
     const synced = body.mailInRequest!==undefined ? !!mail : isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
+    // Only a successful signed sync can attach first-touch context. This runs
+    // independently of customer delivery and never forwards the intake body.
+    if (synced && body.attribution && !privacySignal(request.headers)) {
+      const tag = attributionOf(body.attribution);
+      if (tag) {
+        try {
+          after(async () => {
+            const ok = await recordRepairMeasurement({ ...tag, event: "confirmed" }, inquiryId);
+            if (!ok) console.warn("[repair analytics] Source link unavailable");
+          });
+        } catch { /* A missing analytics runtime must never block a repair. */ }
+      }
+    }
     const text = !isRepair ? notification + (printSynced ? "" : "\n\nPrint queue sync unconfirmed. Check HQX and the print queue before manual entry.") + (academySynced ? "" : "\n\nAcademy roster sync unconfirmed; check the original inquiry and add it manually.") : notification + offerNote + (synced
       ? mail ? "\n\nRepairForge · Mail-in " + mail.number + (queueOutage ? "\nHQX queue unavailable. Work from the existing RepairForge ticket." : "") : "\n\nRepairForge · Quote Center · Website"
       : "\n\nRepairForge sync unconfirmed. Check Mail-In Repairs and the Quote Center before manual entry.");
