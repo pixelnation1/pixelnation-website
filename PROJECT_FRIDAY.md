@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • RepairForge Phase 1H.12 • Production verification
+
+Application 53340949 and documentation refresh 9c4eaa83 READY. [Production Chrome verification](https://github.com/pixelnation1/pixelnation-website/actions/runs/52752673630) passed five simulated balance states at 320, 390, 768 and 1440 pixels, including link destination, stale input clearing and layout. Thirteen read-only and rejection checks passed across both production sites. The isolated signed bridge exercised real site handlers with a synthetic ledger from deposit through settlement and refund hold. The signed-in RepairForge dashboard confirmed new switches off.
+
+Online collection remains off pending a controlled nonproduction Stripe Connect checkout and refund. No production charge, message, ticket, label or payment setting change. Shippo and Resend remain deferred.
+
 ### 2026-12-30 • RepairForge Phase 1H.12 • Private payment summary
 
 Added validated payment status and amounts to the private mail-in timeline. Pending or disputed balances show no amount or checkout prompt. Eligible links use the existing RepairForge portal. Provider data, identifiers and unknown fields are discarded. The website handles no cards.
