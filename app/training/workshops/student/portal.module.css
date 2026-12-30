@@ -1,0 +1,129 @@
+.shell {
+  max-width: 880px;
+  margin: auto;
+}
+.hero {
+  border-bottom: 1px solid #315371;
+  margin: 24px 0;
+  padding: 8px 0 18px;
+}
+.hero strong {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+.shell .hero h1 {
+  margin: 10px 0;
+}
+.shell h3 {
+  font-size: 1.23rem;
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 10px 0;
+}
+.shell a.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 1px solid #4793b5;
+  margin: 16px 6px 12px 0;
+  text-align: center;
+  text-decoration: none;
+}
+.stats,
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0;
+}
+.stats > div {
+  padding: clamp(8px, 2vw, 20px);
+  border: 1px solid #335476;
+  border-radius: 15px;
+  background: var(--card);
+  font-size: clamp(0.74rem, 2vw, 1rem);
+  color: var(--muted);
+}
+.stats strong {
+  display: block;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  color: var(--accent);
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+.row {
+  margin: 15px 0;
+}
+.row summary {
+  margin-top: 16px;
+}
+.row progress {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 10px 0;
+  height: 12px;
+}
+.row ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.row li {
+  margin: 12px 0;
+}
+.actions,
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+}
+.actions a,
+.grid a {
+  padding-block: 10px;
+  display: inline-block;
+}
+.shell .earned,
+.shell .locked {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.shell .earned {
+  background: #083a39;
+  color: #a1f6c9;
+  border: 1px solid #2b8c72;
+}
+.shell .locked {
+  border: 1px dashed #537291;
+  color: var(--muted);
+}
+.badges {
+  gap: 8px;
+}
+.shell a:hover {
+  text-decoration: underline;
+}
+.shell :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .stats {
+    gap: 5px;
+  }
+  .stats > div {
+    font-size: 0.7rem;
+    padding: 8px 5px;
+    text-align: center;
+  }
+  .shell .row {
+    padding: 15px;
+  }
+}

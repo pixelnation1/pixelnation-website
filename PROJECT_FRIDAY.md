@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • Community Workshop Phase 2C
+Added /training/workshops/student with separate verified guest and member access, buyer-scoped records, calendar and management links, 12 practice sheets, four learning tracks, completion badges, related sessions and PDF downloads after attendance and completion. No schema or mail changes. TypeScript, scoped lint and 11 workshop tests passed. Synthetic UI exercised at 320, 390, 768, 1440 with PDF and worksheet downloads. Production verification pending. Next check live entry points and unauthenticated access. Real signed-in acceptance remains separate. No 2D.
+
 ### 2026-12-30 — PixelNation Media Phase 1B
 
 - Added the private `/admin/media` Command Center and owner-only account entry, with independent media membership and server-only workspace storage. Migration `20261230223004_pixelnation_media_workspace` was applied and verified before release.

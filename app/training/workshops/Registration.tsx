@@ -13,11 +13,11 @@ type Props = {
   busy: boolean;
   act: (s: Session, a: string, p?: object) => Promise<boolean | undefined>;
 };
-export function Guest({ s, busy, act }: Props) {
+export function Guest({ s, busy, act, next }: Props & { next?: string }) {
   const [addr, set] = useState("");
   return (
     <details>
-      <summary>Continue as a guest</summary>
+      <summary>{next ? "Verify guest email" : "Continue as a guest"}</summary>
       <p>
         New or returning guest? Verify your email to register or manage your
         seat. No account needed.
@@ -70,7 +70,7 @@ export function Guest({ s, busy, act }: Props) {
         </form>
       )}
       <p>
-        <a href={"/login?next=" + encodeURIComponent(pathFor(s))}>
+        <a href={"/login?next=" + encodeURIComponent(next ?? pathFor(s))}>
           Sign in with a PixelNation account
         </a>
       </p>

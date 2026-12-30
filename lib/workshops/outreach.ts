@@ -90,7 +90,7 @@ export function due(b: Booking, s: Session, now = Date.now()) {
   if (elapsed >= 72 && ready("next")) return "next";
   return null;
 }
-const track: Record<string, string[]> = {
+export const track: Record<string, string[]> = {
   "0114": ["0121", "0429", "0325"],
   "0121": ["0325", "0429"],
   "0211": ["0225", "0527"],

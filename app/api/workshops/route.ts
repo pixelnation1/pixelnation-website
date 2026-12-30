@@ -1,3 +1,4 @@
+import { studentView } from "@/lib/workshops/student";
 import { due, channel, recommend } from "@/lib/workshops/outreach";
 import { access, guest } from "@/lib/workshops/guest";
 import { waiver } from "@/lib/workshops/catalog";
@@ -109,6 +110,15 @@ export async function GET(req: Request) {
       });
     }
     const account = await visitor();
+    if (mode === "student") {
+      if (!account) return fail("Verify your email or sign in.", 401);
+      const buyer = account.user.id;
+      const [bookings, stock] = await Promise.all([rows(buyer), inventory()]);
+      return reply({
+        ...studentView(buyer, bookings, sessions, stock),
+        guest: account.user.email_confirmed_at === "guest",
+      });
+    }
     const mine = account
       ? (await rows(account.user.id)).map((b) => ({
           workshop: b.workshop,

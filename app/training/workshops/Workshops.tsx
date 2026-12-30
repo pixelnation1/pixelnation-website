@@ -162,6 +162,13 @@ export default function Workshops({
         {admin && data && (
           <Performance list={list} stock={data.stock} now={now} />
         )}
+        {!admin && (
+          <p>
+            <Link href="/training/workshops/student">
+              My workshops, materials & certificates →
+            </Link>
+          </p>
+        )}
         {data?.guest && (
           <button onClick={() => act(sessions[0], "leave")}>
             End guest session
