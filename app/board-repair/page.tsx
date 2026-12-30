@@ -28,7 +28,7 @@ export default function BoardRepairPage() {
           <p className="mt-3 text-sm text-muted">{PS5_HDMI_QUOTE}</p>
         </details>
       </RepairServiceDetails>
-    <RepairAnswerSection items={answersFor("Board repair")/>
+    <RepairAnswerSection items={answersFor("Board repair")} />
 </article>
   );
 }

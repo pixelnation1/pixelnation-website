@@ -16,7 +16,7 @@ export default function ComputerRepairPage() {
       <ComputerRepairStructuredData />
       <RepairServiceIntro category="computer-repair" />
       <RepairServiceDetails category="computer-repair" questions={questions} />
-    <RepairAnswerSection items={answersFor("Computer repair")/>
+    <RepairAnswerSection items={answersFor("Computer repair")} />
 </article>
   );
 }

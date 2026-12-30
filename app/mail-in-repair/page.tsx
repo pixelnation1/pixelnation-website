@@ -120,7 +120,7 @@ export default async function MailInRepairPage({ searchParams }: { searchParams:
           </div>
         </div>
       </section>
-    <RepairAnswerSection items={answersFor("Local and mail-in") .filter(item=>item.id==="nationwide-mail"||item.id==="mail-safety") mailIn/>
+    <RepairAnswerSection items={answersFor("Local and mail-in") .filter(item=>item.id==="nationwide-mail"||item.id==="mail-safety")} mailIn />
 </article>
   );
 }

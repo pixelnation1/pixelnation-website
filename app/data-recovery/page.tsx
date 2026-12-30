@@ -90,6 +90,6 @@ export default function DataRecoveryPage() {
         </div>
       </div>
     </section>
-  <RepairAnswerSection items={answersFor("Data recovery")/>
+  <RepairAnswerSection items={answersFor("Data recovery")} />
 </article>;
 }

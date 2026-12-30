@@ -16,7 +16,7 @@ export default function ConsoleRepairPage() {
       <ConsoleRepairStructuredData />
       <RepairServiceIntro category="console-repair" />
       <RepairServiceDetails category="console-repair" questions={questions} />
-    <RepairAnswerSection items={answersFor("Console repair")/>
+    <RepairAnswerSection items={answersFor("Console repair")} />
 </article>
   );
 }

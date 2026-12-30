@@ -66,7 +66,7 @@ export default function PhoneRepairPage() {
       <RepairServiceIntro category="phone-repair" />
       <section className="mx-auto max-w-6xl px-4 py-6 sm:py-8"><div className="rounded-2xl border border-card-border bg-card p-6"><h2 className="text-2xl font-bold">Advanced Android software repair</h2><p className="mt-2 text-muted">From $29.99 for software diagnostics. We evaluate failed updates, boot loops, firmware problems and verified-owner account recovery options.</p><div className="cta-group mt-4"><Button href="/mobile-software-repair">View software services & pricing</Button><Link href="/mobile-software-repair/request" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">Request software repair</Link></div></div></section>
       <RepairServiceDetails category="phone-repair" questions={questions} />
-    <RepairAnswerSection items={answersFor("Phone repair")/>
+    <RepairAnswerSection items={answersFor("Phone repair")} />
 </article>
   );
 }
