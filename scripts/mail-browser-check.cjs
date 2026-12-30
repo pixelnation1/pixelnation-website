@@ -217,6 +217,180 @@ async function homepage({page,width,go,layout,lookups}) {
  await page.locator('#contact-intake').waitFor()
  log(width,'PASS local repair, nationwide repair and price search through to the PS5 intake')
 }
+// Use only synthetic content. The context intercepts all contact POSTs and
+// refuses any other requests that could create a repair or contact a provider.
+async function bookingPaths({page,width,go,layout,intakes,replies}) {
+ const contact={name:"Sample Only",email:"qa@example.invalid"}
+ const address={street:"123 Example Street",city:"Emporia",state:"KS",zip:"66801"}
+ const issue="Restarts after a system update."
+ const field=(form,name)=>form.locator('[name="'+name+'"]')
+ const find=selector=>page.locator("main form").filter({has:page.locator(selector)})
+ const use=async locator=>{
+   // Finish scrolling before the touch, including on very tall intake forms.
+   await locator.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}))
+   return width<800?locator.tap():locator.click()
+ }
+ const submit=form=>use(form.locator('button[type=submit]'))
+ const fill=async(form,values)=>{
+   for(const [name,v] of Object.entries(values))await field(form,name).fill(v)
+ }
+ const choose=(form,name,value)=>field(form,name).selectOption(value)
+ const fit=async()=>{
+   await layout('main form input:not([type=hidden]),main form textarea,main form select,main form button[type=submit]')
+ }
+ const send=async(form,result)=>{
+   const before=intakes.length
+   await fit()
+   await submit(form)
+   await page.locator('main').getByText(result).first().waitFor()
+   assert.equal(intakes.length,before+1)
+   const data=intakes.at(-1)
+   assert.equal(data.email,contact.email)
+   assert.equal(data.smsConsent,false)
+   assert.equal(data.contactWebsite,"")
+   assert.match(data.inquiryId,/^[0-9a-f-]{36}$/i)
+   assert.equal(page.url().includes("example.invalid"),false)
+   return data
+ }
+ const ref=/PN-SAMPLE/
+ const received=/Mail-in request received/i
+ const local=find('#contact-name')
+ const mail=find('input[name=street]')
+ const mobile=find('#ms-method')
+
+ await go('/contact')
+ await choose(local,'service','General Question')
+ await fill(local,{...contact,description:"Is the shop open this weekend?",phone:"123"})
+ await local.locator('input[name=preferredContact][value=Email]').check()
+ const count=intakes.length
+ await submit(local)
+ await local.locator('#contact-phone[aria-invalid=true],#contact-phone-error,#contact-phone:invalid').first().waitFor({state:'attached'})
+ assert.equal(intakes.length,count)
+ await local.locator('#contact-phone:focus').waitFor()
+ await field(local,'phone').fill('6205550101')
+ assert.equal(await field(local,'phone').inputValue(),'6205550101')
+ const general=await send(local,ref)
+ assert.equal(general.service,"General Question")
+ assert.equal(general.preferredContact,"Email")
+ assert.ok(!general.mailInRequest && !general.partnerApplication)
+ log(width,"PASS invalid phone blocked and general message sent to fixture")
+
+ await go('/contact?book=repair')
+ await choose(local,'service','Computer Repair')
+ await choose(local,'intake','Walk-in')
+ await fill(local,{...contact,description:"Laptop shuts off during startup."})
+ await choose(local,'intake','Mail-in')
+ assert.equal(await field(mail,'email').inputValue(),contact.email)
+ assert.equal(await field(mail,'symptoms').inputValue(),"Laptop shuts off during startup.")
+ await use(mail.getByRole('button',{name:/Switch to Emporia drop-off/}))
+ assert.equal(await field(local,'name').inputValue(),contact.name)
+ const booking=await send(local,ref)
+ assert.equal(booking.service,'Computer Repair')
+ assert.match(booking.description,/Walk-in/i)
+ assert.ok(!booking.mailInRequest)
+ log(width,"PASS general booking switches to mail-in and back without losing customer details")
+
+ await go('/start-repair?category=console-repair')
+ await use(page.locator('main').getByRole('link',{name:'PlayStation 5',exact:true}).first())
+ await use(page.locator('main a[href*="issue=hdmi"]').first())
+ await page.locator('#contact-intake').waitFor()
+ assert.equal(await field(local,'intake').inputValue(),'Walk-in')
+ await fill(local,{...contact,description:"HDMI connector is loose."})
+ const priced=await send(local,ref)
+ assert.equal(priced.service,'Console Repair')
+ assert.equal(priced.deviceType,'PlayStation 5')
+ assert.match(priced.description,/149\.99/)
+ assert.ok(!priced.mailInRequest)
+ log(width,"PASS console chooser, HDMI price and in-store submission")
+
+ await go('/contact?book=repair')
+ await choose(local,'service','Appliance Repair')
+ await page.waitForURL(url=>url.pathname==='/appliance-repair/request')
+ const service=find('#appliance')
+ await choose(service,'appliance','washer')
+ await choose(service,'symptom',{index:1})
+ await fill(service,{...contact,details:"Washer will not drain after a cycle.",address:address.street,city:address.city,zip:address.zip})
+ const onSite=await send(service,/Appliance request received/i)
+ assert.equal(onSite.service,"Appliance Repair")
+ assert.equal(onSite.applianceRequest.appliance,"washer")
+ assert.equal(onSite.applianceRequest.serviceMethod,"On-site service")
+ assert.equal(onSite.applianceRequest.zip,address.zip)
+ assert.ok(!onSite.mailInRequest)
+ log(width,"PASS appliance handoff and on-site request")
+
+ for(const shipping of [false,true]){
+   await go('/mobile-software-repair/request')
+   await choose(mobile,'service','diagnostics')
+   await choose(mobile,'brand','Samsung')
+   await choose(mobile,'method',{index:shipping?1:0})
+   await fill(mobile,{...contact,model:"Galaxy S24",details:issue})
+   for(const name of ['ownership','consent']){
+     assert.equal(await field(mobile,name).isChecked(),false)
+     await field(mobile,name).check()
+   }
+   const before=intakes.length
+   if(shipping){
+     await submit(mobile)
+     await field(mail,'street').waitFor()
+     assert.equal(intakes.length,before)
+     assert.match(await field(mail,'model').inputValue(),/Galaxy S24/)
+     assert.equal(await field(mail,'symptoms').inputValue(),issue)
+     await fill(mail,address)
+     await choose(mail,'battery','No known battery damage')
+     await field(mail,'confirmed').check()
+   }
+   const data=await send(shipping?mail:mobile,shipping?received:/^Request received$/i)
+   const software=shipping?data.mailInRequest.software:data.mobileSoftwareRequest
+   assert.equal(software.service,'diagnostics')
+   assert.equal(software.ownership,true)
+   assert.equal(software.consent,true)
+   assert.match(software.method,shipping?/Mail-in/:/Emporia/)
+   assert.equal(Boolean(data.mailInRequest),shipping)
+   assert.equal(Boolean(data.mobileSoftwareRequest),!shipping)
+   assert.equal(intakes.length,before+1)
+   log(width,"PASS Android diagnostics with explicit ownership and consent",shipping?"mail-in":"local")
+ }
+
+ await go('/repair-partners')
+ const partner=find('#volume')
+ await fill(partner,{...contact,shop:"Example Shop",location:"Emporia, KS",phone:"6205550101"})
+ for(const name of ['interest','volume'])await choose(partner,name,{index:1})
+ await field(partner,'confirmed').check()
+ const application=await send(partner,/Partner application received/i)
+ assert.equal(application.partnerApplication.shop,"Example Shop")
+ assert.equal(application.partnerApplication.confirmed,true)
+ assert.ok(!application.mailInRequest)
+ log(width,"PASS partner inquiry isolated from device tickets")
+
+ await go('/mail-in-repair?repair=board-repair&sender=shop')
+ await field(mail,'shop').waitFor()
+ assert.equal(await field(mail,'repairService').inputValue(),'Board Repair')
+ await fill(mail,{...contact,...address,email:'demo@invalid',shop:'Example Shop',reference:'TEST-0000',model:'Sample board',symptoms:'Connector came loose on the board.'})
+ await choose(mail,'battery','No battery in the item')
+ await field(mail,'confirmed').check()
+ const before=intakes.length
+ await submit(mail)
+ await mail.locator('#mail-email-error,#email[aria-invalid=true],#email:invalid').first().waitFor({state:'attached'})
+ assert.equal(intakes.length,before)
+ await mail.locator('#email:focus').waitFor()
+ await field(mail,'email').fill(contact.email)
+ assert.equal(await field(mail,'email').inputValue(),contact.email)
+ replies.push({status:503,json:{ok:false,error:'Temporary offline fixture. Please try again.'}})
+ await submit(mail)
+ await mail.getByText(/Temporary offline fixture/).first().waitFor()
+ assert.equal(intakes.length,before+1)
+ assert.equal(await field(mail,'street').inputValue(),address.street)
+ assert.equal(await field(mail,'reference').inputValue(),'TEST-0000')
+ const retry=await send(mail,received)
+ assert.equal(retry.inquiryId,intakes[before].inquiryId)
+ assert.equal(retry.mailInRequest.requestCode,'board-repair')
+ assert.equal(retry.mailInRequest.shop,'Example Shop')
+ assert.equal(retry.mailInRequest.reference,'TEST-0000')
+ assert.equal(retry.receiptRequested,true)
+ assert.equal(replies.length,0)
+ log(width,"PASS shop mail-in email validation, simulated outage, retry identity and saved details")
+}
+
 async function run(){
  const browser=await chromium.launch({headless:true,channel:'chrome'})
  try{
@@ -224,7 +398,7 @@ async function run(){
    const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
    const page=await ctx.newPage()
    page.setDefaultTimeout(12000)
-   const jsErrors=[], intakes=[], lookups=[]
+   const jsErrors=[], intakes=[], lookups=[], replies=[]
    const simulatedNumber="RF-000000"
    let documents=0
    const fixture=Buffer.from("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","base64")
@@ -237,8 +411,10 @@ async function run(){
        return route.fulfill({json:{status:'Waiting on Parts',model:'PlayStation 5'}})
      }
      if (req.method()==='POST' && req.url()===website+'/api/contact') {
-        intakes.push(req.postDataJSON())
-        return route.fulfill({json:{ok:true,mail:{number:simulatedNumber,token},reference:"PN-SAMPLE"}})
+        const payload=req.postDataJSON()
+        intakes.push(payload)
+        if(replies.length)return route.fulfill(replies.shift())
+        return route.fulfill({json:{ok:true,...(payload.mailInRequest?{mail:{number:simulatedNumber,token}}:{}),reference:"PN-SAMPLE"}})
      }
      if (req.method()==='POST' && req.url()===website+'/api/mail-document') {
         assert.equal(req.postDataJSON().token,token)
@@ -329,6 +505,17 @@ async function run(){
    assert.equal(await form.locator('#repairService').inputValue(),'Console Repair')
    assert.ok((await page.locator('body').innerText()).includes('reprint your form'))
    assert.ok(await page.locator('#track-mail-in input[name=link]').isVisible())
+   if(width<768){
+     const card=page.locator('#mail-in-request')
+     await card.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
+     await page.locator('.repair-actions[hidden]').waitFor({state:'attached'})
+     assert.equal(await page.locator('.repair-actions').isVisible(),false)
+     await page.waitForFunction(()=>{
+       const form=document.getElementById('mail-in-request').getBoundingClientRect()
+       return form.top>=document.querySelector('header.pn-header').getBoundingClientRect().bottom-1 && form.top<innerHeight/2
+     })
+     log(width,'PASS request anchor below header and mobile shortcuts hidden during booking')
+   }
    log(width,"PASS legacy link, direct intake and reprint entry")
    await go('/contact?book=repair')
    await page.locator('#contact-service').selectOption('Phone Repair')
@@ -350,6 +537,10 @@ async function run(){
      const startPrint=page.locator('a[href="/3d-printing#quote"]:visible').first()
      await startPrint.waitFor()
      log(width,'PASS print start and order tracking actions')
+   }
+   if(width===320 || width===1440){
+     await bookingPaths({page,width,go,layout,intakes,replies})
+     assert.equal(jsErrors.length,0,JSON.stringify(jsErrors))
    }
    await go(repair+'/tickets/mail-in')
    await page.waitForURL(/\/(login|sign-in)/)
