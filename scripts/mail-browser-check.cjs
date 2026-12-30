@@ -8,7 +8,7 @@ const log=(...args)=>console.log("MAILQA",...args)
 async function run(){
  const browser=await chromium.launch({headless:true,channel:'chrome'})
  try{
- for (const width of [390,1440,320,768]){
+ for (const width of [390,1440,320,768,1024,412]){
    const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
    const page=await ctx.newPage()
    page.setDefaultTimeout(12000)
@@ -79,6 +79,10 @@ async function run(){
    assert.equal(await page.getByText(/Open private repair (?:timeline|portal)/).getAttribute('href'),repair+'/portal/'+token)
    await page.getByRole('button',{name:'Copy private link'}).waitFor()
    assert.equal(page.url().includes(token),false)
+   await page.getByText(/Wait for our shipping instructions before sending your device/).waitFor()
+   await page.getByText(/After shipping approval, put the latest packing slip inside the box/).waitFor()
+   await page.getByText(/No printer.+RF-000000/).waitFor()
+   await layout('button')
    const waiting=page.waitForEvent('download')
    await page.getByRole('button',{name:'Download PDF'}).click()
    const pdf=await waiting
@@ -86,7 +90,16 @@ async function run(){
    assert.ok(require('node:fs').readFileSync(await pdf.path()).equals(fixture))
    assert.equal(documents,1)
    assert.equal(intakes.length,1)
-   log(width,"PASS deployed UI with intercepted intake, synthetic success and exact mock PDF download")
+   const pending=page.waitForResponse(r=>r.url()===website+'/api/mail-document' && r.request().method()==='POST')
+   await page.getByRole('button',{name:'Print repair form'}).click()
+   const inline=await pending
+   assert.equal(inline.request().postDataJSON().inline,true)
+   assert.equal(inline.status(),200)
+   await page.getByRole('button',{name:'Print repair form', disabled:false}).waitFor()
+   assert.equal(await page.getByText(/couldn.t load the form/).count(),0)
+   assert.equal(documents,2)
+   assert.equal(intakes.length,1)
+   log(width,"PASS deployed UI, wait for approval, no-printer alternative, synthetic intake, exact mock download and inline print request")
    await go('/contact?repair=ps5-hdmi-repair&intake=mail-in')
    await page.waitForURL(/mail-in-repair/)
    await layout('input[name=street],#battery,#symptoms,#zip')
