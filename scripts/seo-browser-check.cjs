@@ -6,7 +6,7 @@ const items=[['ps5-hdmi-repair','PS5 HDMI port repair','Console Repair'],['xbox-
  for(let i=0;i<60;i++){const resp=await fetch(pn+'/mail-in-repair/ps5-hdmi-repair',{cache:'no-store'});if(resp.ok && (await resp.text()).includes('PS5 HDMI port mail-in repair'))break;if(i===59)throw Error('Production SEO release not visible');await new Promise(r=>setTimeout(r,6000));}
  let checks=0;const check=(v,l)=>{assert.ok(v,l);checks++;console.log('PASS',l)};
  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
- for(const width of [320,390,1440]){
+ await Promise.all([320,390,1440].map(async width=>{
   const c=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,deviceScaleFactor:1,extraHTTPHeaders:{DNT:'1','Sec-GPC':'1'}});
   await c.route('**/api/**',r=>r.request().method()==='GET'?r.continue():r.fulfill({status:204}));
   const p=await c.newPage();
@@ -25,7 +25,7 @@ const items=[['ps5-hdmi-repair','PS5 HDMI port repair','Console Repair'],['xbox-
    await target.click(); await p.waitForURL('**/mail-in-repair?repair='+slug+'#mail-in-request');
    await p.getByText('Requested service:',{exact:false}).waitFor();
    check(await p.getByText('Requested service:',{exact:false}).innerText().then(t=>t.includes(label)),width+' '+slug+' selection label');
-   check(await p.locator('#mail-in-request select').evaluateAll(els=>els.some(e=>e.value===service)),width+' '+slug+' service preselection');
+   check(await p.locator('#mail-in-request select').evaluateAll((els, expected)=>els.some(e=>e.value===expected), service),width+' '+slug+' service preselection');
   }
   await p.goto(pn+'/locations/wichita/ps5-hdmi-repair',{waitUntil:'domcontentloaded'});
   check(await p.locator('meta[name=robots]').getAttribute('content')==='noindex, follow',width+' regional noindex follow');
@@ -37,7 +37,7 @@ const items=[['ps5-hdmi-repair','PS5 HDMI port repair','Console Repair'],['xbox-
   check(await p.locator('#contact-form').isVisible(),width+' local form loads');
   await p.goto(rf+'/reports/pixelnation/trust',{waitUntil:'domcontentloaded'});check(new URL(p.url()).pathname==='/login',width+' RepairForge private report denied');
   await c.close();
- }
+ }));
  for(const path of ['/locations/invalid-city','/locations/constructor','/locations/emporia/invalid-service','/services/invalid-service','/mail-in-repair/not-a-service']){const r=await fetch(pn+path);check(r.status===404,path+' not found');}
  const sitemap=await (await fetch(pn+'/sitemap.xml')).text();
  const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
