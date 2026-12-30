@@ -1,3 +1,4 @@
+import { hasMediaAccess } from "@/lib/media/auth";
 import { hasPrintAccess } from "@/lib/print-lab/auth";
 import { DisplayNameForm } from "@/components/auth/DisplayNameForm";
 import { SignOutButton } from "@/components/auth/SignOutButton";
@@ -37,6 +38,7 @@ export default async function AccountPage() {
 
   const suspended = !isCommunityParticipationAllowed(profile);
   const email = user.email ?? "";
+  const mediaAdmin = !suspended && await hasMediaAccess(user.id);
   const blogAdmin = !suspended && await hasBlogAdminAccess(user.id);
   const printAdmin = !suspended && await hasPrintAccess(user);
   const academyAdmin = !suspended && await hasAcademyAdminAccess(user.id);
@@ -96,6 +98,7 @@ export default async function AccountPage() {
           </div>
         </dl>
 
+        {mediaAdmin && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">Media Command Center</h2><p className="mt-2 text-sm text-muted">Plan content, review rights, track publishing and media performance.</p><Link href="/admin/media" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-hover">Open Media Command Center →</Link></section>}
         {blogAdmin && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">Blog Studio</h2><p className="mt-2 text-sm text-muted">Manage PixelNation articles, drafts and scheduled posts.</p><Link href="/admin/blog" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background hover:bg-accent-hover">Open Blog Studio →</Link></section>}
 
         {printAdmin && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">3D Print Lab</h2><p className="mt-2 text-sm text-muted">Review requests, assign printers and manage pickups.</p><Link href="/admin/print-lab" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background">Open print queue →</Link></section>}

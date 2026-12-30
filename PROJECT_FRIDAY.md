@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — PixelNation Media Phase 1B
+
+- Added the private `/admin/media` Command Center and owner-only account entry, with independent media membership and server-only workspace storage. Migration `20261230223004_pixelnation_media_workspace` was applied and verified before release.
+- January proposals, existing Buffer queue and RepairForge channel aggregate were imported into private storage only. No external scheduling, publishing, repair writes, public data disclosure, new paid services or customer changes. Buffer and RepairForge are timestamped read-only snapshots, not automatic synchronization; native tools remain authoritative.
+- Local model rules, typecheck and scoped lint passed; responsive synthetic-browser CI and production owner acceptance are release verification gates. Do not advance to Phase 1C without recording outcome. See `docs/pixelnation-media-phase-1b.md`.
+
 ### 2026-12-30 • Community Workshop Phase 2B verification
 Website bab42b5f0738f4ab40de21ca232b1d000b3128be and relay c45917fe0cbfb44579c0d7bc4c87572ed8baafd1 READY. Verified all 12 public pages, calendar timestamps and unique Facebook targets, guest flow through form display at 320/390/768/1440, staff redirect/API 403 and cron 401. Preferences valid-shape GET 200 and invalid token 400. Staff roster and consent UI tested with fixtures. Mock concurrency exercise generated one of each scheduled notice and one low-seat alert. Branded recommendation rendered at 320/390/1440 without overflow. No real inbox, signed-in staff, redeemed gift card or settled-charge test in this phase. Next verify new HTML in an authorized test inbox before 2C.
 

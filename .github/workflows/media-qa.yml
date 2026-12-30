@@ -1,0 +1,33 @@
+name: PixelNation Media QA
+on:
+  push:
+    branches: [main, 'media-phase-1b-*']
+    paths:
+      - 'lib/media/**'
+      - 'components/media/MediaDashboard.tsx'
+      - 'app/admin/media/**'
+      - 'app/api/admin/media/**'
+      - 'scripts/test-media-*.mjs'
+      - '.github/workflows/media-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node --experimental-strip-types scripts/test-media-model.mjs
+      - run: npx tsc --noEmit --incremental false
+      - run: npx eslint lib/media app/admin/media app/api/admin/media components/media/MediaDashboard.tsx app/account/page.tsx
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-media-browser.mjs
