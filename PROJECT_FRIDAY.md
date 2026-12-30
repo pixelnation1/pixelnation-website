@@ -7,7 +7,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 ### 2026-12-30 • Chat 2B
 - Added /chat and 24 fixed destinations for Pixel. Device selections use existing intake and the signed RepairForge quote bridge. Show transfer confirmation only on successful sync. No automatic bookings, transcript export, payment, or credentials in links.
 - Status uses the existing tracker. Callback and Most Wanted requests go to shop inquiries. No connection to offline card files. Specialized requests use their own forms.
-- Checked 21 selectors and 7 invalid inputs with node scripts/test-pixel-links.mjs. Pending production checks and Tawk routing verification. Hold Phase 2C.
+- Checked 21 selectors and 7 invalid inputs with node scripts/test-pixel-links.mjs. Production revision a355bd09bc25117c00e2b3cc7ff600dfc72b9c6a ready on Vercel. TypeScript and changed-file ESLint passed.
+- Verified the menu and all 24 destinations in production Chromium at 375 and 1440 pixels without horizontal overflow. All 21 redirects and target anchors checked. Simulated PS5, callback and card submissions and successful status display at both sizes. A live mismatch returned 404 at both sizes. No real customer record was used.
+- One authorized desktop test arrived in RepairForge Quote Center as PixelNation Internal Test, New, unquoted, Sony PlayStation 5 HDMI walk-in with Pixel source. SMS and receipt off. Left for staff review. No actual device or appointment.
+- Pixel instructions saved and read back. Tawk preview returned PS5 HDMI and private status links. Fixed a scenario override and verified the callback link in a fresh preview. Updated interrupted request guidance. Direct agent tools remain upgrade-only. No subscription change. No physical handset, live matching ticket or full public widget conversation tested here. Next check those paths with a dedicated test ticket before Phase 2C. Hold Phase 2C.
 
 ### 2026-12-30 • PixelNation Media Phase 1A — operating foundation
 
