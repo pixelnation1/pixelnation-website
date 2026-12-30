@@ -1,0 +1,26 @@
+name: PixelNation 1F production trust browser checks
+on:
+  push:
+    branches: [codex/phase-1f-browser-checks]
+    paths:
+      - scripts/trust-browser-check.cjs
+      - .github/workflows/pixelnation-trust-qa.yml
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare isolated browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/trustqa"
+          cp scripts/trust-browser-check.cjs "$RUNNER_TEMP/trustqa"
+          cd "$RUNNER_TEMP/trustqa"
+          npm install --ignore-scripts --no-audit --no-fund --no-save playwright@1.55.1
+          google-chrome --version
+      - name: Test public trust and signed-out privacy
+        run: node "$RUNNER_TEMP/trustqa/trust-browser-check.cjs"
