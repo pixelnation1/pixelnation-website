@@ -5,6 +5,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 ## Phase notes
 
 ### 2026-12-30 • Community Workshop Phase 2C
+6b3de946333d8cb33974b27fdae5ecc076c6711c READY. Verified live workshop entry points, noindex, private/no-store 401 for signed-out requests, 320/390/768/1440 guest and sign-in UI and production client with synthetic private data. Four PDF downloads passed PDF inspection. Fixed repair bar could obscure the code button. Hide it only on the student portal. TypeScript passed. Follow-up mobile check pending.
+
+### 2026-12-30 • Community Workshop Phase 2C
 Added /training/workshops/student with separate verified guest and member access, buyer-scoped records, calendar and management links, 12 practice sheets, four learning tracks, completion badges, related sessions and PDF downloads after attendance and completion. No schema or mail changes. TypeScript, scoped lint and 11 workshop tests passed. Synthetic UI exercised at 320, 390, 768, 1440 with PDF and worksheet downloads. Production verification pending. Next check live entry points and unauthenticated access. Real signed-in acceptance remains separate. No 2D.
 
 ### 2026-12-30 — PixelNation Media Phase 1B

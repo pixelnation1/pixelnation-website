@@ -169,6 +169,7 @@ export function Header() {
     community && "links" in community && community.links.some((l) => isNavLinkActive(pathname, l.href));
   const quick =
     pathname !== "/arcade" &&
+    pathname !== "/training/workshops/student" &&
     !menu &&
     !/^\/(admin|account|auth|login|start-repair|checkout|cart)(\/|$)/.test(pathname) &&
     !pathname.endsWith("/request") &&
