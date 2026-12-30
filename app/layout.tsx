@@ -1,3 +1,4 @@
+import { PublicChat } from "@/components/PublicChat";
 import { RepairMeasurement } from "@/components/RepairMeasurement";
 import { RepairOffer } from "@/components/RepairOffer";
 import type { Metadata } from "next";
@@ -59,6 +60,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        {process.env.VERCEL_ENV === "production" && <PublicChat />}
         {(process.env.VERCEL_ENV !== "production" || process.env.PN_REPAIR_OFFER_ENABLED === "true") && <RepairOffer preview={process.env.VERCEL_ENV !== "production"} />}
       </body>
     </html>

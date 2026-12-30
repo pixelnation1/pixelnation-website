@@ -1,3 +1,4 @@
+import { PublicChat } from "@/components/PublicChat";
 import {startGuide} from "@/lib/discovery/links";
 import Link from "next/link";
 import {getAuthContext} from "@/lib/communities/auth";
@@ -17,7 +18,7 @@ export const metadata={title:{absolute:title},description,alternates:{canonical:
 export default async function Collector({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const start=startGuide(await searchParams);
  const ctx=await getAuthContext();
- if(!ctx)return <Guest start={start}/>;
+ if(!ctx)return <><Guest start={start}/>{process.env.VERCEL_ENV==="production" && <PublicChat guestHub />}</>;
  if(ctx.profile.accountStatus!=="active")return <p className="mx-auto py-20">Community access is currently unavailable for this account.</p>;
  const db=await createSupabaseServerClient();
  const {data,error}=await db.rpc("pn_collector",{action:"load"});

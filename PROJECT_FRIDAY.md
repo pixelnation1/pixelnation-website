@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • Chat 1A
+
+Production-only Tawk widget across public pages, guest-only Collector Hub, no initial load on private routes. Mobile offset for quick actions. TypeScript passed, chat and layout lint clean. Existing Hub Retry anchor lint warning remains. Deployment unverified. Next verify production desktop and mobile.
+
 ### 2026-12-30 • Card Arcade 1A
 
 Production 034050db77c70f26a1a860736716c0708c2ecbe8 READY. Chromium 320, 390, 768, 1440 passed full game, restart, mismatch, replay, scores (blocked storage at 320), no fixed repair bar, corrected arrow, guest Hub round trip, Community menu and TCG entry. Active member Hub rendered with stubbed auth and empty pn_collector load, entry into production arcade passed at all widths. No production member session tested. TypeScript clean, arcade lint clean. Header ESLint flags two pre-existing /#visit anchors. 22 Hub tests passed. Next verify real member session and publisher use rights before card integration. Phase 1B not started.
