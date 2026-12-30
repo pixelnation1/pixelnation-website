@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Feedback from "./Feedback";
 import styles from "./hub.module.css";
 import dynamic from "next/dynamic";
@@ -17,6 +18,7 @@ export default function Guest({start}:{start?:import("@/lib/discovery/links").St
  <h1>Collector Hub</h1>
  <p>Build your binder, hunt down missing cards and discover local trades in Emporia.</p>
  <div className={styles.actions}>
+ <Link href="/arcade">Play Card Arcade →</Link>
  <a href="/login?next=%2Fcollector-hub">Sign in or create an account</a>
  <button aria-expanded={album} aria-controls="sample" onClick={()=>{setHunt(false);toggle(false);open(!album);if(!album)requestAnimationFrame(()=>document.getElementById("sample")?.scrollIntoView())}}>{album?"Close binder":"Try a sample binder"}</button>
  <button aria-expanded={show} aria-controls="sample" onClick={()=>{setHunt(false);open(false);toggle(!show);if(!show)requestAnimationFrame(()=>document.getElementById("sample")?.scrollIntoView())}}>{show?"Close preview":"Open PixelDex"}</button>

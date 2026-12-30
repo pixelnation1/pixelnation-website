@@ -24,6 +24,7 @@ export default async function Collector({searchParams}:{searchParams:Promise<Rec
  if(error||!data)return <div className="mx-auto py-20">Your binder could not be opened. <a href="/collector-hub">Retry</a></div>;
  return <div className="mx-auto w-full max-w-6xl px-3 py-10 sm:px-6">
  <Link href="/account" className="text-accent">← My account</Link>
+ <Link href="/arcade" className="ml-4 inline-block py-3 font-bold text-accent-secondary">Play Card Arcade →</Link>
  <h1 className="my-3 text-4xl font-bold">Collector Hub</h1>
  <p className="mb-4 text-muted">Welcome, {ctx.profile.displayName}. Your collection starts private.</p>
  <Hub start={start} initial={data.library} revision={data.rev} admin={data.admin} username={ctx.profile.displayName}/>

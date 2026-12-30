@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 
@@ -18,6 +19,7 @@ export default function TradingCardsPage() {
         We confirm availability, price, and an estimated pickup date before sending an invoice.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/arcade" className="rounded-lg border border-accent-secondary px-5 py-3 font-semibold text-accent-secondary">Play Card Arcade →</Link>
         <a href="/collector-hub" className="rounded-lg border border-accent px-5 py-3 font-semibold text-accent">Collector Hub · My collection & local trades →</a>
         <a href={`${SITE.emailHref}?subject=Trading%20card%20special%20order`} className="rounded-lg bg-accent px-5 py-3 font-semibold text-background hover:bg-accent-hover">
           Ask about a preorder

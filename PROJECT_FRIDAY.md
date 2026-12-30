@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • Card Arcade 1A
+
+Added /arcade, original Pixel Pairs warm-up, guest and active member Hub links, Community navigation, TCG and sitemap. Local arcade lint rerun clean. Deployment and cross-device smoke tests pending. Best move count stays browser-local. No binder writes. TCGKingdoms catalog has image references, no game-use authorization verified. Keep publisher artwork out pending clearance. Verify before 1B.
+
 ### 2026-12-30 • PixelNation 1G Search Console — sitemap accepted and answer center queued
 
 Follow-up in the verified pixelnation.co domain property: Google now reports sitemap Success, last read Dec 30, with 200 discovered pages. URL inspection for https://www.pixelnation.co/repair-answers reported Discovered – currently not indexed; the live indexing request was accepted and Google confirmed addition to the priority crawl queue. This is not confirmation of index inclusion or ranking. The native Jarvis GSC connector remains deployed but uncredentialed because the browser received HTTP 403 from Google Cloud Console; no OpenSEO or paid external calls. Next securely configure the read-only service account and verify a real scheduled aggregate read.
