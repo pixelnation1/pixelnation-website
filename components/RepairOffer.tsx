@@ -48,7 +48,7 @@ export function RepairOffer({ preview }: { preview: boolean }) {
           document.activeElement?.closest(
             "form, input, textarea, select, [contenteditable=true],details[open]",
           ) ||
-          document.querySelector("dialog[open]"))
+          document.querySelector('dialog[open], .pn-header [aria-expanded="true"]'))
       )
         return;
       if (document.hidden) {

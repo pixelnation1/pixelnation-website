@@ -196,10 +196,10 @@ export default async function StartRepair({
             </h1>
             {step === 0 && (
               <div className="grid gap-3">
-                <a href={repairRequestHref(undefined, true)} className={card + " border-accent-secondary/60"}>
-                  <span className="font-semibold">Mail in a device from anywhere in the U.S.</span>
-                  <span aria-hidden="true" className="text-accent">→</span>
-                </a>
+                <p className="mb-1 text-sm leading-relaxed text-muted">
+                  Choose your device for drop-off at our Emporia shop. Appliance visits are on-site.
+                  {" "}<a className="font-semibold text-accent-secondary underline underline-offset-4" href="/mail-in-repair">Need mail-in repair?</a>
+                </p>
                 {repairGroups.map((g) => (
                   <a
                     className={card}
@@ -217,6 +217,10 @@ export default async function StartRepair({
                     <span className="text-accent">→</span>
                   </a>
                 ))}
+                <a className={card} href={repairRequestHref("board-repair")}>
+                  <span className="font-semibold">Board repair &amp; microsoldering</span>
+                  <span aria-hidden="true" className="text-accent">→</span>
+                </a>
               </div>
             )}
             {step === 1 && (

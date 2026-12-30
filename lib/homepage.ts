@@ -3,12 +3,13 @@ import { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/site";
 
 export const HOME_METADATA = {
   title: "PixelNation | Electronics Repair in Emporia, KS",
-  description: "Phone, computer and console repair in downtown Emporia, plus on-site appliance repair. Get in-house PS5 and Xbox HDMI port repair, motherboard diagnostics and data recovery.",
+  description: "Visit our Emporia, KS shop or mail in your phone, computer or console from anywhere in the U.S. We also offer board repair, data recovery and local on-site appliance service.",
   path: "/",
 } as const;
 
-export const HERO_HEADLINE = "Electronics repair in Emporia, Kansas";
-export const HERO_SUPPORT = "We fix phones, computers, and game consoles in downtown Emporia. Stop in, request a drop-off, or mail your device to our repair bench.";
+export const HERO_HEADLINE = "Broken device?";
+export const HERO_ANSWER = "We’ve got you covered.";
+export const HERO_SUPPORT = "We repair phones, computers and game consoles. Visit our Emporia shop or mail your device from anywhere in the U.S.";
 export const HERO_BULLETS = [
   "Phone screens, batteries and charging ports",
   "PS5 and Xbox HDMI port repair",

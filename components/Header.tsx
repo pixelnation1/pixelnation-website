@@ -4,439 +4,367 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import {
-  isNavLinkActive,
-  isRepairsNavActive,
-  PRIMARY_NAV_LINKS,
-  REPAIRS_DROPDOWN_LINKS,
-  SITE,
-} from "@/lib/site";
-
 import { AccountNavLink } from "@/components/auth/AccountNavLink";
+import { isNavLinkActive, isRepairsNavActive, PS5_HDMI_PATH, XBOX_REPAIR_PATH, SITE } from "@/lib/site";
 
-function ChevronIcon({ open }: { open?: boolean }) {
+type Item = { label: string; href: string };
+type Group = { label: string; links: readonly Item[] };
+
+const groups: (Item | Group)[] = [
+  {
+    label: "Repair",
+    links: [
+      { label: "All repair services", href: "/repairs" },
+      { label: "Pricing & estimates", href: "/#find-a-repair" },
+      { label: "Phones & tablets", href: "/phone-repair" },
+      { label: "Computers", href: "/computer-repair" },
+      { label: "Game consoles", href: "/console-repair" },
+      { label: "On-site appliance repair", href: "/appliance-repair" },
+      { label: "Data recovery", href: "/data-recovery" },
+      { label: "Board repair", href: "/board-repair" },
+      { label: "PS5 HDMI repair", href: PS5_HDMI_PATH },
+      { label: "Xbox Series X/S repair", href: XBOX_REPAIR_PATH },
+      { label: "Android software repair", href: "/mobile-software-repair" },
+      { label: "For repair shops", href: "/repair-partners" },
+    ],
+  },
+  { label: "Mail-In Repair", href: "/mail-in-repair" },
+  {
+    label: "Shop",
+    links: [
+      { label: "Trading cards", href: "/tcg" },
+      { label: "3D Print Lab", href: "/3d-printing" },
+      { label: "Track a print", href: "/3d-printing/track" },
+    ],
+  },
+  { label: "Academy", href: "/training" },
+  {
+    label: "Community",
+    links: [
+      { label: "Collector Hub", href: "/collector-hub" },
+      { label: "PixelNation TechLab", href: "/techlab" },
+      { label: "Repair bench", href: "/repair-bench" },
+      { label: "Technician resources", href: "/technician-resources" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+];
+
+function navClass(active: boolean) {
+  return (
+    "inline-flex min-h-11 w-full items-center justify-between gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-semibold hover:bg-white/5 hover:text-accent lg:w-auto lg:px-1.5 lg:text-[13px] xl:px-3 xl:text-sm " +
+    (active ? "text-accent" : "text-foreground")
+  );
+}
+
+const accountClass = (active: boolean) =>
+  "inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:text-accent lg:min-h-8 lg:px-0 lg:text-xs " +
+  (active ? "text-accent" : "text-muted");
+
+function Icon({ path }: { path: string }) {
   return (
     <svg
-      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      aria-hidden
+      aria-hidden="true"
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path
-        fillRule="evenodd"
-        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-        clipRule="evenodd"
-      />
+      <path d={path} />
     </svg>
-  );
-}
-
-function navLinkClass(active: boolean, desktop = true) {
-  const base = desktop
-    ? "rounded-md px-2 py-2 text-xs font-medium transition-colors duration-200 xl:px-2 2xl:text-sm whitespace-nowrap"
-    : "flex min-h-11 items-center rounded-lg px-3 py-3 text-sm font-medium transition-colors duration-200";
-  return active
-    ? `${base} text-accent`
-    : `${base} text-muted hover:text-accent`;
-}
-
-function dropdownLinkClass(active: boolean) {
-  return `flex min-h-11 items-center rounded-md px-4 py-3 text-sm transition-colors duration-200 ${
-    active
-      ? "bg-accent/15 text-accent"
-      : "text-muted hover:bg-accent/10 hover:text-accent"
-  }`;
-}
-
-type DesktopDropdownProps = {
-  label: string;
-  href: string;
-  active: boolean;
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  menuId: string;
-  ariaLabel: string;
-  links: readonly { label: string; href: string }[];
-  pathname: string;
-  currentPageOnly?: boolean;
-};
-
-function DesktopDropdown({
-  label,
-  href,
-  active,
-  open,
-  setOpen,
-  menuId,
-  ariaLabel,
-  links,
-  pathname,
-  currentPageOnly,
-}: DesktopDropdownProps) {
-  const navRef = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    function dismiss(event: PointerEvent) {
-      if (!navRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [open, setOpen]);
-
-  return (
-    <div
-      ref={navRef}
-      className="relative"
-      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
-      onKeyDown={e => {
-        if (e.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-    >
-      <div className="flex items-center">
-        <Link
-          href={href}
-          className={`${navLinkClass(active)} rounded-r-none pr-1`}
-          aria-current={
-            currentPageOnly
-              ? pathname === href
-                ? "page"
-                : undefined
-              : active
-                ? "page"
-                : undefined
-          }
-        >
-          {label}
-        </Link>
-        <button
-          type="button"
-          className={`${navLinkClass(active)} flex items-center rounded-l-none pl-0.5 pr-1.5`}
-          aria-expanded={open}
-          aria-controls={menuId}
-          ref={toggle}
-          aria-label={ariaLabel}
-          onClick={() => setOpen(!open)}
-        >
-          <ChevronIcon open={open} />
-        </button>
-      </div>
-
-      <div
-        id={menuId}
-        hidden={!open}
-        className="absolute left-0 top-full z-50 pt-2"
-      >
-        <ul className="min-w-[220px] overflow-hidden rounded-xl border border-card-border bg-card py-1.5 shadow-lg shadow-black/30">
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={dropdownLinkClass(isNavLinkActive(pathname, link.href))}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-type MobileAccordionProps = {
-  label: string;
-  active: boolean;
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  menuId: string;
-  links: readonly { label: string; href: string }[];
-  pathname: string;
-  onNavigate: () => void;
-};
-
-function MobileAccordion({
-  label,
-  active,
-  open,
-  setOpen,
-  menuId,
-  links,
-  pathname,
-  onNavigate,
-}: MobileAccordionProps) {
-  return (
-    <li>
-      <button
-        type="button"
-        className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-medium transition-colors duration-200 ${
-          active ? "text-accent" : "text-muted hover:bg-card hover:text-accent"
-        }`}
-        aria-expanded={open}
-        aria-controls={menuId}
-        onClick={() => setOpen(!open)}
-      >
-        {label}
-        <ChevronIcon open={open} />
-      </button>
-      {open ? (
-        <ul
-          id={menuId}
-          className="mt-1 space-y-0.5 rounded-lg border border-card-border bg-card py-1.5 pl-2"
-        >
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={dropdownLinkClass(isNavLinkActive(pathname, link.href))}
-                onClick={onNavigate}
-                aria-current={
-                  isNavLinkActive(pathname, link.href) ? "page" : undefined
-                }
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </li>
   );
 }
 
 export function Header() {
   const pathname = usePathname();
   const printing = pathname === "/3d-printing" || pathname.startsWith("/3d-printing/");
-  const start = printing ? (pathname === "/3d-printing/track" ? "/3d-printing#quote" : "#quote") : "/start-repair";
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const repairsMenuId = useId();
-
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileRepairsOpen, setMobileRepairsOpen] = useState(false);
-  const [desktopRepairsOpen, setDesktopRepairsOpen] = useState(false);
-
-  const repairsActive = isRepairsNavActive(pathname);
-
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
-    setMobileRepairsOpen(false);
+  const mail = pathname === "/mail-in-repair";
+  const start = printing
+    ? ["/3d-printing/track", "/3d-printing/confirmation"].includes(pathname)
+      ? "/3d-printing#quote"
+      : "#quote"
+    : mail
+      ? "#mail-in-request"
+      : "/start-repair";
+  const action = printing ? "Start a print" : mail ? "Start mail-in" : "Start Repair";
+  const track = printing ? "/3d-printing/track" : mail ? "#track-mail-in" : "/#track-repair";
+  const header = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const controls = useRef(new Map<string, HTMLButtonElement>());
+  const id = useId();
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
+  const close = useCallback(() => {
+    setMenu(false);
+    setExpanded(null);
   }, []);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      closeMobile();
-      setDesktopRepairsOpen(false);
-    }, 0);
-
-    return () => window.clearTimeout(timeout);
-  }, [pathname, closeMobile]);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const desktop = window.matchMedia("(min-width: 1280px)");
-    const onResize = () => {
-      if (desktop.matches) closeMobile();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeMobile();
-        menuButtonRef.current?.focus();
+    if (!menu && !expanded) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    function dismiss(e: Event) {
+      if (!header.current?.contains(e.target as Node)) close();
+      else if (expanded && !(e.target as Element).closest("nav[aria-label=Main]")) setExpanded(null);
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (expanded) {
+        controls.current.get(expanded)?.focus();
+        setExpanded(null);
+      } else {
+        trigger.current?.focus();
+        close();
       }
-    };
-    const onOutsideInteraction = (event: Event) => {
-      if (!headerRef.current?.contains(event.target as Node)) closeMobile();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onOutsideInteraction);
-    document.addEventListener("focusin", onOutsideInteraction);
-    desktop.addEventListener("change", onResize);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("popstate", close);
+    desktop.addEventListener("change", close);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onOutsideInteraction);
-      document.removeEventListener("focusin", onOutsideInteraction);
-      desktop.removeEventListener("change", onResize);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("popstate", close);
+      desktop.removeEventListener("change", close);
     };
-  }, [mobileOpen, closeMobile]);
+  }, [menu, expanded, close]);
 
-
-  const contactLinks: {label:string;href:string}[] = PRIMARY_NAV_LINKS.filter(l=>l.href!=="/").map(l=>({label:l.label,href:l.href}));
-  contactLinks.splice(2,0,{label:"Collector Hub",href:"/collector-hub"});
+  const community = groups.find((g) => g.label === "Community");
+  const inCommunity =
+    community && "links" in community && community.links.some((l) => isNavLinkActive(pathname, l.href));
+  const quick =
+    !menu &&
+    !/^\/(admin|account|auth|login|start-repair|checkout|cart)(\/|$)/.test(pathname) &&
+    !pathname.endsWith("/request") &&
+    pathname !== "/3d-printing/cart";
 
   return (
     <>
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-card-border bg-background/95 backdrop-blur print:hidden">
-      <div className="mx-auto flex max-w-[1480px] items-center gap-3 px-4 py-3 lg:gap-4">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center"
-          onClick={closeMobile}
-        >
-          <Image
-            src="/images/pixellogo.png"
-            alt={`${SITE.name} logo`}
-            width={182}
-            height={52}
-            className="h-9 w-auto sm:h-12"
-            priority
-          />
-        </Link>
-
-        <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0 xl:gap-0.5 xl:flex"
-          aria-label="Main"
-        >
+      <header
+        ref={header}
+        className="pn-header sticky top-0 z-50 border-b border-white/15 bg-background print:hidden"
+      >
+        <div className="hidden bg-[#0b243f] lg:block">
+          <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 text-xs font-medium text-muted">
+            <a
+              href="/#visit"
+              onClick={close}
+              className="mr-auto inline-flex min-h-8 items-center gap-2 hover:text-white"
+            >
+              <Icon path="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z" />
+              {SITE.address.streetLine1}, Emporia, KS{" "}
+              <span className="text-accent-secondary">Hours &amp; directions</span>
+            </a>
+            <a
+              href={SITE.phoneHref}
+              onClick={close}
+              className="inline-flex min-h-8 items-center gap-2 hover:text-white"
+            >
+              <Icon path="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4q0 2-3 1A20 20 0 0 1 3 6Q2 3 4 3Z" />
+              {SITE.phone}
+            </a>
+            <AccountNavLink className={accountClass} pathname={pathname} onNavigate={close} />
+          </div>
+        </div>
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
           <Link
             href="/"
-            className={navLinkClass(isNavLinkActive(pathname, "/"))}
+            aria-label="PixelNation home"
+            onClick={close}
+            className="flex shrink-0 items-center gap-1.5"
           >
-            Home
+            <Image
+              src="/images/pixellogo.png"
+              alt=""
+              width={52}
+              height={52}
+              loading="eager"
+              className="h-11 w-11 mix-blend-screen sm:h-[52px] sm:w-[52px]"
+            />
+            <span className="text-base font-extrabold tracking-tight min-[360px]:text-lg sm:text-xl">
+              Pixel<span className="text-accent">Nation</span>
+            </span>
           </Link>
-
-          <DesktopDropdown
-            label="Repair Services"
-            href="/repairs"
-            active={repairsActive}
-            open={desktopRepairsOpen}
-            setOpen={setDesktopRepairsOpen}
-            menuId={repairsMenuId}
-            ariaLabel="Toggle repair services menu"
-            links={REPAIRS_DROPDOWN_LINKS}
-            pathname={pathname}
-          />
-
-          {contactLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={navLinkClass(isNavLinkActive(pathname, link.href))}
-              aria-current={isNavLinkActive(pathname, link.href) ? "page" : undefined}
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3 lg:order-last lg:ml-0 lg:gap-2 xl:gap-3">
+            <a
+              href={track}
+              onClick={close}
+              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-1 text-xs font-semibold text-accent-secondary hover:underline min-[375px]:text-sm"
             >
-              {link.label}{link.href==="/collector-hub" && <span className="ml-1 rounded bg-amber-300 px-1 py-0.5 text-[9px] font-bold text-black">BETA</span>}
+              <span className="hidden min-[390px]:block">
+                <Icon path="M4 7l8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4m-8 4v10M8 5l8 4" />
+              </span>
+              {printing ? "Track Print" : "Track Repair"}
+            </a>
+            <Link
+              href={start}
+              onClick={close}
+              className="hidden min-h-11 items-center whitespace-nowrap rounded-lg bg-accent px-4 text-sm font-bold text-background hover:bg-accent-hover sm:inline-flex"
+            >
+              {action}
             </Link>
-          ))}
-
-          <AccountNavLink
-            className={navLinkClass}
-            pathname={pathname}
-          />
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          <a
-            href={SITE.phoneHref}
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-3 py-2.5 text-xs font-semibold text-foreground hover:text-accent 2xl:inline-flex"
-            aria-label={`Call PixelNation at ${SITE.phone}`}
-          >
-            Call Now
-          </a>
-
-          <Link
-            href={start}
-            onClick={closeMobile}
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-accent px-3 text-xs font-semibold text-background transition-colors hover:bg-accent-hover sm:px-4 sm:text-sm"
-          >
-            {printing ? "Start a print" : "Request a Repair"}
-          </Link>
-
-          <button
-            type="button"
-            className="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5 rounded-lg border border-card-border p-2.5 xl:hidden"
-            aria-expanded={mobileOpen}
-            ref={menuButtonRef}
-            aria-controls="mobile-nav-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => mobileOpen ? closeMobile() : setMobileOpen(true)}
-          >
-            <span
-              className={`block h-0.5 w-5 bg-foreground transition ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
-            />
-            <span
-              className={`block h-0.5 w-5 bg-foreground transition ${mobileOpen ? "opacity-0" : ""}`}
-            />
-            <span
-              className={`block h-0.5 w-5 bg-foreground transition ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
-            />
-          </button>
-        </div>
-      </div>
-
-      {mobileOpen ? (
-        <nav
-          id="mobile-nav-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain border-b border-t border-card-border bg-background px-4 py-4 shadow-xl xl:hidden"
-          aria-label="Mobile"
-        >
-          <ul className="flex flex-col gap-1">
-            <li>
-              <Link
-                href="/"
-                className={navLinkClass(isNavLinkActive(pathname, "/"), false)}
-                onClick={closeMobile}
-                aria-current={pathname === "/" ? "page" : undefined}
+            <button
+              ref={trigger}
+              type="button"
+              aria-label={menu ? "Close menu" : "Open menu"}
+              aria-controls={id}
+              aria-expanded={menu}
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 lg:hidden"
+              onClick={() => (menu ? close() : setMenu(true))}
+            >
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
               >
-                Home
-              </Link>
-            </li>
-
-            <MobileAccordion
-              label="Repair Services"
-              active={repairsActive}
-              open={mobileRepairsOpen}
-              setOpen={setMobileRepairsOpen}
-              menuId={`${repairsMenuId}-mobile`}
-              links={REPAIRS_DROPDOWN_LINKS}
-              pathname={pathname}
-              onNavigate={closeMobile}
-            />
-
-            {contactLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={navLinkClass(isNavLinkActive(pathname, link.href), false)}
-                  onClick={closeMobile}
-                  aria-current={isNavLinkActive(pathname, link.href) ? "page" : undefined}
+                <path d={menu ? "M5 5l14 14M5 19 19 5" : "M3 6h18M3 12h18M3 18h18"} />
+              </svg>
+            </button>
+          </div>
+          <nav
+            aria-label="Main"
+            id={id}
+            className={
+              (menu ? "block " : "hidden ") +
+              "absolute inset-x-0 top-full max-h-[calc(100dvh-4.1rem)] overflow-y-auto overscroll-contain border-y border-white/15 bg-background px-3 py-3 shadow-2xl lg:static lg:block lg:max-h-none lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none"
+            }
+          >
+            <ul className="lg:flex lg:items-center">
+              {groups.map((group) => {
+                if ("href" in group)
+                  return (
+                    <li key={group.label}>
+                      <Link
+                        className={navClass(isNavLinkActive(pathname, group.href))}
+                        href={group.href}
+                        onClick={close}
+                        aria-current={pathname === group.href ? "page" : undefined}
+                      >
+                        {group.label}
+                      </Link>
+                    </li>
+                  );
+                const open = expanded === group.label;
+                const active =
+                  group.label === "Repair"
+                    ? !mail && !inCommunity && (isRepairsNavActive(pathname) || pathname === "/start-repair")
+                    : group.links.some((link) => isNavLinkActive(pathname, link.href));
+                const panel = id + "-" + group.label;
+                return (
+                  <li
+                    key={group.label}
+                    className="relative"
+                    onBlur={(e) => {
+                      if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+                        setExpanded(null);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={panel}
+                      ref={(el) => {
+                        if (el) controls.current.set(group.label, el);
+                        else controls.current.delete(group.label);
+                      }}
+                      onClick={() => setExpanded(open ? null : group.label)}
+                      className={navClass(open || active) + " cursor-pointer"}
+                    >
+                      {group.label}
+                      <svg
+                        aria-hidden="true"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        className={open ? "rotate-180" : ""}
+                      >
+                        <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.8" fill="none" />
+                      </svg>
+                    </button>
+                    <div id={panel} hidden={!open} className="z-50 lg:absolute lg:left-0 lg:top-full lg:pt-3">
+                      <ul
+                        className={
+                          "grid max-h-none gap-x-2 rounded-xl border border-white/15 bg-card p-2 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:shadow-2xl " +
+                          (group.label === "Repair" ? "sm:grid-cols-2 lg:w-[480px]" : "lg:w-60")
+                        }
+                      >
+                        {group.links.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={close}
+                              aria-current={pathname === link.href ? "page" : undefined}
+                              className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-white/10 hover:text-white aria-[current=page]:text-accent"
+                            >
+                              {link.label}
+                              {link.href === "/collector-hub" && (
+                                <span className="rounded bg-accent px-1.5 text-[10px] font-bold text-background">
+                                  BETA
+                                </span>
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                );
+              })}
+              <li className="mt-2 flex flex-wrap items-center justify-between border-t border-white/15 pt-2 lg:hidden">
+                <a href="/#visit" className={navClass(false)} onClick={close}>
+                  Hours &amp; directions
+                </a>
+                <a
+                  href={SITE.phoneHref}
+                  className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-accent-secondary"
+                  onClick={close}
                 >
-                  {link.label}{link.href==="/collector-hub" && <span className="ml-1 rounded bg-amber-300 px-1 py-0.5 text-[9px] font-bold text-black">BETA</span>}
-                </Link>
+                  {SITE.phone}
+                </a>
+                <AccountNavLink className={accountClass} pathname={pathname} onNavigate={close} />
               </li>
-            ))}
-
-            <li>
-              <AccountNavLink
-                className={(active) => navLinkClass(active, false)}
-                pathname={pathname}
-                onNavigate={closeMobile}
-              />
-            </li>
-
-            <li className="pt-2">
-              <a
-                href={SITE.phoneHref}
-                className="flex min-h-11 items-center justify-center rounded-lg bg-accent px-3 py-3 text-center text-sm font-semibold text-background transition-colors duration-200 hover:bg-accent-hover"
-                aria-label={`Call PixelNation at ${SITE.phone}`}
-                onClick={closeMobile}
-              >
-                Call Now
-              </a>
-            </li>
-          </ul>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      {quick && (
+        <nav
+          aria-label={printing ? "Quick print actions" : "Quick repair actions"}
+          className="repair-actions fixed inset-x-0 bottom-0 z-40 grid grid-cols-[0.8fr_1.3fr_1.2fr] items-center gap-1 border-t border-white/15 bg-background px-2 pt-2 text-center text-[13px] font-semibold shadow-2xl min-[365px]:text-sm md:hidden print:hidden"
+        >
+          <a
+            className="flex min-h-12 items-center justify-center"
+            href={SITE.phoneHref}
+            aria-label="Call PixelNation"
+          >
+            Call
+          </a>
+          <a
+            className="flex min-h-12 items-center justify-center rounded-xl bg-accent text-background"
+            href={start}
+          >
+            {action}
+          </a>
+          <a
+            className="flex min-h-12 items-center justify-center"
+            href={printing || mail ? track : "/mail-in-repair"}
+          >
+            {printing ? "Track print" : mail ? "Track mail-in" : "Mail-In Repair"}
+          </a>
         </nav>
-      ) : null}
-    </header>
-    {!mobileOpen && !/^\/(admin|account|auth|login|start-repair|checkout|cart)(\/|$)/.test(pathname) && !pathname.endsWith("/request") && (
-      <nav aria-label={printing ? "Quick print actions" : "Quick repair actions"} className="repair-actions fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.4fr_1fr] items-center gap-1 border-t border-white/15 bg-background px-2 pt-2 text-center text-sm font-semibold shadow-2xl md:hidden print:hidden">
-        <a className="flex min-h-12 items-center justify-center text-foreground" href={SITE.phoneHref} aria-label="Call PixelNation">Call</a>
-        <a className="flex min-h-12 items-center justify-center rounded-xl bg-accent text-background" href={start}>{printing ? "Start a print" : "Start repair"}</a>
-        <a className="flex min-h-12 items-center justify-center text-foreground" href={printing ? "/3d-printing/track" : "/#track-repair"}>{printing ? "Track print" : "Track repair"}</a>
-      </nav>
-    )}
+      )}
     </>
   );
 }

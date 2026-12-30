@@ -73,7 +73,7 @@ const nextConfig: NextConfig = {
       destination: "/about",
       permanent: true,
     },
-    { source: "/track-repair", destination: "/contact", permanent: true },
+    { source: "/track-repair", destination: "/#track-repair", permanent: true },
   ],
 };
 

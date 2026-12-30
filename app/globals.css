@@ -188,3 +188,32 @@ html:has(.pn-offer[open]) {overflow:hidden}
   html:has(.repair-actions) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   body:has(input:focus, textarea:focus, select:focus, dialog[open]) .repair-actions { display: none; }
 }
+
+/* The header sticks to the viewport even on pages with wide tables. */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+.pn-intro { background: #041427; }
+.pn-intro .pn-bench { object-position: 35% 50%; }
+.pn-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #041427 0%, #041427 36%, #041427ed 43%, #04142700 72%),
+    linear-gradient(0deg, #04142799, transparent 40%);
+}
+@media (max-width: 63.999rem) {
+  .pn-intro::before { background: linear-gradient(90deg, #041427 36%, #041427dd 53%, #04142744 90%); }
+}
+@media (max-width: 47.999rem) {
+  .pn-intro .pn-bench { object-position: 61% center; }
+  .pn-intro::before {
+    background: linear-gradient(0deg, #041427 0%, #041427cf 44%, #04142740 100%),
+      linear-gradient(90deg, #041427ed, #04142744);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

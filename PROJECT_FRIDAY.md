@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-29 • PixelNation Conversion 1C • Navigation and homepage
+
+Replaced the crowded header with Repair, Mail-In Repair, Shop, Academy, Community and Contact. Kept account, Collector Hub, the Print Lab, partner and educational destinations. Added a permanent tracking shortcut and routed the legacy tracking URL to the tracker. Separated RF check-in code lookup from private mail-in status and reprinting. The Emporia drop-off path leads with devices. Nationwide repair has a dedicated call to action and four shortcuts. The home page keeps price search, resume, warranty terms, reviews, repair photos and visit information. The offer dialog respects open menus.
+
+Scoped TypeScript, four integration/read tests and five intake routing tests passed. Local Chromium ran the home components across phone, tablet and desktop layouts using simulated status, login and destination pages. Preview and production verification pending. Next check published navigation, tracking and the RepairForge intake without creating a real order. Physical devices, store hardware and inbox delivery remain unverified. No changes to mail-in approval, postage, providers, payments or analytics.
+
 ### 2026-12-29 • RepairForge Phase 1H.11A and 1H.11B • Production verification
 
 Production 001700d3 READY with application 31228117 and RepairForge d93cc5f5. [Chrome on the live sites](https://github.com/pixelnation1/pixelnation-website/actions/runs/52640569400) passed at 320, 390, 768 and 1440 pixels, including validation, private link, PDF download with intercepted synthetic responses, reprint entry and protected queue. Invalid document and timeline tokens were rejected without caching. No live intake or customer messages were sent during verification.
