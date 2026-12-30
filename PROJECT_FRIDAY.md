@@ -4,6 +4,21 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • PixelNation 1G AEO/GEO — closure follow-up
+
+Verified latest docs release 6f99834f READY (dpl_2VK5WTzSpBnK6KxCSbkaugHThQCD). Ran all eight unbranded prompts independently using ChatGPT web retrieval, up to five returned results each. PixelNation found in 4/8: local repair, local PS5 price, board repair, training. Not in five sampled results for national PS5, Xbox, dead-phone recovery and local appliance repair. Not Google rank, independent ChatGPT answers or external provider citation measurement. A weekly private PixelNation AI Search Watch was created for Monday mornings Central, beginning Jan 4; distinct from Jarvis native monitoring. OpenSEO connection proposed for actual engine-specific citations and Search Console, not connected or activated, no paid runs. Owner content approval is pending; published answer copy intentionally not personally attributed. Phase 1H remains on hold.
+
+| Prompt ID | Web retrieval sample | Returned source URLs |
+|---|---|---|
+| local-repair | Present | <https://www.pixelnation.co/> · <https://pixelnation.co/> · <https://www.mccoyselectronics.com/locations/emporia-ks> · <https://pixelnation.co/mail-in-repair> · <https://www.mccoyselectronics.com/contact-us> |
+| ps5-price | Present | <https://www.pixelnation.co/> · <https://pixelnation.co/> · <https://pixelnation.co/services/hdmi-repair> · <https://pixelnation.co/locations/emporia/hdmi-repair> · <https://screenfixkc.com/game-system-and-controller-repair/> |
+| ps5-mail | Not in returned sample | <https://www.consoledoctor.us/PS5-HDMI-Repair> · <https://www.stopnfixnyc.com/mail-in-repair/> · <https://ironpointrepair.com/ps5-repair> · <https://www.ezgadgetrepair.net/mail-in-repair/> · <https://www.consoledoctor.us/HDMI-Port-Replacement> |
+| xbox-mail | Not in returned sample | <https://www.joesge.com/collections/xbox-series-x-repair-services> · <https://shopgameworld.com/repair/xbox/> · <https://shopgameworld.com/repair/> · <https://selectelwireless.com/mail-in-game-console-repair/> · <https://ironpointrepair.com/xbox-repair> |
+| data-recovery | Not in returned sample | <https://www.gillware.com/phone-data-recovery-services/iphone-data-recovery/> · <https://flashfixers.com/android-phone-data-recovery-service/> · <https://www.drwiztech.com/data-recovery/cell-phone> · <https://www.stopnfixnyc.com/data-recovery/> · <https://myfixitusa.com/phone-data-recovery/> |
+| board-repair | Present | <https://pixelnation.co/services/microsoldering> · <https://www.pixelnation.co/locations/wichita> · <https://pixelnation.co/locations/wichita> · <https://pixelnation.co/board-repair> · <https://www.geekmatics.com/board-level-repair-microsoldering> |
+| training | Present | <https://www.pixelnation.co/> · <https://pixelnation.co/training> · <https://www.pixelnation.co/training> · <https://www.pixelnation.co/training/faq> · <https://www.pixelnation.co/about> |
+| appliance | Not in returned sample | <https://appliancepartsspecialist.com/contact-us> · <https://www.searshomeservices.com/locations/ks/emporia> · <https://www.searshomeservices.com/locations/ks/emporia/sears-appliance-repair/511-commercial-st> · <https://appliancepartsspecialist.com/appliance-repairs/> · <https://www.guionsshowcase.com/> |
+
 ### 2026-12-30 • PixelNation 1G AEO/GEO – recorded release verification
 
 Production verified at 12:08 UTC: application debd7cf72d and documentation refresh 285783699f READY (dpl_HGTt19u6LRACKrVVYHZWyccAfiQG, dpl_5SyryCDH12zY114nuz38pJYdxkjW). [Cross-system Chromium QA](https://github.com/pixelnation1/pixelnation-website/actions/runs/52746320572) passed 44 assertions at 320, 390 and 1440px: 18 answers, pricing, canonical, no answer-center overflow, local and mail-in intake, direct answers, owner gate, Jarvis shell, simulated AI tag/referrer, crawler exclusions and sitemap. All outbound test submissions intercepted; no production ticket or analytics event. Live answer page returned 200 on current deployment. Search results already expose older repair pages; fresh index/citations unverified. No new customer cases or named expert approval fabricated; available evidence and published service policy only. Owner review and actual AI citation measurement remain open.
