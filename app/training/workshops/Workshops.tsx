@@ -7,6 +7,8 @@ import {
   type Booking,
   type Session,
 } from "@/lib/workshops/catalog";
+import { Guest, Signup, Codes } from "./Registration";
+import { pathFor, google, type Promo } from "@/lib/workshops/catalog";
 import styles from "./work.module.css";
 type Data = {
   list?: Booking[];
@@ -14,10 +16,25 @@ type Data = {
   mine?: Booking[];
   enabled?: boolean;
   signed?: boolean;
+  guest?: boolean;
+  promos?: Promo[];
 };
 const labels = ["January", "February", "March", "April", "May", "June"];
 const month = (s: Session) => labels[Number(s.id.slice(0, 2)) - 1];
-export default function Workshops({ admin = false }: { admin?: boolean }) {
+export default function Workshops({
+  admin = false,
+  focus,
+}: {
+  admin?: boolean;
+  focus?: string;
+}) {
+  const selected = sessions.find((s) => s.id === focus);
+  const [now, tick] = useState(0);
+  useEffect(() => {
+    tick(Date.now());
+    const timer = setInterval(() => tick(Date.now()), 15000);
+    return () => clearInterval(timer);
+  }, []);
   const [data, set] = useState<Data>(),
     [filter, choose] = useState("All"),
     [error, warn] = useState(""),
@@ -84,6 +101,7 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
         return;
       }
       await load();
+      return true;
     } catch (e) {
       warn((e as Error).message);
       await load().catch(() => set(undefined));
@@ -98,16 +116,26 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
       .reduce((sum, b) => sum + b.cents - b.refund, 0);
   const total = data?.stock.reduce((n, x) => n + x.costs, 0) || 0;
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} style={focus ? { maxWidth: 780 } : undefined}>
       <div className={styles.screen}>
-        <a href={admin ? "/admin/academy" : "/training"}>← Repair Academy</a>
-        <h1>{admin ? "Workshop management" : "Community workshops"}</h1>
+        {focus ? (
+          <a href="/training/workshops">← All community workshops</a>
+        ) : (
+          <a href={admin ? "/admin/academy" : "/training"}>← Repair Academy</a>
+        )}
+        <h1>
+          {admin
+            ? "Workshop management"
+            : (selected?.name ?? "Community workshops")}
+        </h1>
         <p>
           {admin
             ? "Private roster • Staff only"
-            : "Get hands-on at our Emporia workbenches. Pick a Thursday, try a new skill and finish by 3 PM."}
+            : selected
+              ? when(selected)
+              : "Get hands-on at our Emporia workbenches. Pick a Thursday, try a new skill and finish by 3 PM."}
         </p>
-        <p>January–June 2027 · 22 E. 5th Ave., Emporia, KS</p>
+        <p>{!focus && "January–June 2027 · "}22 E. 5th Ave., Emporia, KS</p>
         {admin && data ? (
           <p>
             All sessions · Net Square sales {money(sales(list))} · Costs{" "}
@@ -120,24 +148,32 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
               "Equipment provided • Six people per class • Full payment through Square"}
           </p>
         )}
-        <div className={styles.tabs}>
-          {["All", ...labels].map((m) => (
-            <button
-              key={m}
-              aria-pressed={filter === m}
-              onClick={() => choose(m)}
-            >
-              {m}
-            </button>
-          ))}
-        </div>
+        {data?.guest && (
+          <button onClick={() => act(sessions[0], "leave")}>
+            End guest session
+          </button>
+        )}
+        {!focus && (
+          <div className={styles.tabs}>
+            {["All", ...labels].map((m) => (
+              <button
+                key={m}
+                aria-pressed={filter === m}
+                onClick={() => choose(m)}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        )}
         {error && (
           <p role="alert">
             {error} <button onClick={() => location.reload()}>Refresh</button>
           </p>
         )}
-        <div className={admin ? styles.single : styles.grid}>
+        <div className={admin || focus ? styles.single : styles.grid}>
           {sessions
+            .filter((s) => !focus || s.id === focus)
             .filter((s) => filter === "All" || month(s) === filter)
             .map((s) => {
               const stock = data?.stock.find((x) => x.id === s.id),
@@ -148,12 +184,18 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
               const pair = s.capacity === 3,
                 full = stock?.left === 0;
               const closed =
-                stock?.paused || (!!data && Date.now() >= Date.parse(s.start));
+                stock?.paused || (!!data && now >= Date.parse(s.start));
               const price = money(s.cents) + (pair ? " / pair" : "");
               return (
                 <article key={s.id} id={"w" + s.id}>
-                  <strong>{when(s)}</strong>
-                  <h2>{s.name}</h2>
+                  {!focus && (
+                    <>
+                      <strong>{when(s)}</strong>
+                      <h2>
+                        <a href={pathFor(s)}>{s.name}</a>
+                      </h2>
+                    </>
+                  )}
                   <p>{s.lesson}</p>
                   <p>
                     <b>Takeaway</b> · {s.outcome}
@@ -174,10 +216,45 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
                               " available"}
                     </span>
                   </div>
+                  {!admin && (
+                    <>
+                      {!closed && now > 0 && (
+                        <p>
+                          Registration closes in{" "}
+                          {countdown(Date.parse(s.start) - now)} or at capacity.
+                        </p>
+                      )}
+                      <div className={styles.links}>
+                        {!focus && <a href={pathFor(s)}>Workshop details</a>}
+                        <a href={google(s)} target="_blank" rel="noreferrer">
+                          Google Calendar
+                        </a>
+                        <a href={pathFor(s) + "/calendar.ics"}>
+                          Apple Calendar
+                        </a>
+                      </div>
+                      {focus && (
+                        <p>
+                          Adding this date to your calendar does not reserve a
+                          seat.
+                        </p>
+                      )}
+                    </>
+                  )}
                   {admin && stock ? (
                     <details>
-                      <summary>Roster & finances · {rs.length} records</summary>
+                      <summary>
+                        Roster & finances · {rs.length} records ·{" "}
+                        {rs.filter((b) => b.request && !b.resolution).length}{" "}
+                        requests
+                      </summary>
                       <p>Prepare · {s.kit}</p>
+                      <Codes
+                        s={s}
+                        busy={busy}
+                        act={act}
+                        promos={data?.promos ?? []}
+                      />
                       <p>
                         {rs.filter((b) => b.attendance === "present").length}{" "}
                         bookings attended ·{" "}
@@ -230,6 +307,43 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
                             {b.email} · {b.order_id || "No order"} · Refunded{" "}
                             {money(b.refund)}
                           </p>
+                          <p>
+                            Booked at {money(b.cents)} {b.promo} ·{" "}
+                            {b.gift ? "Gift card invoice" : "Square checkout"}
+                          </p>
+                          {b.signature && (
+                            <details>
+                              <summary>Signed release</summary>
+                              <p>{b.waiver}</p>
+                              <p>
+                                {b.signature} ·{" "}
+                                {new Date(b.created_at).toLocaleString(
+                                  "en-US",
+                                  { timeZone: "America/Chicago" },
+                                )}{" "}
+                                CT
+                              </p>
+                            </details>
+                          )}
+                          {b.request && (
+                            <p>
+                              {b.request} ·{" "}
+                              {b.resolution ||
+                                "Pending. Contact the guest and handle any transfer or refund separately."}
+                              {!b.resolution &&
+                                ["Handled", "Declined"].map((choice) => (
+                                  <button
+                                    key={choice}
+                                    disabled={busy}
+                                    onClick={() =>
+                                      act(s, "resolve", { choice, id: b.id })
+                                    }
+                                  >
+                                    {choice}
+                                  </button>
+                                ))}
+                            </p>
+                          )}
                           {Object.entries(b.notices).map(([k, v]) => (
                             <p key={k}>
                               {k} · {v}{" "}
@@ -325,6 +439,46 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
                           )[mine.state]
                         }
                       </b>
+                      <p>
+                        {money(mine.cents ?? s.cents)}{" "}
+                        {mine.gift ? " · Gift card invoice" : ""}
+                      </p>
+                      {mine.state === "paid" &&
+                        (mine.request ? (
+                          <p>
+                            {mine.request} ·{" "}
+                            {mine.resolution || "Awaiting staff review"}
+                          </p>
+                        ) : (
+                          !closed && (
+                            <details>
+                              <summary>Request a change</summary>
+                              <p>
+                                We’ll contact you by email. Requests do not
+                                automatically cancel, move or refund your seat.
+                              </p>
+                              {["Cancellation", "Reschedule"].map((choice) => (
+                                <button
+                                  key={choice}
+                                  disabled={busy}
+                                  onClick={() => {
+                                    if (
+                                      confirm(
+                                        "Send this request to PixelNation?",
+                                      )
+                                    )
+                                      void act(s, "request", {
+                                        id: mine.id,
+                                        choice,
+                                      });
+                                  }}
+                                >
+                                  {choice}
+                                </button>
+                              ))}
+                            </details>
+                          )
+                        ))}
                       {mine.state === "hold" && (
                         <>
                           <p>
@@ -365,75 +519,9 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
                   ) : closed || !stock ? null : !data?.enabled ? (
                     <p>Online checkout unavailable. Call 620-779-7158.</p>
                   ) : !data.signed ? (
-                    <a
-                      href={
-                        "/login?next=" +
-                        encodeURIComponent("/training/workshops#w" + s.id)
-                      }
-                    >
-                      Sign in to {full ? "join waitlist" : "register"} →
-                    </a>
+                    <Guest s={s} busy={busy} act={act} />
                   ) : (
-                    <details>
-                      <summary>
-                        {full ? "Join waitlist" : "Register"} ·{" "}
-                        {pair ? "one adult and one teen" : "one seat"}
-                      </summary>
-                      <form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          const f = new FormData(e.currentTarget);
-                          void act(s, "join", {
-                            name: f.get("name"),
-                            teen: f.get("teen"),
-                            consent: f.has("consent"),
-                            wait: full,
-                          });
-                        }}
-                      >
-                        <label>
-                          {pair
-                            ? "Parent or guardian name"
-                            : "Participant name"}
-                          <input
-                            name="name"
-                            required
-                            maxLength={80}
-                            autoComplete="name"
-                          />
-                        </label>
-                        {pair && (
-                          <label>
-                            Teen’s first name
-                            <input name="teen" maxLength={50} required />
-                          </label>
-                        )}
-                        <p>
-                          {full
-                            ? "No charge to join. We’ll email you if a spot opens. Offers expire after 24 hours or at class start, whichever comes first."
-                            : "We hold your place for up to 30 minutes. Payment confirms your booking."}
-                        </p>
-                        <label>
-                          <input type="checkbox" name="consent" required />{" "}
-                          {pair
-                            ? "I am the parent or guardian and will attend with my teen. "
-                            : ""}
-                          Send registration notices and reminders to my account
-                          email. I’ve read the{" "}
-                          <a href="/training/policies" target="_blank">
-                            Academy policies
-                          </a>
-                          .
-                        </label>
-                        <button disabled={busy}>
-                          {busy
-                            ? "Working…"
-                            : full
-                              ? "Join waitlist"
-                              : "Pay " + price + " with Square"}
-                        </button>
-                      </form>
-                    </details>
+                    <Signup s={s} full={full} busy={busy} act={act} />
                   )}
                 </article>
               );
@@ -456,4 +544,15 @@ export default function Workshops({ admin = false }: { admin?: boolean }) {
       )}
     </div>
   );
+}
+
+function countdown(ms: number) {
+  const m = Math.max(1, Math.ceil(ms / 60000));
+  return [
+    m >= 1440 ? Math.floor(m / 1440) + "d" : "",
+    m >= 60 ? (Math.floor(m / 60) % 24) + "h" : "",
+    (m % 60) + "m",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }

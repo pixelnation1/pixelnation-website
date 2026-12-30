@@ -1,13 +1,13 @@
 import "server-only";
 import { createSupabaseAdminClient as db } from "@/lib/supabase/admin";
 import { sessions, when, type Booking } from "./catalog";
-import { validCheckout } from "@/lib/academy/manuals/square";
+import { square, links, makeLink } from "./square";
 export const live = () => process.env.VERCEL_ENV === "production";
 export const payments = () =>
   !!(
     live() &&
     process.env.SQUARE_ACCESS_TOKEN &&
-    process.env.SQUARE_LOCATION_ID
+    process.env.WORKSHOP_SQUARE_LOCATION_ID
   );
 const table = () => db().from("workshop_bookings");
 export const session = (b: Booking) =>
@@ -49,63 +49,138 @@ async function change(b: Booking, fields: Partial<Booking>) {
   if (error) throw error;
   return data as Booking;
 }
-async function square(path: string, method = "GET", body?: object) {
-  const r = await fetch("https://connect.squareup.com/v2/" + path, {
-    method,
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(7500),
-    headers: {
-      Authorization: "Bearer " + process.env.SQUARE_ACCESS_TOKEN,
-      "Square-Version": "2026-12-16",
-      "Content-Type": "application/json",
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (!r.ok) throw Error("Square " + r.status);
-  return r.json();
+
+async function giftInvoice(b: Booking) {
+  const s = session(b);
+  const loc = process.env.WORKSHOP_SQUARE_LOCATION_ID;
+  let invoice;
+  if (b.invoice_id) {
+    invoice = (await square("invoices/" + b.invoice_id)).invoice;
+  } else {
+    const existing = await square("customers/search", "POST", {
+      query: { filter: { email_address: { exact: b.email } } },
+      limit: 1,
+    });
+    const customer =
+      existing.customers?.[0] ??
+      (
+        await square("customers", "POST", {
+          idempotency_key: b.id,
+          email_address: b.email,
+          given_name: b.student,
+        })
+      ).customer;
+    const { order } = await square("orders", "POST", {
+      idempotency_key: b.id,
+      order: {
+        location_id: loc,
+        reference_id: b.id,
+        line_items: [
+          {
+            name: s.name + " • " + s.date,
+            quantity: "1",
+            base_price_money: { amount: b.cents, currency: "USD" },
+          },
+        ],
+      },
+    });
+    const due = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "America/Chicago",
+    }).format(new Date(b.expires));
+    invoice = (
+      await square("invoices", "POST", {
+        idempotency_key: b.id,
+        invoice: {
+          location_id: loc,
+          order_id: order.id,
+          primary_recipient: { customer_id: customer.id },
+          delivery_method: "SHARE_MANUALLY",
+          payment_requests: [
+            {
+              request_type: "BALANCE",
+              due_date: due,
+              automatic_payment_source: "NONE",
+              tipping_enabled: false,
+            },
+          ],
+          accepted_payment_methods: { card: true, square_gift_card: true },
+        },
+      })
+    ).invoice;
+    b = await change(b, { order_id: order.id, invoice_id: invoice.id });
+  }
+  if (invoice.status === "DRAFT")
+    invoice = (
+      await square("invoices/" + invoice.id + "/publish", "POST", {
+        version: invoice.version,
+        idempotency_key: b.id,
+      })
+    ).invoice;
+  const u = new URL(invoice.public_url);
+  if (
+    u.protocol !== "https:" ||
+    !["squareup.com", "square.link", "square.site"].some(
+      (h) => u.hostname === h || u.hostname.endsWith("." + h),
+    )
+  )
+    throw Error("Unexpected invoice URL");
+  return change(b, { checkout_url: u.href, preparing: null });
 }
-const links = "online-checkout/payment-links";
 export async function checkout(b: Booking) {
   if (!payments() || b.state !== "hold" || Date.parse(b.expires) <= Date.now())
     throw Error("Not available");
   if (b.checkout_url) return b;
-  const s = session(b);
-  const { payment_link: l } = await square(links, "POST", {
-    idempotency_key: b.id,
-    order: {
-      location_id: process.env.SQUARE_LOCATION_ID,
-      reference_id: b.id,
-      line_items: [
-        {
-          name: s.name + " • " + s.date,
-          quantity: "1",
-          base_price_money: { amount: b.cents, currency: "USD" },
-        },
-      ],
-    },
-    checkout_options: {
-      allow_tipping: false,
-      ask_for_shipping_address: false,
-      redirect_url:
-        "https://www.pixelnation.co/training/workshops?returning=" + s.id,
-    },
-  });
-  if (!l?.order_id || !l.id || !validCheckout(l.url))
-    throw Error("Invalid link");
-  return change(b, {
-    order_id: l.order_id,
-    link_id: l.id,
-    checkout_url: l.url,
-  });
+  const { data: locked, error } = await table()
+    .update({ preparing: new Date().toISOString() })
+    .eq("id", b.id)
+    .eq("state", "hold")
+    .is("checkout_url", null)
+    .or(
+      "preparing.is.null,preparing.lt." +
+        new Date(Date.now() - 120000).toISOString(),
+    )
+    .select()
+    .single();
+  if (error || !locked) throw Error("Checkout pending");
+  try {
+    if (b.gift) return await giftInvoice(locked);
+    const l = await makeLink(b, session(b));
+    return await change(b, {
+      order_id: l.order_id,
+      link_id: l.id,
+      checkout_url: l.url,
+      preparing: null,
+    });
+  } finally {
+    await table()
+      .update({ preparing: null })
+      .eq("id", b.id)
+      .eq("preparing", locked.preparing);
+  }
 }
 export async function reconcile(b: Booking, release = false) {
   if (!payments() || !["paid", "hold", "review"].includes(b.state)) return b;
   const expire =
     b.state === "hold" && (release || Date.parse(b.expires) <= Date.now());
-  if (!b.order_id) return expire ? change(b, { state: "closed" }) : b;
+  if (b.preparing && Date.parse(b.preparing) > Date.now() - 120000) return b;
+  if (!b.order_id) {
+    if (!expire) return b;
+    const { data, error } = await table()
+      .update({ state: "closed" })
+      .eq("id", b.id)
+      .eq("state", "hold")
+      .is("order_id", null)
+      .or(
+        "preparing.is.null,preparing.lt." +
+          new Date(Date.now() - 120000).toISOString(),
+      )
+      .select()
+      .single();
+    if (error) throw error;
+    return data as Booking;
+  }
   const { order: o } = await square("orders/" + encodeURIComponent(b.order_id));
-  const location = process.env.SQUARE_LOCATION_ID;
+  const location = process.env.WORKSHOP_SQUARE_LOCATION_ID;
   if (
     !o ||
     o.location_id !== location ||
@@ -116,6 +191,23 @@ export async function reconcile(b: Booking, release = false) {
   if (!o.tenders?.length && b.state === "hold") {
     if (o.state === "CANCELED") return change(b, { state: "closed" });
     if (!expire) return b;
+    if (b.invoice_id) {
+      const path = "invoices/" + b.invoice_id;
+      const { invoice } = await square(path);
+      if (invoice.order_id !== b.order_id) throw Error("Invoice mismatch");
+      if (invoice.status === "DRAFT") {
+        await square(path + "?version=" + invoice.version, "DELETE");
+        return change(b, { state: "closed" });
+      }
+      if (invoice.status === "CANCELED") return change(b, { state: "closed" });
+      if (
+        invoice.status === "UNPAID" &&
+        (await square(path + "/cancel", "POST", { version: invoice.version }))
+          .invoice.status === "CANCELED"
+      )
+        return change(b, { state: "closed" });
+      throw Error("Check invoice");
+    }
     if (!b.link_id) throw Error("Check Square");
     const deleted = await square(
       links + "/" + encodeURIComponent(b.link_id),

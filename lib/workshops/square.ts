@@ -22,7 +22,15 @@ export async function square(path: string, method = "GET", body?: object) {
         " " +
         (err.errors?.[0]?.code || "") +
         " " +
-        (err.errors?.[0]?.field || "")+" "+String(err.errors?.[0]?.detail||"").replaceAll(process.env.SQUARE_ACCESS_TOKEN||"unused","[redacted]").replaceAll(process.env.WORKSHOP_SQUARE_LOCATION_ID||"unused","[location]").slice(0,170),
+        (err.errors?.[0]?.field || "") +
+        " " +
+        String(err.errors?.[0]?.detail || "")
+          .replaceAll(process.env.SQUARE_ACCESS_TOKEN || "unused", "[redacted]")
+          .replaceAll(
+            process.env.WORKSHOP_SQUARE_LOCATION_ID || "unused",
+            "[location]",
+          )
+          .slice(0, 170),
     );
   }
   return r.status === 204 ? {} : r.json();

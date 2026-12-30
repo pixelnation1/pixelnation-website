@@ -181,6 +181,14 @@ export type Booking = {
   id: string;
   workshop: string;
   buyer: string;
+  waiver?: string;
+  signature?: string;
+  promo?: string;
+  gift?: boolean;
+  invoice_id?: string;
+  request?: string;
+  resolution?: string;
+  preparing?: string | null;
   email: string;
   student: string;
   teen: string;
@@ -195,4 +203,36 @@ export type Booking = {
   attendance: string;
   completed: boolean;
   refund: number;
+};
+
+export const waiver =
+  "I understand that workshop activities may involve hot tools, sharp parts and electrical equipment. I accept the ordinary risks of participation and agree to follow staff directions, use required protective equipment and stop if I am unsure. To the extent permitted by law, I release PixelNation LLC from claims arising from those inherent risks. This does not waive rights that cannot be waived. I agree that typing my name is my electronic signature.";
+export const slug = (s: Session) =>
+  s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + s.date;
+export const pathFor = (s: Session) => "/training/workshops/" + slug(s);
+export const urlFor = (s: Session) => "https://www.pixelnation.co" + pathFor(s);
+const stamp = (t: number) =>
+  new Date(t).toISOString().replace(/[-:]/g, "").replace(".000", "");
+export const schedule = (s: Session) => {
+  const t = Date.parse(s.start);
+  return { start: stamp(t), end: stamp(t + s.hours * 3600000) };
+};
+export function google(s: Session) {
+  const d = schedule(s);
+  return (
+    "https://calendar.google.com/calendar/render?" +
+    new URLSearchParams({
+      action: "TEMPLATE",
+      text: "PixelNation · " + s.name,
+      dates: d.start + "/" + d.end,
+      location: "22 E 5th Ave, Emporia, KS 66801",
+      details: urlFor(s),
+    })
+  );
+}
+export type Promo = {
+  code: string;
+  percent: number;
+  workshop: string;
+  enabled: boolean;
 };

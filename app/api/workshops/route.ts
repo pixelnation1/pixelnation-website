@@ -1,3 +1,9 @@
+import { access, guest } from "@/lib/workshops/guest";
+import { waiver } from "@/lib/workshops/catalog";
+async function visitor() {
+  const a = await requireActiveUser().catch(() => null);
+  return a?.user.email_confirmed_at ? a : await guest();
+}
 import { requireActiveUser } from "@/lib/communities/auth";
 import { requireAcademyAdmin } from "@/lib/academy/auth";
 import { readBoundedJson, clientIp, permitContact } from "@/lib/contact-guard";
@@ -62,14 +68,22 @@ export async function GET(req: Request) {
     if (mode === "admin") {
       if (!(await requireAcademyAdmin().catch(() => null)))
         return fail("Staff access required", 403);
-      return reply({ list: await rows(), stock: await inventory() });
+      const { data: promos, error } = await db()
+        .from("workshop_promos")
+        .select("*");
+      if (error) throw error;
+      return reply({ list: await rows(), stock: await inventory(), promos });
     }
-    const account = await requireActiveUser().catch(() => null);
+    const account = await visitor();
     const mine = account
       ? (await rows(account.user.id)).map((b) => ({
           workshop: b.workshop,
           state: b.state,
           expires: b.expires,
+          cents: b.cents,
+          request: b.request,
+          resolution: b.resolution,
+          gift: b.gift,
           id: b.id,
         }))
       : [];
@@ -82,6 +96,7 @@ export async function GET(req: Request) {
       mine,
       enabled: payments(),
       signed: !!account,
+      guest: account?.user.email_confirmed_at === "guest",
     });
   } catch {
     return fail("Workshop information unavailable. Please retry.", 503);
@@ -106,7 +121,22 @@ export async function POST(req: Request) {
   const s = sessions.find((x) => x.id === data?.workshop);
   if (!s || !data) return fail("Choose a workshop.");
   const { action, id } = data;
+  if (action === "code" || action === "verify" || action === "leave") {
+    try {
+      await access(req, data);
+      return reply({ ok: true });
+    } catch {
+      return fail(
+        action === "verify"
+          ? "Code invalid or expired. Request another code."
+          : "Check your email address and wait a minute before retrying.",
+        400,
+      );
+    }
+  }
   const admin = [
+    "promo",
+    "resolve",
     "cost",
     "pause",
     "attendance",
@@ -114,14 +144,58 @@ export async function POST(req: Request) {
     "release",
     "retry",
   ].includes(String(action));
-  const account = await (
-    admin ? requireAcademyAdmin() : requireActiveUser()
-  ).catch(() => null);
+  const account = await (admin ? requireAcademyAdmin() : visitor()).catch(
+    () => null,
+  );
   if (!account?.user.email || !account.user.email_confirmed_at)
     return fail("Sign in with a verified email.", 403);
   const buyer = account.user.id,
     client = db();
   try {
+    const code = clean(data.code).toUpperCase();
+    if (action === "promo") {
+      if (
+        !/^[A-Z0-9_-]{3,24}$/.test(code) ||
+        typeof data.enabled !== "boolean" ||
+        typeof data.percent !== "number" ||
+        !Number.isInteger(data.percent) ||
+        data.percent < 1 ||
+        data.percent > 90
+      )
+        return fail("Choose a 3–24 character code and 1–90 percent.");
+      const { error } =
+        data.create === true
+          ? await client
+              .from("workshop_promos")
+              .insert({
+                code,
+                workshop: s.id,
+                enabled: true,
+                percent: data.percent,
+              })
+          : await client
+              .from("workshop_promos")
+              .update({ enabled: data.enabled })
+              .eq("code", code)
+              .eq("workshop", s.id)
+              .select()
+              .single();
+      if (error) return fail("Code unavailable. Use a unique code.");
+      return reply({ ok: true });
+    }
+    if (action === "quote") {
+      if (!(await permitContact(clientIp(req))))
+        return fail("Please wait before trying again.", 429);
+      const { data: p } = await client
+        .from("workshop_promos")
+        .select("percent")
+        .eq("workshop", s.id)
+        .eq("code", code)
+        .eq("enabled", true)
+        .maybeSingle();
+      if (!p) return fail("Code is invalid or inactive for this session.");
+      return reply({ cents: Math.round((s.cents * (100 - p.percent)) / 100) });
+    }
     if (action === "cost" || action === "pause") {
       if (
         action === "cost" &&
@@ -150,14 +224,25 @@ export async function POST(req: Request) {
         teen = clean(data.teen);
       if (
         !payments() ||
-        !name ||
+        name.length < 2 ||
+        clean(data.signature) !== name ||
+        data.accepted !== true ||
+        (data.code && !code) ||
         data.consent !== true ||
         (s.capacity === 3 ? !teen : !!teen)
       )
         return fail("Check the names and consent box.");
       if (!(await permitContact(clientIp(req))))
         return fail("Please wait before trying again.", 429);
-      const { data: result, error } = await client.rpc("workshop_join", {
+      const { data: result, error } = await client.rpc("workshop_register", {
+        sig: name,
+        terms:
+          waiver +
+          (s.capacity === 3
+            ? " I am the parent or guardian and will attend with my teen."
+            : ""),
+        discount: code,
+        use_gift: data.gift === true,
         w: s.id,
         person: buyer,
         addr: account.user.email,
@@ -167,7 +252,7 @@ export async function POST(req: Request) {
       });
       if (error)
         return fail(
-          "Availability changed. Refresh and check for a waitlist.",
+          "Check your existing bookings, discount and seat availability.",
           409,
         );
       key = result;
@@ -182,7 +267,32 @@ export async function POST(req: Request) {
     const { data: record } = await (admin ? q : q.eq("buyer", buyer)).single();
     if (!record) return fail("No matching booking", 404);
     let b = record as Booking;
-    if (action === "attendance") {
+    if (action === "request" || action === "resolve") {
+      const choice = clean(data.choice);
+      if (
+        action === "request" &&
+        (!["Cancellation", "Reschedule"].includes(choice) ||
+          Date.parse(s.start) <= Date.now())
+      )
+        return fail("Contact the shop for help.");
+      if (
+        action === "resolve" &&
+        (!b.request || !["Handled", "Declined"].includes(choice))
+      )
+        return fail("No pending request.");
+      const q = client
+        .from("workshop_bookings")
+        .update(
+          action === "request" ? { request: choice } : { resolution: choice },
+        )
+        .eq("id", b.id)
+        .eq("state", "paid")
+        .is("resolution", null);
+      const { error } = await (action === "request" ? q.is("request", null) : q)
+        .select()
+        .single();
+      if (error) return fail("Check the current request status.");
+    } else if (action === "attendance") {
       if (
         b.state !== "paid" ||
         Date.now() < Date.parse(s.start) ||

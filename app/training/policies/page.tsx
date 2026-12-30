@@ -18,6 +18,12 @@ export default function Policies() {
   return (
     <AcademyGuide path={path} title="Payments and refunds"
       intro="Review these terms for scheduled public repair classes before requesting a seat. Contact us separately about private or investigator training.">
+      <section id="workshops" className="scroll-mt-28">
+        <h2 className="text-2xl font-bold">Community workshops</h2>
+        <p>We hold an available seat for up to 30 minutes while you pay in full through Square. A waitlist request is free. If a seat opens, the offer lasts up to 24 hours. Holds and offers end when class begins.</p>
+        <p>Use the same account or guest email to return to <Link href="/training/workshops" className="underline">your workshop</Link>. You can withdraw an unpaid reservation or ask us to cancel or reschedule a paid booking. Staff will review your request and contact you. A request alone does not change your seat or issue a refund. Call 620-779-7158 for help.</p>
+        <p>We store your registration, electronic signature and the release you accepted. For the parent and teen workshop, the signing adult must attend with the teen. Enter gift card details only on Square.</p>
+      </section>
       <section>
         <h2 className="mb-4 text-2xl font-bold">Registration and cancellation terms</h2>
         <RepairTrackPolicies />

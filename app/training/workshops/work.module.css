@@ -155,3 +155,32 @@
     margin: 24px 0;
   }
 }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.92rem;
+  margin: 14px 0;
+}
+.links a {
+  padding-block: 6px;
+}
+.wrap summary {
+  display: block;
+  text-align: center;
+}
+.wrap input {
+  font-size: 16px;
+}
+.wrap article h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.wrap article h2 a:hover {
+  text-decoration: underline;
+}
+.wrap details[open] > summary {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
