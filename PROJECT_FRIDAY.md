@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • Community Workshop Phase 2B verification
+Website bab42b5f0738f4ab40de21ca232b1d000b3128be and relay c45917fe0cbfb44579c0d7bc4c87572ed8baafd1 READY. Verified all 12 public pages, calendar timestamps and unique Facebook targets, guest flow through form display at 320/390/768/1440, staff redirect/API 403 and cron 401. Preferences valid-shape GET 200 and invalid token 400. Staff roster and consent UI tested with fixtures. Mock concurrency exercise generated one of each scheduled notice and one low-seat alert. Branded recommendation rendered at 320/390/1440 without overflow. No real inbox, signed-in staff, redeemed gift card or settled-charge test in this phase. Next verify new HTML in an authorized test inbox before 2C.
+
 ### 2026-12-30 • Community Workshop Phase 2B
 - Existing ten-minute job now handles seven-day, 48-hour and two-hour windows, offers, support alerts with one or two paid places remaining, and optional post-attendance email. Review invitation at +2h, next relevant opening at +72h. No late reminder backlog. Follow-ups require a separate opt-in. Unsubscribe uses a confirmation POST and applies to the address across current bookings.
 - Added Facebook sharing, channel-only tab attribution, and staff metrics in /admin/academy/workshops. Use utm_source=facebook, instagram, tiktok, youtube, google, email, qr or workshop_email. Email acceptance is not evidence of reading. No auto-posts.
