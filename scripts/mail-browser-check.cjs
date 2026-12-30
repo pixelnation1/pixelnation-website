@@ -298,6 +298,11 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
  await page.locator('#contact-intake').waitFor()
  await page.evaluate(()=>document.fonts.ready.then(()=>null))
  await fit()
+ const notes=field(local,'description')
+ assert.equal(await notes.getAttribute('placeholder'),'What happened to the device?')
+ assert.equal(await notes.evaluate(el=>el.scrollHeight<=el.clientHeight+1),true)
+ assert.equal(await page.locator('main aside img').first().evaluate(el=>el.style.maxWidth),'100%')
+ log(width,'PASS compact notes hint fits and device image size is limited before CSS')
  assert.equal(await field(local,'intake').inputValue(),'Walk-in')
  await fill(local,{...contact,description:"HDMI connector is loose."})
  const priced=await send(local,ref)
@@ -314,6 +319,13 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
  await choose(service,'appliance','washer')
  await choose(service,'symptom',{index:1})
  await fill(service,{...contact,details:"Washer will not drain after a cycle.",address:address.street,city:address.city,zip:address.zip})
+ const beforeZip=intakes.length
+ await field(service,'zip').fill('66')
+ await submit(service)
+ await service.locator('[name=zip]:invalid:focus').waitFor()
+ assert.equal(intakes.length,beforeZip)
+ await field(service,'zip').fill(address.zip)
+ log(width,'PASS native appliance ZIP validation blocks the request and lets the customer correct it')
  const onSite=await send(service,/Appliance request received/i)
  assert.equal(onSite.service,"Appliance Repair")
  assert.equal(onSite.applianceRequest.appliance,"washer")
@@ -328,6 +340,13 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
    await choose(mobile,'brand','Samsung')
    await choose(mobile,'method',{index:shipping?1:0})
    await fill(mobile,{...contact,model:"Galaxy S24",details:issue})
+   if(!shipping){
+     const initial=intakes.length
+     await submit(mobile)
+     await mobile.locator('[name=ownership]:invalid:focus').waitFor()
+     assert.equal(intakes.length,initial)
+     log(width,'PASS native validation focuses missing Android ownership and blocks the request')
+   }
    for(const name of ['ownership','consent']){
      assert.equal(await field(mobile,name).isChecked(),false)
      await field(mobile,name).check()
@@ -398,7 +417,7 @@ async function bookingPaths({page,width,go,layout,intakes,replies}) {
 async function run(){
  const browser=await chromium.launch({headless:true,channel:'chrome'})
  try{
- for (const width of [320,390,1440,768,1024,412]){
+ async function checkWidth(width){
    const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},isMobile:width<800,hasTouch:width<800,serviceWorkers:'block'})
    const page=await ctx.newPage()
    page.setDefaultTimeout(12000)
@@ -560,6 +579,8 @@ async function run(){
    log(width,"PASS protected RepairForge queue, invalid portal and zero uncaught JS errors")
    await ctx.close()
  }
+ // Isolate each viewport in its own browser context and cap concurrency.
+ for(const pair of [[320,1440],[390,768],[1024,412]])await Promise.all(pair.map(checkWidth))
  const legacy=await fetch(website+'/track-repair',{redirect:'manual'})
  assert.ok([301,302,307,308].includes(legacy.status))
  assert.equal(new URL(legacy.headers.get('location'),website).href,website+'/#track-repair')
