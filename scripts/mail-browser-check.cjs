@@ -681,12 +681,26 @@ async function run(){
    assert.ok(await page.locator('#track-mail-in input[name=link]').isVisible())
    if(width<768){
      const card=page.locator('#mail-in-request')
+     // A legacy redirect can still be animating its fragment or changing
+     // typefaces when the new form first mounts. Check the final position.
+     await page.waitForLoadState('load')
+     await page.evaluate(()=>document.fonts.ready.then(()=>null))
+     await page.waitForFunction(()=>{
+       const rect=document.querySelector('#mail-in-request').getBoundingClientRect()
+       window.still=window.prevTop===rect.top?(window.still||0)+1:0
+       window.prevTop=rect.top
+       return window.still>=9
+     })
+     log(width,'initial legacy position',await card.evaluate(el=>[el.getBoundingClientRect().top,document.querySelector('header.pn-header').getBoundingClientRect().bottom,location.hash]))
      await card.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
      await page.locator('.repair-actions[hidden]').waitFor({state:'attached'})
      assert.equal(await page.locator('.repair-actions').isVisible(),false)
      await page.waitForFunction(()=>{
        const form=document.getElementById('mail-in-request').getBoundingClientRect()
        return form.top>=document.querySelector('header.pn-header').getBoundingClientRect().bottom-1 && form.top<innerHeight/2
+     }).catch(async error=>{
+       log(width,'anchor diagnostic',await card.evaluate(el=>[el.getBoundingClientRect().top,document.querySelector('header.pn-header').getBoundingClientRect().bottom,getComputedStyle(el).scrollMarginTop,scrollY,innerHeight]))
+       throw error
      })
      log(width,'PASS request anchor below header and mobile shortcuts hidden during booking')
    }
@@ -728,7 +742,7 @@ async function run(){
    await ctx.close()
  }
  // Isolate each viewport in its own browser context and cap concurrency.
- for(const pair of [[320,1440],[390,768],[1024,412]])await Promise.all(pair.map(checkWidth))
+ for(const pair of [[390,412,1024],[320,1440,768]])await Promise.all(pair.map(checkWidth))
  const legacy=await fetch(website+'/track-repair',{redirect:'manual'})
  const intake=await fetch(website+'/api/repair-events',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','Origin':website},body:JSON.stringify({event:'confirmed'})})
  assert.equal(intake.status,400)
