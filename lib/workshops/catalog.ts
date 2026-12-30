@@ -162,6 +162,34 @@ export const sessions = [
   },
 ];
 export type Session = (typeof sessions)[number];
+export const templateId = (id: string) => id.slice(0, 4);
+const localHour = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  hourCycle: "h23",
+  hour: "numeric",
+});
+export function resolveSession(id: string): Session | undefined {
+  const source = sessions.find((s) => s.id === templateId(id));
+  if (!source || source.id === id) return source;
+  if (!/^\d{4}-\d{4}-\d{2}-\d{2}$/.test(id)) return;
+  const date = id.slice(5);
+  const probe = Date.parse(date + "T18:00:00Z");
+  if (
+    !Number.isFinite(probe) ||
+    new Date(probe).toISOString().slice(0, 10) !== date
+  )
+    return;
+  const start = new Date(
+    probe + (15 - source.hours - Number(localHour.format(probe))) * 3600000,
+  ).toISOString();
+  return { ...source, id, date, start };
+}
+export function scheduleFor(stock: { id: string }[]) {
+  return stock
+    .map((x) => resolveSession(x.id))
+    .filter((s): s is Session => !!s)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
 export const money = (n: number) => "$" + (n / 100).toFixed(2);
 export function when(s: Session) {
   return (
@@ -178,6 +206,9 @@ export function when(s: Session) {
   );
 }
 export type Booking = {
+  pass_id?: string;
+  checked_at?: string;
+  checked_by?: string;
   id: string;
   workshop: string;
   buyer: string;

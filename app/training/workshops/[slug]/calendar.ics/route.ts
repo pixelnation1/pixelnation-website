@@ -1,15 +1,11 @@
-import {
-  schedule,
-  sessions,
-  slug as key,
-  urlFor,
-} from "@/lib/workshops/catalog";
+import { publicSlot } from "@/lib/workshops/server";
+import { schedule, urlFor } from "@/lib/workshops/catalog";
 export async function GET(
   _: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params,
-    s = sessions.find((x) => key(x) === slug);
+    s = await publicSlot(slug);
   if (!s) return new Response(null, { status: 404 });
   const { start, end } = schedule(s);
   return new Response(

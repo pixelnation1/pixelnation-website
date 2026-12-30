@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • Community Workshop Phase 2D
+Applied 20261230232500_workshop_operations to PixelNation. Staff month calendar, 30s refresh, estimates after refunds and entered costs, supply counts and instructor, paid roster print, opt-in publication of private repeats with one date per day. Paid portal QR opens staff confirmation 30 min before start through class time. No live attendee changes. SQL rollback tests covered duplicates, draft isolation, paired booking and DST. 14 tests, tsc, targeted ESLint and synthetic Chromium 320/390/768/1440 including QR decode and PDF passed. Production verification pending. Hold 2E.
+
 ### 2026-12-30 — PixelNation Media Phase 1B verified and closed
 
 - Owner performed the live mobile private save; production DB revision advanced from 2 to 3 at 17:23:58 Central. Readback retained calendar, external snapshot counts and timestamps, zero approved items/slot collisions, and denied anonymous and ordinary member table access. Vercel production READY and no reported error/fatal log groups in the inspected window. Previous synthetic responsive preview verified all six tabs at four widths. Phase 1B closure recorded for the implemented scope; do not imply real-time integration or owner desktop session testing. No publishing or scheduling. Await owner instruction for Phase 1C.

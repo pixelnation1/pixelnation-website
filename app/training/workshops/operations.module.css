@@ -1,0 +1,117 @@
+.ops {
+  margin: 18px 0;
+  min-width: 0;
+}
+.ops select,
+.ops input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+}
+.ops button,
+.ops summary {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ops h3 {
+  font-weight: 750;
+  font-size: 1.14rem;
+  margin: 14px 0;
+}
+.ops section {
+  scroll-margin-top: 96px;
+}
+.desk,
+.item {
+  padding: 16px;
+  border: 1px solid #365978;
+  border-radius: 14px;
+  background: var(--card);
+}
+.controls,
+.calendar,
+.columns {
+  display: grid;
+  gap: 10px;
+  align-items: center;
+}
+.controls {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  max-width: 420px;
+}
+.controls button {
+  margin: 24px 0 0;
+  font-size: 1.5rem;
+}
+.columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  align-items: stretch;
+}
+.columns label,
+.controls label {
+  min-width: 0;
+}
+.item {
+  margin: 10px 0;
+  background: var(--background);
+}
+.stat {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid #335476;
+  border-radius: 12px;
+  text-transform: capitalize;
+  color: var(--muted);
+}
+.stat b {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.calendar {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+  margin: 14px 0;
+}
+.calendar span,
+.calendar button {
+  margin: 0;
+  padding: 10px 0;
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 8px;
+  min-height: 44px;
+}
+.calendar button {
+  background: var(--accent);
+  color: #061529;
+}
+.calendar button[data-muted="true"] {
+  background: transparent;
+  color: var(--accent-secondary);
+  border: 1px solid currentColor;
+}
+.calendar [aria-current="date"] {
+  border: 1px solid var(--accent-secondary);
+}
+@media (max-width: 440px) {
+  .calendar {
+    gap: 3px;
+  }
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat {
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+  .stat b {
+    font-size: 1rem;
+  }
+  .ops select {
+    padding: 9px 6px;
+  }
+}

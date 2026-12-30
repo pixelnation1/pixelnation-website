@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import {
-  sessions,
+  sessions as original,
+  resolveSession,
+  scheduleFor,
   when,
   money,
   type Booking,
@@ -13,24 +15,23 @@ import { pathFor, google, type Promo } from "@/lib/workshops/catalog";
 import { capture } from "@/lib/workshops/outreach";
 import { urlFor } from "@/lib/workshops/catalog";
 import { Performance } from "./Performance";
+import { Operations, Plan, openRoster } from "./Operations";
+import type { Ops } from "@/lib/workshops/operations";
 import styles from "./work.module.css";
 type Data = {
   list?: Booking[];
-  stock: {
-    id: string;
-    left: number;
-    paused: boolean;
-    costs: number;
-    alerts?: Record<string, string>;
-  }[];
+  stock: Ops[];
   mine?: Booking[];
   enabled?: boolean;
   signed?: boolean;
   guest?: boolean;
   promos?: Promo[];
 };
-const labels = ["January", "February", "March", "April", "May", "June"];
-const month = (s: Session) => labels[Number(s.id.slice(0, 2)) - 1];
+const month = (s: Session) =>
+  new Date(s.start).toLocaleDateString("en-US", {
+    month: "long",
+    timeZone: "America/Chicago",
+  }) + (s.date.startsWith("2027") ? "" : " " + s.date.slice(0, 4));
 export default function Workshops({
   admin = false,
   focus,
@@ -38,7 +39,7 @@ export default function Workshops({
   admin?: boolean;
   focus?: string;
 }) {
-  const selected = sessions.find((s) => s.id === focus);
+  const selected = focus ? resolveSession(focus) : undefined;
   const [now, tick] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => tick(Date.now()), 15000);
@@ -49,6 +50,13 @@ export default function Workshops({
     [error, warn] = useState(""),
     [busy, lock] = useState(false),
     [certificate, print] = useState<{ b: Booking; s: Session }>();
+  const [roster, setRoster] = useState<Session>();
+  const sessions = data
+    ? scheduleFor(data.stock)
+    : selected
+      ? [selected]
+      : original;
+  const labels = Array.from(new Set(sessions.map(month)));
   const returning = useRef("");
   const load = useCallback(async () => {
     const res = await fetch("/api/workshops" + (admin ? "?mode=admin" : ""), {
@@ -88,9 +96,12 @@ export default function Workshops({
     };
     if (!admin) capture();
     void refresh();
-    const timer = setInterval(() => {
-      if (!document.hidden && !admin) void refresh();
-    }, 60000);
+    const timer = setInterval(
+      () => {
+        if (!document.hidden) void refresh();
+      },
+      admin ? 30000 : 60000,
+    );
     return () => {
       active = false;
       clearInterval(timer);
@@ -144,9 +155,9 @@ export default function Workshops({
             ? "Private roster • Staff only"
             : selected
               ? when(selected)
-              : "Get hands-on at our Emporia workbenches. Pick a Thursday, try a new skill and finish by 3 PM."}
+              : "Get hands-on at our Emporia workbenches. Pick a date, try a new skill and finish by 3 PM."}
         </p>
-        <p>{!focus && "January–June 2027 · "}22 E. 5th Ave., Emporia, KS</p>
+        <p>22 E. 5th Ave., Emporia, KS</p>
         {admin && data ? (
           <p>
             All sessions · Net Square sales {money(sales(list))} · Costs{" "}
@@ -160,7 +171,28 @@ export default function Workshops({
           </p>
         )}
         {admin && data && (
-          <Performance list={list} stock={data.stock} now={now} />
+          <>
+            <Operations
+              list={list}
+              stock={data.stock}
+              sessions={sessions}
+              now={now}
+              busy={busy}
+              act={act}
+              show={(id) => {
+                choose("All");
+                openRoster(id);
+              }}
+            />
+            <details>
+              <summary>Marketing performance</summary>
+              <Performance
+                list={list}
+                stock={data.stock.filter((x) => !x.draft)}
+                now={now}
+              />
+            </details>
+          </>
         )}
         {!admin && (
           <p>
@@ -213,7 +245,11 @@ export default function Workshops({
                     <>
                       <strong>{when(s)}</strong>
                       <h2>
-                        <a href={pathFor(s)}>{s.name}</a>
+                        {stock?.draft ? (
+                          "Draft · " + s.name
+                        ) : (
+                          <a href={pathFor(s)}>{s.name}</a>
+                        )}
                       </h2>
                     </>
                   )}
@@ -281,7 +317,17 @@ export default function Workshops({
                         {rs.filter((b) => b.request && !b.resolution).length}{" "}
                         requests
                       </summary>
-                      <p>Prepare · {s.kit}</p>
+                      <Plan
+                        x={stock}
+                        s={s}
+                        busy={busy}
+                        act={act}
+                        print={() => {
+                          print(undefined);
+                          setRoster(s);
+                          setTimeout(() => window.print(), 150);
+                        }}
+                      />
                       <Codes
                         s={s}
                         busy={busy}
@@ -321,14 +367,34 @@ export default function Workshops({
                         </label>
                         <button disabled={busy}>Save costs</button>
                       </form>
-                      <button
-                        disabled={busy}
-                        onClick={() =>
-                          act(s, "pause", { paused: !stock.paused })
-                        }
-                      >
-                        {stock.paused ? "Reopen" : "Pause new registrations"}
-                      </button>
+                      {stock.draft ? (
+                        <button
+                          disabled={busy}
+                          onClick={() => {
+                            if (
+                              confirm(
+                                "Publish " +
+                                  s.name +
+                                  " on " +
+                                  s.date +
+                                  " and open registration?",
+                              )
+                            )
+                              void act(s, "publish");
+                          }}
+                        >
+                          Publish and open registration
+                        </button>
+                      ) : (
+                        <button
+                          disabled={busy}
+                          onClick={() =>
+                            act(s, "pause", { paused: !stock.paused })
+                          }
+                        >
+                          {stock.paused ? "Reopen" : "Pause new registrations"}
+                        </button>
+                      )}
                       {rs.map((b) => (
                         <section key={b.id}>
                           <b>
@@ -425,7 +491,8 @@ export default function Workshops({
                             <>
                               <select
                                 disabled={
-                                  busy || Date.now() < Date.parse(s.start)
+                                  busy ||
+                                  Date.now() < Date.parse(s.start) - 1800000
                                 }
                                 aria-label={"Attendance " + b.student}
                                 value={b.completed ? "completed" : b.attendance}
@@ -448,6 +515,7 @@ export default function Workshops({
                               {b.completed && (
                                 <button
                                   onClick={() => {
+                                    setRoster(undefined);
                                     print({ b, s });
                                     setTimeout(() => window.print(), 150);
                                   }}
@@ -563,6 +631,51 @@ export default function Workshops({
             })}
         </div>
       </div>
+      {roster && (
+        <div className={styles.cert}>
+          <h2>PixelNation · Paid roster</h2>
+          <h2>{roster.name}</h2>
+          <p>{when(roster)}</p>
+          <p>
+            Instructor ·{" "}
+            {data?.stock.find((x) => x.id === roster.id)?.instructor ||
+              "Unassigned"}
+          </p>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              textAlign: "left",
+            }}
+          >
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>Attendance</th>
+                <th>Completed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list
+                .filter((b) => b.workshop === roster.id && b.state === "paid")
+                .map((b) => (
+                  <tr
+                    key={b.id}
+                    style={{ height: 55, borderBottom: "1px solid #999" }}
+                  >
+                    <td>
+                      {b.student}
+                      {b.teen && " + " + b.teen}
+                    </td>
+                    <td>{b.attendance === "pending" ? "□" : b.attendance}</td>
+                    <td>{b.completed ? "Yes" : "□"}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+          <p>Staff use only · Return to the instructor</p>
+        </div>
+      )}
       {certificate && (
         <div className={styles.cert}>
           <h2>PixelNation Repair Academy</h2>

@@ -1,4 +1,6 @@
 "use client";
+import { resolveSession, scheduleFor } from "@/lib/workshops/catalog";
+import Pass from "./Pass";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -22,7 +24,7 @@ import ui from "./portal.module.css";
 import base from "../work.module.css";
 const home = "/training/workshops/student";
 const list = "/training/workshops";
-const session = (id: string) => sessions.find((s) => s.id === id)!;
+const session = (id: string) => resolveSession(id)!;
 const status: Record<string, string> = {
   paid: "Confirmed",
   hold: "Awaiting payment",
@@ -38,7 +40,11 @@ export function Board({ view }: { view: StudentView }) {
   );
   const past = view.records.filter((b) => !current.includes(b)).reverse();
   const hours = completed.reduce((n, b) => n + session(b.workshop).hours, 0);
-  const picks = suggestions(view, track, sessions);
+  const picks = suggestions(
+    view,
+    track,
+    view.ids ? scheduleFor(view.ids.map((id) => ({ id }))) : sessions,
+  );
   const mine = tab === "Upcoming" ? current : past;
   return (
     <>
@@ -76,10 +82,10 @@ export function Board({ view }: { view: StudentView }) {
             new Set(Object.values(materials).map((x) => x.track)),
           ).map((name) => {
             const group = sessions.filter(
-              (s) => materials[s.id].track === name,
+              (s) => materials[s.id.slice(0, 4)].track === name,
             );
             const done = group.filter((s) =>
-              completed.some((b) => b.workshop === s.id),
+              completed.some((b) => b.workshop.slice(0, 4) === s.id),
             );
             return (
               <article key={name} className={ui.row}>
@@ -99,7 +105,7 @@ export function Board({ view }: { view: StudentView }) {
                       className={done.includes(s) ? ui.earned : ui.locked}
                     >
                       {done.includes(s) ? "✓ Earned · " : ""}
-                      {materials[s.id].badge}
+                      {materials[s.id.slice(0, 4)].badge}
                     </Link>
                   ))}
                 </div>
@@ -163,7 +169,7 @@ export function Board({ view }: { view: StudentView }) {
 }
 function Entry({ b }: { b: StudentRecord }) {
   const s = session(b.workshop),
-    m = materials[s.id];
+    m = materials[s.id.slice(0, 4)];
   const [error, set] = useState(false);
   const label = b.earned
     ? "Completed"
@@ -183,6 +189,8 @@ function Entry({ b }: { b: StudentRecord }) {
       <p>
         {when(s)} · {s.hours} hours
       </p>
+      {b.pass && <Pass token={b.pass} />}
+      {b.attendance === "present" && !b.ended && <p>Checked in</p>}
       {b.request && (
         <p>
           {b.request} · {b.resolution || "Pending staff review"}

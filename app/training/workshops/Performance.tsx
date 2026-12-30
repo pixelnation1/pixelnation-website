@@ -1,4 +1,4 @@
-import { sessions, money, type Booking } from "@/lib/workshops/catalog";
+import { scheduleFor, money, type Booking } from "@/lib/workshops/catalog";
 import { low, type Stock } from "@/lib/workshops/outreach";
 import styles from "./work.module.css";
 type Inventory = Stock & { alerts?: Record<string, string> };
@@ -11,6 +11,7 @@ export function Performance({
   stock: Inventory[];
   now: number;
 }) {
+  const sessions = scheduleFor(stock);
   const active = list.filter((b) => b.state !== "refunded");
   const paid = active.filter((b) => b.state === "paid");
   const net = (bookings: Booking[]) =>
@@ -34,7 +35,8 @@ export function Performance({
     <section aria-label="Workshop marketing" className={styles.metrics}>
       <h2>Workshop marketing</h2>
       <p>
-        All 12 sessions · Pairs count as one booking. Sales exclude refunds.
+        {sessions.length} published sessions · Pairs count as one booking. Sales
+        exclude refunds.
       </p>
       <div className={styles.tiles}>
         {[

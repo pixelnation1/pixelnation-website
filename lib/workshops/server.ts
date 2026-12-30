@@ -1,7 +1,15 @@
 import "server-only";
 import { createSupabaseAdminClient as db } from "@/lib/supabase/admin";
 import { due, low, recommend, type Stock } from "./outreach";
-import { slug, type Session, sessions, when, type Booking } from "./catalog";
+import {
+  slug,
+  resolveSession,
+  scheduleFor,
+  type Session,
+  sessions,
+  when,
+  type Booking,
+} from "./catalog";
 import { square, links, makeLink } from "./square";
 export const live = () => process.env.VERCEL_ENV === "production";
 export const payments = () =>
@@ -11,8 +19,7 @@ export const payments = () =>
     process.env.WORKSHOP_SQUARE_LOCATION_ID
   );
 const table = () => db().from("workshop_bookings");
-export const session = (b: Booking) =>
-  sessions.find((x) => x.id === b.workshop)!;
+export const session = (b: Booking) => resolveSession(b.workshop)!;
 export async function rows(buyer?: string): Promise<Booking[]> {
   const q = table().select("*").neq("state", "closed").order("created_at");
   const { data, error } = await (buyer ? q.eq("buyer", buyer) : q);
@@ -26,12 +33,28 @@ export async function inventory() {
       .select("workshop,state")
       .in("state", ["wait", "hold", "paid", "review"]),
   ]);
-  if (s.error || b.error || s.data.length !== sessions.length)
+  if (
+    s.error ||
+    b.error ||
+    !sessions.every((t) => s.data.some((x) => x.id === t.id))
+  )
     throw Error("Offline");
   return s.data.map((x) => {
+    const slot = resolveSession(x.id);
+    if (
+      !slot ||
+      Date.parse(slot.start) !== Date.parse(x.starts) ||
+      slot.cents !== x.cents ||
+      slot.capacity !== x.capacity
+    )
+      throw Error("Session mismatch");
     const group = b.data.filter((y) => y.workshop === x.id);
     return {
       id: String(x.id),
+      draft: Boolean(x.draft),
+      instructor: String(x.instructor || ""),
+      supplies: x.supplies || [],
+      revision: Number(x.revision || 0),
       paused: Boolean(x.paused),
       alerts: (x.alerts || {}) as Record<string, string>,
       costs: Number(x.costs),
@@ -274,7 +297,7 @@ export async function notices(
   if (!kind) return;
   const optional = kind === "next" || kind === "review";
   const next =
-    kind === "next" ? recommend(b, list, stock, sessions) : undefined;
+    kind === "next" ? recommend(b, list, stock, scheduleFor(stock)) : undefined;
   if (kind === "next" && !next) return;
   const mark = { ...b.notices, [kind]: "sending" };
   let q = table()
@@ -374,4 +397,17 @@ export async function staffAlert(
 export async function promote(w: string) {
   const { error } = await db().rpc("workshop_promote", { w });
   if (error) throw error;
+}
+
+export async function publicSlot(key: string) {
+  const fixed = sessions.find((s) => slug(s) === key);
+  if (fixed) return fixed;
+  if (!live() || key.length > 150 || !/-\d{4}-\d{2}-\d{2}$/.test(key)) return;
+  const { data, error } = await db()
+    .from("workshop_sessions")
+    .select("id")
+    .eq("draft", false)
+    .like("id", "%-" + key.slice(-10));
+  if (error) throw error;
+  return scheduleFor(data).find((s) => slug(s) === key);
 }

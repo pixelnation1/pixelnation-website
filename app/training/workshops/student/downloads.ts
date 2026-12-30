@@ -11,7 +11,7 @@ function save(file: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 export function worksheet(s: Session) {
-  const m = materials[s.id];
+  const m = materials[s.id.slice(0, 4)];
   save(
     new Blob(
       [
@@ -148,7 +148,12 @@ export function certificate(s: Session, recipient: string) {
     "normal Arial",
   );
   rect(blue, 228, 499, 336, 1);
-  line("PIXELNATION LLC     /     WORKSHOP SERIES 2027", 539, 12, blue);
+  line(
+    "PIXELNATION LLC     /     WORKSHOP SERIES " + s.date.slice(0, 4),
+    539,
+    12,
+    blue,
+  );
   const raw = atob(canvas.toDataURL("image/jpeg", 0.96).split(",")[1]);
   save(
     pdf(Uint8Array.from(raw, (c) => c.charCodeAt(0)).buffer),

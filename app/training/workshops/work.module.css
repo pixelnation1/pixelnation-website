@@ -130,7 +130,7 @@
   display: none;
 }
 @media print {
-  body:has(.cert) > :not(main) {
+  body:has(.cert) > :not(:has(.cert)) {
     display: none !important;
   }
   body:has(.cert),
@@ -183,4 +183,32 @@
   background: var(--card);
   border: 1px solid var(--accent);
   color: var(--accent);
+}
+.metrics {
+  margin-bottom: 26px;
+  padding: 20px;
+  border: 1px solid #375b80;
+  border-radius: 18px;
+  background: var(--card);
+}
+.metrics h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 20px;
+  color: var(--accent-secondary);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 10px;
+}
+.tiles div {
+  background: var(--background);
+  border-radius: 12px;
+  padding: 15px;
+}
+.tiles b {
+  display: block;
+  color: var(--accent);
+  font-size: 1.55rem;
 }

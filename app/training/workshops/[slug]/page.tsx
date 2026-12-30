@@ -1,13 +1,13 @@
+import { publicSlot } from "@/lib/workshops/server";
 import { notFound } from "next/navigation";
-import { sessions, slug as key, pathFor, when } from "@/lib/workshops/catalog";
+import { pathFor, when } from "@/lib/workshops/catalog";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import Workshops from "../Workshops";
-export const generateStaticParams = () =>
-  sessions.map((s) => ({ slug: key(s) }));
+export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 async function get({ params }: Props) {
   const { slug } = await params;
-  return sessions.find((s) => key(s) === slug) ?? notFound();
+  return (await publicSlot(slug)) ?? notFound();
 }
 export async function generateMetadata(p: Props) {
   const s = await get(p);

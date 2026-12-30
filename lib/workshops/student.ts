@@ -150,6 +150,10 @@ export function studentRecord(b: Booking, s: Session, now: number) {
     state: b.state,
     ended,
     earned,
+    pass:
+      b.state === "paid" && !ended && b.attendance !== "present"
+        ? b.pass_id
+        : undefined,
     attendance: b.attendance,
     expires: b.expires,
     request: b.request,
@@ -177,6 +181,7 @@ export function studentView(
   }
   return {
     records,
+    ids: catalog.map((s) => s.id),
     available: stock
       .filter(
         (x) =>
@@ -203,11 +208,18 @@ export function suggestions(
     !view.records.some((r) => r.workshop === id && r.state !== "refunded");
   const picks = new Map<string, string>();
   for (const r of owned)
-    for (const id of tracks[r.workshop] ?? [])
-      if (open(id) && !picks.has(id))
-        picks.set(id, materials[r.workshop].badge);
+    for (const id of tracks[r.workshop.slice(0, 4)] ?? []) {
+      const slot = catalog.find((x) => x.id.slice(0, 4) === id && open(x.id));
+      if (slot && !picks.has(slot.id))
+        picks.set(slot.id, materials[r.workshop.slice(0, 4)].badge);
+    }
   for (const s of catalog)
-    if (open(s.id) && s.capacity !== 3 && s.id !== "0429" && !picks.has(s.id))
+    if (
+      open(s.id) &&
+      s.capacity !== 3 &&
+      !s.id.startsWith("0429") &&
+      !picks.has(s.id)
+    )
       picks.set(s.id, "");
   return Array.from(picks).slice(0, 2);
 }

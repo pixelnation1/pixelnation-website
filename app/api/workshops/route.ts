@@ -10,7 +10,17 @@ import { requireActiveUser } from "@/lib/communities/auth";
 import { requireAcademyAdmin } from "@/lib/academy/auth";
 import { readBoundedJson, clientIp, permitContact } from "@/lib/contact-guard";
 import { createSupabaseAdminClient as db } from "@/lib/supabase/admin";
-import { sessions, type Booking } from "@/lib/workshops/catalog";
+import {
+  checkWindow,
+  series,
+  suppliesOk,
+  passCode,
+} from "@/lib/workshops/operations";
+import {
+  scheduleFor,
+  resolveSession,
+  type Booking,
+} from "@/lib/workshops/catalog";
 import {
   inventory,
   live,
@@ -65,7 +75,7 @@ export async function GET(req: Request) {
         if (Date.now() - Date.parse(session(b).start) > 7 * 86400000) return;
         if (
           due(b, session(b)) === "next" &&
-          !recommend(b, list, initialStock, sessions)
+          !recommend(b, list, initialStock, scheduleFor(initialStock))
         ) {
           skip.add(b.id);
           return;
@@ -91,7 +101,7 @@ export async function GET(req: Request) {
         if (!skip.has(b.id)) await notices(b, current, stock);
       });
       await pool(stock, async (x) => {
-        const s = sessions.find((s) => s.id === x.id);
+        const s = resolveSession(x.id);
         if (s) await staffAlert(s, current, x);
       });
       return reply({ failed }, failed ? 503 : 200);
@@ -115,7 +125,12 @@ export async function GET(req: Request) {
       const buyer = account.user.id;
       const [bookings, stock] = await Promise.all([rows(buyer), inventory()]);
       return reply({
-        ...studentView(buyer, bookings, sessions, stock),
+        ...studentView(
+          buyer,
+          bookings,
+          scheduleFor(stock.filter((x) => !x.draft)),
+          stock,
+        ),
         guest: account.user.email_confirmed_at === "guest",
       });
     }
@@ -132,11 +147,13 @@ export async function GET(req: Request) {
         }))
       : [];
     return reply({
-      stock: (await inventory()).map(({ id, left, paused }) => ({
-        id,
-        left,
-        paused,
-      })),
+      stock: (await inventory())
+        .filter((x) => !x.draft)
+        .map(({ id, left, paused }) => ({
+          id,
+          left,
+          paused,
+        })),
       mine,
       enabled: payments(),
       signed: !!account,
@@ -162,7 +179,10 @@ export async function POST(req: Request) {
     string,
     unknown
   > | null;
-  const s = sessions.find((x) => x.id === data?.workshop);
+  const s =
+    typeof data?.workshop === "string"
+      ? resolveSession(data.workshop)
+      : undefined;
   if (!s || !data) return fail("Choose a workshop.");
   const { action, id } = data;
   if (action === "code" || action === "verify" || action === "leave") {
@@ -179,6 +199,10 @@ export async function POST(req: Request) {
     }
   }
   const admin = [
+    "plan",
+    "series",
+    "checkin",
+    "publish",
     "promo",
     "resolve",
     "cost",
@@ -196,6 +220,63 @@ export async function POST(req: Request) {
   const buyer = account.user.id,
     client = db();
   try {
+    if (action === "series") {
+      const dates = series(
+        clean(data.first),
+        clean(data.cadence),
+        Number(data.count),
+      );
+      if (!dates.length) return fail("Check the first date and interval.");
+      const { error } = await client.rpc("workshop_series", {
+        source_id: s.id,
+        dates,
+      });
+      if (error)
+        return fail(
+          "Use future dates within five years with no workshop conflicts. Refresh before retrying.",
+          409,
+        );
+      return reply({ ok: true });
+    }
+    if (action === "plan") {
+      const instructor = clean(data.instructor);
+      if (
+        (data.instructor && !instructor) ||
+        !suppliesOk(data.supplies) ||
+        !Number.isInteger(data.revision)
+      )
+        return fail("Check the instructor and supply quantities.");
+      const { error } = await client
+        .from("workshop_sessions")
+        .update({
+          instructor,
+          supplies: data.supplies.map(({ name, need, ready }) => ({
+            name: name.trim(),
+            need,
+            ready,
+          })),
+          revision: Number(data.revision) + 1,
+        })
+        .eq("id", s.id)
+        .eq("revision", Number(data.revision))
+        .select("id")
+        .single();
+      if (error) return fail("Plan changed. Reload before saving.", 409);
+      return reply({ ok: true });
+    }
+    if (action === "publish") {
+      if (Date.parse(s.start) <= Date.now())
+        return fail("This date has passed.");
+      const { error } = await client
+        .from("workshop_sessions")
+        .update({ paused: false, draft: false })
+        .eq("id", s.id)
+        .eq("draft", true)
+        .select("id")
+        .single();
+      if (error) return fail("Refresh and check this draft.", 409);
+      return reply({ ok: true });
+    }
     const code = clean(data.code).toUpperCase();
     if (action === "promo") {
       if (
@@ -311,6 +392,36 @@ export async function POST(req: Request) {
     const { data: record } = await (admin ? q : q.eq("buyer", buyer)).single();
     if (!record) return fail("No matching booking", 404);
     let b = record as Booking;
+    if (action === "checkin") {
+      const token = typeof data.pass === "string" ? passCode(data.pass) : "";
+      if (
+        !token ||
+        token !== b.pass_id ||
+        b.state !== "paid" ||
+        !checkWindow(s, Date.now())
+      )
+        return fail("Check the pass, payment and session time.", 409);
+      if (b.attendance === "present") return reply({ ok: true, already: true });
+      if (b.attendance !== "pending" || b.completed)
+        return fail("Use the roster to correct prior attendance.", 409);
+      const { error } = await client
+        .from("workshop_bookings")
+        .update({
+          attendance: "present",
+          checked_at: new Date().toISOString(),
+          checked_by: buyer,
+        })
+        .eq("id", b.id)
+        .eq("workshop", s.id)
+        .eq("pass_id", token)
+        .eq("state", "paid")
+        .eq("attendance", "pending")
+        .eq("completed", false)
+        .select("id")
+        .single();
+      if (error) return fail("Record changed. Check the roster.", 409);
+      return reply({ ok: true });
+    }
     if (action === "request" || action === "resolve") {
       const choice = clean(data.choice);
       if (
@@ -339,13 +450,13 @@ export async function POST(req: Request) {
     } else if (action === "attendance") {
       if (
         b.state !== "paid" ||
-        Date.now() < Date.parse(s.start) ||
+        Date.now() < Date.parse(s.start) - 1800000 ||
         !["pending", "present", "absent", "completed"].includes(
           String(data.value),
         )
       )
         return fail(
-          "Attendance requires a paid place and the class must have started.",
+          "Attendance requires a paid place and opens 30 minutes before class.",
         );
       const complete = data.value === "completed";
       if (complete && Date.now() < Date.parse(s.start) + s.hours * 3600000)

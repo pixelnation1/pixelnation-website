@@ -110,8 +110,8 @@ export function recommend(
   catalog: Session[],
   now = Date.now(),
 ) {
-  return (track[b.workshop] || [])
-    .map((id) => catalog.find((s) => s.id === id))
+  return (track[b.workshop.slice(0, 4)] || [])
+    .flatMap((id) => catalog.filter((s) => s.id.slice(0, 4) === id))
     .find(
       (s) =>
         s &&
