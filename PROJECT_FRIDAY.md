@@ -222,6 +222,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-29 · [2e511d5e63](https://github.com/pixelnation1/pixelnation-website/commit/2e511d5e63a28cec9dcbcae4fd1d6e195b241591) · <code>PixelNation Conversion 1C – keep mobile repair actions clear of form taps</code>
 - 2026-12-29 · [65d008d40f](https://github.com/pixelnation1/pixelnation-website/commit/65d008d40f7172ec29d73135442d2223ab49469c) · <code>PixelNation Conversion 1C – simplify the homepage, local and mail-in choices and tracking</code>
 - 2026-12-29 · [6b6098a521](https://github.com/pixelnation1/pixelnation-website/commit/6b6098a521998d9cb5406457721317bfaaf4dfdf) · <code>Phase 1H.11A and 1H.11B – record production verification [skip ci]</code>
 - 2026-12-29 · [3122811790](https://github.com/pixelnation1/pixelnation-website/commit/3122811790b407b2584f2ea204afd717743f9fcb) · <code>Phase 1H.11A and 1H.11B – private mail-in paperwork and delivery recovery</code>
@@ -231,5 +232,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-28 · [0fc8834307](https://github.com/pixelnation1/pixelnation-website/commit/0fc8834307724446891203a57fab11833dab58a3) · <code>CH2Q: Record production checks [skip ci]</code>
 - 2026-12-28 · [515a646071](https://github.com/pixelnation1/pixelnation-website/commit/515a6460711debcdcb925976d9635bbe07ab7214) · <code>CH2Q: Show set progress and shortcuts for PixelDex pairs</code>
 - 2026-12-28 · [d2501eb806](https://github.com/pixelnation1/pixelnation-website/commit/d2501eb806437ed3abdfa3dcd4b49e841496c86c) · <code>CH2P: Record production checks [skip ci]</code>
-- 2026-12-28 · [ce8cf09d83](https://github.com/pixelnation1/pixelnation-website/commit/ce8cf09d837e44f10c6e793e86b9a8ea6aa7a311) · <code>CH2P: Combine PixelDex print checklists, private wants and CSV export</code>
 <!-- friday:end -->
