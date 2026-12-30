@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 • PixelNation 1G AEO/GEO – recorded release verification
+
+Production verified at 12:08 UTC: application debd7cf72d and documentation refresh 285783699f READY (dpl_HGTt19u6LRACKrVVYHZWyccAfiQG, dpl_5SyryCDH12zY114nuz38pJYdxkjW). [Cross-system Chromium QA](https://github.com/pixelnation1/pixelnation-website/actions/runs/52746320572) passed 44 assertions at 320, 390 and 1440px: 18 answers, pricing, canonical, no answer-center overflow, local and mail-in intake, direct answers, owner gate, Jarvis shell, simulated AI tag/referrer, crawler exclusions and sitemap. All outbound test submissions intercepted; no production ticket or analytics event. Live answer page returned 200 on current deployment. Search results already expose older repair pages; fresh index/citations unverified. No new customer cases or named expert approval fabricated; available evidence and published service policy only. Owner review and actual AI citation measurement remain open.
+
 ### 2026-12-30 • PixelNation 1G AEO/GEO expansion • candidate
 
 18 answer-center questions, direct-answer sections, knowledge and documented evidence links, entity founder connection, public crawler policy, existing private exclusions, reserved AI-referral attribution using current RepairForge contract. Prior 1G URLs preserved. See docs/ai-search-authority.md. Preview, production and cross-system tests pending. No claim of rankings or actual AI citation coverage.
