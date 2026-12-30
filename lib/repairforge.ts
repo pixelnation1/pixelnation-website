@@ -1,4 +1,5 @@
 import "server-only";
+import { trustCase, type TrustCase } from "./trust-case";
 import type { Attribution, RepairAction } from "./repair-attribution";
 import { mailSelection } from "@/lib/mail-selection";
 import { createHmac } from "node:crypto";
@@ -218,12 +219,12 @@ export async function recordRepairMeasurement(
   return result?.ok === true;
 }
 
-export async function readTrustShowcases() {
-  const {trustCase}=await import("./trust-case");
+export async function readTrustShowcases(): Promise<TrustCase[]> {
   try {
     const response=await send({op:"trust_showcases"});
     if(!response?.ok)return [];
     const body=await response.json();
-    return Array.isArray(body?.cases)?body.cases.slice(0,12).map((value:unknown)=>trustCase(value)).filter((value:ReturnType<typeof trustCase>):value is NonNullable<typeof value>=>value!==null):[];
+    const cases: unknown[] = Array.isArray(body?.cases) ? body.cases.slice(0,12) : [];
+    return cases.map(trustCase).filter((value): value is TrustCase => value !== null);
   } catch {return [];}
 }
