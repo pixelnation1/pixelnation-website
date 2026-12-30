@@ -8,6 +8,7 @@ function click(event: MouseEvent) {
   if (!(event.target instanceof Element)) return;
   const link = event.target.closest("a[href]");
   if (!(link instanceof HTMLAnchorElement)) return;
+  if (link.dataset.reviewLink === "true") return;
   if (link.protocol === "tel:") return void measure("call");
   if (
     /^(?:www\.)?(?:maps\.app\.goo\.gl|maps\.google\.com|goo\.gl)$/.test(link.hostname) ||

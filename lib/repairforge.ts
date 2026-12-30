@@ -23,7 +23,7 @@ async function send(payload: object) {
       cache: "no-store",
       signal: AbortSignal.timeout(
         "op" in payload && payload.op === "offer" ? 14000 :
-        "op" in payload && payload.op === "mail_receipt" ? 2000 :
+        "op" in payload && (payload.op === "mail_receipt" || payload.op === "trust_showcases") ? 2000 :
         "op" in payload && (payload.op === "mail" || payload.op === "mail_document") ? 9500 : 4500,
       ),
       headers: {
@@ -216,4 +216,14 @@ export async function recordRepairMeasurement(
   if ((data.event === "confirmed") !== Boolean(id)) return false;
   const result = await send({ op: "pn_measure", data, id });
   return result?.ok === true;
+}
+
+export async function readTrustShowcases() {
+  const {trustCase}=await import("./trust-case");
+  try {
+    const response=await send({op:"trust_showcases"});
+    if(!response?.ok)return [];
+    const body=await response.json();
+    return Array.isArray(body?.cases)?body.cases.slice(0,12).map((value:unknown)=>trustCase(value)).filter((value:ReturnType<typeof trustCase>):value is NonNullable<typeof value>=>value!==null):[];
+  } catch {return [];}
 }

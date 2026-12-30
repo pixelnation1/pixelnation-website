@@ -1,0 +1,9 @@
+# PixelNation Conversion 1F: Customer trust and social proof
+
+Public page: /why-choose-pixelnation. Reviews use the already configured Google place ID; no live rating or review count is claimed. The published PS5 photo case documents physical replacement only. Educational illustrations remain separate. Existing warranty terms, local intake, mail-in approval and measurement preferences remain authoritative.
+
+Owner workflow: sign in to RepairForge and open Reports → PixelNation website conversions → Customer trust and repair showcases (/reports/pixelnation/trust). Only the PixelNation owner can access this route or execute its actions. Select a completed ticket with a recorded completion, write a concise private draft, verify actual outcome, written customer permission and removal of identifying details, and then approve. Withdraw published content immediately if permission is revoked; the public feed is no-store and excludes non-completed tickets. No private ticket or customer IDs exit the signed bridge. Text screening is not a guarantee against PII; owner review is essential. Use the existing blog publishing editor for separately approved and redacted photos, never raw ticket attachments.
+
+Review candidates are derived from completed tickets; the screen sends nothing. Review consent, exclude synthetic data, check prior outreach and use neutral wording. Automated review email/SMS, live Google API synchronization and a dedicated image upload/approval workflow are not enabled. Do not enable until consent, provider delivery, deduplication and withdrawal/privacy controls are verified. No incentives or review gating.
+
+Release gate: verify production versions and six-width public layouts, signed-out denial, authenticated owner draft/publish/withdraw with a synthetic test shop, real provider review delivery in a controlled test account, and prior quote/mail-in/analytics regression. No production test ticket, review, message, label or payment.
