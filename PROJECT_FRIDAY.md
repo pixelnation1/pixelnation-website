@@ -473,6 +473,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [0611a1bf29](https://github.com/pixelnation1/pixelnation-website/commit/0611a1bf29fdd8328362e38935153d2aa1eefe5b) · <code>PixelNationTCG 1B verify location inventory and reserve online units</code>
 - 2026-12-31 · [413a898129](https://github.com/pixelnation1/pixelnation-website/commit/413a8981299663ef00cf62844a9e84d078304218) · <code>PixelNationTCG 1B: inspect Square catalog and tracked inventory privately</code>
 - 2026-12-31 · [fcba26ec17](https://github.com/pixelnation1/pixelnation-website/commit/fcba26ec17687f9c10195a8143a980d535e1fe03) · <code>PixelNationTCG 1A verify live product images and cart [skip ci]</code>
 - 2026-12-31 · [6dfa993329](https://github.com/pixelnation1/pixelnation-website/commit/6dfa9933294e0ac3ac57ec74d1b060fe505faca8) · <code>PixelNationTCG 1A storefront: real product photos, selectable variants and guest request cart</code>
@@ -482,5 +483,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [749f24cf93](https://github.com/pixelnation1/pixelnation-website/commit/749f24cf93e276bf0ee45a763530b323f8e464ed) · <code>PixelNationTCG Phase 1A: preserve email login destination and recover homepage callbacks</code>
 - 2026-12-31 · [9617bc491e](https://github.com/pixelnation1/pixelnation-website/commit/9617bc491e682ce8de040298e42007492b626876) · <code>PixelNationTCG Phase 1A record production checks [skip ci]</code>
 - 2026-12-31 · [10368667e1](https://github.com/pixelnation1/pixelnation-website/commit/10368667e10915e9b7a93fd7b3458b0a2b5b1637) · <code>PixelNationTCG Phase 1A: restore child routes and clear mobile search area</code>
-- 2026-12-31 · [2a8cd24fab](https://github.com/pixelnation1/pixelnation-website/commit/2a8cd24fab84e830d00150f03e1fe5f6519423b1) · <code>PixelNationTCG Phase 1A: launch request catalog, merchandising and shared commerce</code>
 <!-- friday:end -->
