@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-31 • Chat 2C production checks
+- Production 4e7102a5961374071618387265a6257cc876a27e deployed, included on subsequent main. HQX Command v33 excludes status visits from the conversion denominator. Two QA status opens confirmed in D1. Four existing HQX summary tests and synthetic dedupe passed. HQX Jarvis pixel_report action deployed. Desktop Jarvis client not exercised.
+- TypeScript, changed-file ESLint and selector tests passed. Production Chromium at 375 and 1440 px checked PS5, status, workshops, shop guide and question pages. Opt-out suppressed tracking. Form submission and outcome events simulated. No new real quote or matching ticket test, no physical handset. No confirmed revenue attribution.
+- Pixel instructions updated and verified in Tawk preview for unlisted event fee. Website automatic crawl requires upgrade, so guide reads current site sources and the daily Chat Brief flags changes for review starting Jan 1 at 08:15 Central. No verified event calendar feed. Review first brief and reconcile first organic acceptance with HQX and RepairForge. No additional test submissions without authorization.
+
 ### 2026-12-31 • Chat 2C
 - HQX v32 now exposes /pixel, authenticated /api/pixel-report and Jarvis pixel_report. Added category-only tracking for Pixel routes, HQX acceptances, workshop signups and signed RepairForge acknowledgments. Session links are hints, never proof of a paid sale. No transcripts or customer details in analytics. Privacy controls apply.
 - Added /chat/question and /pixel-guide using current store hours, repair catalog and public workshop schedule. Event dates require verification. HQX schema, duplicate handling and four existing summary tests checked. Route selector tests passed. Pending production verification of site handoffs, Tawk and morning report. No additional live intake authorized.
