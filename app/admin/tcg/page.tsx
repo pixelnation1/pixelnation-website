@@ -70,7 +70,7 @@ function Form({ x }: { x?: Item }) {
             x.title
           : "+ Add listing or promotion"}
       </summary>
-      <form action={save} className="grid gap-4 py-4 sm:grid-cols-2">
+      <form action={save} className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2">
         <input type="hidden" name="version" value={x?.version || 0} />
         <label>
           URL slug

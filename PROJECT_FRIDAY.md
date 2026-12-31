@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · dashboard testing
+Fixed mobile form overflow. Isolated Next build with simulated editor and services passed at 375 and 1440 for mapping, signed payment reconciliation logic, ready, collected and receipt states. Simulated SDK webhook checks covered signature failure, approval, payment, replay, supplied stock changes and refund states. Scoped ESLint and TypeScript passed. Production deployment pending. Next verify authenticated production editor and Square payment, deduction and refund with authorized access. SMTP deferred.
+
 ### PixelNationTCG 1B · production verification
 76ea8fe live. Six verified Star Trek offers, 13 request listings. Chromium at 375 and 1440 verified images, filters, mixed carts, hosted Square $7.58 and $43.39 totals and unpaid cancellation. First mobile click timed out before POST. Retried after page load and reran both flows successfully. All four storefront test links closed and holds cleared. Rejected altered prices, excess quantities and a second last-unit hold in a rolled-back DB test. Twelve simulated payment and quote checks passed. Next verify authenticated admin and customer flows, actual settlement, stock deduction and refund with an authorized transaction before 1C. SMTP deferred.
 

@@ -126,9 +126,9 @@ export default async function SquarePanel({ items }: { items: Item[] }) {
     return <p>Square controls unavailable.</p>;
   const choices: Variation[] = syncInfo.data.report.choices ?? [];
   const field =
-    "max-w-full rounded-lg border border-slate-500 bg-background p-3";
+    "min-w-0 w-full max-w-full rounded-lg border border-slate-500 bg-background p-3";
   return (
-    <section className="my-6 rounded-xl bg-card p-5">
+    <section className="my-6 rounded-xl bg-card p-5 break-words">
       <h2 className="text-xl font-bold">Square · Emporia pickup</h2>
       <p>
         {syncInfo.data.state} · {choices.length} catalog matches ·{" "}
@@ -149,7 +149,7 @@ export default async function SquarePanel({ items }: { items: Item[] }) {
             {l.slug} · option {l.variant + 1} → {l.label} · buffer {l.buffer}
           </p>
         ))}
-        <form action={mapItem} className="grid min-w-0 gap-3">
+        <form action={mapItem} className="grid grid-cols-1 min-w-0 gap-3">
           <select className={field} name="listing" required defaultValue="">
             <option value="">Choose a listing and option</option>
             {items
