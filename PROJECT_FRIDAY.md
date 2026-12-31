@@ -460,10 +460,12 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-31 · [749f24cf93](https://github.com/pixelnation1/pixelnation-website/commit/749f24cf93e276bf0ee45a763530b323f8e464ed) · <code>PixelNationTCG Phase 1A: preserve email login destination and recover homepage callbacks</code>
+- 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
+- 2026-12-31 · [f2daf84585](https://github.com/pixelnation1/pixelnation-website/commit/f2daf84585a70b8bb2247ad4cf189ce093b3bbc1) · <code>PixelNationTCG Phase 1A record login return verification [skip ci]</code>
 - 2026-12-31 · [749f24cf93](https://github.com/pixelnation1/pixelnation-website/commit/749f24cf93e276bf0ee45a763530b323f8e464ed) · <code>PixelNationTCG Phase 1A: preserve email login destination and recover homepage callbacks</code>
 - 2026-12-31 · [9617bc491e](https://github.com/pixelnation1/pixelnation-website/commit/9617bc491e682ce8de040298e42007492b626876) · <code>PixelNationTCG Phase 1A record production checks [skip ci]</code>
 - 2026-12-31 · [10368667e1](https://github.com/pixelnation1/pixelnation-website/commit/10368667e10915e9b7a93fd7b3458b0a2b5b1637) · <code>PixelNationTCG Phase 1A: restore child routes and clear mobile search area</code>
@@ -472,6 +474,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [506f1dcb4d](https://github.com/pixelnation1/pixelnation-website/commit/506f1dcb4df814b4a36348e8576f98205c0aa689) · <code>Pixel pricing 1: keep the welcome offer clear of live estimates</code>
 - 2026-12-31 · [0e4f9ef9e5](https://github.com/pixelnation1/pixelnation-website/commit/0e4f9ef9e5bf950c281a0a32566efbef02008e44) · <code>Pixel pricing 1: use RepairForge rates for service estimates, intake and Tawk price cards</code>
 - 2026-12-31 · [7a3837710a](https://github.com/pixelnation1/pixelnation-website/commit/7a3837710ad6e9597fa71955f8c97536f344159a) · <code>Pixel pricing 1: verify signed pricing feed before switching storefront</code>
-- 2026-12-31 · [2900300b9b](https://github.com/pixelnation1/pixelnation-website/commit/2900300b9b11d30a952d4cb877b875a5faa9291e) · <code>Chat 2C: record HQX, Pixel and browser verification [skip ci]</code>
-- 2026-12-31 · [4e7102a596](https://github.com/pixelnation1/pixelnation-website/commit/4e7102a5961374071618387265a6257cc876a27e) · <code>Chat 2C: connect Pixel conversions to HQX and publish current service guide</code>
 <!-- friday:end -->
