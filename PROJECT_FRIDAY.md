@@ -479,6 +479,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [76ea8fe3ea](https://github.com/pixelnation1/pixelnation-website/commit/76ea8fe3ea0db4f648d799b2020673754281bf4b) · <code>PixelNationTCG 1B launch inventory pricing and Square pickup checkout</code>
 - 2026-12-31 · [5bfb8376c2](https://github.com/pixelnation1/pixelnation-website/commit/5bfb8376c2366bd549fdb86455cf34b58b881179) · <code>PixelNationTCG 1B: validate Emporia orders and Square checkout</code>
 - 2026-12-31 · [0611a1bf29](https://github.com/pixelnation1/pixelnation-website/commit/0611a1bf29fdd8328362e38935153d2aa1eefe5b) · <code>PixelNationTCG 1B verify location inventory and reserve online units</code>
 - 2026-12-31 · [413a898129](https://github.com/pixelnation1/pixelnation-website/commit/413a8981299663ef00cf62844a9e84d078304218) · <code>PixelNationTCG 1B: inspect Square catalog and tracked inventory privately</code>
@@ -488,5 +489,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
 - 2026-12-31 · [f2daf84585](https://github.com/pixelnation1/pixelnation-website/commit/f2daf84585a70b8bb2247ad4cf189ce093b3bbc1) · <code>PixelNationTCG Phase 1A record login return verification [skip ci]</code>
 - 2026-12-31 · [749f24cf93](https://github.com/pixelnation1/pixelnation-website/commit/749f24cf93e276bf0ee45a763530b323f8e464ed) · <code>PixelNationTCG Phase 1A: preserve email login destination and recover homepage callbacks</code>
-- 2026-12-31 · [9617bc491e](https://github.com/pixelnation1/pixelnation-website/commit/9617bc491e682ce8de040298e42007492b626876) · <code>PixelNationTCG Phase 1A record production checks [skip ci]</code>
 <!-- friday:end -->
