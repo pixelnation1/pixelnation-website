@@ -21,12 +21,14 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
   const [error, setError] = useState(
     initialError ? FRIENDLY_ERRORS[initialError] ?? "Something went wrong. Please try again." : "",
   );
+  const [alternate, setAlternate] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
     setError("");
+    setAlternate("");
     setSuccessMessage("");
 
     try {
@@ -37,10 +39,16 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
       });
       const data = (await res.json()) as {
         error?: string;
+        reason?: string;
         message?: string;
       };
 
       if (!res.ok) {
+        if (data.reason === "email_capacity" && nextPath === "/admin/tcg") {
+          const host = window.location.hostname;
+          if (host === "pixelnation.co") setAlternate("https://www.pixelnation.co/admin/tcg");
+          if (host === "www.pixelnation.co") setAlternate("https://pixelnation.co/admin/tcg");
+        }
         setError(data.error || "Unable to send sign-in link. Please try again.");
         setStatus("idle");
         return;
@@ -123,6 +131,11 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
         <p id="login-error" className="text-sm text-accent" role="alert">
           {error}
         </p>
+        {alternate && (
+          <a className="mt-2 inline-flex min-h-11 items-center text-accent-secondary underline" href={alternate}>
+            Check for an existing editor session on {new URL(alternate).hostname}
+          </a>
+        )}
         {nextPath === "/collector-hub" && (
           <Link href="/collector-hub" className="mt-2 inline-flex min-h-11 items-center text-accent-secondary underline">
             Continue as a guest

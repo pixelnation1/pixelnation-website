@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1A · email capacity
+Confirmed provider hourly quota. Explain 429 and offer alternate host session check for TCG. Typecheck, changed lint, simulated quota and callback tests passed. Production verification pending. Configure dedicated auth email before onboarding.
+
 ### PixelNationTCG 1A · email return fix
 Use exact same-host callback with short-lived HttpOnly destination cookie. Recover pending PKCE on homepage and preserve next on retry. Added restricted Account shortcut. TypeScript, changed-file ESLint and mocked callback tests on both hosts passed. Production 749f24c ready. Chromium 375px apex and 1440px www passed login destination, missing callback retry and mocked submission shortcut. Real email exchange remains unverified. Draft commander-mana-base was inserted directly, hidden from public, verify an authenticated edit increments v1 before 1B.
 

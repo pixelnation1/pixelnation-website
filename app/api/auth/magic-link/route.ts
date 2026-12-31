@@ -120,7 +120,16 @@ export async function POST(request: Request) {
         hasSupabaseAnonKey,
         emailRedirectToOrigin: origin,
       });
-      if (error.code === "over_email_send_rate_limit" || (error.status ?? 0) >= 500) {
+      if (error.code === "over_email_send_rate_limit") {
+        return Response.json(
+          {
+            error: "PixelNation has reached its hourly sign-in email limit. No new link was sent. Try again in about an hour or use a browser where you’re already signed in.",
+            reason: "email_capacity",
+          },
+          { status: 429, headers: { "Cache-Control": "no-store" } },
+        );
+      }
+      if ((error.status ?? 0) >= 500) {
         return unavailable();
       }
     }
