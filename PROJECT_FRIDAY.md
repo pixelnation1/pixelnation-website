@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · verification follow-up
+Vercel production ce74d52 ready. Signed-out editor redirected to login with return path, product showed $6.99 and 146 units on 375 and 1440. No active orders. Database permissions deny anonymous order reads and direct authenticated edits. Production synthetic order test blocked by review. Isolated tests only for private dashboard and payment events. Pending editor login and authorized Square transaction, deduction and refund. No SMTP or 1C work.
+
 ### PixelNationTCG 1B · dashboard testing
 Fixed mobile form overflow. Isolated Next build with simulated editor and services passed at 375 and 1440 for mapping, signed payment reconciliation logic, ready, collected and receipt states. Simulated SDK webhook checks covered signature failure, approval, payment, replay, supplied stock changes and refund states. Scoped ESLint and TypeScript passed. Production deployment pending. Next verify authenticated production editor and Square payment, deduction and refund with authorized access. SMTP deferred.
 
