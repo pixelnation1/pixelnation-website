@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · production verification
+76ea8fe live. Six verified Star Trek offers, 13 request listings. Chromium at 375 and 1440 verified images, filters, mixed carts, hosted Square $7.58 and $43.39 totals and unpaid cancellation. First mobile click timed out before POST. Retried after page load and reran both flows successfully. All four storefront test links closed and holds cleared. Rejected altered prices, excess quantities and a second last-unit hold in a rolled-back DB test. Twelve simulated payment and quote checks passed. Next verify authenticated admin and customer flows, actual settlement, stock deduction and refund with an authorized transaction before 1C. SMTP deferred.
+
 ### PixelNationTCG 1B · Square pickup
 5bfb837 verified 828 variations in Emporia, one real unpaid checkout total $7.58 with $0.59 tax canceled. Added pickup UI, editor mapping, customer history, private order workflow, refund handling and scheduled cleanup. Six Star Trek listings staged privately. TypeScript and scoped lint passed. Live device tests pending. No real payment or SMTP work.
 
