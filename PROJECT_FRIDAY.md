@@ -470,6 +470,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [413a898129](https://github.com/pixelnation1/pixelnation-website/commit/413a8981299663ef00cf62844a9e84d078304218) · <code>PixelNationTCG 1B: inspect Square catalog and tracked inventory privately</code>
+- 2026-12-31 · [fcba26ec17](https://github.com/pixelnation1/pixelnation-website/commit/fcba26ec17687f9c10195a8143a980d535e1fe03) · <code>PixelNationTCG 1A verify live product images and cart [skip ci]</code>
 - 2026-12-31 · [6dfa993329](https://github.com/pixelnation1/pixelnation-website/commit/6dfa9933294e0ac3ac57ec74d1b060fe505faca8) · <code>PixelNationTCG 1A storefront: real product photos, selectable variants and guest request cart</code>
 - 2026-12-31 · [4330d75f9c](https://github.com/pixelnation1/pixelnation-website/commit/4330d75f9c16dca69b2b1934ec4552b7726a4324) · <code>PixelNationTCG Phase 1A record quota UI checks [skip ci]</code>
 - 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
@@ -478,6 +480,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [9617bc491e](https://github.com/pixelnation1/pixelnation-website/commit/9617bc491e682ce8de040298e42007492b626876) · <code>PixelNationTCG Phase 1A record production checks [skip ci]</code>
 - 2026-12-31 · [10368667e1](https://github.com/pixelnation1/pixelnation-website/commit/10368667e10915e9b7a93fd7b3458b0a2b5b1637) · <code>PixelNationTCG Phase 1A: restore child routes and clear mobile search area</code>
 - 2026-12-31 · [2a8cd24fab](https://github.com/pixelnation1/pixelnation-website/commit/2a8cd24fab84e830d00150f03e1fe5f6519423b1) · <code>PixelNationTCG Phase 1A: launch request catalog, merchandising and shared commerce</code>
-- 2026-12-31 · [10604a4d8b](https://github.com/pixelnation1/pixelnation-website/commit/10604a4d8b3d32420cb158b2bcfd946934dd4326) · <code>Pixel pricing 1: record verification and update workflow [skip ci]</code>
-- 2026-12-31 · [506f1dcb4d](https://github.com/pixelnation1/pixelnation-website/commit/506f1dcb4df814b4a36348e8576f98205c0aa689) · <code>Pixel pricing 1: keep the welcome offer clear of live estimates</code>
 <!-- friday:end -->
