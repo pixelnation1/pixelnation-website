@@ -98,6 +98,7 @@ function StartHere() {
               Mail In Your Device
             </Link>
           </div>
+          <Link href="/tcg" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-accent-secondary hover:underline">Shop trading cards →</Link>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm font-semibold text-muted lg:hidden">
             <a href="#visit" className="inline-flex min-h-11 items-center hover:text-white hover:underline">
               Hours &amp; directions
@@ -359,8 +360,8 @@ export function HeroSection() {
               [
                 "/tcg",
                 "Trading cards",
-                "Ask about sealed Pokémon and Magic products for pickup in Emporia.",
-                "Check preorder options",
+                "Browse sealed products, singles and custom deck boxes for pickup in Emporia.",
+                "Browse the card shop",
               ],
             ].map(([href, title, description, action]) => (
               <Link

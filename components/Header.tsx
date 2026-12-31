@@ -32,7 +32,7 @@ const groups: (Item | Group)[] = [
   {
     label: "Shop",
     links: [
-      { label: "Trading cards", href: "/tcg" },
+      { label: "Shop trading cards", href: "/tcg" },
       { label: "3D Print Lab", href: "/3d-printing" },
       { label: "Inventor Lab", href: "/3d-printing/inventor-lab" },
       { label: "Track a print", href: "/3d-printing/track" },
