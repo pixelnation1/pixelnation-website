@@ -4,6 +4,12 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — Inventor Lab Phase 1E production verification
+
+Released 3862b6d3641c7447e61b82f2c174e7bdd3466964 on Vercel dpl_FJSyYpcM9yhFErXiWZZ2b3CSFkSS. Public Chromium checks passed at 320, 390, 768 and 1440 px through review including safety screening and private upload suppression. Verified Print Lab entry, sitemap, canonical and anonymous denial of staff queue, review and download. Rolled-back DB checks rejected duplicate confirmed slots and private model attachment. 22 local handler checks passed with stub identity/storage. Local customer history, binary STL form, staff confirmation and download controls passed at those four widths with sample records and mocked responses.
+
+Keep Phase 1F on hold. Next verify an authorized live inquiry, staff alert, real account history and staff actions. Customer status is pull-based. Staff handles follow-up and appointment confirmation manually. Keep confidential transfer, signatures and charges disabled pending legal review.
+
 ### 2026-12-30 — Inventor Lab Phase 1E · nonbinding public intake
 
 Added the Print Lab entry, quote examples, purpose screening, Central-time visit preferences, private-review requests, a verified-account geometry-only nonconfidential STL path, account and private-code updates, Print Lab staff follow-up, versioned acknowledgement and discovery metadata. Isolated inquiries from checkout. Confidential uploads, binding orders, payment and NDA execution remain closed pending counsel and disclosure review. No automatic customer email. Staff confirms manually. Applied RLS, service-only grants and 30-day expiry. Verified only server grants and cron, local typecheck, scoped lint and Chromium guest flow with simulated submission and tracking at 320/390/768/1440. Deployment and live verification pending. Next verify release and privileged paths before Phase 1F.
