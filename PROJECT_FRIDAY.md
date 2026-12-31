@@ -440,6 +440,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [7a3837710a](https://github.com/pixelnation1/pixelnation-website/commit/7a3837710ad6e9597fa71955f8c97536f344159a) · <code>Pixel pricing 1: verify signed pricing feed before switching storefront</code>
+- 2026-12-31 · [2900300b9b](https://github.com/pixelnation1/pixelnation-website/commit/2900300b9b11d30a952d4cb877b875a5faa9291e) · <code>Chat 2C: record HQX, Pixel and browser verification [skip ci]</code>
 - 2026-12-31 · [4e7102a596](https://github.com/pixelnation1/pixelnation-website/commit/4e7102a5961374071618387265a6257cc876a27e) · <code>Chat 2C: connect Pixel conversions to HQX and publish current service guide</code>
 - 2026-12-30 · [86b2cf66c0](https://github.com/pixelnation1/pixelnation-website/commit/86b2cf66c0d8df22673ae6ce51d67150722c3dd2) · <code>Inventor Lab Phase 1E • record live verification and outstanding checks [skip ci]</code>
 - 2026-12-30 · [3862b6d364](https://github.com/pixelnation1/pixelnation-website/commit/3862b6d3641c7447e61b82f2c174e7bdd3466964) · <code>Inventor Lab Phase 1E • Add consultation-only intake, estimates, tracking and staff review</code>
@@ -448,6 +450,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-30 · [5d61377589](https://github.com/pixelnation1/pixelnation-website/commit/5d6137758937c576367155a2186e891a4e5eaa17) · <code>Media Phase 1C: preserve draft fields through concept editing and verify save responses</code>
 - 2026-12-30 · [90a0290cd3](https://github.com/pixelnation1/pixelnation-website/commit/90a0290cd3295e1d8c0426157e8984ce78d232e0) · <code>PixelNation Media Phase 1C — record deployed browser verification</code>
 - 2026-12-30 · [68f654c637](https://github.com/pixelnation1/pixelnation-website/commit/68f654c6378eacc4729e318280d2c0991ed95774) · <code>PixelNation Media Phase 1C — private content production studio</code>
-- 2026-12-30 · [bff3523679](https://github.com/pixelnation1/pixelnation-website/commit/bff3523679f6b8f6727a1a4bada21f206d74479a) · <code>Workshop Phase 2D • Record production verification</code>
-- 2026-12-30 · [a615381e8c](https://github.com/pixelnation1/pixelnation-website/commit/a615381e8ccbf8fa0a914789606ee551cc179d0b) · <code>Workshop Phase 2D • Add workshop scheduling, preparation, attendance passes and financial reporting</code>
 <!-- friday:end -->
