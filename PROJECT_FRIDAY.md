@@ -432,6 +432,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [4e7102a596](https://github.com/pixelnation1/pixelnation-website/commit/4e7102a5961374071618387265a6257cc876a27e) · <code>Chat 2C: connect Pixel conversions to HQX and publish current service guide</code>
 - 2026-12-30 · [86b2cf66c0](https://github.com/pixelnation1/pixelnation-website/commit/86b2cf66c0d8df22673ae6ce51d67150722c3dd2) · <code>Inventor Lab Phase 1E • record live verification and outstanding checks [skip ci]</code>
 - 2026-12-30 · [3862b6d364](https://github.com/pixelnation1/pixelnation-website/commit/3862b6d3641c7447e61b82f2c174e7bdd3466964) · <code>Inventor Lab Phase 1E • Add consultation-only intake, estimates, tracking and staff review</code>
 - 2026-12-30 · [fd7c96ae19](https://github.com/pixelnation1/pixelnation-website/commit/fd7c96ae1940d237df74623041243ab635a42295) · <code>Media Phase 1C close after verified live production kit save [skip ci]</code>
@@ -441,5 +442,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-30 · [68f654c637](https://github.com/pixelnation1/pixelnation-website/commit/68f654c6378eacc4729e318280d2c0991ed95774) · <code>PixelNation Media Phase 1C — private content production studio</code>
 - 2026-12-30 · [bff3523679](https://github.com/pixelnation1/pixelnation-website/commit/bff3523679f6b8f6727a1a4bada21f206d74479a) · <code>Workshop Phase 2D • Record production verification</code>
 - 2026-12-30 · [a615381e8c](https://github.com/pixelnation1/pixelnation-website/commit/a615381e8ccbf8fa0a914789606ee551cc179d0b) · <code>Workshop Phase 2D • Add workshop scheduling, preparation, attendance passes and financial reporting</code>
-- 2026-12-30 · [d1bbb334cf](https://github.com/pixelnation1/pixelnation-website/commit/d1bbb334cfe24852b57cf9f14b3fc3e0186e66d8) · <code>Close PixelNation Media Phase 1B after verified owner save</code>
 <!-- friday:end -->
