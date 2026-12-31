@@ -2,7 +2,7 @@
 import { useState } from "react";
 import {
   CHANNELS, SERIES, SHOOT_MODES, PRODUCTION_CHECKS, PLATFORM_NOTES,
-  draftProduction, emptyProduction, seriesTemplate, productionMissing, handoffBlockers,
+  conceptWithDraft, draftProduction, emptyProduction, seriesTemplate, productionMissing, handoffBlockers,
   batchGroups, masterFilename, jarvisBrief,
   type MediaItem, type Workspace, type ProductionKit, type Channel,
 } from "@/lib/media/model";
@@ -21,7 +21,7 @@ function ClipboardBox({label,value,button="Copy",disabled=false}:{label:string;v
   const [message,setMessage]=useState("");
   return <div className="min-w-0"><label className="block text-sm font-semibold">{label}<textarea className={input+" resize-y"} rows={4} readOnly value={value}/></label><button className={btn+" mt-2"} disabled={disabled||!value} onClick={async()=>{try{await navigator.clipboard.writeText(value);setMessage("Copied.");}catch{setMessage("Select the text and copy manually.");}}}>{button}</button>{message&&<p role="status" className="mt-2 text-sm text-muted">{message}</p>}</div>;
 }
-function KitEditor({item,onSave,onEdit,onAdapt}:{item:MediaItem;onSave:SaveItem;onEdit:()=>void;onAdapt:(item:MediaItem,kit:ProductionKit,channel:Channel)=>void}){
+function KitEditor({item,onSave,onEdit,onAdapt}:{item:MediaItem;onSave:SaveItem;onEdit:(draft:MediaItem)=>void;onAdapt:(item:MediaItem,kit:ProductionKit,channel:Channel)=>void}){
  const [kit,setKit]=useState<ProductionKit>(()=>item.production??emptyProduction());
  const [channel,setChannel]=useState<Channel>(item.channel);
  const [busy,setBusy]=useState(false);
@@ -30,13 +30,14 @@ function KitEditor({item,onSave,onEdit,onAdapt}:{item:MediaItem;onSave:SaveItem;
  const [showBrief,setShowBrief]=useState(false);
  const template=seriesTemplate(item.series);
  const current:MediaItem={...item,production:kit,asset:master};
+ const pending=conceptWithDraft(item,kit,master);
  const missing=productionMissing(current);
  function update<K extends keyof ProductionKit>(key:K,value:ProductionKit[K]){setKit(p=>({...p,[key]:value,...(key!=="batch"?{done:emptyProduction().done}:{})}));}
  async function save(review:boolean){
   setBusy(true);setMessage("");
   try{
    const stage=review||item.stage==="ready"?"review":item.stage;
-   await onSave({...current,stage,approvedAt:null,...(item.stage==="ready"?{consent:false,factCheck:false}:{})});
+   await onSave({...pending,production:kit,stage,approvedAt:null,...(item.stage==="ready"?{consent:false,factCheck:false}:{})});
    setMessage("Saved privately.");
   }catch(e){setMessage(e instanceof Error?e.message:"Save failed. Refresh the workspace and retry.");}
   finally{setBusy(false);}
@@ -44,9 +45,11 @@ function KitEditor({item,onSave,onEdit,onAdapt}:{item:MediaItem;onSave:SaveItem;
  const hasKit=!!item.production;
  return <div className="grid gap-4 lg:grid-cols-2">
   <section className={panel+" lg:col-span-2"}>
-   <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-xl font-bold">{item.title}</h3><p className="text-sm text-muted">{item.date} · {channels[item.channel]} · {item.kind} · {SERIES.find(s=>s[0]===item.series)?.[1]??"Unassigned"}</p></div><button className={btn} onClick={onEdit}>Open concept / approval</button></div>
+   <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-xl font-bold">{item.title}</h3><p className="text-sm text-muted">{item.date} · {channels[item.channel]} · {item.kind} · {SERIES.find(s=>s[0]===item.series)?.[1]??"Unassigned"}</p></div><button className={btn} disabled={busy} onClick={()=>onEdit(pending)}>Open concept / approval</button></div>
    <p className="mt-3 text-sm text-muted">Start from a series-specific draft, replace bracketed prompts with verified facts, and save privately. Existing approval is revoked if you resave an approved production kit.</p>
-   <div className="mt-3 flex flex-wrap gap-2"><button className={primary} onClick={()=>{const generated=draftProduction(item);setKit(old=>({...old,hook:old.hook||generated.hook,script:old.script||generated.script,shots:old.shots||generated.shots,cta:old.cta||generated.cta,captions:Object.fromEntries(CHANNELS.map(c=>[c,old.captions[c]||generated.captions[c]])) as ProductionKit["captions"]}));}}>Fill empty draft fields</button><button className={btn} onClick={()=>setShowBrief(x=>!x)}>{showBrief?"Hide Jarvis brief":"Jarvis brief"}</button></div>
+   <div className="mt-3 flex flex-wrap gap-2"><button className={primary} onClick={()=>{const generated=draftProduction(item);setKit(old=>({...old,done:emptyProduction().done,hook:old.hook||generated.hook,script:old.script||generated.script,shots:old.shots||generated.shots,cta:old.cta||generated.cta,captions:Object.fromEntries(CHANNELS.map(c=>[c,old.captions[c]||generated.captions[c]])) as ProductionKit["captions"]}));}}>Fill empty draft fields</button><button className={btn} onClick={()=>setShowBrief(x=>!x)}>{showBrief?"Hide Jarvis brief":"Jarvis brief"}</button></div>
+   {pending!==item&&<div className="mt-3 flex flex-wrap items-center gap-3"><button className={primary} disabled={busy} onClick={()=>save(false)}>Save draft now</button><span className="text-sm text-muted">Unsaved production changes. Save before switching concepts or tabs.</span></div>}
+   {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
    {showBrief&&<div className="mt-4"><p className="mb-2 text-sm text-muted">Copy this draft-only prompt into your existing Jarvis conversation. Review it for private information first. No API call, credits or automatic publishing.</p><ClipboardBox label="Jarvis production brief" value={jarvisBrief({...item,production:kit})} button="Copy Jarvis brief"/></div>}
   </section>
   <section className={panel}>
@@ -79,7 +82,7 @@ function KitEditor({item,onSave,onEdit,onAdapt}:{item:MediaItem;onSave:SaveItem;
    <p className="mt-2 text-sm text-muted">Each version is a draft. Only this concept&apos;s designated channel qualifies for distribution; create a separate calendar concept and review each additional channel.</p>
    <label className="mt-3 block text-sm font-semibold">Adaptation channel<select className={input} value={channel} onChange={e=>setChannel(e.target.value as Channel)}>{CHANNELS.map(c=><option value={c} key={c}>{channels[c]}{c===item.channel?" (scheduled concept)":""}</option>)}</select></label>
    <p className="mt-2 text-sm text-muted">{PLATFORM_NOTES[channel]}</p>
-   <div className="mt-3"><TextField label={channels[channel]+" draft copy"} value={kit.captions[channel]} onChange={s=>setKit(k=>({...k,captions:{...k.captions,[channel]:s},done:emptyProduction().done}))} max={1500} rows={7}/></div><button className={btn+" mt-3"} disabled={channel===item.channel||!kit.captions[channel].trim()} onClick={()=>onAdapt(item,kit,channel)}>Create separate adaptation draft</button><p className="mt-2 text-xs text-muted">Opens a new private calendar idea with this version copied; check date, rights and approval separately.</p>
+   <div className="mt-3"><TextField label={channels[channel]+" draft copy"} value={kit.captions[channel]} onChange={s=>setKit(k=>({...k,captions:{...k.captions,[channel]:s},done:emptyProduction().done}))} max={1500} rows={7}/></div><button className={btn+" mt-3"} disabled={channel===item.channel||!kit.captions[channel].trim()} onClick={()=>onAdapt(current,kit,channel)}>Create separate adaptation draft</button><p className="mt-2 text-xs text-muted">Opens a new private calendar idea with this version copied; check date, rights and approval separately.</p>
   </section>
   <section className={panel}>
    <h3 className="text-lg font-bold">Production review</h3>
@@ -115,6 +118,6 @@ export function ProductionStudio({workspace,onSave,onEdit,onAdapt}:{workspace:Wo
   <div className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2"><label className="block min-w-0 text-sm font-semibold">Production month<input className={input} type="month" value={month} onChange={e=>setMonth(e.target.value)}/></label><label className="block min-w-0 text-sm font-semibold">Search concept or batch<input className={input} value={search} onChange={e=>setSearch(e.target.value)}/></label></div>
   {view!=="batch"&&<label className="mt-3 block min-w-0 text-sm font-semibold">Production concept<select className={input} value={item?.id??""} onChange={e=>setSelected(e.target.value)}>{item&&!filtered.some(i=>i.id===item.id)&&<option value={item.id}>{item.title}</option>}{filtered.map(i=><option key={i.id} value={i.id}>{i.date} · {i.title}</option>)}</select></label>}
   </div>
-  {view==="batch"?<div className="space-y-3"><div className={panel}><h3 className="text-lg font-bold">Batch workboard</h3><p className="text-sm text-muted">Group concepts by entering a shared batch session in a saved kit. Estimates are planning minutes, not tracked time.</p></div>{groups.map(g=><details key={g.name} className={panel} open={g.name!=="Unbatched"}><summary className="cursor-pointer break-words font-bold">{g.name} · {g.items.length} concepts</summary><p className="mt-2 text-sm text-muted">~{g.minutes} capture minutes · {g.captured} captured · {g.edited} edited · {g.ready} approved</p><div className="mt-3 divide-y divide-white/10">{g.items.map(i=><div key={i.id} className="flex flex-wrap items-center gap-2 py-3"><div className="min-w-0 flex-1"><p className="break-words text-sm font-medium">{i.title}</p><p className="text-xs text-muted">{i.date} · {i.stage}</p></div><button className={btn} onClick={()=>{setSelected(i.id);setView("editor")}}>Open kit</button></div>)}</div></details>)}{!groups.length&&<p className={panel}>No matching concepts.</p>}</div>:item?(view==="editor"?<KitEditor key={item.id+":"+workspace.revision} item={item} onSave={onSave} onEdit={()=>onEdit(item)} onAdapt={onAdapt}/>:<Distribution key={item.id+":"+workspace.revision} item={item} w={workspace} onEdit={()=>onEdit(item)}/>):<p className={panel}>Create a concept in the calendar to start production.</p>}
+  {view==="batch"?<div className="space-y-3"><div className={panel}><h3 className="text-lg font-bold">Batch workboard</h3><p className="text-sm text-muted">Group concepts by entering a shared batch session in a saved kit. Estimates are planning minutes, not tracked time.</p></div>{groups.map(g=><details key={g.name} className={panel} open={g.name!=="Unbatched"}><summary className="cursor-pointer break-words font-bold">{g.name} · {g.items.length} concepts</summary><p className="mt-2 text-sm text-muted">~{g.minutes} capture minutes · {g.captured} captured · {g.edited} edited · {g.ready} approved</p><div className="mt-3 divide-y divide-white/10">{g.items.map(i=><div key={i.id} className="flex flex-wrap items-center gap-2 py-3"><div className="min-w-0 flex-1"><p className="break-words text-sm font-medium">{i.title}</p><p className="text-xs text-muted">{i.date} · {i.stage}</p></div><button className={btn} onClick={()=>{setSelected(i.id);setView("editor")}}>Open kit</button></div>)}</div></details>)}{!groups.length&&<p className={panel}>No matching concepts.</p>}</div>:item?(view==="editor"?<KitEditor key={item.id+":"+workspace.revision} item={item} onSave={onSave} onEdit={onEdit} onAdapt={onAdapt}/>:<Distribution key={item.id+":"+workspace.revision} item={item} w={workspace} onEdit={()=>onEdit(item)}/>):<p className={panel}>Create a concept in the calendar to start production.</p>}
  </section>;
 }

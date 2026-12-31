@@ -29,3 +29,17 @@ test(()=>assert.ok(handoffBlockers({...ready,production:undefined},w).includes("
 test(()=>assert.equal(batchGroups([base,{...i,id:"other"}]).length,2));
 test(()=>assert.equal(batchGroups([base])[0].captured,1));
 console.log(n+" production assertions passed.");
+import {conceptWithDraft, verifyProductionSave} from "../lib/media/model.ts";
+const pending=conceptWithDraft(i,draftProduction(i),"master.mp4");
+const combined=validateMediaItem({...pending,stage:"captured",series:"PL",rights:"Testing"},i);
+assert.equal(combined.production.script,pending.production.script);
+assert.equal(combined.stage,"captured");
+assert.equal(combined.approvedAt,null);
+assert.equal(conceptWithDraft(i,emptyProduction(),""),i);
+assert.throws(()=>validateMediaItem({...ready,rights:"Testing"}),/requires/);
+assert.ok(handoffBlockers({...ready,rights:"Testing"},w).length);
+assert.equal(conceptWithDraft(ready,{...p,hook:"Changed"},ready.asset).stage,"review");
+assert.doesNotThrow(()=>verifyProductionSave(pending,{...w,items:[combined],revision:2},1));
+assert.throws(()=>verifyProductionSave(pending,{...w,items:[i],revision:2},1),/not confirmed/);
+assert.throws(()=>verifyProductionSave(pending,w,1),/confirmed/);
+console.log("10 handoff and save checks passed.");

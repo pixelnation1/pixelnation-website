@@ -41,6 +41,20 @@ try{
   assert.match(await page.getByLabel("Script / storyboard").inputValue(),/verified|observed/);
   await page.getByRole("button",{name:"Jarvis brief",exact:true}).click();
   assert.match(await page.getByLabel("Jarvis production brief").inputValue(),/Do not publish/);
+  await page.unroute("**/api/admin/media");
+  let posted;
+  await page.route("**/api/admin/media",r=>{
+    posted=r.request().postDataJSON();
+    return r.fulfill({json:{workspace:{revision:2,items:[posted.item],buffer:{},repair:{},updatedAt:"2026-12-30T12:00:00Z"}}});
+  });
+  await page.getByRole("button",{name:"Open concept / approval"}).click();
+  await page.getByRole("dialog").getByLabel("Stage").selectOption("captured");
+  await page.getByRole("button",{name:"Save concept and draft"}).click();
+  await page.getByText("Concept and production draft saved privately.").waitFor();
+  assert.equal(posted.item.stage,"captured");
+  assert.match(posted.item.production.script,/observed symptom/);
+  assert.equal(posted.item.approvedAt,null);
+  await fit();
   await page.getByRole("button",{name:"Buffer handoff",exact:true}).click();await fit();
   assert.ok(await page.getByText("Not eligible for distribution").isVisible());
   await page.getByRole("button",{name:"Batch board",exact:true}).click();await fit();

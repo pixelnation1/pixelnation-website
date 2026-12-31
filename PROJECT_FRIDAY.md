@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — PixelNation Media Phase 1C draft preservation
+
+The studio previously opened the saved concept without pending kit fields. Pass pending script, captions and master to concept editing, distinguish combined saves, add a near-template save action, verify returned revision and kit before success, reject placeholder rights evidence, and reset review for edits. No live workspace changes. Local TypeScript, scoped lint, 59 assertions and Chromium 320/390/768/1440 passed including combined save using synthetic data and simulated response. Deployment pending. Confirm owner kit readback before Phase 1D.
+
 ### 2026-12-30 — PixelNation Media Phase 1C responsive and live deployment verification
 
 - 68f654c6378eacc4729e318280d2c0991ed95774 READY. Real browser with synthetic preview fixture passed Production editor, batch board and handoff at 320/390/768/1440, generated faceless scripts, Jarvis brief, locked unapproved and conditionally unlocked approved test handoff, adaptation modal and signed-out save denial. Production signed-out API denied; DB revision and counts unchanged; preview link revoked. Owner production kit save/readback is remaining gate. No Buffer or RepairForge writes, no new subscriptions. Hold Phase 1D.

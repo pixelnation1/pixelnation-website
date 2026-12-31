@@ -32,7 +32,7 @@ export function validateMediaItem(value:unknown, previous?:MediaItem, now=new Da
  const item:MediaItem={id:v.id,date:v.date,time:v.time,channel:v.channel,series:v.series,title:limited(v.title,200,"title",true),stage:v.stage,kind:v.kind,notes:limited(v.notes,3000,"notes"),asset:limited(v.asset,500,"asset reference"),rights:limited(v.rights,2000,"rights evidence"),consent:v.consent===true,factCheck:v.factCheck===true,approvedAt:null,masterRef:limited(v.masterRef,160,"master reference"),views:numeric(v.views,1e10),retention:numeric(v.retention,1000,false),likes:numeric(v.likes,1e10),metricsAt:null};
  if(v.production!==undefined||previous?.production!==undefined)item.production=validateProduction(v.production??previous?.production);
  if(item.stage==="ready"){
-  if(!item.rights||!item.asset||!item.consent||!item.factCheck)throw Error("Ready requires an asset reference, rights evidence, privacy/consent and fact-check confirmation.");
+  if(!hasRightsEvidence(item.rights)||!item.asset||!item.consent||!item.factCheck)throw Error("Ready requires an asset reference, rights evidence, privacy/consent and fact-check confirmation.");
   if(item.production&&productionMissing(item).length)throw Error("Production review incomplete: "+productionMissing(item).join(", ")+".");
   const changed=!previous||["title","date","time","channel","series","kind","notes","asset","rights","consent","factCheck","masterRef"].some(k=>previous[k as keyof MediaItem]!==item[k as keyof MediaItem])||JSON.stringify(previous?.production??null)!==JSON.stringify(item.production??null);
   // Any substantive edit to a previously approved concept invalidates its approval.
@@ -116,7 +116,7 @@ export function productionMissing(item:MediaItem):string[]{
 }
 export function handoffBlockers(item:MediaItem,w:Workspace):string[]{
  const problems=productionMissing(item);if(item.stage!=="ready"||!item.approvedAt)problems.push("owner approval");
- if(!item.asset||!item.rights||!item.consent||!item.factCheck)problems.push("asset, rights, consent and facts");
+ if(!item.asset||!hasRightsEvidence(item.rights)||!item.consent||!item.factCheck)problems.push("asset, rights, consent and facts");
  if(scheduleConflict(item,w.items,w.buffer.posts??[]))problems.push("schedule conflict");
  if(!(w.buffer.channels??[]).some(c=>c.channel===item.channel&&c.connected))problems.push("channel connection not confirmed in import");
  return problems;
@@ -127,3 +127,22 @@ export function batchGroups(items:MediaItem[]){
 }
 export function masterFilename(item:MediaItem){const slug=item.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"concept";return item.date.replaceAll("-","")+"_"+item.series.toLowerCase()+"_"+item.id.slice(0,8)+"_"+slug+"_v01"+(item.kind==="post"?".jpg":".mp4");}
 export function jarvisBrief(item:MediaItem){const t=seriesTemplate(item.series);const p=item.production??draftProduction(item);return ["PixelNation editorial draft — human approval required. Do not publish, schedule, claim facts or transmit data.","Series: "+(SERIES.find(s=>s[0]===item.series)?.[1]??"Unassigned"),"Topic: "+item.title,"Destination: "+item.channel+" / "+item.kind,"Production mode: "+p.mode,"Create an original hook, script, shot list, caption and one CTA using this structure: "+t.beats,"Rights: "+t.rights,"Platform guidance: "+PLATFORM_NOTES[item.channel],"Keep unknowns as [verify]; never invent pricing, results, availability, dates or endorsements. No customer identifiers, private records or protected music. Return drafts only."].join("\n");}
+
+export function hasRightsEvidence(value:string){
+ return !!value.trim()&&!/^(test(ing)?|placeholder|tbd|todo|n\/a)[.! ]*$/i.test(value.trim());
+}
+
+export function conceptWithDraft(item:MediaItem,kit:ProductionKit,asset:string):MediaItem {
+ const changed=JSON.stringify(kit)!==JSON.stringify(item.production??emptyProduction())||asset!==item.asset;
+ if(!changed)return item;
+ return {...item,production:kit,asset,approvedAt:null,consent:false,factCheck:false,
+   stage:item.stage==="ready"?"review":item.stage};
+}
+
+export function verifyProductionSave(item:MediaItem,workspace:Workspace,revision:number){
+ const saved=workspace.items.find(i=>i.id===item.id);
+ if(!saved||workspace.revision!==revision+1)throw Error("Save could not be confirmed. Keep this draft open.");
+ if(item.production&&(!saved.production||JSON.stringify(validateProduction(saved.production))!==JSON.stringify(validateProduction(item.production))||saved.asset!==item.asset.trim())){
+  throw Error("Production fields were not confirmed. Keep this draft open and check the workspace.");
+ }
+}
