@@ -463,10 +463,12 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
+- 2026-12-31 · [4330d75f9c](https://github.com/pixelnation1/pixelnation-website/commit/4330d75f9c16dca69b2b1934ec4552b7726a4324) · <code>PixelNationTCG Phase 1A record quota UI checks [skip ci]</code>
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [6dfa993329](https://github.com/pixelnation1/pixelnation-website/commit/6dfa9933294e0ac3ac57ec74d1b060fe505faca8) · <code>PixelNationTCG 1A storefront: real product photos, selectable variants and guest request cart</code>
+- 2026-12-31 · [4330d75f9c](https://github.com/pixelnation1/pixelnation-website/commit/4330d75f9c16dca69b2b1934ec4552b7726a4324) · <code>PixelNationTCG Phase 1A record quota UI checks [skip ci]</code>
 - 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
 - 2026-12-31 · [f2daf84585](https://github.com/pixelnation1/pixelnation-website/commit/f2daf84585a70b8bb2247ad4cf189ce093b3bbc1) · <code>PixelNationTCG Phase 1A record login return verification [skip ci]</code>
 - 2026-12-31 · [749f24cf93](https://github.com/pixelnation1/pixelnation-website/commit/749f24cf93e276bf0ee45a763530b323f8e464ed) · <code>PixelNationTCG Phase 1A: preserve email login destination and recover homepage callbacks</code>
@@ -475,6 +477,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [2a8cd24fab](https://github.com/pixelnation1/pixelnation-website/commit/2a8cd24fab84e830d00150f03e1fe5f6519423b1) · <code>PixelNationTCG Phase 1A: launch request catalog, merchandising and shared commerce</code>
 - 2026-12-31 · [10604a4d8b](https://github.com/pixelnation1/pixelnation-website/commit/10604a4d8b3d32420cb158b2bcfd946934dd4326) · <code>Pixel pricing 1: record verification and update workflow [skip ci]</code>
 - 2026-12-31 · [506f1dcb4d](https://github.com/pixelnation1/pixelnation-website/commit/506f1dcb4df814b4a36348e8576f98205c0aa689) · <code>Pixel pricing 1: keep the welcome offer clear of live estimates</code>
-- 2026-12-31 · [0e4f9ef9e5](https://github.com/pixelnation1/pixelnation-website/commit/0e4f9ef9e5bf950c281a0a32566efbef02008e44) · <code>Pixel pricing 1: use RepairForge rates for service estimates, intake and Tawk price cards</code>
-- 2026-12-31 · [7a3837710a](https://github.com/pixelnation1/pixelnation-website/commit/7a3837710ad6e9597fa71955f8c97536f344159a) · <code>Pixel pricing 1: verify signed pricing feed before switching storefront</code>
 <!-- friday:end -->
