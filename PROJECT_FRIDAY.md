@@ -4,6 +4,11 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-31 • Pixel pricing 1 · production verification
+- Production website 506f1dcb4df814b4a36348e8576f98205c0aa689, RF cf94ebcbdebb5612671d87f65bcc0a4512585e33. Private revision 1 persisted and all 315 values matched on two reads. Tawk static iPhone list replaced by live lookup instructions. Preview returned specific iPhone 16 Pro and PS5 links.
+- On 375 and 1440 px Chromium, live guide, finder, card and Soft OLED handoff passed. Confirmed chat remains clickable beyond the discount timer. Simulated rate change updated finder and card at both sizes and simulated outage offered a quote. No price edited in production. Live widget received a synthetic visitor callback only. No physical phone or customer conversation tested.
+- Publish future listed phone and console changes under RepairForge /repairs/price-calculator#pixel-prices. The widget shows prices through the site. Tawk AI text links out and does not ingest prices automatically. Verify the next intentional edit against /chat/prices and intake.
+
 ### 2026-12-31 • Pixel pricing 1 · chat visibility
 - Storefront 0e4f9ef9e5bf950c281a0a32566efbef02008e44 deployed. Live iPhone 16 Pro guide, lookup and OLED selection passed at 375 and 1440 px. Synthetic Tawk visitor callbacks rendered the live price card on both sizes. On the homepage the timed discount dialog could block chat. Suppress it during chat and preserve any typed values. Retest after deployment.
 
