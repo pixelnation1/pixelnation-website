@@ -3,6 +3,9 @@
 Use this file to resume work on `main`. Check the live branch before acting. A commit alone does not establish completion, test success or deployment.
 
 ## Phase notes
+ 
+### PixelNationTCG 1A · production verification
+10368667 production. All 22 TCG children and five related pages HTTP 200. Chromium at 375 and 1440 passed search, game menu, item email target, filters, clear, promo, name sort, preorders, accessory photos, unauthenticated editor redirect and home to local repair. Editor denial, draft insert, publish, version conflict and invalid price passed with mocks. Signed-in production save still pending. Scoped lint and TS passed. Extended lint flags two existing Header visit anchors. No inventory claims or payments. Hold 1B.
 
 ### PixelNationTCG 1A · 2026-12-31
 Added inquiry storefront, shared Square helpers, game/category pages, promoted requests and restricted editor. TypeScript and scoped ESLint passed. Applied tcg_store migration, verified 13 published requests and one editor, anon read and member update denied. No verified stock. TCGKingdoms Supabase inactive. Production 2a8cd24 served the landing page at both sizes but an old redirect intercepted child routes. Removing it and mobile repair shortcuts on TCG. Retest pending.
