@@ -4,7 +4,7 @@ export const REPAIR_ANSWERS = [
     "id": "ps5-price",
     "group": "Console repair",
     "question": "How much does PS5 HDMI port repair cost?",
-    "answer": "Standard PS5 HDMI port replacement is $149.99 plus tax. Additional motherboard damage requires a separate estimate after inspection. Shipping, if needed, is separate.",
+    "answer": "Check the PS5 HDMI repair form for the current estimate before tax. Additional motherboard damage requires a separate estimate after inspection. Shipping, if needed, is separate.",
     "href": "/locations/emporia/ps5-hdmi-repair",
     "repair": "ps5-hdmi-repair",
     "guide": "/knowledge/why-ps5-hdmi-ports-fail"

@@ -43,7 +43,7 @@ export function partnerSummary(input: unknown): string | null {
   ].join("\n");
 }
 
-export function mailInSummary(input: unknown) {
+export function mailInSummary(input: unknown,rates?:import("./retail-rates").Rates|null) {
   const data = record(input);
   if (!data || data.confirmed !== true) return null;
   const service = choice(data.repairService, MAIL_IN_SERVICES);
@@ -60,7 +60,7 @@ export function mailInSummary(input: unknown) {
   const mobile = software && validateMobileSoftwareIntake({...software, details:symptoms});
   if (data.software !== undefined && (!mobile || service !== "Phone Repair" || mobile.device !== model ||
       software?.method !== INTAKE_METHODS[1] || data.selectionCategory || data.selectionIssue)) return null;
-  const selection=mailSelection(data,service,model);
+  const selection=mailSelection(data,service,model,rates);
   const label = mobile ? getMobileSoftwareService(software?.service)?.name :
     selection?.label || (requested?.inquiry===service && (!requested.device || /\b(ps\s*5|playstation\s*5)\b/i.test(model)) ? requested.label : undefined);
   return {

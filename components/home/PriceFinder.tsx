@@ -1,30 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useState,useEffect } from "react";
 import { matchesModel } from "@/lib/model-search";
-import { galaxies, iphones } from "@/lib/phone-prices";
-import { amount, consoles, options } from "@/lib/repair-options";
-
-const devices = [
-  ...consoles.map((model) => ({ model, brand: "", phone: undefined })),
-  ...iphones.map((phone) => ({ model: "iPhone " + phone.model, brand: "Apple iPhone", phone })),
-  ...galaxies.map((phone) => ({ model: "Galaxy " + phone.model, brand: "Samsung Galaxy", phone })),
-];
-const repairs = devices.flatMap(({ model, brand, phone }) => {
-  const category = brand ? "phone-repair" : "console-repair";
-  return options(category, model, phone).map((item) => {
-    const params = new URLSearchParams({ category, model, issue: item.id });
-    if (brand) params.set("brand", brand);
-    return { model, item, href: "/start-repair?" + params.toString() };
-  });
-});
+import {repairs} from "@/lib/price-match";
+import {amount} from "@/lib/repair-options";
+import {retail,type Rates} from "@/lib/retail-rates";
+import {fetchRates} from "@/lib/price-client";
 
 const featured = ["PlayStation 5", "Xbox Series X", "Nintendo Switch"].map((model) =>
   repairs.find((r) => r.model === model && r.item.id === (model === "Nintendo Switch" ? "port" : "hdmi")),
 );
 
-export function PriceFinder() {
-  const [query, setQuery] = useState("");
+export function PriceFinder({pixel=false,initial=""}:{pixel?:boolean;initial?:string}) {
+  const [rates,set]=useState<Rates|null|undefined>(undefined);
+  useEffect(()=>{
+    let id=0;
+    const refresh=()=>{const ticket=++id;void fetchRates().then(r=>{if(ticket===id)set(r)})};
+    refresh();
+    window.addEventListener("focus",refresh);
+    return ()=>{id++;window.removeEventListener("focus",refresh)};
+  },[]);
+  const link=(url:string)=>pixel?url+"&via=pixel":url;
+
+  const [query, setQuery] = useState(initial);
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = words.length
     ? repairs
@@ -39,7 +38,7 @@ export function PriceFinder() {
       <div>
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Check repair prices</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted">
-          Search phone and console repairs. Labor included. Tax and shipping are extra.
+          {rates===null?"Prices unavailable. Choose a repair for a quote.":"Search phone and console repairs."} Labor included. Tax and shipping are extra.
         </p>
       </div>
       <div className="min-w-0">
@@ -90,11 +89,11 @@ export function PriceFinder() {
                 r && (
                   <a
                     key={r.href}
-                    href={r.href}
+                    href={link(r.href)}
                     className="inline-flex min-h-11 items-center justify-between gap-2 border-b border-white/10 text-sm font-medium hover:underline sm:border-0"
                   >
                     {r.model.replace("PlayStation ", "PS")} {r.item.label}{" "}
-                    <strong className="text-accent">{amount(r.item)}</strong>
+                    <strong className="text-accent">{rates===undefined?"…":amount(retail(r.item,r.model,rates))}</strong>
                   </a>
                 ),
             )}
@@ -104,22 +103,22 @@ export function PriceFinder() {
             {matches.slice(0, 6).map(({ model, item, href }) => (
               <a
                 key={href}
-                href={href}
+                href={link(href)}
                 className="flex min-h-14 items-center justify-between gap-3 py-3 text-sm hover:underline"
               >
                 <span>
                   <strong>{model}</strong> · {item.label}
                   {item.note && <small className="block text-muted">{item.note}</small>}
                 </span>
-                <span className="shrink-0 font-bold text-accent">{amount(item)} →</span>
+                <span className="shrink-0 font-bold text-accent">{rates===undefined?"…":amount(retail(item,model,rates))} →</span>
               </a>
             ))}
-            <a
+            <Link
               href="/contact?book=repair#contact-form"
               className="flex min-h-12 items-center text-sm font-semibold text-accent-secondary"
             >
               Request a custom quote →
-            </a>
+            </Link>
           </div>
         )}
       </div>

@@ -1,9 +1,13 @@
 "use client";
 
+import {LivePrice,localPriceMessage} from "./LivePrice";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 type Chat = {
+  onChatMessageVisitor?:(v:string|{message?:string})=>void;
+  onChatMinimized?:()=>void;
+  onChatEnded?:()=>void;
   customStyle?: object;
   onLoad?: () => void;
   hideWidget?: () => void;
@@ -40,6 +44,13 @@ function Widget() {
           mobile: position,
         },
       };
+      const previous=api.onChatMessageVisitor;
+      api.onChatMessageVisitor=(payload)=>{
+        previous?.(payload);
+        const message=typeof payload==="string"?payload:payload?.message;
+        if(active&&typeof message==="string")localPriceMessage(message);
+      };
+      api.onChatMinimized=api.onChatEnded=()=>window.dispatchEvent(new Event("pn-price-close"));
       api.onLoad = () => { if (!active) stop(); };
       const script = document.createElement("script");
       script.id = "pn-tawk";
@@ -57,7 +68,7 @@ function Widget() {
       stop();
     };
   }, []);
-  return null;
+  return <LivePrice/>;
 }
 
 export function PublicChat({ guestHub = false }: { guestHub?: boolean }) {

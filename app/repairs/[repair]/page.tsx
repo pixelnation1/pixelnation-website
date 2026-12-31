@@ -1,3 +1,5 @@
+import {retail} from "@/lib/retail-rates";
+import {readRates} from "@/lib/repairforge";
 import { ReviewLinks } from "@/components/seo/local/TestimonialsSection";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +20,7 @@ export function generateStaticParams() {
   return guides.map((g) => ({ repair: g.slug }));
 }
 export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 async function lookup({ params }: Props) {
   const { repair } = await params;
@@ -42,6 +45,7 @@ export async function generateMetadata(props: Props) {
 
 export default async function RepairGuide(props: Props) {
   const g = await lookup(props);
+  const rates=await readRates();
   const apple = g.kind === "iphone";
   const mobile = apple || g.kind === "galaxy";
   const category = mobile ? "phone-repair" : "console-repair";
@@ -57,7 +61,7 @@ export default async function RepairGuide(props: Props) {
       .filter((o) => g.issues.includes(o.id))
       .map((o) => ({
         label: o.label,
-        price: amount(o),
+        price: amount(retail(o,model,rates)),
         note: o.note,
         href: "/start-repair?" + params + "&issue=" + o.id,
       }));

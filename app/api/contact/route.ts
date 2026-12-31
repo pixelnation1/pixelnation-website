@@ -1,3 +1,4 @@
+import {readRates} from "@/lib/repairforge";
 import {pixelVisit,outcome} from "@/lib/pixel-server";
 import { after } from "next/server";
 import { attributionOf, privacySignal } from "../../../lib/repair-attribution";
@@ -25,6 +26,7 @@ import { PRINT_INQUIRY } from "@/lib/printing";
 import { SITE } from "@/lib/site";
 
 type ContactPayload = {
+  rateRevision?:number;
   inquiryId?: string;
   pixelRepair?: unknown;
   attribution?: unknown;
@@ -215,6 +217,9 @@ export async function POST(request: Request) {
     body.smsConsentSource = "PixelNation TechLab early access";
   }
 
+  const rates=body.rateRevision!==undefined||body.mailInRequest!==undefined?await readRates():null;
+  if(body.rateRevision!==undefined&&rates&&rates.revision!==body.rateRevision)
+    return Response.json({error:"Our prices changed. Refresh to check the latest estimate before submitting."},{status:409});
   if (body.partnerApplication !== undefined || body.mailInRequest !== undefined) {
     if (process.env.VERCEL_ENV !== "production") return Response.json({ error: "Live requests are disabled outside production." }, { status: 403 });
     if (typeof body.email !== "string" || body.email.length > 254) return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
@@ -226,7 +231,7 @@ export async function POST(request: Request) {
       body.deviceType = "";
     } else {
       if (!validMailEmail(body.email)) return Response.json({ error: "Check your email address so we can send repair updates." }, { status: 400 });
-      const summary = mailInSummary(body.mailInRequest);
+      const summary = mailInSummary(body.mailInRequest,rates);
       if (!summary) return Response.json({ error: "Please complete the device, shipping ZIP, symptoms and authorization details." }, { status: 400 });
       if (!validMailAddress(body.mailInRequest)) return Response.json({error:"Enter your street, city and two-letter US state. Refresh the page if you do not see these fields."},{status:400});
       body.service = summary.service;
@@ -505,7 +510,7 @@ export async function POST(request: Request) {
     if (!academySynced) console.error("[academy intake] Roster sync unconfirmed; HQX retains the inquiry.");
     // Keep email delivery independent of the quote center and Academy roster.
     if(body.mailInRequest!==undefined && isRepair){
-      mail=await syncMail(inquiryId,payload,body.mailInRequest,SMS_CONSENT_DISCLOSURE,photo).catch(()=>null)
+      mail=await syncMail(inquiryId,payload,body.mailInRequest,SMS_CONSENT_DISCLOSURE,photo,rates).catch(()=>null)
       if(queueOutage && !mail) return deliveryError();
       if(mail?.number) savedMailRequest = true;
       if(!mail) {

@@ -4,10 +4,10 @@ import { SITE } from "@/lib/site";
 import type { pixelLinks } from "@/lib/pixel-links";
 
 export const metadata = { title: "Requests and tracking", robots: { index: false } };
-type Topic = keyof typeof pixelLinks | "question" | "status" | "wanted" | "callback";
+type Topic = keyof typeof pixelLinks | "prices" | "question" | "status" | "wanted" | "callback";
 const groups: [string, [Topic, string][]][] = [
   ["Check an existing request", [["status","Repair or appliance · RF code"],["mail-status","Mail-in timeline & packing slip"],["print-status","3D print · PN reference"]]],
-  ["Request service", [["repair","Local repair & prices"],["mail","Ship a device for repair"],["appliance","Request an appliance visit"],["recovery","Recover files"],["board","Board repair"],["callback","Request a call"],["question","Ask the shop"]]],
+  ["Request service", [["prices","Check live phone & console prices"],["repair","Start a local repair"],["mail","Ship a device for repair"],["appliance","Request an appliance visit"],["recovery","Recover files"],["board","Board repair"],["callback","Request a call"],["question","Ask the shop"]]],
   ["Prints, cards & classes", [["print","Get a 3D print quote"],["wanted","Request a card"],["workshops","Community workshops"],["academy","Repair Academy enrollment"]]],
 ];
 export default function ChatHelp() {

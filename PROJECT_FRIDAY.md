@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-31 • Pixel pricing 1 · consumers
+- Verified production feed revision 0 matches all 315 prices imported into RepairForge. Switched phone and console price finder, guide rows, intake and mail selection to live cents. Superseded PS5 copy points to the live form. The chat message callback matches supported exact models locally and fetches rates without transmitting messages. /chat/prices supports validated model slugs. Outages show quote requests. No new subscription.
+- RF publish race, validation, model isolation and storage errors simulated. Selector, mail and price tests passed. Pending live web and Tawk verification. No production price edits.
+
 ### 2026-12-31 • Pixel pricing 1 · catalog verification
 - Added a read-only public repair estimate endpoint backed by the signed RepairForge bridge. Verify production response against all 315 prices before switching consumers. No changes to the visible catalog in this release.
 

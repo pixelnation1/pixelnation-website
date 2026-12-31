@@ -51,6 +51,7 @@ const initialState: FormState = {
 
 export function ContactForm({
   pixelInquiry,
+  rateRevision,
   fromPixel = false,
   repairRequest,
   requestCode,
@@ -60,6 +61,7 @@ export function ContactForm({
   preview = false,
 }: {
   pixelInquiry?: "wanted" | "callback" | "question";
+  rateRevision?: number;
   fromPixel?: boolean;
   preview?: boolean;
   selection?: { label: string; needsDetails: boolean; category: string; issue: string };
@@ -163,7 +165,7 @@ export function ContactForm({
     };
 
     try {
-      const fields = JSON.stringify({ ...payload, smsConsentTimestamp: null });
+      const fields = JSON.stringify({ ...payload, rateRevision, smsConsentTimestamp: null });
       if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
       const res = await fetch("/api/contact", {
         method: "POST",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SaveRepair } from "@/components/contact/RepairExtras";
-import { repairDetails } from "@/lib/repairforge";
+import {retail} from "@/lib/retail-rates";
+import { readRates,repairDetails } from "@/lib/repairforge";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { applianceRequestHref } from "@/lib/appliance-services";
@@ -50,12 +51,13 @@ export default async function StartRepair({
   const device = model || (mobile && !models.length ? brand : "") || "";
   // A device family can label a request, but it is not a priced model.
   const catalogModel = model === "Xbox (other model)" ? "" : model || "";
+  const rates=catalogModel?await readRates():null;
   const items = [
     ...options(
       category,
       catalogModel,
       phones.find((p) => prefix + p.model === model),
-    ),
+    ).map(o=>retail(o,catalogModel,rates)),
     other,
   ];
   const step = !group
@@ -293,6 +295,7 @@ export default async function StartRepair({
               <>
                 {preview && <p className="mb-4 rounded-lg bg-card p-3 text-accent">Preview only. Try the form with sample details. Sending is disabled.</p>}
                 <ContactForm
+                  rateRevision={rates?.revision}
                   booking
                   fromPixel={fromPixel}
                   preview={preview}

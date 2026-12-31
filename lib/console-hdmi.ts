@@ -3,7 +3,7 @@ import type { FaqItem } from "@/lib/seo/types";
 
 export { PS5_HDMI_PATH, XBOX_REPAIR_PATH } from "@/lib/site";
 
-export const PS5_HDMI_QUOTE = "Standard PS5 HDMI port replacement is $149.99. We quote additional board damage separately after inspection.";
+export const PS5_HDMI_QUOTE = "Select PlayStation 5 and HDMI port in our repair form for the current installed estimate. We quote additional board damage separately after inspection.";
 export const PS5_DROP_OFF = "Bring the PS5 console only. You can leave the controller and cables at home.";
 
 export const PS5_HDMI_PHOTOS = [
