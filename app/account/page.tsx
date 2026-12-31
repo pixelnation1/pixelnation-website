@@ -1,3 +1,5 @@
+import {createSupabaseAdminClient} from "@/lib/supabase/admin"
+import {money} from "@/lib/commerce/catalog"
 import { hasTcgAccess } from "@/lib/commerce/store";
 import { hasMediaAccess } from "@/lib/media/auth";
 import { hasPrintAccess } from "@/lib/print-lab/auth";
@@ -39,6 +41,10 @@ export default async function AccountPage() {
 
   const suspended = !isCommunityParticipationAllowed(profile);
   const email = user.email ?? "";
+  const purchases=await (async()=>{try{
+    const {data}=await createSupabaseAdminClient().from('tcg_orders').select('reference,state,total,created_at').eq('user_id',user.id).not('state','in','(creating,expired)').order('created_at',{ascending:false}).limit(10)
+    return data??[]
+  }catch{return []}})()
   const tcgAdmin = !suspended && await hasTcgAccess(user.id).catch(() => false);
   const mediaAdmin = !suspended && await hasMediaAccess(user.id);
   const blogAdmin = !suspended && await hasBlogAdminAccess(user.id);
@@ -101,6 +107,7 @@ export default async function AccountPage() {
         </dl>
 
         {!suspended && <section className="mt-8 rounded-2xl border border-card-border bg-card p-6"><h2 className="text-xl font-bold">Repair Academy</h2><p className="mt-2 text-muted">Find your workshops, practice sheets and completion certificates.</p><Link href="/training/workshops/student" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 font-semibold text-background">My workshops →</Link></section>}
+        {purchases.length>0&&<section className="my-6 rounded-xl bg-card p-5"><h2 className="text-xl font-bold">TCG pickup orders</h2>{purchases.map(o=><Link prefetch={false} key={o.reference} href={'/tcg/confirmation?ref='+o.reference} className="block py-3 text-accent">{o.created_at.slice(0,10)} · {o.state} · {money(o.total)} →</Link>)}</section>}
         {tcgAdmin && (
           <section className="mt-8 rounded-2xl border border-card-border bg-card p-6">
             <h2 className="text-xl font-bold">PixelNationTCG</h2>

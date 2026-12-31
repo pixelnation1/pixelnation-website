@@ -524,3 +524,18 @@
   font-weight: 700;
   color: white;
 }
+.tcg .stockToggle {
+  margin-bottom: 12px;
+  padding: 9px 14px;
+  border: 1px solid #66edff;
+  border-radius: 22px;
+  color: #66edff;
+}
+.tcg .stockToggle[aria-pressed="true"] {
+  background: #66edff;
+  color: #041427;
+}
+.tcg .tile span + small,
+.tcg .requestLine small {
+  margin: 7px 0;
+}

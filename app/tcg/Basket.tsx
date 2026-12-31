@@ -1,4 +1,5 @@
 "use client";
+import Previous from "./Previous";
 import { useSyncExternalStore, useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -58,6 +59,7 @@ export function useBasket(items: Item[]) {
         ...r,
         index,
         product,
+        offer: product.offers?.[r.variant],
         src: product.image || (photo && photoUrl(photo.id)),
         label: product.title + (options?.length > 1 ? " — " + photo.label : ""),
       },
@@ -120,7 +122,56 @@ export default function Basket({ cart }: { cart: BasketState }) {
     [done, finish] = useState("");
   const attempt = useRef({ body: "", id: "" });
   const { lines, count } = cart;
-  const total = lines.reduce((n, l) => n + (l.product.cents || 0) * l.qty, 0);
+  const total = lines.reduce(
+    (n, l) => n + (l.offer?.cents ?? l.product.cents ?? 0) * l.qty,
+    0,
+  );
+  const canPay =
+    !cart.removed &&
+    lines.length > 0 &&
+    lines.every((l) => l.offer && l.offer.units >= l.qty);
+  const [problem, issue] = useState("");
+  const [redirecting, leaving] = useState(false);
+  async function checkout() {
+    if (!canPay || pending) return;
+    busy(true);
+    issue("");
+    const reference = crypto.randomUUID();
+    try {
+      const body = {
+        reference,
+        lines: lines.map((l) => ({
+          slug: l.slug,
+          variant: l.variant,
+          qty: l.qty,
+          cents: l.offer?.cents,
+        })),
+      };
+      sessionStorage.setItem(
+        "pn-tcg-checkout",
+        JSON.stringify({ reference, raw: cart.raw }),
+      );
+      const response = await fetch("/api/tcg/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.url) {
+        issue(data.error || "Please refresh before retrying.");
+        busy(false);
+        return;
+      }
+      leaving(true);
+      location.assign(data.url);
+    } catch {
+      issue(
+        "Checkout couldn’t open. Please contact the shop before trying again.",
+      );
+      busy(false);
+    }
+  }
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pending || !lines.length) return;
@@ -172,7 +223,8 @@ export default function Basket({ cart }: { cart: BasketState }) {
   }
   return (
     <>
-      <h1>Request cart</h1>
+      <h1>Pickup cart</h1>
+      <Previous />
       <Link href="/tcg">← Continue browsing</Link>
       {cart.removed && (
         <p>Some items are no longer listed and won’t be sent.</p>
@@ -193,7 +245,15 @@ export default function Basket({ cart }: { cart: BasketState }) {
                 {l.src && <Image width={85} height={100} src={l.src} alt="" />}
                 <div>
                   <Link href={"/tcg/product/" + l.slug}>{l.label}</Link>
-                  <p>{money(l.product.cents)}</p>
+                  <p>{money(l.offer?.cents ?? l.product.cents)}</p>
+                  <small>
+                    {l.offer
+                      ? l.qty <= l.offer.units
+                        ? "In stock"
+                        : l.offer.units +
+                          " available · reduce quantity or request"
+                      : "Request only"}
+                  </small>
                   <div className="stepper">
                     <button
                       disabled={pending || l.qty === 1}
@@ -222,55 +282,76 @@ export default function Basket({ cart }: { cart: BasketState }) {
             ))}
             <h3>
               {count} {count === 1 ? "item" : "items"} ·{" "}
-              {lines.every((l) => l.product.cents)
+              {lines.every((l) => l.offer || l.product.cents)
                 ? money(total) + " before tax"
                 : "Quote required"}
             </h3>
             <p>
               Pickup at 22 E. 5th Ave, Emporia. This cart stays in this browser.
-              We’ll check stock, pricing and timing before invoicing. No charge
-              or reservation today.
+              {canPay
+                ? "Square shows the final tax and total before payment."
+                : "All items must be in stock for payment. You can request a quote for the whole cart."}
             </p>
           </section>
-          <form className="requestBox" onSubmit={submit}>
-            <h3>Get a pickup quote</h3>
-            <label>
-              Full name
-              <input required name="name" autoComplete="name" maxLength={120} />
-            </label>
-            <label>
-              Email for your quote
-              <input
-                required
-                type="email"
-                name="email"
-                autoComplete="email"
-                maxLength={254}
-              />
-            </label>
-            <label>
-              US phone number
-              <input
-                required
-                type="tel"
-                name="phone"
-                autoComplete="tel"
-                maxLength={30}
-              />
-            </label>
-            <input type="hidden" name="website" value="" />
-            <label>
-              Set, printing or other details (optional)
-              <textarea name="notes" rows={3} maxLength={850} />
-            </label>
-            {error && <p role="alert">{error}</p>}
-            <button className="cta" disabled={pending}>
-              {pending ? "Sending…" : "Send pickup request →"}
-            </button>
-            <p>
-              Questions? <a href="tel:+16207797158">Call (620) 779-7158</a>
-            </p>
-          </form>
+          <div>
+            {canPay && (
+              <section className="requestBox">
+                <h3>Pay for pickup</h3>
+                <p>22 E. 5th Ave, Emporia • No shipping</p>
+                <p>
+                  Finish within 15 minutes. Please wait for pickup confirmation.
+                </p>
+                <button className="cta" disabled={pending} onClick={checkout}>
+                  {redirecting ? "Opening Square…" : "Continue to Square →"}
+                </button>
+                {problem && <p role="alert">{problem}</p>}
+              </section>
+            )}
+            <form className="requestBox" onSubmit={submit}>
+              <h3>Get a pickup quote</h3>
+              <label>
+                Full name
+                <input
+                  required
+                  name="name"
+                  autoComplete="name"
+                  maxLength={120}
+                />
+              </label>
+              <label>
+                Email for your quote
+                <input
+                  required
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  maxLength={254}
+                />
+              </label>
+              <label>
+                US phone number
+                <input
+                  required
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  maxLength={30}
+                />
+              </label>
+              <input type="hidden" name="website" value="" />
+              <label>
+                Set, printing or other details (optional)
+                <textarea name="notes" rows={3} maxLength={850} />
+              </label>
+              {error && <p role="alert">{error}</p>}
+              <button className="cta" disabled={pending}>
+                {pending ? "Sending…" : "Send pickup request →"}
+              </button>
+              <p>
+                Questions? <a href="tel:+16207797158">Call (620) 779-7158</a>
+              </p>
+            </form>
+          </div>
         </div>
       )}
     </>

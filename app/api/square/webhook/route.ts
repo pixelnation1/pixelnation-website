@@ -1,3 +1,4 @@
+import {reconcile} from "@/lib/commerce/orders";
 import { paidOrder } from "@/lib/print-lab/commerce";
 import { WebhooksHelper } from "square";
 import { createSquareClient } from "@/lib/square/client";
@@ -176,6 +177,11 @@ export async function POST(request: Request) {
         return Response.json({ ok: true, ignored: true });
       }
 
+      if (payment.orderId && payment.status==="COMPLETED") {
+        const tcg=await admin.from("tcg_orders").select("reference").eq("order_id",payment.orderId).eq("state","pending").maybeSingle();
+        if(tcg.error)throw Error("Pickup lookup unavailable");
+        if(tcg.data)await reconcile(tcg.data.reference);
+      }
       if (configuredLocationId && payment.locationId !== configuredLocationId) {
         await recordWebhookEvent(admin, {
           squareEventId: eventId,
@@ -295,6 +301,15 @@ export async function POST(request: Request) {
         return Response.json({ ok: true, ignored: true });
       }
 
+      if (refund.paymentId && refund.status==="COMPLETED") {
+        const tcg=await admin.from("tcg_orders").select("total,reference").eq("payment_id",refund.paymentId).maybeSingle();
+        if(tcg.error)throw Error("Pickup lookup unavailable");
+        if(tcg.data){
+          const full=refund.amountMoney?.currency==="USD" && Number(refund.amountMoney.amount)===tcg.data.total;
+          const updated=await admin.from("tcg_orders").update({state:full?"refunded":"review",updated_at:new Date().toISOString()}).eq("reference",tcg.data.reference).neq("state","refunded");
+          if(updated.error)throw Error("Pickup refund reconciliation failed");
+        }
+      }
       if (configuredLocationId && refund.locationId !== configuredLocationId) {
         await recordWebhookEvent(admin, {
           squareEventId: eventId,

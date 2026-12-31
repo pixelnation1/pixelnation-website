@@ -1,4 +1,3 @@
-import { probe } from "@/lib/commerce/probe";
 import { after } from "next/server";
 import { refreshRequested } from "@/lib/commerce/inventory";
 import { catalog } from "@/lib/commerce/store";
@@ -14,7 +13,6 @@ export const metadata = {
 export default async function Page() {
   after(async () => {
     await refreshRequested();
-    await probe();
   });
   const items = await catalog().catch(() => null);
   if (!items)

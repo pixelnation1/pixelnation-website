@@ -1,3 +1,4 @@
+import SquarePanel from "./SquarePanel";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { AuthError } from "@/lib/communities/auth";
@@ -179,7 +180,8 @@ export default async function Admin({
       <h1 className="text-3xl font-bold">PixelNationTCG editor</h1>
       <p>
         Use lowercase letters, numbers and hyphens for unique slugs. Uncheck
-        Publish to hide. Prices are for inquiries only.
+        Publish to hide. Manual prices are estimates. Square controls linked
+        products.
       </p>
       {result && (
         <p role="status" className="text-accent">
@@ -190,6 +192,7 @@ export default async function Admin({
               : "Save failed. Check for duplicate slugs or reload before editing."}
         </p>
       )}
+      <SquarePanel items={items} />
       <Form />
       {items.map((x) => (
         <Form key={x.slug + x.version} x={x} />

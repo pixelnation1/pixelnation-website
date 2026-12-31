@@ -183,13 +183,17 @@ export async function settle(
     .eq("state", "pending");
   if (error) throw Error("Order write failed");
 }
-export async function reconcile(ref: string, expire = false) {
-  const config = await tcgConnection();
+export async function reconcile(
+  ref: string,
+  expire: boolean | "cancel" = false,
+) {
   const { data: r } = await table()
     .select("state,order_id,link_id,created_at")
     .eq("reference", ref)
     .maybeSingle();
-  if (!config?.live || !r || r.state !== "pending") return;
+  if (!r || r.state !== "pending") return;
+  const config = await tcgConnection();
+  if (!config?.live) return;
   const { client, location } = config;
   const { order } = await client.orders.get(
     { orderId: r.order_id },
@@ -207,7 +211,12 @@ export async function reconcile(ref: string, expire = false) {
     return;
   }
   if (order.state !== "CANCELED") {
-    if (!expire || Date.now() - Date.parse(r.created_at) < 15 * 60000) return;
+    if (
+      !expire ||
+      (expire !== "cancel" &&
+        Date.now() - Date.parse(r.created_at) < 15 * 60000)
+    )
+      return;
     const removed = await client.checkout.paymentLinks.delete(
       { id: r.link_id },
       requestOptions,

@@ -5,6 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { games, types, fold, money, type Item } from "@/lib/commerce/catalog";
+const best = (x: Item) =>
+  Object.values(x.offers ?? {}).sort(
+    (a, b) => Number(b.units > 0) - Number(a.units > 0) || a.cents - b.cents,
+  )[0];
 const url = (x: Item) => "/tcg/product/" + x.slug;
 function Art({ x, variant = 0 }: { x: Item; variant?: number }) {
   const photo = galleries[x.slug]?.[variant];
@@ -89,6 +93,8 @@ export default function Shop({
 }) {
   const cart = useBasket(items);
   const [variant, choose] = useState(0);
+  const offer = item?.offers?.[variant];
+  const [available, filterStock] = useState(false);
   const [notice, notify] = useState("");
   const options = item ? galleries[item.slug] : undefined;
   function add(x: Item, n = 0) {
@@ -107,6 +113,7 @@ export default function Shop({
   const list = items.filter(
     (x) =>
       x.kind !== "banner" &&
+      (!available || best(x)?.units > 0) &&
       (!game || x.game === game) &&
       (!kind || x.kind === kind) &&
       fold(q.trim())
@@ -117,9 +124,17 @@ export default function Shop({
           ).includes(w),
         ),
   );
+  if (sort === "Featured")
+    list.sort(
+      (a, b) => Number(best(b)?.units > 0) - Number(best(a)?.units > 0),
+    );
   if (sort === "Name") list.sort((a, b) => a.title.localeCompare(b.title));
   if (sort === "Price")
-    list.sort((a, b) => (a.cents ?? Infinity) - (b.cents ?? Infinity));
+    list.sort(
+      (a, b) =>
+        (best(a)?.cents ?? a.cents ?? Infinity) -
+        (best(b)?.cents ?? b.cents ?? Infinity),
+    );
   const mail =
     "mailto:support@pixelnation.co?subject=" +
     encodeURIComponent(
@@ -192,7 +207,16 @@ export default function Shop({
                 {games[item.game]} / {types[item.kind]}
               </small>
               <h1>{item.title}</h1>
-              <h3>{money(item.cents)}</h3>
+              <h3>
+                {money(offer?.cents ?? item.cents)}
+                {offer && (
+                  <small>
+                    {offer.units
+                      ? offer.units + " available for pickup"
+                      : "Sold out • ask about restock"}
+                  </small>
+                )}
+              </h3>
               {options && options.length > 1 && (
                 <div className="choices">
                   {options.map((o, i) => (
@@ -211,8 +235,9 @@ export default function Shop({
               )}
               <p>{item.description}</p>
               <p>
-                We’ll confirm availability, price and timing before invoicing.
-                Requests do not reserve stock.
+                {offer?.units
+                  ? "Pay through Square for pickup in Emporia. Wait for confirmation before visiting."
+                  : "Request availability and pricing. Requests do not reserve stock."}
               </p>
               <button className="cta" onClick={() => add(item, variant)}>
                 Add to cart
@@ -245,8 +270,8 @@ export default function Shop({
           </div>
           <h1>{games[game] || types[kind] || "Trading cards & gear"}</h1>
           <p>
-            Request for pickup in Emporia. We confirm price and availability
-            before invoicing.
+            Pay through Square for stocked items. Request a quote for anything
+            else. Pickup in Emporia.
           </p>
           <div className="filters">
             <input
@@ -290,10 +315,19 @@ export default function Shop({
               <option value="Price">Price ↑</option>
             </select>
           </div>
+          <button
+            type="button"
+            className="stockToggle"
+            aria-pressed={available}
+            onClick={() => filterStock(!available)}
+          >
+            {available ? "✓ In stock only" : "Show in stock only"}
+          </button>
           <div role="status">
             {list.length} results ·{" "}
             <button
               onClick={() => {
+                filterStock(false);
                 search("");
                 G("");
                 K("");
@@ -315,7 +349,19 @@ export default function Shop({
                     <h3>{x.title}</h3>
                     {x.kind === "preorders" && <small>Example packaging</small>}
                     {x.kind === "singles" && <small>Example printing</small>}
-                    <span>{money(x.cents)} →</span>
+                    <span>
+                      {best(x) && Object.keys(x.offers ?? {}).length > 1
+                        ? "From "
+                        : ""}
+                      {money(best(x)?.cents ?? x.cents)} →
+                    </span>
+                    {best(x) && (
+                      <small>
+                        {best(x).units
+                          ? "In stock · Emporia"
+                          : "Sold out · request"}
+                      </small>
+                    )}
                   </div>
                 </Link>
                 {galleries[x.slug]?.length > 1 ? (

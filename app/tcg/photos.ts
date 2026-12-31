@@ -1,6 +1,20 @@
 // TCGplayer catalog IDs. See docs/tcg-images.md for product and source URLs.
 export type Photo = { id: number; label: string };
 export const galleries: Record<string, Photo[]> = {
+  "mtg-706171": [
+    { id: 706171, label: "Star Trek Commander Deck - We Are the Borg" },
+  ],
+  "mtg-706169": [
+    { id: 706169, label: "Star Trek Commander Deck - Klingon Fury" },
+  ],
+  "mtg-706168": [
+    { id: 706168, label: "Star Trek Commander Deck - Landing Party" },
+  ],
+  "mtg-706167": [
+    { id: 706167, label: "Star Trek Commander Deck - Federation Fleet" },
+  ],
+  "mtg-706141": [{ id: 706141, label: "Star Trek Collector Booster Pack" }],
+  "mtg-706136": [{ id: 706136, label: "Star Trek Play Booster Pack" }],
   "commander-bloomburrow": [
     { id: 541249, label: "Squirreled Away" },
     { id: 541246, label: "Animated Army" },

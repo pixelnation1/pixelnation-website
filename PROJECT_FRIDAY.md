@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · Square pickup
+5bfb837 verified 828 variations in Emporia, one real unpaid checkout total $7.58 with $0.59 tax canceled. Added pickup UI, editor mapping, customer history, private order workflow, refund handling and scheduled cleanup. Six Star Trek listings staged privately. TypeScript and scoped lint passed. Live device tests pending. No real payment or SMTP work.
+
 ### PixelNationTCG 1B · order service
 Production 0611a1b exposed invalid shared location. TCG now resolves a unique active Emporia KS USD location independently. Deployed schema for customer association. Added server quote validation, hosted payment links and reconciliation. Scoped lint and tsc passed. Live no-charge checkout probe pending.
 
