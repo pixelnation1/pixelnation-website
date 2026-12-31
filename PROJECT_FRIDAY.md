@@ -410,10 +410,11 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-30 · [90a0290cd3](https://github.com/pixelnation1/pixelnation-website/commit/90a0290cd3295e1d8c0426157e8984ce78d232e0) · <code>PixelNation Media Phase 1C — record deployed browser verification</code>
+- 2026-12-30 · [5d61377589](https://github.com/pixelnation1/pixelnation-website/commit/5d6137758937c576367155a2186e891a4e5eaa17) · <code>Media Phase 1C: preserve draft fields through concept editing and verify save responses</code>
 
 ### Recent changes, newest first
 
+- 2026-12-30 · [5d61377589](https://github.com/pixelnation1/pixelnation-website/commit/5d6137758937c576367155a2186e891a4e5eaa17) · <code>Media Phase 1C: preserve draft fields through concept editing and verify save responses</code>
 - 2026-12-30 · [90a0290cd3](https://github.com/pixelnation1/pixelnation-website/commit/90a0290cd3295e1d8c0426157e8984ce78d232e0) · <code>PixelNation Media Phase 1C — record deployed browser verification</code>
 - 2026-12-30 · [68f654c637](https://github.com/pixelnation1/pixelnation-website/commit/68f654c6378eacc4729e318280d2c0991ed95774) · <code>PixelNation Media Phase 1C — private content production studio</code>
 - 2026-12-30 · [bff3523679](https://github.com/pixelnation1/pixelnation-website/commit/bff3523679f6b8f6727a1a4bada21f206d74479a) · <code>Workshop Phase 2D • Record production verification</code>
@@ -423,5 +424,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-30 · [4ca3c46b11](https://github.com/pixelnation1/pixelnation-website/commit/4ca3c46b11502a44cd652cadbfe4e709e57380a9) · <code>Workshop Phase 2C • Document portal verification and mobile fix</code>
 - 2026-12-30 · [4d623ab35a](https://github.com/pixelnation1/pixelnation-website/commit/4d623ab35a5e93d47003539aef64d76d12280713) · <code>Workshop Phase 2C • Keep the student portal guest form clear on mobile</code>
 - 2026-12-30 · [6b3de94633](https://github.com/pixelnation1/pixelnation-website/commit/6b3de946333d8cb33974b27fdae5ecc076c6711c) · <code>Workshop Phase 2C • Launch student workshop portal, practice sheets and certificates</code>
-- 2026-12-30 · [b9db0be450](https://github.com/pixelnation1/pixelnation-website/commit/b9db0be45018a71a224b66af184cb688a099db94) · <code>Build private PixelNation Media Phase 1B command center</code>
 <!-- friday:end -->
