@@ -5,7 +5,7 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 ## Phase notes
 
 ### PixelNationTCG 1A · 2026-12-31
-Added inquiry storefront, shared Square helpers, game/category pages, promoted requests and restricted editor. TypeScript and scoped ESLint passed. Applied tcg_store migration, verified 13 published requests and one editor, anon read and member update denied. No verified stock. TCGKingdoms Supabase inactive. Production deployment and device checks pending. Verify before 1B.
+Added inquiry storefront, shared Square helpers, game/category pages, promoted requests and restricted editor. TypeScript and scoped ESLint passed. Applied tcg_store migration, verified 13 published requests and one editor, anon read and member update denied. No verified stock. TCGKingdoms Supabase inactive. Production 2a8cd24 served the landing page at both sizes but an old redirect intercepted child routes. Removing it and mobile repair shortcuts on TCG. Retest pending.
 
 ### 2026-12-31 • Pixel pricing 1 · production verification
 - Production website 506f1dcb4df814b4a36348e8576f98205c0aa689, RF cf94ebcbdebb5612671d87f65bcc0a4512585e33. Private revision 1 persisted and all 315 values matched on two reads. Tawk static iPhone list replaced by live lookup instructions. Preview returned specific iPhone 16 Pro and PS5 links.

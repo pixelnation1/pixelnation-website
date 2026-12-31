@@ -131,7 +131,7 @@ export default function Shop({
           PixelNation<strong>TCG</strong>
         </Link>
         <details>
-          <summary>Browse games ▾</summary>
+          <summary>Browse games</summary>
           <div className="mega">
             {Object.entries(games).map(([k, v]) => (
               <div key={k}>

@@ -173,7 +173,7 @@ export function Header() {
     pathname !== "/arcade" &&
     pathname !== "/training/workshops/student" &&
     !menu &&
-    !/^\/(admin|account|auth|login|start-repair|checkout|cart)(\/|$)/.test(pathname) &&
+    !/^\/(admin|account|auth|login|start-repair|checkout|cart|tcg)(\/|$)/.test(pathname) &&
     !pathname.endsWith("/request") &&
     pathname !== "/3d-printing/cart";
 
