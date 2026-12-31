@@ -228,3 +228,10 @@ export async function readTrustShowcases(): Promise<TrustCase[]> {
     return cases.map(trustCase).filter((value): value is TrustCase => value !== null);
   } catch {return [];}
 }
+
+import {checkedRates,type Rates} from "./retail-rates";
+export async function readRates():Promise<Rates|null>{
+ const result=await send({op:"retail_prices"});
+ if(!result?.ok)return null;
+ return checkedRates(await result.json().catch(()=>null));
+}

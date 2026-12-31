@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-31 • Pixel pricing 1 · catalog verification
+- Added a read-only public repair estimate endpoint backed by the signed RepairForge bridge. Verify production response against all 315 prices before switching consumers. No changes to the visible catalog in this release.
+
 ### 2026-12-31 • Chat 2C production checks
 - Production 4e7102a5961374071618387265a6257cc876a27e deployed, included on subsequent main. HQX Command v33 excludes status visits from the conversion denominator. Two QA status opens confirmed in D1. Four existing HQX summary tests and synthetic dedupe passed. HQX Jarvis pixel_report action deployed. Desktop Jarvis client not exercised.
 - TypeScript, changed-file ESLint and selector tests passed. Production Chromium at 375 and 1440 px checked PS5, status, workshops, shop guide and question pages. Opt-out suppressed tracking. Form submission and outcome events simulated. No new real quote or matching ticket test, no physical handset. No confirmed revenue attribution.
