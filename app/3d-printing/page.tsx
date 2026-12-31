@@ -100,6 +100,7 @@ export default async function PrintingPage() {
               >
                 Get a quote
               </a>
+              <Link className="rounded-xl bg-[#81e8ad] px-5 py-4 text-[#052331]" href="/3d-printing/inventor-lab">Inventor Lab →</Link>
             </div>
           </div>
           <Link

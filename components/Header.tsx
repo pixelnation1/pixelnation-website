@@ -34,6 +34,7 @@ const groups: (Item | Group)[] = [
     links: [
       { label: "Trading cards", href: "/tcg" },
       { label: "3D Print Lab", href: "/3d-printing" },
+      { label: "Inventor Lab", href: "/3d-printing/inventor-lab" },
       { label: "Track a print", href: "/3d-printing/track" },
     ],
   },
@@ -85,15 +86,16 @@ export function Header() {
   const pathname = usePathname();
   const printing = pathname === "/3d-printing" || pathname.startsWith("/3d-printing/");
   const mail = pathname === "/mail-in-repair";
-  const start = printing
+  const inventor = pathname === "/3d-printing/inventor-lab";
+  const start = inventor ? "#start" : printing
     ? ["/3d-printing/track", "/3d-printing/confirmation"].includes(pathname)
       ? "/3d-printing#quote"
       : "#quote"
     : mail
       ? "#mail-in-request"
       : "/start-repair";
-  const action = printing ? "Start a print" : mail ? "Start mail-in" : "Start Repair";
-  const track = printing ? "/3d-printing/track" : mail ? "#track-mail-in" : "/#track-repair";
+  const action = inventor ? "Plan project" : printing ? "Start a print" : mail ? "Start mail-in" : "Start Repair";
+  const track = inventor ? "#track" : printing ? "/3d-printing/track" : mail ? "#track-mail-in" : "/#track-repair";
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const controls = useRef(new Map<string, HTMLButtonElement>());
@@ -231,7 +233,7 @@ export function Header() {
               <span className="hidden min-[390px]:block">
                 <Icon path="M4 7l8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4m-8 4v10M8 5l8 4" />
               </span>
-              {printing ? "Track Print" : "Track Repair"}
+              {inventor ? "Track inquiry" : printing ? "Track Print" : "Track Repair"}
             </a>
             <Link
               href={start}
@@ -392,7 +394,7 @@ export function Header() {
             className="flex min-h-12 items-center justify-center"
             href={printing || mail ? track : "/mail-in-repair"}
           >
-            {printing ? "Track print" : mail ? "Track mail-in" : "Mail-In Repair"}
+            {inventor ? "Track inquiry" : printing ? "Track print" : mail ? "Track mail-in" : "Mail-In Repair"}
           </a>
         </nav>
       )}

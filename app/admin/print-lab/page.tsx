@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthError } from "@/lib/communities/auth";
 import { requirePrintAdmin } from "@/lib/print-lab/auth";
@@ -30,7 +31,7 @@ export default async function PrintLabAdmin() {
   try {
     const jobs=preview ? examples(today) : await getPrintJobs();
     const stock=preview?demoStock:await getStock().catch(()=>null);
-    return <PrintDashboard initialStock={stock} initial={jobs} today={today} preview={preview} />;
+    return <><Link className="mx-auto block max-w-6xl p-4 text-accent underline" href="/admin/print-lab/inquiries">Inventor Lab inquiries →</Link><PrintDashboard initialStock={stock} initial={jobs} today={today} preview={preview} /></>;
   } catch {
     return <div className="mx-auto max-w-xl px-5 py-16">Print queue unavailable. <a href="/admin/print-lab" className="text-accent underline">Retry</a></div>;
   }

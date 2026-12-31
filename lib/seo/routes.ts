@@ -54,6 +54,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/collector-hub", changeFrequency: "weekly", priority: 0.9 },
   { path: "/arcade", changeFrequency: "weekly", priority: 0.7 },
   { path: "/tcg", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/3d-printing/inventor-lab", changeFrequency: "monthly", priority: 0.75 },
   { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },
   ...shopSlugs.map(slug => ({ path: shop + slug, changeFrequency: "weekly" as const, priority: 0.7 })),
   ...Object.keys(PRINT_CATEGORIES).map(slug => ({ path: "/3d-printing/" + slug, changeFrequency: "monthly" as const, priority: 0.7 })),

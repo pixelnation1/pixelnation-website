@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — Inventor Lab Phase 1E · nonbinding public intake
+
+Added the Print Lab entry, quote examples, purpose screening, Central-time visit preferences, private-review requests, a verified-account geometry-only nonconfidential STL path, account and private-code updates, Print Lab staff follow-up, versioned acknowledgement and discovery metadata. Isolated inquiries from checkout. Confidential uploads, binding orders, payment and NDA execution remain closed pending counsel and disclosure review. No automatic customer email. Staff confirms manually. Applied RLS, service-only grants and 30-day expiry. Verified only server grants and cron, local typecheck, scoped lint and Chromium guest flow with simulated submission and tracking at 320/390/768/1440. Deployment and live verification pending. Next verify release and privileged paths before Phase 1F.
+
 ### 2026-12-30 — PixelNation Media Phase 1C verified and closed
 
 After production fix 5d6137758937c576367155a2186e891a4e5eaa17, the owner used Save draft now. Independent production database readback confirmed the next revision and a versioned kit containing a hook, script, shot list, CTA and four populated channel captions. The draft remained unapproved. Earlier responsive checks used synthetic data and simulated saves. This live test confirms persistence. Test values need editorial review before release. No publishing, scheduling or Phase 1D work occurred during verification.

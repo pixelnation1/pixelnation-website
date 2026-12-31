@@ -1,0 +1,238 @@
+.lab {
+  max-width: 1110px;
+  margin: auto;
+  padding: 24px;
+  color: #f9fcff;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.lab nav,
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.lab a {
+  color: #86efc4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+.lab header,
+.lab section {
+  padding: clamp(18px, 4vw, 44px);
+  margin: 22px 0;
+  border: 1px solid #295063;
+  border-radius: 24px;
+  background: #092238;
+  scroll-margin-top: 110px;
+}
+.lab header {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  background: radial-gradient(circle at 80% 30%, #115052, #092238 65%);
+}
+.lab h1,
+.lab h2 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 12px 0 18px;
+}
+.lab h1 {
+  font-size: clamp(42px, 6vw, 76px);
+}
+.lab h2 {
+  font-size: clamp(25px, 4vw, 36px);
+}
+.lab p,
+.tiles span {
+  color: #cee1ec;
+  max-width: 68ch;
+  margin: 12px 0 20px;
+}
+.lab small {
+  color: #88efc9;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.lab aside {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+}
+.cube {
+  display: grid;
+  width: 124px;
+  height: 140px;
+  position: relative;
+  margin-bottom: 18px;
+}
+.cube i {
+  position: absolute;
+  inset: 0;
+  background: #13b6ac;
+  clip-path: polygon(
+    50% 20%,
+    68% 28%,
+    68% 35%,
+    77% 31%,
+    100% 41%,
+    50% 62%,
+    0 41%
+  );
+}
+.cube i:nth-child(2) {
+  background: linear-gradient(90deg, #059690 50%, #037677 50%);
+  clip-path: polygon(
+    0 44%,
+    48% 65%,
+    48% 100%,
+    0 79%,
+    0 44%,
+    100% 44%,
+    100% 79%,
+    52% 100%,
+    52% 65%,
+    100% 44%
+  );
+}
+.cube i:last-child {
+  background: #81e8ad;
+  clip-path: polygon(72% 9%, 95% 0, 95% 21%, 72% 30%);
+}
+.lab button,
+.lab .cta {
+  display: inline-block;
+  border-radius: 13px;
+  border: 1px solid #537887;
+  cursor: pointer;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.lab .cta {
+  color: #052331;
+  background: #81e8ad;
+  text-decoration: none;
+  margin: 8px 12px 8px 0;
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.lab :focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 3px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tiles button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: #0b2b43;
+  min-width: 0;
+}
+.tiles button[aria-pressed="true"],
+.tiles button:hover {
+  background: #103e45;
+  border-color: #81e8ad;
+  box-shadow: inset 0 0 0 1px #81e8ad;
+}
+.tiles strong {
+  color: #81e8ad;
+}
+.tiles span {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 5px 0;
+}
+.lab label {
+  display: block;
+  margin: 18px 0;
+  font-weight: 600;
+}
+.lab input:not([type="checkbox"], [type="hidden"]),
+.lab select {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  margin-top: 6px;
+  padding: 12px;
+  background: #031828;
+  border: 1px solid #658491;
+  border-radius: 10px;
+  font-size: 16px;
+  color: white;
+}
+.lab input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: #81e8ad;
+}
+.lab summary {
+  padding: 16px 0;
+  font-weight: 700;
+  cursor: pointer;
+  border-top: 1px solid #335467;
+}
+.note {
+  background: #103e45;
+  border-left: 4px solid #81e8ad;
+  padding: 16px;
+  margin: 16px 0;
+}
+.lab [role="alert"] {
+  color: #ffce98;
+}
+.lab code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .lab {
+    padding: 12px;
+  }
+  .lab header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .lab aside {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .lab aside small,
+  .cube {
+    display: none;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .tiles button {
+    padding: 10px;
+    font-size: 15px;
+  }
+  .tiles span {
+    font-size: 13px;
+  }
+  .lab nav {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}
