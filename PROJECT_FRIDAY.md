@@ -451,10 +451,11 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 <!-- friday:start -->
 ### Latest phase reference
 
-- 2026-12-31 · [2a8cd24fab](https://github.com/pixelnation1/pixelnation-website/commit/2a8cd24fab84e830d00150f03e1fe5f6519423b1) · <code>PixelNationTCG Phase 1A: launch request catalog, merchandising and shared commerce</code>
+- 2026-12-31 · [10368667e1](https://github.com/pixelnation1/pixelnation-website/commit/10368667e10915e9b7a93fd7b3458b0a2b5b1637) · <code>PixelNationTCG Phase 1A: restore child routes and clear mobile search area</code>
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [10368667e1](https://github.com/pixelnation1/pixelnation-website/commit/10368667e10915e9b7a93fd7b3458b0a2b5b1637) · <code>PixelNationTCG Phase 1A: restore child routes and clear mobile search area</code>
 - 2026-12-31 · [2a8cd24fab](https://github.com/pixelnation1/pixelnation-website/commit/2a8cd24fab84e830d00150f03e1fe5f6519423b1) · <code>PixelNationTCG Phase 1A: launch request catalog, merchandising and shared commerce</code>
 - 2026-12-31 · [10604a4d8b](https://github.com/pixelnation1/pixelnation-website/commit/10604a4d8b3d32420cb158b2bcfd946934dd4326) · <code>Pixel pricing 1: record verification and update workflow [skip ci]</code>
 - 2026-12-31 · [506f1dcb4d](https://github.com/pixelnation1/pixelnation-website/commit/506f1dcb4df814b4a36348e8576f98205c0aa689) · <code>Pixel pricing 1: keep the welcome offer clear of live estimates</code>
@@ -464,5 +465,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [4e7102a596](https://github.com/pixelnation1/pixelnation-website/commit/4e7102a5961374071618387265a6257cc876a27e) · <code>Chat 2C: connect Pixel conversions to HQX and publish current service guide</code>
 - 2026-12-30 · [86b2cf66c0](https://github.com/pixelnation1/pixelnation-website/commit/86b2cf66c0d8df22673ae6ce51d67150722c3dd2) · <code>Inventor Lab Phase 1E • record live verification and outstanding checks [skip ci]</code>
 - 2026-12-30 · [3862b6d364](https://github.com/pixelnation1/pixelnation-website/commit/3862b6d3641c7447e61b82f2c174e7bdd3466964) · <code>Inventor Lab Phase 1E • Add consultation-only intake, estimates, tracking and staff review</code>
-- 2026-12-30 · [fd7c96ae19](https://github.com/pixelnation1/pixelnation-website/commit/fd7c96ae1940d237df74623041243ab635a42295) · <code>Media Phase 1C close after verified live production kit save [skip ci]</code>
 <!-- friday:end -->
