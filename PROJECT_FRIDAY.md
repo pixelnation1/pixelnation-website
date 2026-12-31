@@ -485,6 +485,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [ce74d528c3](https://github.com/pixelnation1/pixelnation-website/commit/ce74d528c31f1c791ada43d6566c24d4abd50548) · <code>PixelNationTCG 1B fix mobile dashboard controls after checkout testing</code>
+- 2026-12-31 · [78efa09c30](https://github.com/pixelnation1/pixelnation-website/commit/78efa09c3035ffccfb5ec0ae19da4d9ad6aae6c0) · <code>PixelNationTCG 1B record production checkout verification [skip ci]</code>
 - 2026-12-31 · [76ea8fe3ea](https://github.com/pixelnation1/pixelnation-website/commit/76ea8fe3ea0db4f648d799b2020673754281bf4b) · <code>PixelNationTCG 1B launch inventory pricing and Square pickup checkout</code>
 - 2026-12-31 · [5bfb8376c2](https://github.com/pixelnation1/pixelnation-website/commit/5bfb8376c2366bd549fdb86455cf34b58b881179) · <code>PixelNationTCG 1B: validate Emporia orders and Square checkout</code>
 - 2026-12-31 · [0611a1bf29](https://github.com/pixelnation1/pixelnation-website/commit/0611a1bf29fdd8328362e38935153d2aa1eefe5b) · <code>PixelNationTCG 1B verify location inventory and reserve online units</code>
@@ -493,6 +495,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [6dfa993329](https://github.com/pixelnation1/pixelnation-website/commit/6dfa9933294e0ac3ac57ec74d1b060fe505faca8) · <code>PixelNationTCG 1A storefront: real product photos, selectable variants and guest request cart</code>
 - 2026-12-31 · [4330d75f9c](https://github.com/pixelnation1/pixelnation-website/commit/4330d75f9c16dca69b2b1934ec4552b7726a4324) · <code>PixelNationTCG Phase 1A record quota UI checks [skip ci]</code>
 - 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
-- 2026-12-31 · [f2daf84585](https://github.com/pixelnation1/pixelnation-website/commit/f2daf84585a70b8bb2247ad4cf189ce093b3bbc1) · <code>PixelNationTCG Phase 1A record login return verification [skip ci]</code>
-- 2026-12-31 · [749f24cf93](https://github.com/pixelnation1/pixelnation-website/commit/749f24cf93e276bf0ee45a763530b323f8e464ed) · <code>PixelNationTCG Phase 1A: preserve email login destination and recover homepage callbacks</code>
 <!-- friday:end -->
