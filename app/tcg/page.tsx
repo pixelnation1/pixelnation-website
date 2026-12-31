@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { refreshRequested } from "@/lib/commerce/inventory";
 import { catalog } from "@/lib/commerce/store";
 import Shop from "./Shop";
 import "./shop.css";
@@ -9,6 +11,7 @@ export const metadata = {
   alternates: { canonical: "/tcg" },
 };
 export default async function Page() {
+  after(refreshRequested);
   const items = await catalog().catch(() => null);
   if (!items)
     return (

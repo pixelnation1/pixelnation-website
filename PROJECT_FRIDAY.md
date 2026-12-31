@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · Square discovery
+Added private catalog/stock scan and per-variant link storage. No auto-mapping. TypeScript and scoped lint passed. Deployment and live inventory audit pending. SMTP unchanged.
+
 ### PixelNationTCG 1A follow-up · product photos and request cart
 Replaced fallback art using 20 TCGplayer catalog photos, credits in docs/tcg-images.md. Added variant picker and guest request cart using existing General Question flow. No charges, holds or SMTP changes. TypeScript and scoped lint passed. Production 6dfa993. All 20 source files matched live. Chromium at 375 and 1440 loaded all 13 tiles, selected Animated Army, retained cart on reload, updated quantities, removed an item and passed simulated submission. No live inquiry sent. Editor login still unverified.
 
