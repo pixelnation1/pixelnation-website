@@ -66,9 +66,14 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
       >
         <p className="text-base font-medium text-foreground">{successMessage}</p>
         <p className="mt-3 text-sm text-muted">
-          Open the email on this device and tap the link to finish signing in.
+          Open the latest email link in the same browser and profile you used here. A new tab is fine.
           The link expires after a short time.
         </p>
+        {nextPath === "/admin/tcg" && (
+          <Link className="mt-4 block font-bold text-accent underline" href="/admin/tcg" prefetch={false}>
+            Already signed in? Open TCG editor →
+          </Link>
+        )}
         <button
           type="button"
           className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg border border-card-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent-secondary hover:text-accent-secondary"

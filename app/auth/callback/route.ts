@@ -4,14 +4,15 @@ import {
   getAuthContext,
   resolvePostAuthPath,
 } from "@/lib/communities/auth";
-import { getSafeInternalPath } from "@/lib/communities/redirect";
+import { cookies } from "next/headers";
+import { LOGIN_DESTINATION, getSafeInternalPath } from "@/lib/communities/redirect";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 function loginErrorRedirect(origin: string, code: string, next: string) {
   const url = new URL("/login", origin);
   url.searchParams.set("error", code);
-  if (next === "/collector-hub") url.searchParams.set("next", next);
+  url.searchParams.set("next", next);
   return NextResponse.redirect(url);
 }
 
@@ -24,7 +25,8 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const next = getSafeInternalPath(searchParams.get("next"), "/account");
+  const jar = await cookies();
+  const next = getSafeInternalPath(searchParams.get("next") ?? jar.get(LOGIN_DESTINATION)?.value, "/account");
 
   if (!code && !(tokenHash && type)) {
     return loginErrorRedirect(origin, "missing", next);
@@ -59,6 +61,7 @@ export async function GET(request: Request) {
     return loginErrorRedirect(origin, "session", next);
   }
 
+  jar.delete(LOGIN_DESTINATION);
   const destination = resolvePostAuthPath(ctx, next);
   return NextResponse.redirect(new URL(destination, origin));
 }

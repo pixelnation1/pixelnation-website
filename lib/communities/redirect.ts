@@ -54,18 +54,12 @@ export function getAppOrigin(request: Request): string {
     return url.origin;
   }
 
-  // Prefer the canonical production site URL so magic-link redirects stay on
-  // https://www.pixelnation.co even when the request hit the apex host.
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (configured) return configured;
-
-  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
-  const forwardedProto =
-    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ?? "https";
-
-  if (forwardedHost) {
-    return `${forwardedProto}://${forwardedHost}`;
+  // PKCE verification cookies belong to the host where the flow started.
+  if (url.origin === "https://pixelnation.co" || url.origin === "https://www.pixelnation.co") {
+    return url.origin;
   }
-
-  return url.origin;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  return configured ? new URL(configured).origin : "https://pixelnation.co";
 }
+
+export const LOGIN_DESTINATION = "pn-login-next";

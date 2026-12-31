@@ -1,5 +1,7 @@
+import { cookies } from "next/headers";
 import { isValidEmailFormat } from "@/lib/communities/display-name";
 import {
+  LOGIN_DESTINATION,
   getAppOrigin,
   getSafeInternalPath,
 } from "@/lib/communities/redirect";
@@ -88,7 +90,12 @@ export async function POST(request: Request) {
   }
 
   const origin = getAppOrigin(request);
-  const emailRedirectTo = `${origin}/auth/callback?next=${encodeURIComponent(next)}`;
+  const emailRedirectTo = `${origin}/auth/callback`;
+  // Match the exact callback allowlist and keep the return route out of email.
+  (await cookies()).set(LOGIN_DESTINATION, next.length <= 1024 ? next : "/account", {
+    httpOnly: true, sameSite: "lax", secure: origin.startsWith("https:"),
+    path: "/", maxAge: 3600,
+  });
 
   const unavailable = () => Response.json(
     { error: "Sign-in email is temporarily unavailable. Please try again later." },

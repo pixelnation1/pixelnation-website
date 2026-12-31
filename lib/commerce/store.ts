@@ -4,12 +4,15 @@ import { requireActiveUser, AuthError } from "@/lib/communities/auth";
 import type { Item } from "./catalog";
 export async function editor() {
   const { user } = await requireActiveUser();
+  if (!await hasTcgAccess(user.id)) throw new AuthError("forbidden", "Store editor required");
+}
+export async function hasTcgAccess(userId: string) {
   const { data } = await createSupabaseAdminClient()
     .from("tcg_editors")
     .select("user_id")
-    .eq("user_id", user.id)
+    .eq("user_id", userId)
     .maybeSingle();
-  if (!data) throw new AuthError("forbidden", "Store editor required");
+  return Boolean(data);
 }
 export async function catalog(privateView = false) {
   if (privateView) await editor();
