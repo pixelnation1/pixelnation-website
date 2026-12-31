@@ -44,7 +44,8 @@ export function RepairOffer({ preview }: { preview: boolean }) {
       if (!el || el.open || (!direct && hidden())) return;
       if (
         !direct &&
-        (location.hash ||
+        (window.Tawk_API?.isChatMaximized?.() ||
+          location.hash ||
           document.activeElement?.closest(
             "form, input, textarea, select, [contenteditable=true],details[open]",
           ) ||
@@ -58,8 +59,17 @@ export function RepairOffer({ preview }: { preview: boolean }) {
       el.showModal();
       if (!preview) navigator.sendBeacon?.("/api/repair-offer", "shown");
     }
+    // Do not interrupt an active repair chat or cover its live estimate.
+    function chatOpened(){
+      if(direct)return;
+      window.clearTimeout(timer);
+      if(el?.open && el.querySelector("input[type=email]:enabled") &&
+         !Array.from(el.querySelectorAll("input")).some(i=>i.type==="checkbox"?i.checked:i.value))el.close();
+    }
+    window.addEventListener("pn-chat-open",chatOpened);
     timer = window.setTimeout(open, direct ? 0 : 8000);
     return () => {
+      window.removeEventListener("pn-chat-open",chatOpened);
       window.clearTimeout(timer);
       if (el?.open) el.close();
     };

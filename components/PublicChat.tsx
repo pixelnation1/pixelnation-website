@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 
 type Chat = {
   onChatMessageVisitor?:(v:string|{message?:string})=>void;
+  isChatMaximized?:()=>boolean;
+  onChatMaximized?:()=>void;
   onChatMinimized?:()=>void;
   onChatEnded?:()=>void;
   customStyle?: object;
@@ -48,8 +50,9 @@ function Widget() {
       api.onChatMessageVisitor=(payload)=>{
         previous?.(payload);
         const message=typeof payload==="string"?payload:payload?.message;
-        if(active&&typeof message==="string")localPriceMessage(message);
+        if(active&&typeof message==="string"){window.dispatchEvent(new Event("pn-chat-open"));localPriceMessage(message)}
       };
+      api.onChatMaximized=()=>window.dispatchEvent(new Event("pn-chat-open"));
       api.onChatMinimized=api.onChatEnded=()=>window.dispatchEvent(new Event("pn-price-close"));
       api.onLoad = () => { if (!active) stop(); };
       const script = document.createElement("script");
