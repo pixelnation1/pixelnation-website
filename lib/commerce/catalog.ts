@@ -12,6 +12,7 @@ export const types: Record<string, string> = {
   preorders: "Preorders",
 };
 export type Item = {
+  offers?: Record<number, { cents: number; units: number }>;
   slug: string;
   title: string;
   description: string;

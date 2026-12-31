@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · inventory validation
+Production 413a898 reached Square catalog but inventory returned 404. Added separate location and inventory checks, safe offers and atomic stock holds. Deployment pending.
+
 ### PixelNationTCG 1B · Square discovery
 Added private catalog/stock scan and per-variant link storage. No auto-mapping. TypeScript and scoped lint passed. Deployment and live inventory audit pending. SMTP unchanged.
 
