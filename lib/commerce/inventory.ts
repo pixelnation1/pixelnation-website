@@ -1,9 +1,10 @@
+import { tcgConnection } from "./location";
 import "server-only";
 import type { Square } from "square";
-import { connection, requestOptions } from "@/lib/print-lab/square-stock";
+import { requestOptions } from "@/lib/print-lab/square-stock";
 import { stockCount } from "@/lib/print-lab/square-match";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-type Config = NonNullable<ReturnType<typeof connection>>;
+type Config = NonNullable<Awaited<ReturnType<typeof tcgConnection>>>;
 export type Variation = {
   id: string;
   label: string;
@@ -136,7 +137,7 @@ export async function refreshRequested() {
   if (!data) return;
   let stage = "connection";
   try {
-    const config = connection();
+    const config = await tcgConnection();
     if (!config) throw Error();
     stage = "catalog";
     let cursor: string | undefined,

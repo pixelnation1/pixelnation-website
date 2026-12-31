@@ -1,3 +1,4 @@
+import { probe } from "@/lib/commerce/probe";
 import { after } from "next/server";
 import { refreshRequested } from "@/lib/commerce/inventory";
 import { catalog } from "@/lib/commerce/store";
@@ -11,7 +12,10 @@ export const metadata = {
   alternates: { canonical: "/tcg" },
 };
 export default async function Page() {
-  after(refreshRequested);
+  after(async () => {
+    await refreshRequested();
+    await probe();
+  });
   const items = await catalog().catch(() => null);
   if (!items)
     return (

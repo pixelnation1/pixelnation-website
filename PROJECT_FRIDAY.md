@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · order service
+Production 0611a1b exposed invalid shared location. TCG now resolves a unique active Emporia KS USD location independently. Deployed schema for customer association. Added server quote validation, hosted payment links and reconciliation. Scoped lint and tsc passed. Live no-charge checkout probe pending.
+
 ### PixelNationTCG 1B · inventory validation
 Production 413a898 reached Square catalog but inventory returned 404. Added separate location and inventory checks, safe offers and atomic stock holds. Deployment pending.
 

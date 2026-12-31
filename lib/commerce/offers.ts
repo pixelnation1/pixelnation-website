@@ -1,6 +1,7 @@
+import { tcgConnection } from "./location";
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { connection } from "@/lib/print-lab/square-stock";
+
 import { current } from "./inventory";
 import type { Item } from "./catalog";
 export type Mapping = {
@@ -27,7 +28,7 @@ export async function linked(items: Item[], subtractHolds = true) {
     ),
   );
   if (!links.length) return [];
-  const config = connection();
+  const config = await tcgConnection();
   if (!config?.live) throw Error("Square unavailable");
   const stock = await current(
     config,
