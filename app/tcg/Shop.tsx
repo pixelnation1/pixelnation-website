@@ -1,38 +1,28 @@
 "use client";
+import Basket, { useBasket } from "./Basket";
+import { galleries, photoUrl } from "./photos";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { games, types, fold, money, type Item } from "@/lib/commerce/catalog";
 const url = (x: Item) => "/tcg/product/" + x.slug;
-function Art({ x }: { x: Item }) {
+function Art({ x, variant = 0 }: { x: Item; variant?: number }) {
+  const photo = galleries[x.slug]?.[variant];
+  const src = x.image || (photo && photoUrl(photo.id));
   return (
-    <div aria-hidden className={"art " + x.game}>
-      {x.image ? (
+    <div
+      className={"art " + x.game + (x.image ? " original" : " productPhoto")}
+    >
+      {src ? (
         <Image
           fill
-          sizes="(max-width:700px) 48vw, 360px"
-          src={x.image}
-          alt=""
-          className="object-cover"
+          sizes="(max-width:820px) 48vw, 400px"
+          src={src}
+          alt={photo?.label || x.title}
+          loading={x.kind === "banner" ? "eager" : "lazy"}
         />
       ) : (
-        <div className="foil">
-          <span>PN ✦ TCG</span>
-          <b>
-            {
-              (
-                {
-                  magic: "✦",
-                  pokemon: "ϟ",
-                  lorcana: "✧",
-                  "one-piece": "⚓",
-                  riftbound: "◆",
-                } as Record<string, string>
-              )[x.game]
-            }
-          </b>
-          <span>{games[x.game]}</span>
-        </div>
+        <strong>{games[x.game]}</strong>
       )}
     </div>
   );
@@ -88,13 +78,28 @@ function Banner({ slides }: { slides: Item[] }) {
 }
 export default function Shop({
   items,
+  basketPage = false,
   group = "",
   item,
 }: {
   items: Item[];
+  basketPage?: boolean;
   group?: string;
   item?: Item;
 }) {
+  const cart = useBasket(items);
+  const [variant, choose] = useState(0);
+  const [notice, notify] = useState("");
+  const options = item ? galleries[item.slug] : undefined;
+  function add(x: Item, n = 0) {
+    if (cart.add(x, n))
+      notify(
+        (galleries[x.slug]?.length > 1 ? galleries[x.slug][n].label : x.title) +
+          " added · " +
+          (cart.count + 1) +
+          " in cart",
+      );
+  }
   const [q, search] = useState(""),
     [game, G] = useState(games[group] ? group : ""),
     [kind, K] = useState(types[group] ? group : ""),
@@ -118,7 +123,15 @@ export default function Shop({
   const mail =
     "mailto:support@pixelnation.co?subject=" +
     encodeURIComponent(
-      "PixelNationTCG • " + (item?.title || q || "Product request"),
+      "PixelNationTCG • " +
+        ((item
+          ? item.title +
+            (options && options.length > 1
+              ? " - " + options[variant].label
+              : "")
+          : "") ||
+          q ||
+          "Product request"),
     ) +
     "&body=" +
     encodeURIComponent(
@@ -154,27 +167,60 @@ export default function Shop({
             {v}
           </Link>
         ))}
+        <Link className="basketLink" href="/tcg/cart">
+          Cart ({cart.count})
+        </Link>
       </nav>
-      {item ? (
+      {cart.error && <p role="alert">{cart.error}</p>}
+      {notice && !cart.error && (
+        <div className="added" role="status">
+          {notice} <Link href="/tcg/cart">Review cart →</Link>
+          <button aria-label="Dismiss" onClick={() => notify("")}>
+            ×
+          </button>
+        </div>
+      )}
+      {basketPage ? (
+        <Basket cart={cart} />
+      ) : item ? (
         <>
           <Link href={"/tcg/" + item.game}>← {games[item.game]}</Link>
           <section className="detail">
-            <Art x={item} />
+            <Art x={item} variant={variant} />
             <div>
               <small>
                 {games[item.game]} / {types[item.kind]}
               </small>
               <h1>{item.title}</h1>
               <h3>{money(item.cents)}</h3>
+              {options && options.length > 1 && (
+                <div className="choices">
+                  {options.map((o, i) => (
+                    <button
+                      key={o.id}
+                      aria-pressed={variant === i}
+                      onClick={() => choose(i)}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {options && ["preorders", "singles"].includes(item.kind) && (
+                <small>Example shown · {options[variant].label}</small>
+              )}
               <p>{item.description}</p>
               <p>
                 We’ll confirm availability, price and timing before invoicing.
                 Requests do not reserve stock.
               </p>
-              <a className="cta" href={mail}>
-                Email a request →
-              </a>{" "}
-              <a href="tel:+16207797158">Call (620) 779-7158</a>
+              <button className="cta" onClick={() => add(item, variant)}>
+                Add to cart
+              </button>
+              <p>
+                <a href={mail}>Email a request →</a>{" "}
+                <a href="tel:+16207797158">Call (620) 779-7158</a>
+              </p>
               {item.image && (
                 <p>
                   <Link href={"/3d-printing/shop/" + item.slug}>
@@ -259,16 +305,29 @@ export default function Shop({
           </div>
           <div className="shelf">
             {list.map((x) => (
-              <Link className="tile" href={url(x)} key={x.slug}>
-                <Art x={x} />
-                <div>
-                  <small>
-                    {types[x.kind]} · {games[x.game]}
-                  </small>
-                  <h3>{x.title}</h3>
-                  <span>{money(x.cents)} →</span>
-                </div>
-              </Link>
+              <article className="productWrap" key={x.slug}>
+                <Link className="tile" href={url(x)}>
+                  <Art x={x} />
+                  <div>
+                    <small>
+                      {types[x.kind]} · {games[x.game]}
+                    </small>
+                    <h3>{x.title}</h3>
+                    {x.kind === "preorders" && <small>Example packaging</small>}
+                    {x.kind === "singles" && <small>Example printing</small>}
+                    <span>{money(x.cents)} →</span>
+                  </div>
+                </Link>
+                {galleries[x.slug]?.length > 1 ? (
+                  <Link className="quickAdd" href={url(x)}>
+                    Choose option →
+                  </Link>
+                ) : (
+                  <button className="quickAdd" onClick={() => add(x)}>
+                    + Add to cart
+                  </button>
+                )}
+              </article>
             ))}
           </div>
           <a href={mail}>Can’t find it? Request a product →</a>

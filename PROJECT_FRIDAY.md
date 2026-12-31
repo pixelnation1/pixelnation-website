@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1A follow-up · product photos and request cart
+Replaced fallback art using 20 TCGplayer catalog photos, credits in docs/tcg-images.md. Added variant picker and guest request cart using existing General Question flow. No charges, holds or SMTP changes. TypeScript and scoped lint passed. Deployment, responsive checks pending. Editor login still unverified.
+
 ### PixelNationTCG 1A · email capacity
 Confirmed provider hourly quota. Explain 429 and offer alternate host session check for TCG. Typecheck, changed lint, simulated quota and callback tests passed. Production 8e2ccc8 ready. Chromium 375 and 1440 tested both alternate host links using simulated quota responses. Live auth save still pending. Configure dedicated auth email before onboarding.
 
