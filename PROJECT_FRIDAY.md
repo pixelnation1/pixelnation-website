@@ -444,6 +444,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [0e4f9ef9e5](https://github.com/pixelnation1/pixelnation-website/commit/0e4f9ef9e5bf950c281a0a32566efbef02008e44) · <code>Pixel pricing 1: use RepairForge rates for service estimates, intake and Tawk price cards</code>
 - 2026-12-31 · [7a3837710a](https://github.com/pixelnation1/pixelnation-website/commit/7a3837710ad6e9597fa71955f8c97536f344159a) · <code>Pixel pricing 1: verify signed pricing feed before switching storefront</code>
 - 2026-12-31 · [2900300b9b](https://github.com/pixelnation1/pixelnation-website/commit/2900300b9b11d30a952d4cb877b875a5faa9291e) · <code>Chat 2C: record HQX, Pixel and browser verification [skip ci]</code>
 - 2026-12-31 · [4e7102a596](https://github.com/pixelnation1/pixelnation-website/commit/4e7102a5961374071618387265a6257cc876a27e) · <code>Chat 2C: connect Pixel conversions to HQX and publish current service guide</code>
@@ -453,5 +454,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-30 · [9989e89da0](https://github.com/pixelnation1/pixelnation-website/commit/9989e89da03faa7223ee0208d4913ed99e043a47) · <code>Media Phase 1C record deployment verification [skip ci]</code>
 - 2026-12-30 · [5d61377589](https://github.com/pixelnation1/pixelnation-website/commit/5d6137758937c576367155a2186e891a4e5eaa17) · <code>Media Phase 1C: preserve draft fields through concept editing and verify save responses</code>
 - 2026-12-30 · [90a0290cd3](https://github.com/pixelnation1/pixelnation-website/commit/90a0290cd3295e1d8c0426157e8984ce78d232e0) · <code>PixelNation Media Phase 1C — record deployed browser verification</code>
-- 2026-12-30 · [68f654c637](https://github.com/pixelnation1/pixelnation-website/commit/68f654c6378eacc4729e318280d2c0991ed95774) · <code>PixelNation Media Phase 1C — private content production studio</code>
 <!-- friday:end -->
