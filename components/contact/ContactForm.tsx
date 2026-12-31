@@ -1,5 +1,6 @@
 "use client";
 
+import {pixelHeader} from "@/lib/pixel-client";
 import { measure } from "@/lib/repair-visit";
 import { PhotoField, clearChoice } from "./RepairExtras";
 import { NationwideRequestForm, type MailDraft } from "./NationwideRequestForm";
@@ -58,7 +59,7 @@ export function ContactForm({
   selection,
   preview = false,
 }: {
-  pixelInquiry?: "wanted" | "callback";
+  pixelInquiry?: "wanted" | "callback" | "question";
   fromPixel?: boolean;
   preview?: boolean;
   selection?: { label: string; needsDetails: boolean; category: string; issue: string };
@@ -153,7 +154,7 @@ export function ContactForm({
       phone: form.phone.trim(),
       service: form.service,
       deviceType: isRepair ? form.deviceType : "",
-      description: [pixelInquiry === "wanted" ? "Most Wanted card request via Pixel" : pixelInquiry === "callback" ? "Callback request via Pixel" : "", form.description.trim(), ...requestDetails].filter(Boolean).join("\n"),
+      description: [pixelInquiry === "question" ? "Unanswered question via Pixel" : pixelInquiry === "wanted" ? "Most Wanted card request via Pixel" : pixelInquiry === "callback" ? "Callback request via Pixel" : "", form.description.trim(), ...requestDetails].filter(Boolean).join("\n"),
       preferredContact: isRepair ? (form.phone.trim() ? "Either" : "Email") : form.preferredContact,
       smsConsent,
       smsConsentText: smsConsent ? SMS_CONSENT_DISCLOSURE : "",
@@ -166,7 +167,7 @@ export function ContactForm({
       if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
+        headers: { ...pixelHeader(),
           "Content-Type": "application/json",
           ...(showExtras && photo ? { "x-pn-photo": "1" } : {}),
         },

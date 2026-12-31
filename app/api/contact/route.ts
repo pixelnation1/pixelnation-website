@@ -1,3 +1,4 @@
+import {pixelVisit,outcome} from "@/lib/pixel-server";
 import { after } from "next/server";
 import { attributionOf, privacySignal } from "../../../lib/repair-attribution";
 import { sendStudentNotice } from "@/lib/academy/mail";
@@ -374,6 +375,13 @@ export async function POST(request: Request) {
     user_agent: request.headers.get("user-agent")?.slice(0, 1024) ?? null,
   };
 
+  const visit = pixelVisit(request);
+  const pixel = visit && (visit.category==="mail" ? body.mailInRequest!==undefined :
+    visit.category==="appliance" ? body.applianceRequest!==undefined :
+    visit.category==="repair" ? isRepair :
+    visit.category==="academy" ? !!body.trainingEnrollment :
+    visit.category==="print" ? service===PRINT_INQUIRY :
+    (["callback","question","wanted"].includes(visit.category)&&service==="General Question")) ? visit : undefined;
   const inquiryId = body.inquiryId ?? crypto.randomUUID();
   if (typeof inquiryId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(inquiryId)) {
     return Response.json({ error: "Invalid inquiry reference. Reload the form and retry." }, { status: 400 });
@@ -474,7 +482,7 @@ export async function POST(request: Request) {
     const stored = await fetch("https://hqx-command.pxelnation.chatgpt.site/api/pixelnation-inquiries", {
       method:"POST", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(10000),
       headers:{ "OAI-Sites-Authorization":"Bearer "+process.env.HQX_SITE_SERVICE_TOKEN, Authorization: "Bearer "+process.env.PN_INTAKE_KEY, "Content-Type":"application/json" },
-      body:JSON.stringify({ op:"add", id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
+      body:JSON.stringify({ op:"add", pixelCategory:pixel?.category, id:inquiryId, name:payload.name, email:payload.email, device:payload.deviceType,
         service:payload.service, message:payload.description, phone:payload.phone, preference:payload.preferredContact, draft:body.mobileSoftwareRequest !== undefined || body.applianceRequest !== undefined || body.techlabInterest !== undefined || body.investigatorEnrollment !== undefined || body.partnerApplication !== undefined || body.mailInRequest !== undefined ? undefined : await draftReply(payload) })
     }).catch(()=>null);
     // A transport outage in the secondary queue must not discard a validated
@@ -486,6 +494,7 @@ export async function POST(request: Request) {
       console.error("[contact form] HQX intake rejected", { status:stored?.status });
       return deliveryError();
     }
+    if(!queueOutage)outcome(pixel,inquiryId,"accepted");
     savedMailRequest = !queueOutage && body.mailInRequest !== undefined;
     printSynced = service !== PRINT_INQUIRY || await capturePrint({
       id: inquiryId, customer: payload.name, email: payload.email, details: payload.description, model: !!model, pickup:process.env.NEXT_PUBLIC_PRINT_PICKUP_EMAIL==="enabled" && body.pickupEmail===true,
@@ -507,6 +516,7 @@ export async function POST(request: Request) {
       if(mail?.duplicate)return Response.json({ok:true,mail,reference:ref.slice(1,-1)},{headers:{"Cache-Control":"no-store"}})
     }
     const synced = body.mailInRequest!==undefined ? !!mail : isRepair && await syncRepair(inquiryId, payload, appliance ?? undefined, mobileSoftware ?? undefined).catch(() => false);
+    if(synced){outcome(pixel,inquiryId,"forge");if(queueOutage)outcome(pixel,inquiryId,"accepted")}
     // Only a successful signed sync can attach first-touch context. This runs
     // independently of customer delivery and never forwards the intake body.
     if (body.pixelRepair === true && isRepair && body.mailInRequest === undefined) {

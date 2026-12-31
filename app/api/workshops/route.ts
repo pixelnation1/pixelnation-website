@@ -1,3 +1,4 @@
+import {pixelVisit,outcome} from "@/lib/pixel-server";
 import { studentView } from "@/lib/workshops/student";
 import { due, channel, recommend } from "@/lib/workshops/outreach";
 import { access, guest } from "@/lib/workshops/guest";
@@ -391,6 +392,8 @@ export async function POST(req: Request) {
       .eq("workshop", s.id);
     const { data: record } = await (admin ? q : q.eq("buyer", buyer)).single();
     if (!record) return fail("No matching booking", 404);
+    const visit=pixelVisit(req);
+    if(action==="join"&&visit?.category==="workshop"&&record.source==="pixel")outcome(visit,key,"accepted");
     let b = record as Booking;
     if (action === "checkin") {
       const token = typeof data.pass === "string" ? passCode(data.pass) : "";

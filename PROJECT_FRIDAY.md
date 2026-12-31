@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-31 • Chat 2C
+- HQX v32 now exposes /pixel, authenticated /api/pixel-report and Jarvis pixel_report. Added category-only tracking for Pixel routes, HQX acceptances, workshop signups and signed RepairForge acknowledgments. Session links are hints, never proof of a paid sale. No transcripts or customer details in analytics. Privacy controls apply.
+- Added /chat/question and /pixel-guide using current store hours, repair catalog and public workshop schedule. Event dates require verification. HQX schema, duplicate handling and four existing summary tests checked. Route selector tests passed. Pending production verification of site handoffs, Tawk and morning report. No additional live intake authorized.
+
 ### 2026-12-30 — Inventor Lab Phase 1E production verification
 
 Released 3862b6d3641c7447e61b82f2c174e7bdd3466964 on Vercel dpl_FJSyYpcM9yhFErXiWZZ2b3CSFkSS. Public Chromium checks passed at 320, 390, 768 and 1440 px through review including safety screening and private upload suppression. Verified Print Lab entry, sitemap, canonical and anonymous denial of staff queue, review and download. Rolled-back DB checks rejected duplicate confirmed slots and private model attachment. 22 local handler checks passed with stub identity/storage. Local customer history, binary STL form, staff confirmation and download controls passed at those four widths with sample records and mocked responses.

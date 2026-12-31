@@ -1,5 +1,6 @@
 "use client";
 
+import {pixelHeader} from "@/lib/pixel-client";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
 import { useRef, useState } from "react";
@@ -40,7 +41,7 @@ export function TrainingEnrollmentForm({ today, preview, initialSession, fullIds
     setError("");
     setStatus("submitting");
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { ...pixelHeader(), "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json() as { ok?: boolean; error?: string; reference?: string; studentEmail?: boolean };
       if (!response.ok || result.ok !== true) {
         setError(result.error || "Unable to submit the request. Please try again or call us.");

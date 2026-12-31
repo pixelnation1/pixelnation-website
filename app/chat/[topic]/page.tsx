@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = { title: "PixelNation service desk", robots: { index: false }, referrer: "no-referrer" as const };
 const topics = {
+  question: ["Ask the shop", "If Pixel couldn’t answer, leave the question for our team here. Skip passwords, ticket codes and payment details."],
   status: ["Check your repair", "Use the RF code issued at check-in and the phone or email on the ticket. A website request reference is separate. Keep these details out of chat."],
   callback: ["Request a call", "Tell us what you need and your preferred callback day and time in Central time. The team reviews requests during shop hours. A time is only confirmed when you hear from us."],
   wanted: ["Most Wanted card request", "Tell us the game, card name, set and printing you want. Include a budget or condition preference if useful. Our shop reviews requests before confirming availability. This doesn’t reserve a card."],
@@ -16,7 +17,11 @@ const topics = {
 export default async function ChatTopic({params}:{params:Promise<{topic:string}>}) {
   const {topic}=await params;
   const destination=pixelDestination(topic);
-  if(destination) redirect(destination);
+  if(destination) {
+    const url=new URL(destination,SITE.domain);
+    url.searchParams.set("via","pixel");
+    redirect(url.pathname+url.search+url.hash);
+  }
   if(!Object.hasOwn(topics,topic)) notFound();
   const key=topic as keyof typeof topics;
   const [title,guide]=topics[key];

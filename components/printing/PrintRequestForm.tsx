@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import {pixelHeader} from "@/lib/pixel-client";
 import { demoKey } from "@/lib/print-lab/quote";
 import { ModelField } from "./ModelField";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
@@ -58,7 +60,7 @@ export function PrintRequestForm({ category, design, lab, preview, initialProjec
     try {
       const fields = JSON.stringify(payload);
       if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", ...(mesh ? { "x-pn-model": "1" } : {}) }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { ...pixelHeader(), "Content-Type": "application/json", ...(mesh ? { "x-pn-model": "1" } : {}) }, body: JSON.stringify({ ...payload, contactWebsite, inquiryId: attempt.current.id }) });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.error || "Your request could not be sent.");
       if(result.reference) setReference(result.reference);
@@ -70,7 +72,7 @@ export function PrintRequestForm({ category, design, lab, preview, initialProjec
       setStatus("error");
     } finally { cart?.onBusy(false); }
   }
-  if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. {delivery} We’ll email you about your print, pricing, and pickup timing.{reference && <span className="mt-3 block break-all">Save this reference <strong>{reference}</strong> · <a className="underline" href="/3d-printing/track">Track your print</a></span>}</p>;
+  if (status === "sent") return <p role="status" className="rounded-xl border border-card-border p-4">Request received. {delivery} We’ll email you about your print, pricing, and pickup timing.{reference && <span className="mt-3 block break-all">Save this reference <strong>{reference}</strong> · <Link className="underline" href="/3d-printing/track">Track your print</Link></span>}</p>;
   return (
     <form onSubmit={submit} className="space-y-4">
       <ContactHoneypot />

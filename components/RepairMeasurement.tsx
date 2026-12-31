@@ -1,5 +1,6 @@
 "use client";
 
+import {trackLink} from "@/lib/pixel-client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { enableMeasurement, forgetVisit, measure, optOutKey, signalOff } from "@/lib/repair-visit";
@@ -33,6 +34,7 @@ export function RepairMeasurement() {
   const path = usePathname();
   useEffect(() => {
     enableMeasurement(true);
+    trackLink();
     const open = () => {
       if (document.visibilityState === "visible") measure("visit");
     };
@@ -56,9 +58,11 @@ type Mode = "checking" | "off" | "on" | "browser" | "unavailable";
 export function RepairPrivacyChoice() {
   const [mode, setMode] = useState<Mode>("checking");
   useEffect(() => {
+    const readPreference=()=>{
     try {
       if (signalOff()) {
         forgetVisit();
+        sessionStorage.removeItem("pn-pixel-visit");
         setMode("browser");
         return;
       }
@@ -66,11 +70,15 @@ export function RepairPrivacyChoice() {
     } catch {
       setMode("unavailable");
     }
+    };
+    const timer=setTimeout(readPreference,0);
+    return ()=>clearTimeout(timer);
   }, []);
   return (
     <section id="repair-privacy" className="mx-auto mb-12 max-w-3xl scroll-mt-32 px-5">
       <div className="rounded-2xl border border-white/20 bg-card p-5">
-        <h2 className="text-xl font-bold">Repair analytics on this browser</h2>
+        <h2 className="text-xl font-bold">Repair and chat link analytics on this browser</h2>
+        <p>We count visits from service links and whether a request reached the shop. These counts exclude chat text and contact details. A random session reference lasts up to 30 minutes in this tab.</p>
         <p role="status" className="my-3 text-sm text-muted">
           {
             {
@@ -92,6 +100,7 @@ export function RepairPrivacyChoice() {
                 if (mode === "on") {
                   localStorage.setItem(optOutKey, "1");
                   forgetVisit();
+                  sessionStorage.removeItem("pn-pixel-visit");
                   setMode("off");
                 } else {
                   localStorage.removeItem(optOutKey);

@@ -1,5 +1,6 @@
 "use client";
 
+import {pixelHeader} from "@/lib/pixel-client";
 import { measure } from "@/lib/repair-visit";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
@@ -219,7 +220,7 @@ export function NationwideRequestForm({
       if (attempt.current.fields !== fields) attempt.current = { fields, id: crypto.randomUUID() };
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(photo ? { "x-pn-photo": "1" } : {}) },
+        headers: { ...pixelHeader(), "Content-Type": "application/json", ...(photo ? { "x-pn-photo": "1" } : {}) },
         body: JSON.stringify({ ...payload, contactWebsite, attribution: !partner ? measure("start") : undefined, inquiryId: attempt.current.id }),
       });
       const result = (await res.json()) as { ok?: boolean; error?: string };

@@ -1,4 +1,5 @@
 "use client";
+import {pixelHeader} from "@/lib/pixel-client";
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import {
@@ -113,7 +114,7 @@ export default function Workshops({
     try {
       const r = await fetch("/api/workshops", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...pixelHeader(), "Content-Type": "application/json" },
         body: JSON.stringify({ workshop: s.id, action, ...params }),
       });
       const v = await r.json();

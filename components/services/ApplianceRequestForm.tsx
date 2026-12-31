@@ -1,5 +1,6 @@
 "use client";
 
+import {pixelHeader} from "@/lib/pixel-client";
 import { measure } from "@/lib/repair-visit";
 import { ContactHoneypot } from "@/components/contact/ContactHoneypot";
 
@@ -93,7 +94,7 @@ export function ApplianceRequestForm({
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...pixelHeader(), "Content-Type": "application/json" },
         body: JSON.stringify({
           ...payload,
           contactWebsite,
