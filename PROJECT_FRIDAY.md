@@ -4,6 +4,10 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### 2026-12-30 — PixelNation Media Phase 1C verified and closed
+
+After production fix 5d6137758937c576367155a2186e891a4e5eaa17, the owner used Save draft now. Independent production database readback confirmed the next revision and a versioned kit containing a hook, script, shot list, CTA and four populated channel captions. The draft remained unapproved. Earlier responsive checks used synthetic data and simulated saves. This live test confirms persistence. Test values need editorial review before release. No publishing, scheduling or Phase 1D work occurred during verification.
+
 ### 2026-12-30 — PixelNation Media Phase 1C draft preservation
 
 The studio previously opened the saved concept without pending kit fields. Pass pending script, captions and master to concept editing, distinguish combined saves, add a near-template save action, verify returned revision and kit before success, reject placeholder rights evidence, and reset review for edits. No live workspace changes. Local TypeScript, scoped lint, 59 assertions and Chromium 320/390/768/1440 passed including combined save using synthetic data and simulated response. Production 5d6137758937c576367155a2186e891a4e5eaa17 READY on Vercel. All five modified code/test files matched GitHub readback. Confirm owner kit readback before Phase 1D.
