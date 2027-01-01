@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Gaming 1A · Local play
+Added /gaming, navigation, homepage and shop links and sitemap entry. Kept repair paths and checkout intact. Used recurring events, excluded unconfirmed draft times and fees. Six TS/TSX transpile checks passed. Deployment unverified pending production build and desktop/mobile checks. Next verify links and repair entry points.
+
 ### PixelNationTCG 1B · Sandbox only
 No live charge authorized. Added isolated Square Sandbox API test using the storefront payment validator, tracked disposable item, 2-to-1 inventory assertion, full refund and cleanup. ESLint, offline fixture, simulated failure cleanup and missing-token rejection passed. Real Sandbox execution pending TCG_SQUARE_SANDBOX_TOKEN and manual run. Hosted checkout and authenticated production editor remain separate checks. No production code, SMTP or 1C changes.
 

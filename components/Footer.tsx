@@ -15,6 +15,7 @@ const footerGroups = [
       { label: "Repair bench", href: "/repair-bench" },
       { label: "3D printing & custom orders", href: "/3d-printing" },
       { label: "Shop trading cards", href: "/tcg" },
+      { label: "Community gaming & events", href: "/gaming" },
     ],
   },
   {

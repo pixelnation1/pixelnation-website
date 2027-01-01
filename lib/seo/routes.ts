@@ -53,6 +53,7 @@ export const PUBLIC_ROUTES: SitemapEntry[] = [
   { path: "/training", changeFrequency: "monthly", priority: 0.85 },
   { path: "/collector-hub", changeFrequency: "weekly", priority: 0.9 },
   { path: "/arcade", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/gaming", changeFrequency: "weekly", priority: 0.8 },
   { path: "/tcg", changeFrequency: "weekly", priority: 0.7 },
   { path: "/3d-printing/inventor-lab", changeFrequency: "monthly", priority: 0.75 },
   { path: "/3d-printing", changeFrequency: "monthly", priority: 0.8 },

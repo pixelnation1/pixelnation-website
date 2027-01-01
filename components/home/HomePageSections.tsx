@@ -98,7 +98,10 @@ function StartHere() {
               Mail In Your Device
             </Link>
           </div>
-          <Link href="/tcg" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-accent-secondary hover:underline">Shop trading cards →</Link>
+          <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-bold text-accent-secondary">
+            <Link href="/tcg" className="inline-flex min-h-11 items-center hover:underline">Shop trading cards →</Link>
+            <Link href="/gaming" className="inline-flex min-h-11 items-center hover:underline">Gaming &amp; events →</Link>
+          </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm font-semibold text-muted lg:hidden">
             <a href="#visit" className="inline-flex min-h-11 items-center hover:text-white hover:underline">
               Hours &amp; directions
@@ -313,6 +316,11 @@ export function HeroSection() {
       </section>
       <RepairPhotos />
       <TestimonialsSection />
+      <section className="mx-auto max-w-6xl px-4 pt-8">
+        <h2 className="text-2xl font-bold text-white">Play Magic and trade Pokémon cards in Emporia</h2>
+        <p className="mt-2 text-slate-300">Bring a deck to Friday Night Magic, meet other collectors at Pokémon Trade Night or ask us about selling your collection.</p>
+        <Link className="inline-flex min-h-11 items-center font-bold text-accent-secondary hover:underline" href="/gaming#events">See the in-store gaming calendar →</Link>
+      </section>
       <section aria-label="PixelNation Collector Hub" className="mx-auto max-w-6xl px-4 py-6">
         <Link
           href="/collector-hub"

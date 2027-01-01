@@ -173,6 +173,7 @@ export default function Shop({
                 </small>
               </div>
             ))}
+            <Link href="/gaming">Gaming &amp; events →</Link>
             <Link href="/collector-hub">Collector Hub ↗</Link>
             <Link href="/arcade">Card Arcade ↗</Link>
           </div>
@@ -381,6 +382,7 @@ export default function Shop({
       )}
       <footer>
         Pickup · 22 E. 5th Ave, Emporia, KS{" "}
+        <Link href="/gaming">Play, trade &amp; sell →</Link>
         <Link href="/collector-hub">Collector Hub →</Link>
         <Link href="/arcade">Card Arcade →</Link>
       </footer>

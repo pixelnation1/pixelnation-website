@@ -42,6 +42,8 @@ const groups: (Item | Group)[] = [
   {
     label: "Community",
     links: [
+      { label: "Gaming & events", href: "/gaming" },
+      { label: "Sell your cards", href: "/gaming#sell" },
       { label: "Collector Hub", href: "/collector-hub" },
       { label: "Card Arcade", href: "/arcade" },
       { label: "PixelNation TechLab", href: "/techlab" },
