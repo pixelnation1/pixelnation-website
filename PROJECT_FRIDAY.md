@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Local SEO 1B · Production verification
+bc2a468 READY. Live Chromium 390 and 1440 passed 16 routes each including seven guide CTAs, metadata, prices to intake, estimate links and course schedule. Early menu attempts timed out during load/offer. After load, Community to local store passed 320/390/1440. Checked 22 legacy destinations and 214 sitemap entries by count with restored URLs present. No submissions or charges. Review Search Console when new data arrives.
+
 ### Local SEO 1B · Cards and repairs
 Restored seven guides, mapped retired routes, linked local play and catalog, updated service metadata and reused live pricing. 22 source transpile checks passed. Deployment unverified pending production checks of routes, sitemap, mobile and desktop. No search ranking claims.
 
