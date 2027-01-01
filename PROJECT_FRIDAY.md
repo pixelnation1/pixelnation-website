@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Gaming 1A · Routing
+Production 2de1f42 compiled but /gaming returned a legacy 308 to home. Restore the exact page and point relevant legacy links to play, sell and catalog destinations. Redeploy and repeat device tests.
+
 ### Gaming 1A · Local play
 Added /gaming, navigation, homepage and shop links and sitemap entry. Kept repair paths and checkout intact. Used recurring events, excluded unconfirmed draft times and fees. Six TS/TSX transpile checks passed. Deployment unverified pending production build and desktop/mobile checks. Next verify links and repair entry points.
 
