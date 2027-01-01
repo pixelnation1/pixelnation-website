@@ -497,6 +497,7 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2027-01-01 · [1e793361da](https://github.com/pixelnation1/pixelnation-website/commit/1e793361da78364ce5d6b1166d931814003d0189) · <code>Gaming 1A: restore gaming route and direct retired event and card URLs to current pages</code>
 - 2027-01-01 · [2de1f42dcf](https://github.com/pixelnation1/pixelnation-website/commit/2de1f42dcfc0b64244e05154dbca7675a5d64d99) · <code>Gaming 1A: connect Emporia play, trade and collection visits to the repair-first site</code>
 - 2026-12-31 · [3a71e22d2a](https://github.com/pixelnation1/pixelnation-website/commit/3a71e22d2a3e5d8c093cd318e9bc452838175bc2) · <code>PixelNationTCG 1B add isolated Square Sandbox payment and refund verification</code>
 - 2026-12-31 · [aa7ca34c0c](https://github.com/pixelnation1/pixelnation-website/commit/aa7ca34c0ca7b172e73f74491852d4a897a3d8b7) · <code>PixelNationTCG 1B document verified production and isolated results [skip ci]</code>
@@ -506,5 +507,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [5bfb8376c2](https://github.com/pixelnation1/pixelnation-website/commit/5bfb8376c2366bd549fdb86455cf34b58b881179) · <code>PixelNationTCG 1B: validate Emporia orders and Square checkout</code>
 - 2026-12-31 · [0611a1bf29](https://github.com/pixelnation1/pixelnation-website/commit/0611a1bf29fdd8328362e38935153d2aa1eefe5b) · <code>PixelNationTCG 1B verify location inventory and reserve online units</code>
 - 2026-12-31 · [413a898129](https://github.com/pixelnation1/pixelnation-website/commit/413a8981299663ef00cf62844a9e84d078304218) · <code>PixelNationTCG 1B: inspect Square catalog and tracked inventory privately</code>
-- 2026-12-31 · [fcba26ec17](https://github.com/pixelnation1/pixelnation-website/commit/fcba26ec17687f9c10195a8143a980d535e1fe03) · <code>PixelNationTCG 1A verify live product images and cart [skip ci]</code>
 <!-- friday:end -->
