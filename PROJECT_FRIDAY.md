@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Gaming 1A · Verified
+1e79336 READY on www.pixelnation.co. Chromium at 390/1440 passed Community navigation, calendar jump, Pokémon catalog, local intake, PS5 HDMI search ($149.99) and tracker link. Sell jump and start repair also tested at 320/768/1280. Sitemap, shop categories, Collector Hub, mail-in and sampled legacy redirects passed HTTP checks. No submissions or payments. Next add specific event times and fees when confirmed.
+
 ### Gaming 1A · Routing
 Production 2de1f42 compiled but /gaming returned a legacy 308 to home. Restore the exact page and point relevant legacy links to play, sell and catalog destinations. Redeploy and repeat device tests.
 
