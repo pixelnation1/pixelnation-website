@@ -8,7 +8,12 @@ import { BOARD_REPAIR_METADATA, BOARD_REPAIR_PRICING, BOARD_REPAIR_PRICING_NOTE 
 import { getRepairPageFaqBundle } from "@/lib/faq/page-helpers";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 
-export const metadata = createPageMetadataFromLegacy(BOARD_REPAIR_METADATA);
+export const metadata = createPageMetadataFromLegacy({
+  ...BOARD_REPAIR_METADATA,
+  title: "Circuit Board Repair & Microsoldering in Emporia, KS | PixelNation",
+  description: "See starting prices for board repair in Emporia. We inspect damaged connectors, shorts and no-power faults. Local drop-off and nationwide mail-in available.",
+  titleAbsolute: true,
+});
 const { items: questions } = getRepairPageFaqBundle("board-repair");
 
 export default function BoardRepairPage() {
@@ -17,7 +22,7 @@ export default function BoardRepairPage() {
       <BoardRepairStructuredData />
       <RepairServiceIntro category="board-repair" />
       <RepairServiceDetails category="board-repair" questions={questions}>
-        <details id="pricing" className="mt-4 scroll-mt-24 border-t border-card-border">
+        <details open id="pricing" className="mt-4 scroll-mt-24 border-t border-card-border">
           <summary className="cursor-pointer py-3 font-semibold">Board repair pricing · from {BOARD_REPAIR_PRICING[0].price}</summary>
           <p className="mb-3 text-sm text-muted">{BOARD_REPAIR_PRICING_NOTE}</p>
           <dl className="max-w-md divide-y divide-card-border text-sm">

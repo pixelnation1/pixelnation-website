@@ -14,6 +14,7 @@ const footerGroups = [
       { label: "Nationwide mail-in repair", href: "/mail-in-repair" },
       { label: "Repair bench", href: "/repair-bench" },
       { label: "3D printing & custom orders", href: "/3d-printing" },
+      { label: "Trading cards in Emporia", href: "/trading-cards" },
       { label: "Shop trading cards", href: "/tcg" },
       { label: "Community gaming & events", href: "/gaming" },
     ],

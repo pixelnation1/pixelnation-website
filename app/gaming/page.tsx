@@ -58,6 +58,7 @@ export default function GamingPage() {
         <section id="sell" className="scroll-mt-32">
           <h2 className="text-2xl font-bold">Buy, sell or trade cards</h2>
           <p className="mt-3 leading-relaxed text-slate-300">Browse <Link className="underline" href="/tcg/singles">singles</Link> and <Link className="underline" href="/tcg/sealed">sealed products</Link>. To sell Magic or Pokémon cards to PixelNation, call with the approximate collection size, condition and a few highlights. We’ll confirm what we’re buying and arrange a review before you haul it in.</p>
+          <Link className={link} href="/buy-sell-trade">How to sell your cards →</Link><br />
           <Link className={link} href="/collector-hub">Build a trade list in Collector Hub →</Link>
         </section>
         <section>

@@ -11,7 +11,12 @@ import { TRAINING_METADATA, TOOLS_EQUIPMENT, TRAINING_FORMATS } from "@/lib/trai
 import { PUBLIC_CLASS_CAPACITY, PUBLIC_COURSES, CLASS_HOURS, PUBLIC_INSTRUCTIONAL_HOURS_PER_DAY, money } from "@/lib/training-program";
 import { SITE } from "@/lib/site";
 
-export const metadata = createPageMetadataFromLegacy(TRAINING_METADATA);
+export const metadata = createPageMetadataFromLegacy({
+  ...TRAINING_METADATA,
+  title: "Microsoldering & Board Repair Classes in Emporia, KS | PixelNation",
+  description: "Compare course dates, tuition and hands-on training at PixelNation in Emporia. Learn port replacement and circuit board diagnostics with tools provided.",
+  titleAbsolute: true,
+});
 
 export default function TrainingPage() {
   return (

@@ -9,10 +9,8 @@ import { resolveRepairPageFaqs, toSchemaFaqs } from "@/lib/faq";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title:
-    "Phone Repair in Emporia, KS | iPhone, Samsung & Charging Port Repair | PixelNation",
-  description:
-    "Professional phone repair in Emporia, KS for iPhone, Samsung, and other smartphones. Screen replacement, battery replacement, charging port repair, water damage, and board-level diagnostics.",
+  title: "Phone Repair in Emporia, KS | iPhone & Samsung | PixelNation",
+  description: "Check screen, battery and charging port repair prices by phone model. Bring your iPhone, Samsung Galaxy or Pixel to 22 E. 5th Ave in Emporia.",
   path: "/phone-repair",
   ogImage: "/images/repair-photos/phone-disassembly.webp",
   titleAbsolute: true,

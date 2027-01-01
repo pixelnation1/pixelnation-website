@@ -12,7 +12,9 @@ const featured = ["PlayStation 5", "Xbox Series X", "Nintendo Switch"].map((mode
   repairs.find((r) => r.model === model && r.item.id === (model === "Nintendo Switch" ? "port" : "hdmi")),
 );
 
-export function PriceFinder({pixel=false,initial=""}:{pixel?:boolean;initial?:string}) {
+const phoneExamples = repairs.filter(r => r.model === "iPhone 15").slice(0, 3);
+
+export function PriceFinder({pixel=false,initial="",phone=false}:{pixel?:boolean;initial?:string;phone?:boolean}) {
   const [rates,set]=useState<Rates|null|undefined>(undefined);
   useEffect(()=>{
     let id=0;
@@ -64,7 +66,7 @@ export function PriceFinder({pixel=false,initial=""}:{pixel?:boolean;initial?:st
             type="search"
             maxLength={80}
             autoComplete="off"
-            placeholder="Try PS5 HDMI or iPhone 15"
+            placeholder={phone ? "Try iPhone 15 or Galaxy S23" : "Try PS5 HDMI or iPhone 15"}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -84,7 +86,7 @@ export function PriceFinder({pixel=false,initial=""}:{pixel?:boolean;initial?:st
         </p>
         {!words.length ? (
           <div className="mt-1 grid gap-x-3 sm:flex sm:flex-wrap sm:justify-between">
-            {featured.map(
+            {(phone ? phoneExamples : featured).map(
               (r) =>
                 r && (
                   <a

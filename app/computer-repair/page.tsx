@@ -7,7 +7,12 @@ import { COMPUTER_REPAIR_METADATA } from "@/lib/computer-repair";
 import { getRepairPageFaqBundle } from "@/lib/faq/page-helpers";
 import { createPageMetadataFromLegacy } from "@/lib/seo/metadata";
 
-export const metadata = createPageMetadataFromLegacy(COMPUTER_REPAIR_METADATA);
+export const metadata = createPageMetadataFromLegacy({
+  ...COMPUTER_REPAIR_METADATA,
+  title: "Computer & Laptop Repair in Emporia, KS | PixelNation",
+  description: "Laptop won’t boot or desktop running slow? Request an estimate for PC or Mac diagnostics, overheating and storage issues at PixelNation in Emporia.",
+  titleAbsolute: true,
+});
 const { items: questions } = getRepairPageFaqBundle("computer-repair");
 
 export default function ComputerRepairPage() {

@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### Local SEO 1B · Cards and repairs
+Restored seven guides, mapped retired routes, linked local play and catalog, updated service metadata and reused live pricing. 22 source transpile checks passed. Deployment unverified pending production checks of routes, sitemap, mobile and desktop. No search ranking claims.
+
 ### Gaming 1A · Verified
 1e79336 READY on www.pixelnation.co. Chromium at 390/1440 passed Community navigation, calendar jump, Pokémon catalog, local intake, PS5 HDMI search ($149.99) and tracker link. Sell jump and start repair also tested at 320/768/1280. Sitemap, shop categories, Collector Hub, mail-in and sampled legacy redirects passed HTTP checks. No submissions or payments. Next add specific event times and fees when confirmed.
 

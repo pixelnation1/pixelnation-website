@@ -1,3 +1,4 @@
+import { PriceFinder } from "@/components/home/PriceFinder";
 import { RepairStatusLink } from "@/components/RepairStatusLink";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +11,9 @@ import { SITE } from "@/lib/site";
 
 export function RepairServiceIntro({ category }: { category: keyof typeof REPAIR_CATEGORIES }) {
   const service = REPAIR_CATEGORIES[category];
+  const lookup = category === "console-repair" || category === "phone-repair";
   return (
+    <>
     <header className="border-b border-card-border bg-gradient-to-br from-accent-muted via-background to-card">
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-7 sm:py-10 lg:grid-cols-[3fr_2fr]">
         <div>
@@ -22,6 +25,10 @@ export function RepairServiceIntro({ category }: { category: keyof typeof REPAIR
             <Button href={SITE.phoneHref} variant="secondary">Call {SITE.phone}</Button>
             {category !== "appliance-repair" && <Button href={repairRequestHref(category, true)} variant="secondary">Mail in your device</Button>}
           </div>
+          {lookup && <a href="#repair-prices" className="inline-flex min-h-11 items-center font-bold text-accent-secondary underline">Check prices by model ↓</a>}
+          {category === "board-repair" && <a href="#pricing" className="inline-flex min-h-11 items-center font-bold text-accent-secondary underline">See starting prices ↓</a>}
+          {category === "computer-repair" && <p className="mt-4 text-sm text-muted">For a PC or Mac estimate, include the model, symptoms and whether you need files recovered.</p>}
+          {(lookup || category === "board-repair" || category === "computer-repair") && <p className="my-2 text-sm"><Link href="/#visit" className="underline">Drop off at 22 E. 5th Ave, Emporia, KS · Hours &amp; directions</Link></p>}
           <RepairStatusLink />
           <nav aria-label="Common repair questions" className="mt-3 flex flex-wrap gap-x-5">
             {service.links.map((link) => (
@@ -34,5 +41,9 @@ export function RepairServiceIntro({ category }: { category: keyof typeof REPAIR
           className="h-36 w-full rounded-2xl border border-card-border object-cover sm:h-52 lg:h-64" />
       </div>
     </header>
+    {lookup && <section id="repair-prices" className="mx-auto max-w-6xl scroll-mt-32 px-4 py-8">
+      <PriceFinder phone={category === "phone-repair"} />
+    </section>}
+    </>
   );
 }

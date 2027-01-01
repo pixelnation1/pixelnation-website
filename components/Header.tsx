@@ -42,8 +42,9 @@ const groups: (Item | Group)[] = [
   {
     label: "Community",
     links: [
+      { label: "Local card store", href: "/trading-card-store-emporia-ks" },
       { label: "Gaming & events", href: "/gaming" },
-      { label: "Sell your cards", href: "/gaming#sell" },
+      { label: "Sell your cards", href: "/buy-sell-trade" },
       { label: "Collector Hub", href: "/collector-hub" },
       { label: "Card Arcade", href: "/arcade" },
       { label: "PixelNation TechLab", href: "/techlab" },

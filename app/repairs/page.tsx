@@ -11,7 +11,12 @@ import { REPAIR_CATEGORIES, REPAIRS_METADATA } from "@/lib/repairs-page";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { SITE } from "@/lib/site";
 
-export const metadata = createPageMetadata({ ...REPAIRS_METADATA, titleAbsolute: true });
+export const metadata = createPageMetadata({ 
+  ...REPAIRS_METADATA,
+  title: "Phone, Computer & Console Repair in Emporia, KS | PixelNation",
+  description: "Check phone and console repair prices, request a computer estimate or arrange board repair. Visit 22 E. 5th Ave in Emporia or start a mail-in repair.",
+  titleAbsolute: true,
+ });
 
 export default function RepairsPage() {
   return (
@@ -19,7 +24,8 @@ export default function RepairsPage() {
       <RepairsStructuredData />
       <section id="find-a-repair" className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
         <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Repair services in Emporia</h1>
-        <p className="mt-3 text-lg text-muted">Choose your device or pick the problem that sounds familiar.</p>
+        <p className="mt-3 text-lg text-muted">Drop off your device at 22 E. 5th Ave in Emporia, KS. Choose a service below for a repair estimate.</p>
+        <Link className="inline-flex min-h-11 items-center font-bold text-accent-secondary underline" href="/#find-a-repair">Check phone and console repair prices →</Link>
         <div id="services" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(REPAIR_CATEGORIES).map(([slug, service]) => (
             <article key={slug} className="overflow-hidden rounded-2xl border border-card-border bg-card">
