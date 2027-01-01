@@ -491,6 +491,8 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 
 ### Recent changes, newest first
 
+- 2026-12-31 · [3a71e22d2a](https://github.com/pixelnation1/pixelnation-website/commit/3a71e22d2a3e5d8c093cd318e9bc452838175bc2) · <code>PixelNationTCG 1B add isolated Square Sandbox payment and refund verification</code>
+- 2026-12-31 · [aa7ca34c0c](https://github.com/pixelnation1/pixelnation-website/commit/aa7ca34c0ca7b172e73f74491852d4a897a3d8b7) · <code>PixelNationTCG 1B document verified production and isolated results [skip ci]</code>
 - 2026-12-31 · [ce74d528c3](https://github.com/pixelnation1/pixelnation-website/commit/ce74d528c31f1c791ada43d6566c24d4abd50548) · <code>PixelNationTCG 1B fix mobile dashboard controls after checkout testing</code>
 - 2026-12-31 · [78efa09c30](https://github.com/pixelnation1/pixelnation-website/commit/78efa09c3035ffccfb5ec0ae19da4d9ad6aae6c0) · <code>PixelNationTCG 1B record production checkout verification [skip ci]</code>
 - 2026-12-31 · [76ea8fe3ea](https://github.com/pixelnation1/pixelnation-website/commit/76ea8fe3ea0db4f648d799b2020673754281bf4b) · <code>PixelNationTCG 1B launch inventory pricing and Square pickup checkout</code>
@@ -499,6 +501,4 @@ Updated on default-branch pushes, with a daily catch-up and manual run available
 - 2026-12-31 · [413a898129](https://github.com/pixelnation1/pixelnation-website/commit/413a8981299663ef00cf62844a9e84d078304218) · <code>PixelNationTCG 1B: inspect Square catalog and tracked inventory privately</code>
 - 2026-12-31 · [fcba26ec17](https://github.com/pixelnation1/pixelnation-website/commit/fcba26ec17687f9c10195a8143a980d535e1fe03) · <code>PixelNationTCG 1A verify live product images and cart [skip ci]</code>
 - 2026-12-31 · [6dfa993329](https://github.com/pixelnation1/pixelnation-website/commit/6dfa9933294e0ac3ac57ec74d1b060fe505faca8) · <code>PixelNationTCG 1A storefront: real product photos, selectable variants and guest request cart</code>
-- 2026-12-31 · [4330d75f9c](https://github.com/pixelnation1/pixelnation-website/commit/4330d75f9c16dca69b2b1934ec4552b7726a4324) · <code>PixelNationTCG Phase 1A record quota UI checks [skip ci]</code>
-- 2026-12-31 · [8e2ccc8fec](https://github.com/pixelnation1/pixelnation-website/commit/8e2ccc8fecdf5d86146628ee46c85f70849bb84c) · <code>PixelNationTCG Phase 1A: explain exhausted email quota and offer existing session check</code>
 <!-- friday:end -->
