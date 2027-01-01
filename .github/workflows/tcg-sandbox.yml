@@ -1,0 +1,24 @@
+name: PixelNationTCG Square Sandbox
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tcg-square-sandbox
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test Sandbox payment, inventory and refund
+        env:
+          TCG_SQUARE_SANDBOX_TOKEN: ${{ secrets.TCG_SQUARE_SANDBOX_TOKEN }}
+        run: node scripts/test-tcg-sandbox.mjs

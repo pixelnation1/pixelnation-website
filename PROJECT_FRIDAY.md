@@ -4,6 +4,9 @@ Use this file to resume work on `main`. Check the live branch before acting. A c
 
 ## Phase notes
 
+### PixelNationTCG 1B · Sandbox only
+No live charge authorized. Added isolated Square Sandbox API test using the storefront payment validator, tracked disposable item, 2-to-1 inventory assertion, full refund and cleanup. ESLint, offline fixture, simulated failure cleanup and missing-token rejection passed. Real Sandbox execution pending TCG_SQUARE_SANDBOX_TOKEN and manual run. Hosted checkout and authenticated production editor remain separate checks. No production code, SMTP or 1C changes.
+
 ### PixelNationTCG 1B · verification follow-up
 Vercel production ce74d52 ready. Signed-out editor redirected to login with return path, product showed $6.99 and 146 units on 375 and 1440. No active orders. Database permissions deny anonymous order reads and direct authenticated edits. Production synthetic order test blocked by review. Isolated tests only for private dashboard and payment events. Pending editor login and authorized Square transaction, deduction and refund. No SMTP or 1C work.
 
